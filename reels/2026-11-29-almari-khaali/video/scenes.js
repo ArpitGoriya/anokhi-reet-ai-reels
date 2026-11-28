@@ -144,12 +144,12 @@ addScene('c33', 9999, {
     sparks([[150, 600], [930, 600]], 'c33') + bust('s9i', IRA, 850, 1960, .95),
   html: `<img id="s9wm" style="position:absolute;left:290px;top:250px;width:500px" src="">` +
     `<div class="bubble" style="left:540px;top:690px;width:860px;font-size:46px" data-t="c33+0.2">Apne outfits <span class="hl">rent ke liye list</span> karo, aur kamao ✨</div>` +
-    pillH(540, 1100, 'c36', 'Comment <span class="hl">RENT</span> 👇', 'big'),
+    pillH(540, 1100, 'c36', 'Comment <span class="hl">LIST</span> 👇', 'big'),
   noWm: true, tin: .3, trans: 'rise', cam: [1, 1.03], fy: 760, capY: 1260,
   init() { $('s9wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },
   upd(t) {
     tf($('s9r'), 540, 760, 1, t * 5);
-    commentType('s9cb', t, T('c36') + .4, 'RENT', 760, 5);
+    commentType('s9cb', t, T('c36') + .4, 'LIST', 760, 5);
     life('s9i', t, { pivot: 0, speak: true, brows: 'up', look: [-.3, -.3], tilt: -5, L: WAVE(t, T('c33')), hL: 'open', seed: 1 });
   }
 });
