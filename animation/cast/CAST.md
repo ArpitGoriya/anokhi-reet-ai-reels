@@ -78,6 +78,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `SUDHA` | **Sudha (Mummy)**, 50s, wanted to sell the lehenga; now lists her own fifteen sarees. | Bun, orange saree with a red border | Beta, inki bhi photo achhi kheechna |
 | `IRA` | **Ira**, late 20s, counted her almari (outfits worn once) and listed them all for rent. | Long hair, purple suit | Almari itni khaali kyun lag rahi hai? (2026-11-29) |
 | `IRA_MUMMY` | **Ira's Mummy**, 50s, surprised by the empty almari, then proud. | Bun, glasses, green suit | Almari itni khaali |
+| `NEHA_L.suit` / `.lehenga` | **Neha** (not the team member), late 20s, finds a girl at a wedding in her own lehenga, rented from her. | Long hair; blue suit / pink lehenga | Aapko mera lehenga pasand aaya? (2026-11-29) |
+| `PINK_GIRL` | The girl who rented Neha's pink lehenga. | Bun, pink lehenga | Aapko mera lehenga pasand aaya? |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

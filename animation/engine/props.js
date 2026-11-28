@@ -1232,3 +1232,17 @@ function almirahOutfitsInside(id) {
   s += [0, 1, 2].map(i => `<g id="${id}-o${10 + i}"><g transform="translate(70,${-150 + i * 40})">${foldedClothSVG(...[[C.red, C.redDark], ['#F2C14E', '#D9A52E'], ['#2F7F7A', '#22605C']][i], 120)}<circle cx="0" cy="0" r="6" fill="${C.gold}"/></g></g>`).join('');
   return s;
 }
+
+// ===== Same lehenga (2026-11-29) =====
+// buntingSVG(y, n): a festive string of triangle flags across the top of a room
+function buntingSVG(y = 260, n = 14) {
+  const cols = [C.marigold, C.pink, C.teal, '#F7C548', C.red, '#7A4FA0'];
+  let s = `<path d="M0,${y} Q${W / 2},${y + 90} ${W},${y}" fill="none" stroke="${OL}" stroke-width="4"/>`;
+  for (let i = 0; i < n; i++) { const x = (i + .5) * W / n, yy = y + Math.sin((i + .5) / n * Math.PI) * 45; s += `<path d="M${x - 28},${yy} L${x + 28},${yy} L${x},${yy + 56} Z" fill="${cols[i % cols.length]}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`; }
+  return s;
+}
+// flashbackFrameSVG(): a soft cream vignette with rounded inner edges for "pichle saal…" memories (put last in svg)
+function flashbackFrameSVG(col = '#F6E7CF') {
+  return `<defs><radialGradient id="fbv" cx="50%" cy="45%" r="70%"><stop offset=".62" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity=".95"/></radialGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="url(#fbv)"/><rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="60" fill="none" stroke="#E2CDA8" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>`;
+}

@@ -261,3 +261,11 @@ JAY.kurta = dress(JAY_BASE, { top: '#3B6FB5', topD: '#2C5592', buttons: true, sl
 // (Almari itni khaali kyun lag rahi hai?, 2026-11-29)
 const IRA = { hairStyle: 'long', top: '#7A4FA0', topD: '#5D3A7E', pallu: '#E9D8F5', border: C.gold, earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', pants: { c: '#E9D8F5', d: '#D6C2E6', hem: 150 } };
 const IRA_MUMMY = { hairStyle: 'bun', top: '#3E8E4A', topD: '#2F6E39', pallu: '#BFE3C4', border: C.gold, wide: true, sindoor: true, earrings: true, bangles: true, glasses: true, skin: '#B97A55', skin2: '#A0663F', hair: '#3A2A22', pants: { c: '#BFE3C4', d: '#A6CFAC', hem: 150 } };
+// Neha (late 20s, cast id NEHA_L; not the team member NEHA): saw a girl at a wedding in her own lehenga, rented from
+// her. The pink-lehenga girl (PINK_GIRL). (Aapko mera lehenga pasand aaya? Rent par liya hai!, 2026-11-29)
+const NEHA_L_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F' };
+const NEHA_L = {
+  suit: dress(NEHA_L_BASE, { top: '#3E6FB5', topD: '#2E5790', pallu: '#CFE0F5', border: C.gold, pants: { c: '#CFE0F5', d: '#B5CBE6', hem: 150 } }),
+  lehenga: dress(NEHA_L_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 190 } }),
+};
+const PINK_GIRL = { hairStyle: 'bun', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', top: '#F06A9A', topD: '#D04F80', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 190 } };

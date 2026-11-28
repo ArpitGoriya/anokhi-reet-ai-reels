@@ -25,6 +25,14 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-29: bunting, flashback frame, Neha (blue suit / pink lehenga) and the pink-lehenga girl (Same lehenga)
+
+- **New props:** `buntingSVG(y, n)` (a festive string of triangle flags across a room) and `flashbackFrameSVG(col)`
+  (a soft cream vignette with a dotted rounded border for "pichle saal…" memories; put it last in the scene's svg).
+- First purple screen ("Asli baat 👇") with two message cards.
+- **New cast:** `NEHA_L.suit` / `.lehenga` (Neha, blue suit / pink lehenga; not the team member `NEHA`) and
+  `PINK_GIRL` (the girl who rented Neha's lehenga).
+
 ## 2026-11-29: notepad, almari full of outfits that empties, Ira and her Mummy (Almari itni khaali)
 
 - **New props:** `notepadSVG(id)` (a spiral notepad; scribbled lines `${id}-l0..4` appear one by one) and
