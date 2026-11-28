@@ -13,7 +13,7 @@
 - **For:** Young women 20-32 with wedding outfits worn once.
 - **One message:** Outfits worn once can earn: list them for rent on Anokhi Reet. Comment "RENT".
 - **Voice:** female (Vindemiatrix) as the ladki (narrator); she also reads Mummy's line. Female Hindi grammar.
-- **Characters:** New: **Kavya, the ladki** (purple suit), **her Mummy** (green suit).
+- **Characters:** New: **Ira, the ladki** (purple suit), **her Mummy** (green suit).
 - **Length:** about 55-60 s (the voice decides).
 - **Music:** none (voice only).
 - **Special wishes:** cream background; a yellow end card.
