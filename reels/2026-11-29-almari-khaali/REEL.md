@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-29
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval)
+- **Status:** voice take 1 made (waiting for a listen)
 
 ## Brief
 
@@ -29,7 +29,7 @@
 - On-screen labels, bubbles and emojis as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-11-29).
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-11-29)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/female-almari-khaali-take1.mp3` (51 s) — waiting for the teammate's listen
 
 ## Video
 
