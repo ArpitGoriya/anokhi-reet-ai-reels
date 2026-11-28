@@ -1213,3 +1213,22 @@ function stageCurtainsSVG(col = '#9E1B24', dark = '#6E1018') {
   for (let i = 0; i < 27; i++) s += `<path d="M${i * 40},170 l20,30 l20,-30" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
   return s;
 }
+
+// ===== Almari itni khaali (2026-11-29) =====
+// notepadSVG(id): a small spiral notepad with scribbled lines `${id}-l0..4` (reveal them one by one) and a "₹ ???" sum
+function notepadSVG(id) {
+  let s = `<rect x="-90" y="-120" width="180" height="240" rx="12" fill="#FFF8DC" stroke="${OL}" stroke-width="4"/>`;
+  for (let i = 0; i < 6; i++) s += `<circle cx="${-70 + i * 28}" cy="-120" r="8" fill="none" stroke="#6E6A64" stroke-width="4"/>`;
+  for (let i = 0; i < 5; i++) s += `<path id="${id}-l${i}" d="M-66,${-80 + i * 34} q30,-10 60,0 t${50 + (i * 17) % 40},0" fill="none" stroke="#3A5BA0" stroke-width="5" stroke-linecap="round"/>`;
+  return s + `<path d="M-66,94 H66" stroke="${OL}" stroke-width="4"/>`;
+}
+// almirahOutfitsInside(id): fill an almirahSVG's `-inside` with 13 outfits: 6 lehengas on the rod, 4 folded sarees and
+// 3 chaniya cholis on the shelf; each is `${id}-o0..12` so they can leave one by one (op to 0)
+function almirahOutfitsInside(id) {
+  const leh = [[C.lehenga, C.lehengaDark], [C.pink, C.pinkDark], [C.emerald, C.emeraldDark], [C.marigold, '#C9821E'], ['#7A4FA0', '#5D3A7E'], [C.teal, C.tealDark]];
+  let s = leh.map(([c, d], i) => `<g id="${id}-o${i}"><g transform="translate(${-125 + i * 50},${-360 + (i % 2) * 14})">${lehengaHangerSVG('', { c, d, dupatta: '#FFF0F5' }, .26)}</g></g>`).join('');
+  s += `<rect x="-150" y="-190" width="300" height="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="3"/>`;
+  s += [0, 1, 2, 3].map(i => `<g id="${id}-o${6 + i}"><g transform="translate(-80,${-150 + i * 30})">${foldedClothSVG(...CLOTH_COLS[i % CLOTH_COLS.length], 120)}</g></g>`).join('');
+  s += [0, 1, 2].map(i => `<g id="${id}-o${10 + i}"><g transform="translate(70,${-150 + i * 40})">${foldedClothSVG(...[[C.red, C.redDark], ['#F2C14E', '#D9A52E'], ['#2F7F7A', '#22605C']][i], 120)}<circle cx="0" cy="0" r="6" fill="${C.gold}"/></g></g>`).join('');
+  return s;
+}

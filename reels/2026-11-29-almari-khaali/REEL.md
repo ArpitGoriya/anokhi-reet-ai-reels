@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-29
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 1 made (waiting for a listen)
+- **Status:** video 1 sent (2026-11-29)
 
 ## Brief
 
@@ -50,11 +50,11 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- Take 1: `output/female-almari-khaali-take1.mp3` (51 s) — waiting for the teammate's listen
+- Take 1: `output/female-almari-khaali-take1.mp3` (51 s) — approved: yes, 2026-11-29
 
 ## Video
 
-- (not made yet)
+- `output/2026-11-29-almari-khaali.mp4` (54 s), video 1 sent 2026-11-29.
 
 ## Feedback rounds
 
@@ -81,7 +81,8 @@ Aapki almari mein kitne "ek baar pehne" outfits hain? 👀
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `notepadSVG`, `almirahOutfitsInside` in `engine/props.js`.
+- New cast: Ira and her Mummy.
 
 ## Lessons
 

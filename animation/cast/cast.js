@@ -257,3 +257,7 @@ const COLLEGE_GIRL = { hairStyle: 'pony', top: '#3E8EC4', topD: '#2F6E99', pallu
 const SHOWROOM_SETH = { male: true, glasses: true, wide: true, top: '#2E2E3A', topD: '#1E1E28', skin: '#C08460', skin2: '#A86E4E', hair: '#3B2418' };
 // Jay's blue kurta for the chai tapri (Jay bhai, new version, 2026-11-28)
 JAY.kurta = dress(JAY_BASE, { top: '#3B6FB5', topD: '#2C5592', buttons: true, sleeveTo: .9, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } });
+// Ira (late 20s): counts her almari (outfits worn once) and lists them all for rent. Her Mummy (50s), green suit.
+// (Almari itni khaali kyun lag rahi hai?, 2026-11-29)
+const IRA = { hairStyle: 'long', top: '#7A4FA0', topD: '#5D3A7E', pallu: '#E9D8F5', border: C.gold, earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', pants: { c: '#E9D8F5', d: '#D6C2E6', hem: 150 } };
+const IRA_MUMMY = { hairStyle: 'bun', top: '#3E8E4A', topD: '#2F6E39', pallu: '#BFE3C4', border: C.gold, wide: true, sindoor: true, earrings: true, bangles: true, glasses: true, skin: '#B97A55', skin2: '#A0663F', hair: '#3A2A22', pants: { c: '#BFE3C4', d: '#A6CFAC', hem: 150 } };

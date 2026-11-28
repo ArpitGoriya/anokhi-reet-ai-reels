@@ -76,6 +76,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `PHOTOGRAPHER` | A wedding photographer. | Black fedora, black clothes, a camera | Repeat wala ladka |
 | `SHREYA` | **Shreya**, late 20s, the beti who lists her wedding lehenga for rent instead of selling it. | Ponytail, pink suit with a light-pink dupatta | Beta, inki bhi photo achhi kheechna (2026-11-28) |
 | `SUDHA` | **Sudha (Mummy)**, 50s, wanted to sell the lehenga; now lists her own fifteen sarees. | Bun, orange saree with a red border | Beta, inki bhi photo achhi kheechna |
+| `IRA` | **Ira**, late 20s, counted her almari (outfits worn once) and listed them all for rent. | Long hair, purple suit | Almari itni khaali kyun lag rahi hai? (2026-11-29) |
+| `IRA_MUMMY` | **Ira's Mummy**, 50s, surprised by the empty almari, then proud. | Bun, glasses, green suit | Almari itni khaali |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

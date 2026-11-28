@@ -25,6 +25,14 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-29: notepad, almari full of outfits that empties, Ira and her Mummy (Almari itni khaali)
+
+- **New props:** `notepadSVG(id)` (a spiral notepad; scribbled lines `${id}-l0..4` appear one by one) and
+  `almirahOutfitsInside(id)` (fills an `almirahSVG` with 6 lehengas, 4 folded sarees and 3 chaniya cholis, each
+  `${id}-o0..12`, so the almari can empty item by item).
+- First yellow end card: a light-gold gradient with the maroon lockup and red rosettes.
+- **New cast:** Ira (`IRA`, purple suit) and her Mummy (`IRA_MUMMY`, green suit, glasses).
+
 ## 2026-11-28: phrase captions, stage curtains, Jay's blue kurta (Jay bhai, new version)
 
 - **Engine:** phrase captions: `const PHRASE = true;` in a reel's `captions.js` shows each caption line whole at once
