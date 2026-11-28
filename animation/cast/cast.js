@@ -255,3 +255,5 @@ const JIGNESH = { male: true, mustache: true, top: '#4E7F6B', topD: '#3B6353', s
 const COLLEGE_GIRL = { hairStyle: 'pony', top: '#3E8EC4', topD: '#2F6E99', pallu: '#F2C14E', border: C.gold, skin: '#D19A72', skin2: '#BD8460', bindi: false, bangles: false, skirt: { c: '#E8D3A5', d: '#C9AE6A', b: C.gold, w: 170 } };
 // The showroom owner across the road (50s): glasses, dark blazer.
 const SHOWROOM_SETH = { male: true, glasses: true, wide: true, top: '#2E2E3A', topD: '#1E1E28', skin: '#C08460', skin2: '#A86E4E', hair: '#3B2418' };
+// Jay's blue kurta for the chai tapri (Jay bhai, new version, 2026-11-28)
+JAY.kurta = dress(JAY_BASE, { top: '#3B6FB5', topD: '#2C5592', buttons: true, sleeveTo: .9, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } });

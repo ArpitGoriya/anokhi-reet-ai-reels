@@ -51,7 +51,9 @@ function captionsInit() {
     let acc = 0;
     words.forEach(x => {
       const f = acc / total;
-      if (wt) {
+      // PHRASE = true in a reel's captions.js: the whole line lights at once (phrase captions, Jay bhai 2026-11-28)
+      if (typeof PHRASE !== 'undefined' && PHRASE) x.t = a - .06;
+      else if (wt) {
         const k = f * wt.length, i0 = Math.min(wt.length - 1, Math.floor(k));
         const t1 = i0 + 1 < wt.length ? wt[i0 + 1] : Math.min(b, wt[i0] + .4);
         x.t = lerp(wt[i0], t1, k - i0) - .06;

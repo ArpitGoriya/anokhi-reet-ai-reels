@@ -25,6 +25,14 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-28: phrase captions, stage curtains, Jay's blue kurta (Jay bhai, new version)
+
+- **Engine:** phrase captions: `const PHRASE = true;` in a reel's `captions.js` shows each caption line whole at once
+  (no word-by-word highlight).
+- **New prop:** `stageCurtainsSVG(col, dark)` (red velvet stage curtains with gold tie-backs and a fringed pelmet; put
+  it over any set, e.g. `archStageBG`).
+- **Cast:** `JAY.kurta` (blue kurta for the chai tapri).
+
 ## 2026-11-28: room door, pressure cooker, newspaper bundle, Shreya and Sudha (Beta, inki bhi photo achhi kheechna)
 
 - **New props:** `roomDoorSVG(id, x, y, w, h)` + `doorOpen(id, k)` (a room door seen from inside that swings open onto

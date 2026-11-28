@@ -1201,4 +1201,14 @@ function gujaratMapSVG(id, cities = []) {
 function chalkboardSVG(w = 820, h = 560) {
   return `<rect x="${-w / 2 - 22}" y="${-h / 2 - 22}" width="${w + 44}" height="${h + 44}" rx="14" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="#2F4F3E" stroke="${OL}" stroke-width="4"/>` +
     `<path d="M${-w / 2 + 40},${h / 2 - 40} q120,-30 240,0" stroke="#F4EFE3" stroke-width="6" opacity=".15" fill="none"/><rect x="${-w / 2 + 60}" y="${h / 2 + 4}" width="90" height="14" rx="5" fill="#F4EFE3"/>`;
+
+// ===== Jay bhai, new version (2026-11-28) =====
+// stage curtains: red velvet drapes on both sides with gold tie-backs and a pelmet with a gold fringe (put over any set)
+function stageCurtainsSVG(col = '#9E1B24', dark = '#6E1018') {
+  const side = sd => { const x0 = sd < 0 ? 0 : W, x1 = x0 - sd * 250; return `<path d="M${x0},120 L${x1},120 Q${x1 + sd * 40},520 ${x0 - sd * 110},700 Q${x0 - sd * 160},1000 ${x0 - sd * 120},${FLOOR + 20} L${x0},${FLOOR + 20} Z" fill="${col}" stroke="${OL}" stroke-width="${OW}"/>` +
+    [60, 120, 180].map(d => `<path d="M${x0 - sd * d},140 Q${x0 - sd * (d - 30)},600 ${x0 - sd * (d * .5)},${FLOOR}" fill="none" stroke="${dark}" stroke-width="8" opacity=".7"/>`).join('') +
+    `<path d="M${x0 - sd * 175},690 q${sd * 20},-26 ${sd * 50},-6 q${-sd * 10},36 ${-sd * 50},6 z" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`; };
+  let s = side(-1) + side(1) + `<rect x="0" y="80" width="${W}" height="90" fill="${col}" stroke="${OL}" stroke-width="${OW}"/>`;
+  for (let i = 0; i < 27; i++) s += `<path d="M${i * 40},170 l20,30 l20,-30" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+  return s;
 }

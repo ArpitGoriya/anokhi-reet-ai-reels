@@ -54,7 +54,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `KRUPA_BETA.vest` / `.sherwani` | **Krupa's son**, 4, jumps on the bed; looks like a little raja in Riddhi's sherwani. | White vest / cream sherwani with long sleeves | ₹6,000 ki sherwani |
 | `RIYA` | **Riya**, 20s, a friendly presenter from the Anokhi Reet team who talks straight to the camera. | Long open hair, brand-maroon kurti, gold dupatta | Customer kahan hain? (2026-11-24) |
 | `BINDIYA` | **Inspector Bindiya**, 30s, a playful crime-show detective who "investigates" shopping habits. | Beige trench coat, brown fedora, short hair | Shaadi season ka sabse bada scam (2026-11-24) |
-| `JAY.maroon` / `.ivory` / `.bandhgala` / `.jodhpuri` / `.casual` | **Jay**, 20s, wears a new (rented) sherwani to every wedding and rents out his own. | Four sherwanis / blue tee and jeans | Har shaadi mein nayi sherwani (2026-11-24) |
+| `JAY.maroon` / `.ivory` / `.bandhgala` / `.jodhpuri` / `.casual` / `.kurta` | **Jay**, 20s, wears a new (rented) sherwani to every wedding and rents out his own. | Four sherwanis / blue tee and jeans / blue kurta (Jay bhai, 2026-11-28) | Har shaadi mein nayi sherwani (2026-11-24) |
 | `HARSH` | **Harsh**, 20s, Jay's friend and the narrator. | Glasses, orange kurta | Har shaadi mein nayi sherwani |
 | `MITESH` | **Mitesh**, 20s, Jay's broad, moustached friend who asks about money. | Green kurta | Har shaadi mein nayi sherwani |
 | `PRACHI.morning` / `.lehenga` / `.home` | **Prachi**, 20s, the bride's sister; her darzi's "kal pakka" never comes, so she finds a nearby shop's outfit. | Towel on her hair / peach lehenga / purple kurti | Darzi ne kaha: "Kal pakka!" (2026-11-24) |
