@@ -1246,3 +1246,25 @@ function flashbackFrameSVG(col = '#F6E7CF') {
   return `<defs><radialGradient id="fbv" cx="50%" cy="45%" r="70%"><stop offset=".62" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity=".95"/></radialGradient></defs>` +
     `<rect width="${W}" height="${H}" fill="url(#fbv)"/><rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="60" fill="none" stroke="#E2CDA8" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>`;
 }
+
+// ===== Dulha main tha (2026-11-29) =====
+// blueDotsBG(id, col): a full-screen comic background (bright blue with halftone dots)
+function blueDotsBG(id, col = '#2F8FE0') {
+  return `<defs><pattern id="${id}-bd" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="13" cy="13" r="5" fill="rgba(255,255,255,.22)"/></pattern></defs>` +
+    `<rect width="${W}" height="${H}" fill="${col}"/><rect width="${W}" height="${H}" fill="url(#${id}-bd)"/>`;
+}
+// searchBarSVG(id, w) + searchType(id, t, t0, text): a phone search bar (🔍) that types a query
+function searchBarSVG(id, w = 760) {
+  return `<rect x="${-w / 2}" y="-50" width="${w}" height="100" rx="50" fill="#fff" stroke="#1A1A1A" stroke-width="7"/><text x="${-w / 2 + 34}" y="16" font-size="44">🔍</text>` +
+    `<text id="${id}-tx" x="${-w / 2 + 100}" y="14" font-family="Inter" font-weight="800" font-size="38" fill="${C.text}"></text><rect id="${id}-cur" x="0" y="-26" width="4" height="50" fill="${C.text}"/>`;
+}
+function searchType(id, t, t0, text, w = 760, cps = 14) {
+  const n = clamp(Math.floor((t - t0) * cps), 0, text.length), el = $(id + '-tx'); el.textContent = text.slice(0, n);
+  $(id + '-cur').setAttribute('x', -w / 2 + 104 + (n ? el.getBBox().width : 0)); op($(id + '-cur'), Math.floor(t * 2.4) % 2 ? 1 : 0);
+}
+// emptyHangerSVG(): a bare clothes hanger on a hook
+function emptyHangerSVG() {
+  return `<circle cx="0" cy="-70" r="8" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><path d="M0,-62 q0,22 -14,22 M-14,-40 q14,-6 14,4 L120,40 L-120,40 L0,-36" fill="none" stroke="#8A6A3A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+}
+// CAPS_COMIC: put in each scene's html for comic captions (black text in a white box with a hard shadow, red key words)
+const CAPS_COMIC = `<style>#cap{-webkit-text-stroke:0;color:#1A1A1A;background:#fff;border:6px solid #1A1A1A;border-radius:14px;padding:8px 14px;box-shadow:9px 9px 0 #1A1A1A;font-size:54px;box-sizing:border-box}#cap:empty{display:none}#cap .w{color:#1A1A1A}#cap .w.dim{color:#A39C94}#cap .w.g{color:#D9363E}#cap .w.g.dim{color:#E8A3A3}</style>`;

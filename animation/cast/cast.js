@@ -269,3 +269,11 @@ const NEHA_L = {
   lehenga: dress(NEHA_L_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 190 } }),
 };
 const PINK_GIRL = { hairStyle: 'bun', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', top: '#F06A9A', topD: '#D04F80', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 190 } };
+// The groom who narrates "Dulha main tha…" (cast id DULHA_D: cream sherwani, red safa) and his younger brother Karan
+// (royal blue sherwani on rent; a tee at home). (Dulha main tha, 2026-11-29)
+const DULHA_D = { male: true, safa: '#C0262D', mustache: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } };
+const KARAN_BASE = { male: true, hairStyle: 'quiff', skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F' };
+const KARAN = {
+  home: dress(KARAN_BASE, { top: '#F2A33A', topD: '#D9862A', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } }),
+  blue: dress(KARAN_BASE, { top: '#2F4FB0', topD: '#22398A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+};

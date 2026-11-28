@@ -25,6 +25,15 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-29: comic captions, blue-dots background, search bar, empty hanger, the groom and Karan (Dulha main tha)
+
+- **Comic captions:** `CAPS_COMIC` (put it in each scene's html): captions as black text in a white box with a hard
+  shadow, key words in red.
+- **New props:** `blueDotsBG(id, col)` (bright blue halftone comic background), `searchBarSVG(id, w)` +
+  `searchType(id, t, t0, text)` (a search bar that types a query), `emptyHangerSVG()`.
+- Reel helper `tag()` (a tilted black-bordered comic label with a hard shadow).
+- **New cast:** `DULHA_D` (the groom, cream sherwani, red safa) and `KARAN.home` / `.blue` (his younger brother).
+
 ## 2026-11-29: bunting, flashback frame, Neha (blue suit / pink lehenga) and the pink-lehenga girl (Same lehenga)
 
 - **New props:** `buntingSVG(y, n)` (a festive string of triangle flags across a room) and `flashbackFrameSVG(col)`

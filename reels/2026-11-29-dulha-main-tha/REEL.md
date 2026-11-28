@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-29
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 1 made (waiting for a listen)
+- **Status:** video 1 sent (2026-11-29)
 
 ## Brief
 
@@ -57,11 +57,11 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- Take 1: `output/male-dulha-main-tha-take1.mp3` (54 s) — waiting for the teammate's listen
+- Take 1: `output/male-dulha-main-tha-take1.mp3` (54 s) — approved: yes, 2026-11-29
 
 ## Video
 
-- (not made yet)
+- `output/2026-11-29-dulha-main-tha.mp4` (57 s), video 1 sent 2026-11-29.
 
 ## Feedback rounds
 
@@ -87,8 +87,9 @@ Apne "Karan" ko tag karo 😂
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `CAPS_COMIC` (comic white-box captions), `blueDotsBG`, `searchBarSVG` + `searchType`, `emptyHangerSVG`.
+- New cast: the groom (`DULHA_D`) and Karan.
 
 ## Lessons
 
-- (to come)
+- When the automatic caption timing matches few words (here 76 of 179), set the times by hand from the pauses.
