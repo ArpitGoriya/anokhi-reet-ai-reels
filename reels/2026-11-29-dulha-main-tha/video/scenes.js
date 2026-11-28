@@ -15,8 +15,7 @@ const K = KARAN.blue, KH = KARAN.home, D = DULHA_D;
 addScene(0, 'c8', {
   svg: blueDotsBG('s1') +
     comicPanel('s1a', 50, 380, 980, 450, '#FFE7A8', bust('s1d', D, 540, 1040, 1.25)) +
-    comicPanel('s1b', 50, 860, 980, 440, '#F9B8CF', bust('s1k', K, 540, 1510, 1.25) +
-      `<g id="s1clue" transform="translate(760,1250) rotate(-8)"><rect x="-62" y="-16" width="124" height="32" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#1F7A4D">Rent ₹1,800</text></g>`) +
+    comicPanel('s1b', 50, 860, 980, 440, '#F9B8CF', bust('s1k', K, 540, 1510, 1.25) ) +
     emo([[180, 960, '😍'], [900, 980, '😍'], [170, 1220, '💖'], [930, 1150, '🔥']], '0.3') + burst(860, 920, '0.5', 'WOW!', '#F7D23A', 70, 36, 8) +
     burst(240, 560, 'c4', 'HA HA!', '#fff', 80, 38, -8) +
     `<g id="s1mag" opacity="0">${magnifierSVG(60)}</g>`,
@@ -26,7 +25,7 @@ addScene(0, 'c8', {
   upd(t) {
     life('s1d', t, { pivot: 0, mouth: t > T('c4') && t < T('c6') ? 'big' : 'worry', brows: 'worry', look: [.2, .6], tilt: -4, seed: 1 });
     life('s1k', t, { pivot: 0, mouth: 'grin', brows: 'up', look: [0, 0], tilt: 5, wink: t > 2 && t < 2.4, seed: 2 });
-    const k = P(t, T('c6') + .3, 1.2, E.io); op($('s1mag'), t > T('c6') + .3 ? 1 : 0); tf($('s1mag'), lerp(200, 760, k), lerp(1150, 1250, k), lerp(1, 1.3, k), -20);
+    const k = P(t, T('c6') + .3, 1.2, E.io); op($('s1mag'), t > T('c6') + .3 ? 1 : 0); tf($('s1mag'), lerp(200, 620, k), lerp(1150, 1220, k), lerp(1, 1.3, k), -20);
   }
 });
 
@@ -112,8 +111,8 @@ addScene('c23', 'c25', {
 
 // ================= S9 the ₹60,000 sherwani locked in the almari — Karan: "Bhai, ise bhi rent par daal de!" 💡 =================
 addScene('c25', 'c30', {
-  svg: blueDotsBG('s9') + comicPanel('s9p', 50, 380, 980, 900, '#D5D8DC', almirahSVG('s9a', 300, 1270, 1.1) + `<g transform="translate(300,940)">${lockSVG()}</g>` +
-    stand('s9d', D, 640, 1280 - 372 * .82 - 10, .82) + `<g id="s9kw">${stand('s9k', KH, 0, 0, .8)}</g>`) +
+  svg: blueDotsBG('s9') + comicPanel('s9p', 50, 380, 980, 900, '#D5D8DC', almirahSVG('s9a', 300, 1270, 1.1) + `<g id="s9lock" opacity="0">${lockSVG()}</g>` +
+    stand('s9d', DULHA_D_HOME, 640, 1280 - 372 * .82 - 10, .82) + `<g id="s9kw">${stand('s9k', KH, 0, 0, .8)}</g>`) +
     `<g transform="translate(640,440)"><g data-t="c29+0.3" data-k="pop" data-bob="6">${bulbSVG(50)}</g></g>`,
   html: CAPS_COMIC + tag(540, 300, 'c25', 'ALMARI MEIN BAND… 😩', '#fff') + UDA(300, 560, 'c26+0.3', 'c28') +
     bub(560, 420, 560, 'c29', '', '"Bhai, <span class="hl">ise bhi rent par</span> daal de!" 💡', 38),
@@ -121,9 +120,11 @@ addScene('c25', 'c30', {
   init() { $('s9a-inside').innerHTML = `<g transform="translate(0,-300)">${sherwaniHangerSVG('', '#F2E2C4', '#C9A24A', 1)}</g>`; },
   upd(t) {
     const g = glide(t, T('c28') - .3, 1, 1240, 900, 8), ky = 1280 - 372 * .8 - 10;
+    const shut = P(t, T('c27') - .1, .5, E.io); tf($('s9a-dL'), 0, 0, lerp(.13, 1, shut), 0, -150, 0, 1); tf($('s9a-dR'), 0, 0, lerp(.13, 1, shut), 0, 150, 0, 1);
+    const lk = P(t, T('c27') + .4, .35, E.out); op($('s9lock'), lk); tf($('s9lock'), 300, lerp(820, 900, lk), lerp(1.3, 1, lk), Math.sin(t * 7) * 6 * (1 - P(t, T('c27') + 1.2, .6)));
     tf($('s9kw'), g[0], ky + g[1], 1); PL['s9k'] = { x: g[0], y: ky + g[1], sc: .8 };
     life('s9k', t, { mouth: t > T('c29') ? talkMouth(t, true) : 'smile', brows: 'up', look: [-.8, 0], L: t > T('c29') ? [60, -60] : [9, -14], hL: 'point', R: [9, -14], seed: 2 });
-    life('s9d', t, { mouth: t > T('c29') + .5 ? 'o' : 'worry', brows: t > T('c29') + .5 ? 'up' : 'worry', look: t > T('c28') ? [.8, 0] : [-.8, .2], sweat: t < T('c28') ? .6 : 0, R: [9, -14], L: [9, -14], seed: 1 });
+    life('s9d', t, { mouth: t > T('c29') + .5 ? 'o' : 'worry', brows: t > T('c29') + .5 ? 'up' : 'worry', look: t > T('c28') ? [.8, 0] : [-.8, .2], sweat: t > T('c27') && t < T('c28') ? .6 : 0, R: [9, -14], L: t < T('c27') ? [110, -40] : [9, -14], hL: 'open', seed: 1 });
   }
 });
 
@@ -131,7 +132,7 @@ addScene('c25', 'c30', {
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN'];
 const mcard = (m, i) => { const x = 230 + (i % 3) * 310, y = 560 + (i / 3 | 0) * 230; return `<g transform="translate(${x},${y})"><g data-t="c31+${(i * .3).toFixed(1)}" data-k="pop"><rect x="-130" y="-90" width="260" height="180" rx="16" fill="#fff" stroke="#1A1A1A" stroke-width="6"/><rect x="-130" y="-90" width="260" height="60" fill="#D9363E" stroke="#1A1A1A" stroke-width="6"/><text y="-48" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#fff">${m}</text><text y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#1F7A4D">Shaadi ✓</text></g></g>`; };
 addScene('c30', 'c33', {
-  svg: blueDotsBG('s10') + MONTHS.map(mcard).join('') + bust('s10d', D, 540, 1960, 1) + burst(830, 1060, 'c32', 'KA-CHING!', '#F7D23A', 90, 36, 8) +
+  svg: blueDotsBG('s10') + MONTHS.map(mcard).join('') + bust('s10d', DULHA_D_HOME, 540, 1960, 1) + burst(830, 1060, 'c32', 'KA-CHING!', '#F7D23A', 90, 36, 8) +
     [...Array(6)].map((_, i) => `<g id="s10c${i}">${coinSVG(0, 0, 30)}</g>`).join(''),
   html: CAPS_COMIC + tag(540, 300, 'c30', 'Har mahine ek shaadi 💃', '#F7D23A'),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1240,
@@ -154,7 +155,7 @@ addScene('c33', 'c37', {
 
 // ================= S12 tag line: "Dulha koi bhi ho… tareef Karan ki!" =================
 addScene('c37', 9999, {
-  svg: blueDotsBG('s12') + comicPanel('s12p', 50, 380, 980, 900, '#F9B8CF', bust('s12d', D, 300, 1330, 1.2) + bust('s12k', K, 780, 1330, 1.2)) +
+  svg: blueDotsBG('s12') + comicPanel('s12p', 50, 380, 980, 900, '#F9B8CF', bust('s12d', DULHA_D_HOME, 300, 1330, 1.2) + bust('s12k', K, 780, 1330, 1.2)) +
     emo([[580, 640, '😍'], [990, 640, '💖'], [600, 900, '🔥'], [990, 900, '😍']], 'c38') + burst(540, 500, 'c39', 'TAREEF KARAN KI! 😂', '#D9363E', 120, 40, -4, '', '#fff'),
   html: CAPS_COMIC + tag(540, 300, 'c37', 'DULHA KOI BHI HO…', '#fff'),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1350,

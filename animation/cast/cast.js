@@ -277,3 +277,5 @@ const KARAN = {
   home: dress(KARAN_BASE, { top: '#F2A33A', topD: '#D9862A', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } }),
   blue: dress(KARAN_BASE, { top: '#2F4FB0', topD: '#22398A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
 };
+// the groom at home after the wedding (no sherwani): green shirt and jeans (Dulha main tha, video 2, 2026-11-29)
+const DULHA_D_HOME = { male: true, mustache: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#5E8C4A', topD: '#476F37', collar: '#E8EEF4', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } };

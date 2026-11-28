@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-29
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-11-29)
+- **Status:** video 2 sent (2026-11-29)
 
 ## Brief
 
@@ -25,7 +25,10 @@
 
 - **Comic-book style** (teammate's script, 2026-11-29): a bright blue dotted background, panels with black borders,
   comic bursts; **captions in white boxes with red highlights** on key words (instead of the usual outline captions).
-- **A hidden clue**: a tiny "Rent ₹1,800" tag on Karan in the very first frame.
+- **No clue tag** (teammate, 2026-11-29): the tiny "Rent ₹1,800" tag is removed; the magnifier just sweeps over
+  Karan's royal blue sherwani.
+- **After the wedding the groom wears home clothes** (teammate, 2026-11-29): green shirt and jeans; his sherwani hangs
+  in the open almari, the doors close and a padlock snaps on; he never wears the sherwani again in the reel.
 - **Script gaps filled:** "raat ko das baje" and "har mahine"; the CTA reads "…rent karna chahte ho, aur apne outfits
   rent par dena chahte ho, toh comment karo LOOK!".
 - **The app name only at the CTA**; the search screen and phone don't name it.
@@ -62,10 +65,12 @@ Voice text: [`script.txt`](script.txt).
 ## Video
 
 - `output/2026-11-29-dulha-main-tha.mp4` (57 s), video 1 sent 2026-11-29.
+- `output/2026-11-29-dulha-main-tha-v2.mp4` (57 s), video 2 sent 2026-11-29.
 
 ## Feedback rounds
 
-- (none yet)
+- Video 1 (2026-11-29): remove the "Rent ₹1,800" tag from the opening; at the almari, the groom in other clothes,
+  the sherwani shown in the closet, then the closet locks; no sherwani on the groom after that → done in video 2.
 
 ## Caption
 
