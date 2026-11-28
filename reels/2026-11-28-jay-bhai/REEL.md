@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-28
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-11-28)
+- **Status:** final (video 1 approved, 2026-11-29)
 
 ## Brief
 
@@ -70,4 +70,6 @@ Apni sherwani rent pe deni hai? Comment RENT 👇 Us dost ko tag karo jo har sha
 
 ## Lessons
 
-- (to come)
+- A new version of a finished reel can reuse the approved voice and its caption times: copy `captions.js`, only
+  the drawings change.
+- When two people add to `props.js` at the same time, check the merged file loads (a closing brace went missing once).
