@@ -1201,6 +1201,7 @@ function gujaratMapSVG(id, cities = []) {
 function chalkboardSVG(w = 820, h = 560) {
   return `<rect x="${-w / 2 - 22}" y="${-h / 2 - 22}" width="${w + 44}" height="${h + 44}" rx="14" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="#2F4F3E" stroke="${OL}" stroke-width="4"/>` +
     `<path d="M${-w / 2 + 40},${h / 2 - 40} q120,-30 240,0" stroke="#F4EFE3" stroke-width="6" opacity=".15" fill="none"/><rect x="${-w / 2 + 60}" y="${h / 2 + 4}" width="90" height="14" rx="5" fill="#F4EFE3"/>`;
+}
 
 // ===== Jay bhai, new version (2026-11-28) =====
 // stage curtains: red velvet drapes on both sides with gold tie-backs and a pelmet with a gold fringe (put over any set)
