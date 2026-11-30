@@ -87,6 +87,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `MEHUL.kurta` / `.bandhgala` | **Mehul**, mid 20s, "Photo se gayab ladka", always hidden in group photos, then the album cover. | Quiff, glasses; beige kurta / mustard bandhgala | Photo se gayab ladka (2026-11-30) |
 | `TALL_MAMA` | **Tall Mama ji**, who blocks Mehul in every photo. | Grey hair, glasses, moustache, wine kurta | Photo se gayab ladka |
 | `ISHITA_B.home` / `.mehendi` / `.haldi` / `.sangeet` / `.shaadi` / `.reception` / `.pagphera` / `.puja` | **Ishita** (not `ISHITA`), the bride's sister with a new rented look for each of 7 functions. | Ponytail; blue tee / green sharara, yellow suit, purple lehenga, red lehenga, silver gown, pink saree, orange suit | Dulhan ki behen ka 7-din ka schedule (2026-11-30) |
+| `MANSI.pink` / `.lavender` / `.home` | **Mansi**, 20s, in the same pink lehenga in every friend's story, then a rented lavender one. | Long hair; pink lehenga / lavender lehenga / yellow top | Har story mein wahi outfit (2026-11-30) |
+| `DIYA.mehendi` / `.sangeet` / `.shaadi` / `.home` | **Diya**, 20s, Mansi's friend with a new rented look at every wedding. | Bun; green sharara, silver sequin gown, maroon lehenga / teal top | Har story mein wahi outfit |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

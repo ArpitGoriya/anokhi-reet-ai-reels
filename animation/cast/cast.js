@@ -318,3 +318,18 @@ const ISHITA_B = {
   pagphera: dress(ISHITA_B_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#F06A9A', border: C.gold, drape: { c: '#F06A9A', b: C.gold }, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 150 } }),
   puja: dress(ISHITA_B_BASE, { top: '#E8822E', topD: '#C9661E', pallu: '#F7C548', border: C.red, pants: { c: '#FFE3C2', d: '#F2C89A', hem: 150 } }),
 };
+// Mansi (20s): in the same pink lehenga in every friend's wedding story, until she rents a lavender one; Diya (20s), her
+// friend with a new (rented) look at every wedding. (Har story mein wahi outfit, 2026-11-30)
+const MANSI_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460' };
+const MANSI = {
+  pink: dress(MANSI_BASE, { top: '#F49AB8', topD: '#D9779A', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F49AB8', d: '#D9779A', b: C.gold, w: 210 } }),
+  lavender: dress(MANSI_BASE, { top: '#B9A2E0', topD: '#9A82C9', pallu: '#E6DCF7', border: '#E8C25E', embroidery: true, necklace: true, skirt: { c: '#C9B5EC', d: '#A58CD6', b: '#E8C25E', w: 225 } }),
+  home: dress(MANSI_BASE, { top: '#F2C14E', topD: '#D9A52E', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 150 } }),
+};
+const DIYA_BASE = { hairStyle: 'bun', earrings: true, bangles: true, skin: '#C08460', skin2: '#A86E4E', glasses: false };
+const DIYA = {
+  mehendi: dress(DIYA_BASE, { top: '#5E8C4A', topD: '#476F37', pallu: '#F2C14E', border: C.gold, pants: { c: '#3E8E4A', d: '#2F6E39', flare: true, print: '#F2C14E', hem: 130 } }),
+  sangeet: dress(DIYA_BASE, { top: '#C9CED4', topD: '#AEB5BD', pallu: '#E8EBEF', border: '#FFFFFF', necklace: true, embroidery: true, skirt: { c: '#DDE1E6', d: '#B8BEC6', b: '#F8D36A', w: 235 } }),
+  shaadi: dress(DIYA_BASE, { top: '#7A1B2A', topD: '#5C1220', pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#7A1B2A', d: '#5C1220', b: C.gold, w: 220 } }),
+  home: dress(DIYA_BASE, { top: '#2F7F7A', topD: '#22605C', pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } }),
+};

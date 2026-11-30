@@ -1343,3 +1343,29 @@ function loopCycleSVG(id, labels, r = 230, ats = []) {
       `<text y="52" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${txt}</text></g></g>`; });
   return s;
 }
+
+// ===== Har story mein wahi outfit (2026-11-30) =====
+// storyFrameSVG(id, handle, n, i, bg, inner, w, h): an Instagram-style story card centred on (0,0): n progress bars
+// (the i-th `${id}-pb` fills with storyProgress), a profile circle and @handle, the picture area (`inner`, clipped),
+// and a "Send message" reply bar. No real app logo.
+function storyFrameSVG(id, handle, n, i, bg, inner = '', w = 640, h = 1080) {
+  const x0 = -w / 2, y0 = -h / 2, bw = (w - 40 - (n - 1) * 8) / n;
+  let s = `<defs><clipPath id="${id}-cp"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="34"/></clipPath></defs>` +
+    `<rect x="${x0 + 10}" y="${y0 + 14}" width="${w}" height="${h}" rx="34" fill="#1A1A1A" opacity=".25"/>` +
+    `<g clip-path="url(#${id}-cp)"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${bg}"/>${inner}` +
+    `<rect x="${x0}" y="${y0}" width="${w}" height="150" fill="url(#${id}-sh)"/></g>` +
+    `<defs><linearGradient id="${id}-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>`;
+  for (let k = 0; k < n; k++) s += `<rect x="${x0 + 20 + k * (bw + 8)}" y="${y0 + 20}" width="${bw}" height="8" rx="4" fill="#fff" opacity="${k < i ? 1 : .45}"/>`;
+  s += `<rect id="${id}-pb" x="${x0 + 20 + i * (bw + 8)}" y="${y0 + 20}" width="0" height="8" rx="4" fill="#fff"/>`;
+  s += `<circle cx="${x0 + 56}" cy="${y0 + 74}" r="26" fill="#F4A0B8" stroke="#fff" stroke-width="4"/><text x="${x0 + 96}" y="${y0 + 84}" font-family="Inter" font-weight="800" font-size="30" fill="#fff">@${handle}</text>`;
+  s += `<rect x="${x0 + 24}" y="${y0 + h - 96}" width="${w - 130}" height="70" rx="35" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><text x="${x0 + 56}" y="${y0 + h - 50}" font-family="Inter" font-weight="600" font-size="26" fill="#fff">Send message</text>` +
+    `<text x="${x0 + w - 72}" y="${y0 + h - 46}" font-size="40">💬</text>`;
+  return `<g>${s}</g>`;
+}
+function storyProgress(id, k, n, w = 640) { const bw = (w - 40 - (n - 1) * 8) / n, el = $(id + '-pb'); if (el) el.setAttribute('width', (clamp(k) * bw).toFixed(1)); }
+// storyRingSVG(x, y, r, inner): a story-ring profile circle (orange-pink ring) with something inside (clipped)
+function storyRingSVG(id, x, y, r, inner = '', bg = '#FFE3EC') {
+  return `<defs><linearGradient id="${id}-rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F7C548"/><stop offset=".5" stop-color="#F06A9A"/><stop offset="1" stop-color="#7A4FA0"/></linearGradient>` +
+    `<clipPath id="${id}-c"><circle cx="${x}" cy="${y}" r="${r - 10}"/></clipPath></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}-rg)"/><circle cx="${x}" cy="${y}" r="${r - 6}" fill="#fff"/>` +
+    `<g clip-path="url(#${id}-c)"><circle cx="${x}" cy="${y}" r="${r - 10}" fill="${bg}"/><g transform="translate(${x},${y})">${inner}</g></g>`;
+}

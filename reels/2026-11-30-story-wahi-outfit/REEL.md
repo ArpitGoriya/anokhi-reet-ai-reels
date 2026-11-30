@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval; the voice can be recorded tomorrow, today's female-voice limit is used)
+- **Status:** video 1 sent (2026-11-30)
 
 ## Brief
 
@@ -30,7 +30,7 @@
 - On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-11-30).
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-11-30: "I want that video now")
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -52,11 +52,12 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/female-story-wahi-outfit-take1.mp3` (52 s) — the teammate asked for the video straight away
+  (2026-11-30); sent together with video 1
 
 ## Video
 
-- (not made yet)
+- `output/2026-11-30-story-wahi-outfit.mp4` (55 s), video 1 sent 2026-11-30.
 
 ## Feedback rounds
 
@@ -83,7 +84,8 @@ Apni bestie ko tag karo 👯‍♀️
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `storyFrameSVG` + `storyProgress`, `storyRingSVG` in `engine/props.js`.
+- New cast: Mansi and Diya.
 
 ## Lessons
 

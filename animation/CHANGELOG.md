@@ -25,6 +25,13 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-30: Instagram-style story frames, story rings, Mansi and Diya (Har story mein wahi outfit)
+
+- **New props:** `storyFrameSVG(id, handle, n, i, bg, inner, w, h)` + `storyProgress(id, k, n, w)` (a story card with
+  progress bars, a profile circle and @handle, a clipped picture and a "Send message" bar; no real app logo) and
+  `storyRingSVG(id, x, y, r, inner, bg)` (a story-ring profile circle with a gradient ring).
+- **New cast:** Mansi (`MANSI.pink`, `.lavender`, `.home`) and Diya (`DIYA.mehendi`, `.sangeet`, `.shaadi`, `.home`).
+
 ## 2026-11-30: week planner, loop cycle, Ishita's seven function looks (Dulhan ki behen ka 7-din ka schedule)
 
 - **New props:** `weekPlannerSVG(id, days, w, ats)` (a wall planner, one tile per day with the function name and emoji,
