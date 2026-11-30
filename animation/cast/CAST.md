@@ -84,6 +84,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `KARAN.home` / `.blue` | **Karan**, his younger brother, who rented a royal blue sherwani the night before. | Styled hair; orange tee / royal blue sherwani | Dulha main tha |
 | `DEV.home` / `.traditional` / `.suit` / `.indo` / `.kurta` | **Dev**, late 20s, engaged; asks "shoot ke baad kab pehnenge?". | Quiff, beard; blue shirt / cream sherwani, black suit, green bandhgala, yellow kurta | 2 ghante ka shoot (2026-11-30) |
 | `ANJALI.home` / `.traditional` / `.gown` / `.indo` / `.saree` | **Anjali**, late 20s, engaged; plans 4 shoot looks. | Long hair; coral kurti / red lehenga, lilac gown, yellow-and-green Indo-western, pink saree | 2 ghante ka shoot |
+| `MEHUL.kurta` / `.bandhgala` | **Mehul**, mid 20s, "Photo se gayab ladka", always hidden in group photos, then the album cover. | Quiff, glasses; beige kurta / mustard bandhgala | Photo se gayab ladka (2026-11-30) |
+| `TALL_MAMA` | **Tall Mama ji**, who blocks Mehul in every photo. | Grey hair, glasses, moustache, wine kurta | Photo se gayab ladka |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

@@ -1297,3 +1297,20 @@ function piggyBankSVG() {
     `<circle cx="120" cy="-34" r="7" fill="${OL}"/><path d="M80,-90 L100,-130 L120,-84 Z" fill="#E3839F" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-118" width="80" height="14" rx="7" fill="${OL}"/>` +
     [-90, -30, 40, 90].map(x => `<rect x="${x - 16}" y="90" width="32" height="44" rx="10" fill="#E3839F" stroke="${OL}" stroke-width="4"/>`).join('') + `<path d="M-150,-10 q-40,-30 -30,10 q10,30 -20,30" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`;
 }
+
+// ===== Photo se gayab ladka (2026-11-30) =====
+// viewfinderSVG(w, h): a camera viewfinder over the whole frame: white corner brackets, a centre cross and "● REC"
+function viewfinderSVG(x = 90, y = 400, w = 900, h = 860) {
+  const c = (cx, cy, sx, sy) => `<path d="M${cx},${cy + sy * 70} V${cy} H${cx + sx * 70}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
+  return `<g opacity=".95">${c(x, y, 1, 1)}${c(x + w, y, -1, 1)}${c(x, y + h, 1, -1)}${c(x + w, y + h, -1, -1)}` +
+    `<path d="M${x + w / 2 - 24},${y + h / 2} h48 M${x + w / 2},${y + h / 2 - 24} v48" stroke="#fff" stroke-width="5"/>` +
+    `<circle cx="${x + 40}" cy="${y + 44}" r="12" fill="#E53935"/><text x="${x + 62}" y="${y + 56}" font-family="Inter" font-weight="900" font-size="32" fill="#fff">REC</text></g>`;
+}
+// albumCoverSVG(w, h, title): an album cover frame (maroon border with a gold inner line and a title plate); put the
+// photo behind it (centred on 0,0)
+function albumCoverSVG(w = 860, h = 900, title = 'Our Wedding ✨') {
+  return `<path fill-rule="evenodd" d="M${-w / 2},${-h / 2} H${w / 2} V${h / 2} H${-w / 2} Z M${-w / 2 + 50},${-h / 2 + 50} V${h / 2 - 150} H${w / 2 - 50} V${-h / 2 + 50} Z" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w / 2 + 34}" y="${-h / 2 + 34}" width="${w - 68}" height="${h - 168}" fill="none" stroke="${C.gold}" stroke-width="8"/>` +
+    `<text y="${h / 2 - 62}" text-anchor="middle" font-family="Arya, serif" font-weight="700" font-size="64" fill="${C.gold}">${title}</text>` +
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<circle cx="${sx * (w / 2 - 25)}" cy="${sy * (h / 2 - 25)}" r="12" fill="${C.gold}"/>`).join('');
+}

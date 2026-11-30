@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 3 made (waiting for a listen)
+- **Status:** video 1 sent (2026-11-30)
 
 ## Brief
 
@@ -57,11 +57,11 @@ Voice text: [`script.txt`](script.txt).
 - Take 1: `output/male-photo-se-gayab-take1.mp3` (50 s) — "bhi koi" seemed swallowed in "Aapke group mein bhi koi…"
 - Take 2: `output/male-photo-se-gayab-take2.mp3` (49 s) = take 1 with that line recorded again and joined in
 - Take 3: `output/male-photo-se-gayab-take3.mp3` (50 s) = take 2 with "…mustard bandhgala book kar liya" and the new CTA
-  recorded again and joined in (teammate, 2026-11-30) — waiting for the teammate's listen
+  recorded again and joined in (teammate, 2026-11-30) — approved: yes, 2026-11-30
 
 ## Video
 
-- (not made yet)
+- `output/2026-11-30-photo-se-gayab.mp4` (54 s), video 1 sent 2026-11-30.
 
 ## Feedback rounds
 
@@ -89,7 +89,8 @@ Apne group ke "photo se gayab" dost ko tag karo 😂
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `viewfinderSVG`, `albumCoverSVG` in `engine/props.js`.
+- New cast: Mehul (two looks) and tall Mama ji.
 
 ## Lessons
 

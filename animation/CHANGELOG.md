@@ -25,6 +25,13 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-30: camera viewfinder, album cover frame, Mehul and tall Mama ji (Photo se gayab ladka)
+
+- **New props:** `viewfinderSVG(x, y, w, h)` (white corner brackets, a centre cross and "● REC" over a group shot) and
+  `albumCoverSVG(w, h, title)` (a maroon album cover frame with a gold line and a title plate; put the photo behind it).
+- Reuse: the "Repeat wala ladka" stage, banner and comment box; the bride (`JHALAK.bride`) and groom (`AARAV`).
+- **New cast:** Mehul (`MEHUL.kurta`, `.bandhgala`) and `TALL_MAMA`.
+
 ## 2026-11-30: long receipt that unrolls, mood-board screen, piggy bank, Dev and Anjali (Pre-wedding shoot)
 
 - **Engine:** a seated pose: `pants: { …, sit: true }` draws the lap on the seat and the shins down to the feet (put the

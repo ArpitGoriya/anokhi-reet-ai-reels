@@ -297,3 +297,11 @@ const ANJALI = {
   indo: dress(ANJALI_BASE, { top: '#F2C14E', topD: '#D9A52E', pallu: '#1F7A4D', border: C.gold, pants: { c: '#1F7A4D', d: '#165C39', flare: true, print: C.gold, hem: 130 } }),
   saree: dress(ANJALI_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#F06A9A', border: C.gold, drape: { c: '#F06A9A', b: C.gold }, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 150 } }),
 };
+// Mehul (mid 20s): "Photo se gayab ladka", always hidden in group photos, until a mustard bandhgala; and the tall Mama
+// ji who blocks him. (Photo se gayab ladka, 2026-11-30)
+const MEHUL_BASE = { male: true, hairStyle: 'quiff', glasses: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F' };
+const MEHUL = {
+  kurta: dress(MEHUL_BASE, { top: '#E8DCC0', topD: '#CDBF9E', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } }),
+  bandhgala: dress(MEHUL_BASE, { top: '#D9A52E', topD: '#B8861E', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 120 } }),
+};
+const TALL_MAMA = { male: true, wide: true, mustache: true, glasses: true, hair: '#5A5550', top: '#6E1F3E', topD: '#521630', buttons: true, skin: '#A86B48', skin2: '#93593A', pants: { c: '#F2EADF', hem: 200 } };
