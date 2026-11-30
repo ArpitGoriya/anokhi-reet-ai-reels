@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 2 made (waiting for a listen)
+- **Status:** on hold (teammate, 2026-11-30): waiting for the owner's OK on the 0% commission line; voice take 2 ready
 
 ## Brief
 
