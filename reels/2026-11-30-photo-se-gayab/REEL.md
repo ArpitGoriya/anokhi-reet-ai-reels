@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-11-30)
+- **Status:** video 2 sent (2026-11-30)
 
 ## Brief
 
@@ -46,7 +46,7 @@
 | 7 | Lekin *asli twist* / abhi baaki hai. | Dark red screen. | **Asli TWIST! 🔥** |
 | 8 | Agli shaadi se pehle / maine online ek / *mustard bandhgala* / *book kar liya.* | Mehul at home with his phone (app name hidden); a card turns with a tick. | **BOOKED ✓ · Mustard Bandhgala** |
 | 9 | Aur shaadi mein? / Photographer ne *khud bulaya,* / *"Bhai, aap beech mein aao!"* | The arch: Mehul in the mustard bandhgala; "WOW!"; the photographer waves him in. | "Bhai, aap beech mein aao! 📸" |
-| 10 | *Dulha-dulhan* ke saath meri photo… / aur wahi photo / *album ka cover* ban gayi. | Mehul between the bride and groom; "CLICK!"; the photo freezes into an album cover with a gold border. | **ALBUM COVER 📖✨** |
+| 10 | *Dulha-dulhan* ke saath meri photo… / aur wahi photo / *album ka cover* ban gayi. | The bride and groom together, Mehul beside the groom; "CLICK!"; the photo freezes into an album cover with a gold border. | **ALBUM COVER 📖✨** |
 | 11 | Ab *"Photo se gayab ladka"* nahi… / sab mujhe *"Album cover wala ladka"* bulaate hain. | The friends cheer; the old banner flips to a new one. | **ALBUM COVER WALA LADKA 😎** |
 | 12 | Agar aap bhi / har photo mein *chamakna* chahte ho, / aur *aise hi outfits* / *Anokhi Reet* se / *rent pe lena* chahte ho, / toh *comment* karo *"LOOK"!* | Dark red end card: logo; chips 🤵 Sherwani · 🧥 Bandhgala · 👔 Kurta · ✨ Indo-western; a comment box types "LOOK" → Post. | **Comment LOOK 👇** |
 
@@ -62,9 +62,12 @@ Voice text: [`script.txt`](script.txt).
 ## Video
 
 - `output/2026-11-30-photo-se-gayab.mp4` (54 s), video 1 sent 2026-11-30.
+- `output/2026-11-30-photo-se-gayab-v2.mp4` (54 s), video 2 sent 2026-11-30.
 
 ## Feedback rounds
 
+- Video 1 (2026-11-30): at 38 s Mehul stands between the bride and groom → the couple stand together, Mehul beside
+  the groom (video 2).
 - Voice take 2 (2026-11-30): CTA "aap bhi ese hi outfits rent pe lena chahte ho to comment karo LOOK"; "Mustard
   bandhgala book kar liya" instead of "rent kiya" for curiosity → take 3; card "BOOKED ✓"; caption updated.
 

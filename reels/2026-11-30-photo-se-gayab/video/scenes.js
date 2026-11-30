@@ -137,15 +137,15 @@ addScene('c25', 'c28', {
 
 // ================= S10 between the bride and groom — CLICK! — the photo becomes the album cover =================
 addScene('c28', 'c31', {
-  svg: archStageBG('s10') + `<circle cx="540" cy="800" r="400" fill="url(#glow)" opacity=".8"/>` + stand('s10b', JHALAK.bride, 250, feet(.78), .78) + stand('s10m', MB, 540, feet(.8), .8) + stand('s10g', AARAV, 830, feet(.82), .82) +
+  svg: archStageBG('s10') + `<circle cx="540" cy="800" r="400" fill="url(#glow)" opacity=".8"/>` + stand('s10b', JHALAK.bride, 230, feet(.78), .78) + stand('s10g', AARAV, 490, feet(.82), .82) + stand('s10m', MB, 810, feet(.8), .8) +
     burst(540, 470, 'c29', 'CLICK! 📸', '#fff', 90, 40, -6, 'c30') + flash('s10fl') +
-    `<g id="s10al" opacity="0"><g transform="translate(540,830)">${albumCoverSVG(980, 1080)}</g></g>`,
+    `<g id="s10al" opacity="0"><g transform="translate(540,810)">${albumCoverSVG(980, 1000)}</g></g>`,
   html: `<div class="pill gold big" style="left:540px;top:330px" data-t="c30+0.3">ALBUM COVER 📖✨</div>`,
-  noWm: true, cam: [1, 1.04], fy: 820, capY: 1330,
+  noWm: true, cam: [1, 1.04], fy: 820, capY: 1400,
   upd(t) {
     const frozen = t > T('c30');
     const tt = frozen ? T('c30') : t;
-    pose('s10b', tt, 6, { mouth: 'grin', look: [.4, 0], tilt: 4, blush: .5 }); pose('s10m', tt, 1, { mouth: 'big', look: [0, 0], R: [150, -30], hR: 'two' }); pose('s10g', tt, 7, { mouth: 'grin', look: [-.4, 0], tilt: -3 });
+    pose('s10b', tt, 6, { mouth: 'grin', look: [.4, 0], tilt: 5, blush: .5, R: [40, -60], hR: 'open' }); pose('s10g', tt, 7, { mouth: 'grin', look: [-.3, 0], tilt: -4, L: [40, -60], hL: 'open' }); pose('s10m', tt, 1, { mouth: 'big', look: [-.2, 0], tilt: 3, R: [60, -110], hR: 'fist' });
     const f = t - T('c29') - .1; op($('s10fl'), f > 0 && f < .3 ? (1 - f / .3) * .8 : 0);
     op($('s10al'), P(t, T('c30'), .4));
   }
