@@ -87,6 +87,9 @@ Comment SHOP, details DM mein 💌
 - The fee lines again (0% commission, ₹0 setup fee, 15 outfits free, "₹3,000 = ₹3,000"): a third shop-owner script
   built its whole reveal on them (2026-11-30). If they're true and current, the owner may want to approve them as
   facts for shop-owner reels. #ZeroCommission (the teammate's hashtag) can come back if they do.
+- 2026-11-30: the teammate confirms "we take 0 commission" and asked to add it. Waiting for the owner's OK: once the
+  owner approves the 0% line (and records it in `DECISIONS.md` / `brand/BRAND.md`), add it to the nephew's line and the
+  three answers, and bring back #ZeroCommission.
 
 ## Lessons
 
