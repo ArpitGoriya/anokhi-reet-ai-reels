@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-11-30)
+- **Status:** video 2 sent (2026-11-30)
 
 ## Brief
 
@@ -36,7 +36,7 @@
 |---|---|---|---|
 | 1 | Is shaadi season maine / *paanch shaadiyan* attend ki… / aur paanch doston ki *Instagram story* mein / main *wahi ek lehenga* mein thi. | **Hook from frame 1:** a phone screen: 5 story circles at the top, each showing Mansi in the same pink lehenga; a red banner drops. | **5 SHAADI · 5 STORIES · 1 LEHENGA 😭** |
 | 2 | Aur *end mein* jo hua, / woh sunke aap apni *bestie ko tag* karoge. | Mansi looks at us, embarrassed. | Top pill: **Bestie ko tag karoge 😄** |
-| 3 | *Riya ki story:* / main, *pink lehenga* mein. | Story frame "@riya" (progress bar, profile circle): Mansi in pink. | **Story 1** |
+| 3 | *Riya ki story:* / main, *pink lehenga* mein. | Story frame "@riya" (progress bar, profile circle): Riya and Mansi (in pink) pose together. | **Story 1** |
 | 4 | *Sneha ki story:* / *phir wahi* pink lehenga. | Story frame "@sneha": the same lehenga. | **Phir wahi 🙄** |
 | 5 | *Kinjal ki story:* / *phir se wahi.* | Story frame "@kinjal": the same again. | **PHIR SE?! 😭** |
 | 6 | Aur ek dost ne *DM* kiya, / *"Ye wahi hai na?"* | A DM screen; Mansi facepalms. | "Ye wahi hai na? 😂" 🤦‍♀️ |
@@ -58,10 +58,12 @@ Voice text: [`script.txt`](script.txt).
 ## Video
 
 - `output/2026-11-30-story-wahi-outfit.mp4` (55 s), video 1 sent 2026-11-30.
+- `output/2026-11-30-story-wahi-outfit-v2.mp4` (55 s), video 2 sent 2026-11-30.
 
 ## Feedback rounds
 
-- (none yet)
+- Video 1 (2026-11-30): in each friend's story, show that friend with Mansi → Riya (teal lehenga), Sneha (yellow
+  saree) and Kinjal (purple-and-pink sharara) pose with Mansi in their own stories (video 2).
 
 ## Caption
 

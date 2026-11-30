@@ -32,16 +32,21 @@ addScene('c5', 'c7', {
 });
 
 // ================= S3 three stories: @riya · @sneha · @kinjal — the same pink lehenga =================
+// the friend who posted each story stands with Mansi (teammate, 2026-11-30): Riya, Sneha, Kinjal
+const SFR = [{ hairStyle: 'long', top: '#2F7F7A', topD: '#22605C', pallu: '#A6D3B0', border: C.gold, embroidery: true, earrings: true, skin: '#C98B62', skin2: '#B9784F', skirt: { c: '#2F7F7A', d: '#22605C', b: C.gold, w: 205 } },
+  { hairStyle: 'bun', top: '#F2C14E', topD: '#D9A52E', pallu: '#F2C14E', border: C.red, earrings: true, skin: '#D9A07A', skin2: '#C48A66', drape: { c: '#F2C14E', b: C.red }, skirt: { c: '#F2C14E', d: '#D9A52E', b: C.red, w: 150 } },
+  { hairStyle: 'pony', top: '#7A4FA0', topD: '#5D3A7E', pallu: '#F49AB8', border: C.gold, earrings: true, skin: '#B97A55', skin2: '#A0663F', pants: { c: '#F49AB8', d: '#D9779A', flare: true, print: C.gold, hem: 130 } }];
 const ST3 = [['riya', '#F7B267', 'Story 1', 'c7', 'c9'], ['sneha', '#8FD3E8', 'Phir wahi 🙄', 'c9', 'c11'], ['kinjal', '#B8E08F', 'PHIR SE?! 😭', 'c11', 'c13']];
 addScene('c7', 'c13', {
   svg: pastel('#FDF1E6', '#FDE7F0') + ST3.map(([h, bg, , a], i) => `<g id="s3f${i}" opacity="0" transform="translate(540,900) scale(.84) rotate(${[-2, 2, -1][i]})">` +
-      storyFrameSVG('s3s' + i, h, 5, i, bg, `<circle cx="0" cy="-60" r="260" fill="#fff" opacity=".35"/>` + stand('s3m' + i, MP, 0, 380 - 372 * .9, .9)) + `</g>`).join(''),
+      storyFrameSVG('s3s' + i, h, 5, i, bg, `<circle cx="0" cy="-60" r="280" fill="#fff" opacity=".35"/>` + stand('s3f' + i + 'x', SFR[i], 140, 400 - 372 * .74, .74) + stand('s3m' + i, MP, -130, 400 - 372 * .74, .74)) + `</g>`).join(''),
   html: ST3.map(([, , lab, a, b], i) => `<div class="pill maroon big" style="left:540px;top:350px" data-t="${a}+0.3" data-out="${b}-0.05">${lab}</div>`).join(''),
   noWm: true, cam: [1, 1.02], fy: 880, capY: 1420,
   upd(t) {
     let cur = 0; ST3.forEach(([, , , a], i) => { if (t >= T(a)) cur = i; });
     ST3.forEach(([, , , a, b], i) => { op($('s3f' + i), i === cur ? 1 : 0); storyProgress('s3s' + i, (t - T(a)) / (T(b) - T(a)), 5);
-      life('s3m' + i, t, { mouth: i === 2 ? 'worry' : 'smile', brows: i === 2 ? 'worry' : 'up', look: [0, 0], tilt: [3, -3, 0][i], R: i === 0 ? [150, -30] : [9, -14], hR: 'two', L: [9, -14], seed: 1 }); });
+      life('s3m' + i, t, { mouth: i === 2 ? 'worry' : 'smile', brows: i === 2 ? 'worry' : 'up', look: [.3, 0], tilt: 4, R: [70, -40], hR: 'open', L: i === 0 ? [150, -30] : [9, -14], hL: 'two', seed: 1 });
+      life('s3f' + i + 'x', t, { mouth: 'grin', brows: 'up', look: [-.2, 0], tilt: -5, L: [70, -40], hL: 'open', R: [150, -30], hR: ['two', 'thumb', 'open'][i], seed: i + 3 }); });
   }
 });
 
