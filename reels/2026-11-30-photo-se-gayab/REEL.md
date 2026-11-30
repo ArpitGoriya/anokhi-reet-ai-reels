@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval)
+- **Status:** voice take 2 made (waiting for a listen)
 
 ## Brief
 
@@ -29,7 +29,7 @@
 - Sounds (camera click etc.) shown visually; no sound effects.
 - Hashtags: 5, the group-photo set (teammate chose it, 2026-11-30).
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-11-30)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -50,7 +50,9 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/male-photo-se-gayab-take1.mp3` (50 s) — "bhi koi" seemed swallowed in "Aapke group mein bhi koi…"
+- Take 2: `output/male-photo-se-gayab-take2.mp3` (49 s) = take 1 with that line recorded again and joined in — waiting
+  for the teammate's listen
 
 ## Video
 
