@@ -1,0 +1,81 @@
+# Reel: 2 ghante ka shoot… ₹80,000 ke outfits? 📸
+
+- **Date started:** 2026-11-30
+- **Made by:** dhruvifewtone-wq
+- **Status:** script written (waiting for approval)
+
+## Brief
+
+- **About:** Dev and Anjali plan a 2-hour pre-wedding shoot; Anjali's mood board has 4 looks; 4 for her (₹12,000 each)
+  + 4 for him (₹8,000 each) = ₹80,000 (Udaharan), each worn for 30 minutes. Dev: "Ye 8 outfits shoot ke baad kab
+  pehnenge?" …Kabhi nahi. So they don't buy: they choose the occasion on the phone, pick 4 couple looks and try them
+  together at one shop. Same 4 looks, a bill that's a small part of the first. Anokhi Reet; the money saved goes to the
+  honeymoon fund. Comment OUTFIT.
+- **For:** Engaged couples.
+- **One message:** For a pre-wedding shoot, rent your couple looks instead of buying. Comment "OUTFIT".
+- **Voice:** **both approved voices** (teammate chose it, 2026-11-30): female (Vindemiatrix) for the narration and
+  Anjali's line, male (Sadachbia) for Dev's line, each unchanged, joined into one track. Who says what:
+  [`voice-parts.txt`](voice-parts.txt) (F = female, M = male).
+- **Characters:** New: **Dev** and **Anjali** (the engaged couple).
+- **Length:** about 50-55 s (the voice decides).
+- **Music:** none (voice only).
+- **Special wishes:** none beyond the scene list.
+
+## Teammate changes (override the brand defaults for this reel only)
+
+- **Two voices** (teammate chose it, 2026-11-30).
+- **Story numbers** (2 hours, 4 × ₹12,000 + 4 × ₹8,000 = ₹80,000, 30 minutes per outfit) are the couple's story, with
+  "Udaharan" on screen; the new bill is shown only as "a small part" (no number); never Anokhi Reet's prices or a
+  promise.
+- **The app name only at the reveal**; the phone screens before it don't name it.
+- On-screen text, caption, hashtags (including #GujaratiWedding, teammate chose to keep it, 2026-11-30) and pinned
+  comment as written. No sound effects.
+
+## Script and storyboard (approved: no)
+
+| # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
+|---|---|---|---|
+| 1 | **F:** *Pre-wedding shoot* / sirf *2 ghante* ka… / aur outfits ka bill *₹80,000?* | **Hook from frame 1:** Dev holds a long bill that unrolls to the floor; his eyes pop. | **2 ghante · ₹80,000 🫠** · Udaharan |
+| 2 | **F (Anjali):** "Ek *traditional,* / ek *gown,* / ek *Indo-western,* / ek *kurta-saree* look. / *Sirf chaar!*" | Anjali excitedly shows a mood board on her phone: 4 looks pop one by one. | **4 look ✨ "Sirf chaar"** |
+| 3 | **F:** Anjali ke chaar, / Dev ke chaar. / *Total?* *₹80,000.* / Aur har outfit… / sirf *30 minute.* | A big calculator: "Anjali 4 × ₹12,000 + Dev 4 × ₹8,000 = ₹80,000"; a stopwatch. | **8 outfits · har ek 30 minute ⏱️** · Udaharan |
+| 4 | **M (Dev):** *"Ye 8 outfits* / *shoot ke baad* kab pehnenge?" / **F:** Aur *jawab* tha… | Dev looks at us and whispers; Anjali freezes, thinking hard. | **Shoot ke baad kab pehnenge? 🤔** |
+| 5 | **F:** …*kabhi nahi.* | A closet fast-forwards through the years (a calendar flips); the 8 outfits stay in plastic covers. | **Kabhi nahi 😅** |
+| 6 | **F:** Toh dono ne *kharida nahi.* / Phone pe *occasion choose* kiya, / *chaar couple look* nikaale… / aur *ek hi dukaan* pe saath mein *trial.* | Dev and Anjali on the sofa with a phone (app hidden): occasion "Pre-wedding shoot 📸", 4 couple looks ticked; then both at a shop's trial room. | **Occasion: Pre-wedding shoot 📸 · 4 couple look ✅** |
+| 7 | **F:** Shoot mein *chaar look…* / aur bill? / Pehle wale ka *chhota sa hissa.* | Shoot montage: 4 looks against a sunset and a palace backdrop, laughing; then a new, much shorter bill next to the long one. | **Same 4 look · bill ka chhota hissa 💸** · Udaharan |
+| 8 | **F:** *Anokhi Reet.* / Bache hue paise? / *Honeymoon fund* mein. / *Shoot plan* ho raha hai? / *Comment* karo *OUTFIT.* | Anjali holds the phone toward us: the Anokhi Reet app; end card. | **Anokhi Reet ✨ · Bache paise → Honeymoon 😉 · Comment OUTFIT 👇** |
+
+Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt`](voice-parts.txt) (who says each line).
+
+## Voice-over
+
+- (not made yet)
+
+## Video
+
+- (not made yet)
+
+## Feedback rounds
+
+- (none yet)
+
+## Caption
+
+```
+Pre-wedding shoot: 2 ghante, 8 outfits, ₹80,000 bill 🫠 (udaharan)
+Aur shoot ke baad ye outfits kab pehnenge? …Kabhi nahi 😅
+
+Chaar look, ek dukaan, ek trial, aur bache paise honeymoon fund mein 😉
+Shoot plan ho raha hai? Comment OUTFIT 💌
+
+#PreWeddingShoot #CoupleGoals #GujaratiWedding #PreWeddingOutfits #AnokhiReet
+```
+
+**Pinned comment:** Apne partner ko tag karo jo shoot ke liye 10 outfit kharidne wala hai 😂👇
+
+## Added to the library (at least two per reel)
+
+- (to come)
+
+## Lessons
+
+- (to come)
