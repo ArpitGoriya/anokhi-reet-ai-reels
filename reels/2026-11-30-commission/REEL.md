@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval)
+- **Status:** voice take 2 made (waiting for a listen)
 
 ## Brief
 
@@ -35,7 +35,7 @@
 - Pinned comment as written; caption made brand-safe; #ZeroCommission swapped for #RentalBusiness (it would be the
   same 0% claim). No sound effects.
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-11-30)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -52,7 +52,9 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/male-commission-take1.mp3` (47 s) — "photos" seemed dropped in "bas WhatsApp pe photos bhejo"
+- Take 2: `output/male-commission-take2.mp3` (48 s) = take 1 with "Computer nahi aata toh? Bas WhatsApp pe photos bhejo."
+  recorded again and joined in (checked: "photos" is there) — waiting for the teammate's listen
 
 ## Video
 
