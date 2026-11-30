@@ -27,6 +27,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 ## 2026-11-30: long receipt that unrolls, mood-board screen, piggy bank, Dev and Anjali (Pre-wedding shoot)
 
+- **Engine:** a seated pose: `pants: { …, sit: true }` draws the lap on the seat and the shins down to the feet (put the
+  figure with `stand()` so its waist sits on the cushion; draw the sofa first).
 - **New props:** `receiptSVG(id, rows, total, len, w)` + `receiptUnroll(id, k, len)` (a long paper bill that unrolls),
   `moodBoardScreen(looks, ats)` (a phone screen with a 2x2 pinned "Shoot looks ✨" board), `piggyBankSVG()`.
 - **New cast:** Dev (`DEV.home`, `.traditional`, `.suit`, `.indo`, `.kurta`) and Anjali (`ANJALI.home`, `.traditional`,

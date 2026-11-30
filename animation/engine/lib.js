@@ -192,6 +192,11 @@ function pantsSVG(p, top, topD) {
     f += `<path d="M-166,350 Q-90,374 -10,350 M10,350 Q90,374 166,350" fill="none" stroke="${p.print || C.gold}" stroke-width="8"/>`;
     return f + `<path d="M-96,-6 L-104,${hm} Q0,${hm + 16} 104,${hm} L96,-6 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   }
+  // seated legs (pants option sit: true): the lap on the seat, then the shins down to the feet (Pre-wedding shoot, 2026-11-30)
+  if (p.sit) return `<path d="M-92,0 L-100,112 Q0,128 100,112 L92,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,10 V118" stroke="${d}" stroke-width="5" opacity=".7"/>` +
+    `<path d="M-92,104 L-86,330 L-24,330 L-30,104 Z M92,104 L86,330 L24,330 L30,104 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<ellipse cx="-56" cy="340" rx="44" ry="17" fill="#5A3A28" stroke="${OL}" stroke-width="4"/><ellipse cx="56" cy="340" rx="44" ry="17" fill="#5A3A28" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M-96,-6 L-104,${Math.min(hm, 100)} Q0,${Math.min(hm, 100) + 16} 104,${Math.min(hm, 100)} L96,-6 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,0 V${Math.min(hm, 100)}" stroke="${topD}" stroke-width="5" opacity=".6"/>`;
   return `<path d="M-84,0 L-80,346 L-16,346 L-4,90 L4,90 L16,346 L80,346 L84,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<path d="M-48,180 V340 M48,180 V340" stroke="${d}" stroke-width="5" opacity=".7"/>` +
     `<ellipse cx="-50" cy="356" rx="46" ry="18" fill="#5A3A28" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="356" rx="46" ry="18" fill="#5A3A28" stroke="${OL}" stroke-width="4"/>` +

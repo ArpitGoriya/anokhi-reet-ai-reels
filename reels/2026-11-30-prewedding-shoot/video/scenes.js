@@ -6,6 +6,8 @@ const burst = (x, y, at, txt, fill, r = 110, fs = 44, rot = -8, out = '') => `<g
 const bub = (x, y, w, at, out, html, fs = 36) => `<div class="bubble" style="left:${x}px;top:${y}px;width:${w}px;font-size:${fs}px" data-t="${at}"${out ? ` data-out="${out}"` : ''}>${html}</div>`;
 const sparks = (pts, at) => pts.map(([x, y], i) => `<g transform="translate(${x},${y})"><g data-t="${at}+${(i * .12).toFixed(2)}" data-k="pop" data-bob="6" data-ph="${i}">${sparkleSVG(26, C.gold)}</g></g>`).join('');
 const UDA = (x = 540, y = 450, at = '-1', out = '') => pillH(x, y, at, 'Udaharan 📝', 'gold', out);
+// a seated version of a look (pants with sit: true)
+const SIT = o => dress(o, { pants: Object.assign({}, o.pants, { sit: true }) });
 const room = id => homeBG(id, { noClock: true, noShelf: true, winX: 800 });
 // a tiny full figure for cards/panels
 const mini = (look, sc = .3) => `<g transform="translate(0,${-372 * sc + 120}) scale(${sc})">${person('', look)}</g>`;
@@ -83,13 +85,13 @@ const pickScr = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="
       `<g transform="translate(80,-110)"><g data-t="c20+${(i * .3).toFixed(1)}" data-k="pop"><circle r="24" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><path d="M-11,0 L-3,9 L13,-9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g></g>`;
   }).join('');
 addScene('c18+0.6', 'c21', {
-  svg: room('s6') + sofaBackSVG(540, FLOOR - 90, 860, '#B5532E') + bust('s6a', ANJALI.home, 230, FLOOR + 80, .9) + bust('s6d', DEV.home, 850, FLOOR + 80, .9) + sofaFrontSVG(540, FLOOR - 90, 860, '#B5532E') +
+  svg: room('s6') + sofaBackSVG(540, FLOOR - 90, 860, '#B5532E') + sofaFrontSVG(540, FLOOR - 90, 860, '#B5532E') + stand('s6a', SIT(ANJALI.home), 250, 1040, .85) + stand('s6d', SIT(DEV.home), 830, 1040, .85) +
     `<g transform="translate(540,720) scale(.62)"><g data-t="c19-0.2" data-k="pop">${phoneSVG('s6p', 0, 0, 560, 1000, pickScr)}</g></g>`,
   html: pillH(540, 340, 'c19+0.3', 'Occasion: <span class="hl">Pre-wedding shoot</span> 📸', 'gold', 'c20-0.05') + pillH(540, 340, 'c20', '<span class="hl">4 couple look</span> ✅', 'gold'),
   noWm: true, cam: [1, 1.03], fy: 760, capY: 1420,
   upd(t) {
-    life('s6a', t, { pivot: 0, mouth: 'grin', brows: 'up', look: [.5, -.4], tilt: 5, seed: 2 });
-    life('s6d', t, { pivot: 0, mouth: t > T('c20') ? 'grin' : 'smile', brows: 'up', look: [-.5, -.4], tilt: -5, seed: 1 });
+    life('s6a', t, { mouth: 'grin', brows: 'up', look: [.6, -.3], sway: .4, R: [100, -90], hR: 'point', L: [9, -14], seed: 2 });
+    life('s6d', t, { mouth: t > T('c20') ? 'grin' : 'smile', brows: 'up', look: [-.6, -.3], sway: .4, L: t > T('c20') ? [130, -80] : [9, -14], hL: 'thumb', R: [9, -14], seed: 1 });
   }
 });
 

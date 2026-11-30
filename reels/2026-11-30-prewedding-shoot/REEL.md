@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-11-30)
+- **Status:** video 2 sent (2026-11-30)
 
 ## Brief
 
@@ -61,12 +61,15 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 ## Video
 
 - `output/2026-11-30-prewedding-shoot.mp4` (50 s), video 1 sent 2026-11-30.
+- `output/2026-11-30-prewedding-shoot-v2.mp4` (50 s), video 2 sent 2026-11-30.
 
 ## Feedback rounds
 
 - Voice take 1 (2026-11-30): at 34 s say "Unhone jis app se vo rental shop dhundhi vo aur koi nahi Anokhi Reet app tha";
   CTA "Pre wedding shoot plan kar rahe ho? To outfits rent pe lo. Comment karo OUTFIT aur link aapko DM mai mil
   jayegi" → the ending recorded again (take 2), storyboard and caption updated.
+- Video 1 (2026-11-30): at 23 s, on the sofa, only a quarter of their bodies showed, no legs → they now sit on the
+  sofa with their full bodies (a new seated pose in the engine).
 
 ## Caption
 
@@ -87,6 +90,7 @@ Comment OUTFIT, link aapko DM mein mil jayegi 💌
 
 - `receiptSVG` + `receiptUnroll`, `moodBoardScreen`, `piggyBankSVG` in `engine/props.js`.
 - New cast: Dev and Anjali (five looks each).
+- Engine: a seated pose (`pants: { …, sit: true }`, see the reel's `SIT()` helper): lap on the seat, legs to the floor.
 
 ## Lessons
 
