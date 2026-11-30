@@ -1,0 +1,91 @@
+# Reel: Dulhan ki behen ka 7-din ka schedule 📅👗
+
+- **Date started:** 2026-11-30
+- **Made by:** dhruvifewtone-wq
+- **Status:** script written (waiting for approval)
+
+## Brief
+
+- **About:** Didi's wedding: 7 days, 7 functions (mehendi, haldi, sangeet, shaadi, reception, pagphera, puja), and
+  Ishita wants a new look every day, but her almari has only 2 outfits and Mummy says there's no budget for seven.
+  Twist: she books one outfit on rent for each function on Anokhi Reet, returns one each day and picks up the next.
+  Seven days, seven new looks; relatives: "Dulhan se zyada toh behen chamak rahi hai!" And after the wedding her
+  almari is as empty as before. Comment OUTFIT.
+- **For:** Young women 18-30 whose sister is getting married.
+- **One message:** A new look for every wedding function, on rent from Anokhi Reet. Comment "OUTFIT".
+- **Voice:** female (Vindemiatrix) as Ishita (narrator); she also reads Mummy's and the relatives' lines. Female Hindi
+  grammar.
+- **Characters:** New: **Ishita** (the bride's sister), **Didi** (the bride), **Mummy** (cameo).
+- **Length:** about 55-60 s (the voice decides).
+- **Music:** none (voice only).
+- **Special wishes:** a bedroom with a wall calendar and an almari; each function scene in its own colour.
+
+## Teammate changes (override the brand defaults for this reel only)
+
+- **Sets** (teammate's script, 2026-11-30): a bedroom with a wall calendar and almari; function scenes in different
+  colours; dark red twist screen; dark red end card with chips Lehenga · Sharara · Gown · Saree and a comment box typing
+  "OUTFIT" → Post.
+- **The app name is said mid-reel** ("Maine Anokhi Reet par… rent par book kiya"), as written.
+- **Two asks in the reel**, as written: "Comment mein number likho!" (mid-reel) and "comment karo OUTFIT" (end).
+- On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
+- Hashtags: 5, the suggested set (teammate chose it, 2026-11-30).
+
+## Script and storyboard (approved: no)
+
+| # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
+|---|---|---|---|
+| 1 | *Didi ki shaadi…* / *7 din, 7 function,* / aur mujhe har din *naya look* chahiye tha. | **Hook from frame 1:** Ishita in her bedroom in front of a wall calendar with 7 days circled; a red banner drops. | **7 DIN · 7 FUNCTION · 7 LOOK? 😩** |
+| 2 | Aur maine jo kiya, / woh sunke aap apni *behen ko* / ye reel *zaroor bhejoge.* | Ishita looks at us, grinning. | Top pill: **Behen ko bhejoge 😄** |
+| 3 | *Mehendi, haldi, sangeet,* / *shaadi, reception,* / *pagphera,* aur *puja.* | The calendar fills day by day as she names them. | MEHENDI 💚 · HALDI 💛 · SANGEET ✨ · SHAADI ❤️ · RECEPTION 💎 · PAGPHERA 🌸 · PUJA 🪔 |
+| 4 | Aur meri almari mein? / *Sirf do outfits.* | The almari opens: only 2 outfits inside. | **Almari: 2 outfits 😶** |
+| 5 | Mummy boli, / *"Saat outfit khareedne ka* / *budget nahi hai, beta."* | Mummy pops in at the door. | Mummy: "Saat outfit khareedne ka budget nahi hai, beta! 😅" |
+| 6 | Aapki behen ki shaadi mein / *kitne function* hain? / *Comment* mein *number* likho! | Ishita points at us; number bubbles pop. | **Behen ki shaadi mein kitne function? 🔢** · 5 😅 · 7 😭 · 10 🤯 |
+| 7 | Lekin *asli twist* / abhi baaki hai. | Dark red screen. | **Asli TWIST! 🔥** |
+| 8 | Maine *Anokhi Reet* par / *har function* ke liye / ek outfit *rent par book* kiya. | Ishita with her phone; 7 outfit cards appear with ticks. | **7 function · 7 outfit · RENT PAR ✅** |
+| 9 | Har din ek outfit *lautaya…* / aur *agla* le liya. | A loop graphic. | **Din 1: Pehna → Lautaya → Din 2 ka liya 🔄** |
+| 10 | *Mehendi* mein hara. / *Haldi* mein peela. / *Sangeet* mein sequin. / *Shaadi* mein laal. | A fast montage, each look on its own colour: green sharara · yellow suit · sequin lehenga · red lehenga · silver gown · pink saree · orange suit; "WOW!" bursts. | MEHENDI · HALDI · SANGEET · SHAADI · RECEPTION · PAGPHERA · PUJA |
+| 11 | *Saat din, saat naye look…* / aur relatives bole, / *"Dulhan se zyada toh* / *behen chamak rahi hai!"* | Ishita beside Didi (the bride); relatives' bubble; Didi laughs. | "Dulhan se zyada toh behen chamak rahi hai! 😍" |
+| 12 | Aur *sabse achhi baat?* / Shaadi ke baad meri almari / *utni hi khaali* thi jitni pehle. | The almari after the wedding: still just 2 outfits. | **Almari utni hi khaali ✅** |
+| 13 | Agar aap bhi apni *behen ki shaadi* mein / *har din naya look* chahte ho, / toh *comment* karo *"OUTFIT"!* | End card: logo; chips 👗 Lehenga · 💃 Sharara · ✨ Gown · 🥻 Saree; a comment box types "OUTFIT" → Post. | **Comment OUTFIT 👇** |
+
+Voice text: [`script.txt`](script.txt).
+
+## Voice-over
+
+- (not made yet)
+
+## Video
+
+- (not made yet)
+
+## Feedback rounds
+
+- (none yet)
+
+## Caption
+
+```
+Didi ki shaadi: 7 din, 7 function… aur meri almari mein sirf 2 outfits 😩
+Mummy: "Saat outfit ka budget nahi hai, beta" 😅
+
+Toh maine har function ke liye ek outfit rent par book kiya 📅
+Har din ek lautaya, agla le liya 🔄
+Mehendi mein hara, haldi mein peela, sangeet mein sequin, shaadi mein laal ✨
+
+Relatives: "Dulhan se zyada toh behen chamak rahi hai!" 😍
+Aur almari? Utni hi khaali 😎
+
+Behen ki shaadi mein har din naya look? Comment OUTFIT 👇
+
+#DulhanKiBehen #ShaadiSeason #OutfitOnRent #WeddingLook #AnokhiReet
+```
+
+**Pinned comment:** Aapki behen ki shaadi mein kitne function hain? Number likho aur behen ko tag karo 👇😄
+
+## Added to the library (at least two per reel)
+
+- (to come)
+
+## Lessons
+
+- (to come)
