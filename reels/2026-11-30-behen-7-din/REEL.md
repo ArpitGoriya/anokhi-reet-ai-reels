@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 2 made (waiting for a listen)
+- **Status:** voice take 3 made (waiting for a listen)
 
 ## Brief
 
@@ -55,7 +55,9 @@ Voice text: [`script.txt`](script.txt).
 
 - Take 1: `output/female-behen-7-din-take1.mp3` (50 s) 
 - Take 2: `output/female-behen-7-din-take2.mp3` (49 s) = take 1 with "Maine har function ke liye ek outfit book kar
-  liya" recorded again and joined in (teammate, 2026-11-30) — waiting for the teammate's listen
+  liya" recorded again and joined in (teammate, 2026-11-30)
+- Take 3: `output/female-behen-7-din-take3.mp3` (49 s) = take 2 without the short "mmhmm" hum before "Maine" (the
+  new recording's lead-in, cut off) — waiting for the teammate's listen
 
 ## Video
 
@@ -65,6 +67,7 @@ Voice text: [`script.txt`](script.txt).
 
 - Voice take 1 (2026-11-30): at 26 s don't disclose yet that she rented from Anokhi Reet → "Maine har function ke
   liye ek outfit book kar liya" (take 2); card "BOOKED ✅"; caption updated.
+- Voice take 2 (2026-11-30): a "mmhmm" sound at 26-27 s → the hum at the start of the new line cut off (take 3).
 
 ## Caption
 
