@@ -25,6 +25,15 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-30: week planner, loop cycle, Ishita's seven function looks (Dulhan ki behen ka 7-din ka schedule)
+
+- **New props:** `weekPlannerSVG(id, days, w, ats)` (a wall planner, one tile per day with the function name and emoji,
+  `${id}-d<i>` to pop or highlight) and `loopCycleSVG(id, labels, r, ats)` (three steps on a circle joined by arrows,
+  `${id}-spin` to turn them).
+- A one-look-per-colour montage (seven looks timed to the voice) in the reel's scene 8.
+- **New cast:** `ISHITA_B` (the bride's sister: `.home` and seven function looks `.mehendi` … `.puja`); reuse:
+  `JHALAK.bride` as Didi, `SUDHA` as Mummy.
+
 ## 2026-11-30: camera viewfinder, album cover frame, Mehul and tall Mama ji (Photo se gayab ladka)
 
 - **New props:** `viewfinderSVG(x, y, w, h)` (white corner brackets, a centre cross and "● REC" over a group shot) and

@@ -86,6 +86,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `ANJALI.home` / `.traditional` / `.gown` / `.indo` / `.saree` | **Anjali**, late 20s, engaged; plans 4 shoot looks. | Long hair; coral kurti / red lehenga, lilac gown, yellow-and-green Indo-western, pink saree | 2 ghante ka shoot |
 | `MEHUL.kurta` / `.bandhgala` | **Mehul**, mid 20s, "Photo se gayab ladka", always hidden in group photos, then the album cover. | Quiff, glasses; beige kurta / mustard bandhgala | Photo se gayab ladka (2026-11-30) |
 | `TALL_MAMA` | **Tall Mama ji**, who blocks Mehul in every photo. | Grey hair, glasses, moustache, wine kurta | Photo se gayab ladka |
+| `ISHITA_B.home` / `.mehendi` / `.haldi` / `.sangeet` / `.shaadi` / `.reception` / `.pagphera` / `.puja` | **Ishita** (not `ISHITA`), the bride's sister with a new rented look for each of 7 functions. | Ponytail; blue tee / green sharara, yellow suit, purple lehenga, red lehenga, silver gown, pink saree, orange suit | Dulhan ki behen ka 7-din ka schedule (2026-11-30) |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

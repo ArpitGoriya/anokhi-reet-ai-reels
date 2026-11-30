@@ -1314,3 +1314,32 @@ function albumCoverSVG(w = 860, h = 900, title = 'Our Wedding ✨') {
     `<text y="${h / 2 - 62}" text-anchor="middle" font-family="Arya, serif" font-weight="700" font-size="64" fill="${C.gold}">${title}</text>` +
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<circle cx="${sx * (w / 2 - 25)}" cy="${sy * (h / 2 - 25)}" r="12" fill="${C.gold}"/>`).join('');
 }
+
+// ===== Dulhan ki behen ka 7-din ka schedule (2026-11-30) =====
+// weekPlannerSVG(id, days, w): a wall planner with one tile per day (DIN 1…n); each tile's function label and emoji
+// are `${id}-d<i>` (pop them in with data-t, or set opacity) — days = [[label, emoji, colour], …]
+function weekPlannerSVG(id, days, w = 760, ats = []) {
+  const cols = 4, tw = (w - 60) / cols, th = 150, rows = Math.ceil(days.length / cols), h = 120 + rows * (th + 16);
+  let s = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="22" fill="#fff" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${-w / 2},${-h / 2 + 22} Q${-w / 2},${-h / 2} ${-w / 2 + 22},${-h / 2} H${w / 2 - 22} Q${w / 2},${-h / 2} ${w / 2},${-h / 2 + 22} V${-h / 2 + 90} H${-w / 2} Z" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<text y="${-h / 2 + 62}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="${C.cream}" letter-spacing="3">DIDI KI SHAADI 💍</text>` +
+    [-1, 1].map(sd => `<circle cx="${sd * w / 3}" cy="${-h / 2 - 6}" r="12" fill="#fff" stroke="${OL}" stroke-width="4"/>`).join('');
+  days.forEach(([label, emo, col], i) => {
+    const r = i / cols | 0, c = i % cols, n = r === rows - 1 ? days.length - r * cols : cols, x = -((n - 1) * (tw + 12)) / 2 + c * (tw + 12), y = -h / 2 + 110 + r * (th + 16) + th / 2;
+    s += `<g transform="translate(${x},${y})"><rect x="${-tw / 2}" y="${-th / 2}" width="${tw}" height="${th}" rx="14" fill="#F6F1EA" stroke="#E2D6C8" stroke-width="3"/>` +
+      `<text y="${-th / 2 + 34}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="24" fill="#8A8178">DIN ${i + 1}</text>` +
+      `<g id="${id}-d${i}" data-t="${ats[i] || '-1'}" data-k="pop"><circle r="${tw * .42}" cy="14" fill="none" stroke="${col}" stroke-width="6" opacity=".9"/><text y="24" text-anchor="middle" font-size="40">${emo}</text>` +
+      `<text y="${th / 2 - 14}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${label.length > 8 ? 19 : 22}" fill="${C.text}">${label}</text></g></g>`;
+  });
+  return s;
+}
+// loopCycleSVG(id, labels, r): three steps on a circle joined by arrows (`${id}-s0..2` for pops, `${id}-spin` to rotate the arrows)
+function loopCycleSVG(id, labels, r = 230, ats = []) {
+  let s = `<g id="${id}-spin">` + [0, 1, 2].map(i => { const a0 = -90 + i * 120 + 24, a1 = a0 + 72, p = a => [Math.cos(a * Math.PI / 180) * r, Math.sin(a * Math.PI / 180) * r];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M${x0.toFixed(0)},${y0.toFixed(0)} A${r},${r} 0 0,1 ${x1.toFixed(0)},${y1.toFixed(0)}" fill="none" stroke="${C.gold}" stroke-width="16" stroke-linecap="round"/>` +
+      `<path transform="translate(${x1.toFixed(0)},${y1.toFixed(0)}) rotate(${a1 + 90})" d="M-22,-16 L14,0 L-22,16 Z" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`; }).join('') + `</g>`;
+  labels.forEach(([txt, emo], i) => { const a = (-90 + i * 120) * Math.PI / 180, x = Math.cos(a) * r, y = Math.sin(a) * r;
+    s += `<g transform="translate(${x.toFixed(0)},${y.toFixed(0)})"><g id="${id}-s${i}" data-t="${ats[i] || '-1'}" data-k="pop"><circle r="96" fill="#fff" stroke="${OL}" stroke-width="${OW}"/><text y="-6" text-anchor="middle" font-size="58">${emo}</text>` +
+      `<text y="52" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${txt}</text></g></g>`; });
+  return s;
+}

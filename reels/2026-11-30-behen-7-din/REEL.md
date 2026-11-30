@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 3 made (waiting for a listen)
+- **Status:** video 1 sent (2026-11-30)
 
 ## Brief
 
@@ -29,6 +29,8 @@
   rent); the phone shows "? ? ?" and "BOOKED ✅"; the app is revealed on the end card.
 - **Two asks in the reel**, as written: "Comment mein number likho!" (mid-reel) and "comment karo OUTFIT" (end).
 - On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
+- **CTA with Anokhi Reet on screen** (teammate, 2026-11-30): the voice keeps "…toh comment karo OUTFIT!" (the day's
+  voice limit was used up); the end card shows "Anokhi Reet se outfits rent pe lo ✨".
 - Hashtags: 5, the suggested set (teammate chose it, 2026-11-30).
 
 ## Script and storyboard (approved: yes, 2026-11-30)
@@ -57,11 +59,11 @@ Voice text: [`script.txt`](script.txt).
 - Take 2: `output/female-behen-7-din-take2.mp3` (49 s) = take 1 with "Maine har function ke liye ek outfit book kar
   liya" recorded again and joined in (teammate, 2026-11-30)
 - Take 3: `output/female-behen-7-din-take3.mp3` (49 s) = take 2 without the short "mmhmm" hum before "Maine" (the
-  new recording's lead-in, cut off) — waiting for the teammate's listen
+  new recording's lead-in, cut off) — approved: yes, 2026-11-30
 
 ## Video
 
-- (not made yet)
+- `output/2026-11-30-behen-7-din.mp4` (53 s), video 1 sent 2026-11-30.
 
 ## Feedback rounds
 
@@ -82,7 +84,7 @@ Mehendi mein hara, haldi mein peela, sangeet mein sequin, shaadi mein laal ✨
 Relatives: "Dulhan se zyada toh behen chamak rahi hai!" 😍
 Aur almari? Utni hi khaali 😎
 
-Behen ki shaadi mein har din naya look? Comment OUTFIT 👇
+Behen ki shaadi mein har din naya look? Anokhi Reet se outfits rent pe lo ✨ Comment OUTFIT 👇
 
 #DulhanKiBehen #ShaadiSeason #OutfitOnRent #WeddingLook #AnokhiReet
 ```
@@ -91,7 +93,8 @@ Behen ki shaadi mein har din naya look? Comment OUTFIT 👇
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `weekPlannerSVG`, `loopCycleSVG` in `engine/props.js`.
+- New cast: Ishita (`ISHITA_B`, eight looks).
 
 ## Lessons
 

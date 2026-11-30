@@ -305,3 +305,16 @@ const MEHUL = {
   bandhgala: dress(MEHUL_BASE, { top: '#D9A52E', topD: '#B8861E', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 120 } }),
 };
 const TALL_MAMA = { male: true, wide: true, mustache: true, glasses: true, hair: '#5A5550', top: '#6E1F3E', topD: '#521630', buttons: true, skin: '#A86B48', skin2: '#93593A', pants: { c: '#F2EADF', hem: 200 } };
+// Ishita (cast id ISHITA_B; not ISHITA from "Teen shaadi"): the bride's sister with a new rented look for each of the
+// 7 functions. Didi (the bride) is JHALAK.bride; Mummy is SUDHA. (Dulhan ki behen ka 7-din ka schedule, 2026-11-30)
+const ISHITA_B_BASE = { hairStyle: 'pony', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F' };
+const ISHITA_B = {
+  home: dress(ISHITA_B_BASE, { top: '#7FB3D5', topD: '#5E95BB', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 150 } }),
+  mehendi: dress(ISHITA_B_BASE, { top: '#5E8C4A', topD: '#476F37', pallu: '#F2C14E', border: C.gold, pants: { c: '#3E8E4A', d: '#2F6E39', flare: true, print: '#F2C14E', hem: 130 } }),
+  haldi: dress(ISHITA_B_BASE, { top: '#F7C548', topD: '#D9A52E', pallu: '#F2A33A', border: C.red, pants: { c: '#FFF1B8', d: '#E8D58A', hem: 150 } }),
+  sangeet: dress(ISHITA_B_BASE, { top: '#6E3FA0', topD: '#55307E', pallu: '#C9A6E8', border: C.gold, embroidery: true, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: '#E8E8F0', w: 210 } }),
+  shaadi: dress(ISHITA_B_BASE, { top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 215 } }),
+  reception: dress(ISHITA_B_BASE, { top: '#C9CED4', topD: '#AEB5BD', pallu: '#E8EBEF', border: '#FFFFFF', necklace: true, skirt: { c: '#DDE1E6', d: '#B8BEC6', b: '#FFFFFF', w: 235 } }),
+  pagphera: dress(ISHITA_B_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#F06A9A', border: C.gold, drape: { c: '#F06A9A', b: C.gold }, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 150 } }),
+  puja: dress(ISHITA_B_BASE, { top: '#E8822E', topD: '#C9661E', pallu: '#F7C548', border: C.red, pants: { c: '#FFE3C2', d: '#F2C89A', hem: 150 } }),
+};
