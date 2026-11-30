@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval)
+- **Status:** voice take 1 made (waiting for a listen)
 
 ## Brief
 
@@ -31,7 +31,7 @@
 - On-screen text, caption, hashtags (including #GujaratiWedding, teammate chose to keep it, 2026-11-30) and pinned
   comment as written. No sound effects.
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-11-30)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -48,7 +48,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/duo-prewedding-shoot-take1.mp3` (39 s) = the female lines (one recording:
+  `output/prewedding-parts/female-all.mp3`) and Dev's line (male, `output/prewedding-parts/male-all.mp3`), joined in
+  script order — waiting for the teammate's listen
 
 ## Video
 
