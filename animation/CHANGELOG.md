@@ -25,6 +25,13 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-11-30: long receipt that unrolls, mood-board screen, piggy bank, Dev and Anjali (Pre-wedding shoot)
+
+- **New props:** `receiptSVG(id, rows, total, len, w)` + `receiptUnroll(id, k, len)` (a long paper bill that unrolls),
+  `moodBoardScreen(looks, ats)` (a phone screen with a 2x2 pinned "Shoot looks ✨" board), `piggyBankSVG()`.
+- **New cast:** Dev (`DEV.home`, `.traditional`, `.suit`, `.indo`, `.kurta`) and Anjali (`ANJALI.home`, `.traditional`,
+  `.gown`, `.indo`, `.saree`): four matching couple looks for shoots.
+
 ## 2026-11-29: comic captions, blue-dots background, search bar, empty hanger, the groom and Karan (Dulha main tha)
 
 - **Comic captions:** `CAPS_COMIC` (put it in each scene's html): captions as black text in a white box with a hard

@@ -279,3 +279,21 @@ const KARAN = {
 };
 // the groom at home after the wedding (no sherwani): green shirt and jeans (Dulha main tha, video 2, 2026-11-29)
 const DULHA_D_HOME = { male: true, mustache: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#5E8C4A', topD: '#476F37', collar: '#E8EEF4', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } };
+// Dev and Anjali (late 20s): an engaged couple who rent their 4 pre-wedding-shoot looks instead of buying 8 outfits.
+// (2 ghante ka shoot… ₹80,000 ke outfits?, 2026-11-30)
+const DEV_BASE = { male: true, hairStyle: 'quiff', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' };
+const DEV = {
+  home: dress(DEV_BASE, { top: '#3B6FB5', topD: '#2C5592', collar: '#E8EEF4', pants: { c: '#C9B79C', d: '#B09D80', hem: 30 } }),
+  traditional: dress(DEV_BASE, { top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+  suit: dress(DEV_BASE, { top: '#24242B', topD: '#16161A', lapels: '#3A3A44', pants: { c: '#24242B', d: '#16161A', hem: 40 } }),
+  indo: dress(DEV_BASE, { top: '#1F7A4D', topD: '#165C39', buttons: true, sleeveTo: .95, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 120 } }),
+  kurta: dress(DEV_BASE, { top: '#F2C14E', topD: '#D9A52E', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+};
+const ANJALI_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66' };
+const ANJALI = {
+  home: dress(ANJALI_BASE, { top: '#F08A6C', topD: '#D46E52', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 150 } }),
+  traditional: dress(ANJALI_BASE, { top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 220 } }),
+  gown: dress(ANJALI_BASE, { top: '#C9A6E8', topD: '#A984CF', pallu: '#C9A6E8', border: '#E8C25E', skirt: { c: '#E9D8F5', d: '#C9A6E8', b: '#A984CF', w: 240 } }),
+  indo: dress(ANJALI_BASE, { top: '#F2C14E', topD: '#D9A52E', pallu: '#1F7A4D', border: C.gold, pants: { c: '#1F7A4D', d: '#165C39', flare: true, print: C.gold, hem: 130 } }),
+  saree: dress(ANJALI_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#F06A9A', border: C.gold, drape: { c: '#F06A9A', b: C.gold }, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 150 } }),
+};

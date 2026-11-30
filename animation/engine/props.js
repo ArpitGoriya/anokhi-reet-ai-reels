@@ -1268,3 +1268,32 @@ function emptyHangerSVG() {
 }
 // CAPS_COMIC: put in each scene's html for comic captions (black text in a white box with a hard shadow, red key words)
 const CAPS_COMIC = `<style>#cap{-webkit-text-stroke:0;color:#1A1A1A;background:#fff;border:6px solid #1A1A1A;border-radius:14px;padding:8px 14px;box-shadow:9px 9px 0 #1A1A1A;font-size:54px;box-sizing:border-box}#cap:empty{display:none}#cap .w{color:#1A1A1A}#cap .w.dim{color:#A39C94}#cap .w.g{color:#D9363E}#cap .w.g.dim{color:#E8A3A3}</style>`;
+
+// ===== Pre-wedding shoot (2026-11-30) =====
+// receiptSVG(id, rows, total, len): a long paper bill hanging from (0,0) downward; `${id}-roll` is clipped by
+// `${id}-clip` (set its height with receiptUnroll(id, k) to unroll it, k 0…1)
+function receiptSVG(id, rows = [], total = '', len = 900, w = 300) {
+  let s = `<defs><clipPath id="${id}-clip"><rect id="${id}-cr" x="${-w / 2 - 10}" y="0" width="${w + 20}" height="0"/></clipPath></defs><g clip-path="url(#${id}-clip)"><g id="${id}-roll">`;
+  s += `<path d="M${-w / 2},0 H${w / 2} V${len} ` + [...Array(10)].map((_, i) => `L${w / 2 - (i + .5) * w / 10},${len + (i % 2 ? 0 : 16)}`).join(' ') + ` L${-w / 2},${len} Z" fill="#FFFDF5" stroke="${OL}" stroke-width="4"/>`;
+  rows.forEach((r, i) => { s += `<path d="M${-w / 2 + 24},${60 + i * 56} H${w / 2 - 90}" stroke="#B7AE9C" stroke-width="8" stroke-linecap="round"/><text x="${w / 2 - 24}" y="${68 + i * 56}" text-anchor="end" font-family="Inter" font-weight="800" font-size="24" fill="#655C57">${r}</text>`; });
+  if (total) s += `<path d="M${-w / 2 + 20},${len - 90} H${w / 2 - 20}" stroke="${OL}" stroke-width="4" stroke-dasharray="10 8"/><text y="${len - 36}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#D9363E">${total}</text>`;
+  return s + `</g></g><rect x="${-w / 2 - 14}" y="-14" width="${w + 28}" height="22" rx="8" fill="#D8CDBE" stroke="${OL}" stroke-width="4"/>`;
+}
+function receiptUnroll(id, k, len = 900) { const el = $(id + '-cr'); if (el) el.setAttribute('height', (k * (len + 30)).toFixed(1)); }
+// moodBoardScreen(looks): a phone screen (for phoneSVG 560x1000) with a "Shoot looks ✨" mood board: 2x2 pinned cards
+// (`moodcard-0..3` ids are for data-t pops when wrapped by the caller) — looks = [[label, svgInner], …]
+function moodBoardScreen(looks, ats = []) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#FFF7F2"/><text y="-400" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">Shoot looks ✨</text>`;
+  looks.forEach(([label, inner], i) => {
+    const x = -125 + (i % 2) * 250, y = -200 + (i / 2 | 0) * 400;
+    s += `<g transform="translate(${x},${y})"><g data-t="${ats[i] || '-1'}" data-k="pop"><rect x="-110" y="-150" width="220" height="320" rx="18" fill="#fff" stroke="#E6D6CF" stroke-width="4"/>` +
+      `<circle cx="0" cy="-150" r="12" fill="#D9363E"/><g transform="translate(0,-10)">${inner}</g><text y="150" text-anchor="middle" font-family="Inter" font-weight="900" font-size="24" fill="${C.text}">${label}</text></g></g>`;
+  });
+  return s;
+}
+// piggyBankSVG(): a pink piggy bank (savings → honeymoon fund)
+function piggyBankSVG() {
+  return `<ellipse cx="0" cy="0" rx="150" ry="110" fill="#F4A0B8" stroke="${OL}" stroke-width="${OW}"/><circle cx="130" cy="-10" r="44" fill="#F4A0B8" stroke="${OL}" stroke-width="${OW}"/><ellipse cx="160" cy="0" rx="20" ry="16" fill="#E3839F" stroke="${OL}" stroke-width="4"/>` +
+    `<circle cx="120" cy="-34" r="7" fill="${OL}"/><path d="M80,-90 L100,-130 L120,-84 Z" fill="#E3839F" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="-40" y="-118" width="80" height="14" rx="7" fill="${OL}"/>` +
+    [-90, -30, 40, 90].map(x => `<rect x="${x - 16}" y="90" width="32" height="44" rx="10" fill="#E3839F" stroke="${OL}" stroke-width="4"/>`).join('') + `<path d="M-150,-10 q-40,-30 -30,10 q10,30 -20,30" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`;
+}
