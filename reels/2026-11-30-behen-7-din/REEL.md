@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-11-30
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 1 made (waiting for a listen)
+- **Status:** voice take 2 made (waiting for a listen)
 
 ## Brief
 
@@ -25,7 +25,8 @@
 - **Sets** (teammate's script, 2026-11-30): a bedroom with a wall calendar and almari; function scenes in different
   colours; dark red twist screen; dark red end card with chips Lehenga · Sharara · Gown · Saree and a comment box typing
   "OUTFIT" → Post.
-- **The app name is said mid-reel** ("Maine Anokhi Reet par… rent par book kiya"), as written.
+- **No reveal at 26 s** (teammate, 2026-11-30): "Maine har function ke liye ek outfit book kar liya" (no Anokhi Reet, no
+  rent); the phone shows "? ? ?" and "BOOKED ✅"; the app is revealed on the end card.
 - **Two asks in the reel**, as written: "Comment mein number likho!" (mid-reel) and "comment karo OUTFIT" (end).
 - On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-11-30).
@@ -41,7 +42,7 @@
 | 5 | Mummy boli, / *"Saat outfit khareedne ka* / *budget nahi hai, beta."* | Mummy pops in at the door. | Mummy: "Saat outfit khareedne ka budget nahi hai, beta! 😅" |
 | 6 | Aapki behen ki shaadi mein / *kitne function* hain? / *Comment* mein *number* likho! | Ishita points at us; number bubbles pop. | **Behen ki shaadi mein kitne function? 🔢** · 5 😅 · 7 😭 · 10 🤯 |
 | 7 | Lekin *asli twist* / abhi baaki hai. | Dark red screen. | **Asli TWIST! 🔥** |
-| 8 | Maine *Anokhi Reet* par / *har function* ke liye / ek outfit *rent par book* kiya. | Ishita with her phone; 7 outfit cards appear with ticks. | **7 function · 7 outfit · RENT PAR ✅** |
+| 8 | Maine *har function* ke liye / ek outfit *book kar liya.* | Ishita with her phone (app name hidden); 7 outfit cards appear with ticks. | **7 function · 7 outfit · BOOKED ✅** |
 | 9 | Har din ek outfit *lautaya…* / aur *agla* le liya. | A loop graphic. | **Din 1: Pehna → Lautaya → Din 2 ka liya 🔄** |
 | 10 | *Mehendi* mein hara. / *Haldi* mein peela. / *Sangeet* mein sequin. / *Shaadi* mein laal. | A fast montage, each look on its own colour: green sharara · yellow suit · sequin lehenga · red lehenga · silver gown · pink saree · orange suit; "WOW!" bursts. | MEHENDI · HALDI · SANGEET · SHAADI · RECEPTION · PAGPHERA · PUJA |
 | 11 | *Saat din, saat naye look…* / aur relatives bole, / *"Dulhan se zyada toh* / *behen chamak rahi hai!"* | Ishita beside Didi (the bride); relatives' bubble; Didi laughs. | "Dulhan se zyada toh behen chamak rahi hai! 😍" |
@@ -52,7 +53,9 @@ Voice text: [`script.txt`](script.txt).
 
 ## Voice-over
 
-- Take 1: `output/female-behen-7-din-take1.mp3` (50 s) — waiting for the teammate's listen
+- Take 1: `output/female-behen-7-din-take1.mp3` (50 s) 
+- Take 2: `output/female-behen-7-din-take2.mp3` (49 s) = take 1 with "Maine har function ke liye ek outfit book kar
+  liya" recorded again and joined in (teammate, 2026-11-30) — waiting for the teammate's listen
 
 ## Video
 
@@ -60,7 +63,8 @@ Voice text: [`script.txt`](script.txt).
 
 ## Feedback rounds
 
-- (none yet)
+- Voice take 1 (2026-11-30): at 26 s don't disclose yet that she rented from Anokhi Reet → "Maine har function ke
+  liye ek outfit book kar liya" (take 2); card "BOOKED ✅"; caption updated.
 
 ## Caption
 
@@ -68,7 +72,7 @@ Voice text: [`script.txt`](script.txt).
 Didi ki shaadi: 7 din, 7 function… aur meri almari mein sirf 2 outfits 😩
 Mummy: "Saat outfit ka budget nahi hai, beta" 😅
 
-Toh maine har function ke liye ek outfit rent par book kiya 📅
+Toh maine har function ke liye ek outfit book kar liya 📅
 Har din ek lautaya, agla le liya 🔄
 Mehendi mein hara, haldi mein peela, sangeet mein sequin, shaadi mein laal ✨
 
