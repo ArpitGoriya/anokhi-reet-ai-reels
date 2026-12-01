@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 2 sent (2026-12-01)
+- **Status:** final (2026-12-01): video 2 approved
 
 ## Brief
 
