@@ -378,3 +378,15 @@ const AMAN = {
 };
 const PAPA_A = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#B97A55', skin2: '#A0663F', top: '#E8D3A5', topD: '#C9AE6A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };
 const BHAIYA_G = { male: true, safa: '#C0262D', mustache: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F', top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } };
+// Photographer ne mera lehenga pehchaan liya (2026-12-01): Pooja (late 20s; green suit, her teal-gold engagement lehenga),
+// the wedding photographer in a cap (PHOTOG_CAP; the fedora one is PHOTOGRAPHER) and three brides who rented her
+// lehenga (BRIDES_T: three faces, the same teal lehenga).
+const POOJA_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F' };
+const POOJA = {
+  suit: dress(POOJA_BASE, { top: '#3E9A5E', topD: '#2E7A48', pallu: '#CDEBD6', border: C.gold, pants: { c: '#CDEBD6', d: '#B2D9BE', hem: 150 } }),
+  lehenga: dress(POOJA_BASE, { top: '#1F8A8A', topD: '#166B6B', pallu: '#F3D58A', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#1F8A8A', d: '#166B6B', b: C.gold, w: 195, pattern: 'border', pc: '#E8C25E' } }),
+};
+const TEAL_LEH = { c: '#1F8A8A', d: '#166B6B', dupatta: '#F3D58A' };
+const PHOTOG_CAP = { male: true, cap: '#C0262D', beard: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#2E2E33', topD: '#1F1F24', pants: { c: '#5C6B7A', d: '#46525E', hem: 30 } };
+const BRIDES_T = [['bun', '#D19A72'], ['long', '#A86B48'], ['braid', '#E0AE86']]
+  .map(([hs, skin]) => Object.assign({}, POOJA.lehenga, { hairStyle: hs, skin, skin2: skin, sindoor: true, necklace: true }));

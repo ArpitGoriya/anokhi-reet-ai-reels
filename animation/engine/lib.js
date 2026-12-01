@@ -168,6 +168,8 @@ function person(id, o = {}) {
   if (o.towel) s += `<path d="M-106,-392 Q-116,-520 0,-530 Q116,-520 106,-392 Q70,-452 0,-450 Q-70,-452 -106,-392 Z" fill="${o.towel}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-70,-470 Q0,-500 70,-470 M-50,-505 Q10,-520 60,-500" fill="none" stroke="#D8D2CA" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-548" rx="62" ry="40" fill="${o.towel}" stroke="${OL}" stroke-width="${OW}"/><path d="M10,-556 Q40,-572 70,-552" fill="none" stroke="#D8D2CA" stroke-width="5"/>`;
   // a fedora hat (look option hat: colour); `${id}-hat` can be lifted to tip it (Shaadi scam)
   if (o.hat) s += `<g id="${id}-hat"><path d="M-80,-470 Q-86,-560 0,-566 Q86,-560 80,-470 Z" fill="${o.hat}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-80,-500 Q0,-488 80,-500 L80,-476 Q0,-464 -80,-476 Z" fill="${C.redDark}"/><ellipse cx="0" cy="-468" rx="148" ry="24" fill="${o.hat}" stroke="${OL}" stroke-width="${OW}"/></g>`;
+  // a baseball cap (look option cap: colour), peak to the front (Photographer ne mera lehenga pehchaan liya, 2026-12-01)
+  if (o.cap) s += `<path d="M-98,-430 Q-104,-548 0,-552 Q104,-548 98,-430 Z" fill="${o.cap}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,-552 V-432" stroke="${OL}" stroke-width="3" opacity=".5"/><circle cx="0" cy="-552" r="9" fill="${o.cap}" stroke="${OL}" stroke-width="3"/><path d="M-100,-436 Q0,-452 100,-436 L124,-414 Q0,-424 -124,-414 Z" fill="${o.cap}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
   s += `</g>`; // head
   // arms (paths updated each frame)
   for (const side of ['L', 'R']) {

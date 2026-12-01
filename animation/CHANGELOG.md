@@ -457,3 +457,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `walletSVG` + `walletMoth` (an empty wallet, a moth flies out), `budgetMeterSVG` + `budgetMeter` (a filling budget bar), `functionBG(kind)` (haldi yellow, mehendi green, sangeet purple, shaadi red backdrops).
 - cast: Aman (5 looks), Aman's Papa `PAPA_A`, Bhaiya the groom `BHAIYA_G`.
+
+## 2026-12-01 Photographer ne mera lehenga pehchaan liya
+
+- engine: look option `cap: colour` (baseball cap).
+- props: `dslrBackSVG` + `dslrShow` (a camera back whose screen flips through photos, with an "i / n" counter).
+- cast: Pooja, `PHOTOG_CAP`, `BRIDES_T`, `TEAL_LEH`.

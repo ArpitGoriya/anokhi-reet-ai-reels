@@ -1466,3 +1466,24 @@ function functionBG(kind, id = 'fb') {
   if (kind === 'shaadi') s += `<path d="M180,${FLOOR} V${FLOOR - 560} Q180,${FLOOR - 820} 540,${FLOOR - 840} Q900,${FLOOR - 820} 900,${FLOOR - 560} V${FLOOR}" fill="none" stroke="${C.gold}" stroke-width="34"/>`;
   return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="${P[1]}"/><rect y="${FLOOR}" width="${W}" height="16" fill="${P[2]}"/>`;
 }
+
+// ===== Photographer ne mera lehenga pehchaan liya (2026-12-01) =====
+// dslrBackSVG(id, photos, w): the back of a DSLR held out to camera (body w wide, centred on (0,0)) with a big screen;
+// photos = [inner SVG, …] drawn in a 400×300 frame centred on (0,0), each as `${id}-p${i}` (hidden); show one with
+// dslrShow(id, n, i) (a quick slide-in). A counter "i / n" sits under the screen.
+function dslrBackSVG(id, photos = [], w = 620) {
+  const h = w * .66, sw = w * .7, sh = h * .72;
+  let s = `<g id="${id}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="40" fill="#2E2E33" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w * .2}" y="${-h / 2 - 50}" width="${w * .4}" height="64" rx="14" fill="#2E2E33" stroke="${OL}" stroke-width="${OW}"/><circle cx="${w * .36}" cy="${-h / 2 - 10}" r="22" fill="#C0262D" stroke="${OL}" stroke-width="4"/>` +
+    `<defs><clipPath id="${id}-cl"><rect x="${-sw / 2 - w * .06}" y="${-sh / 2}" width="${sw}" height="${sh}" rx="12"/></clipPath></defs>` +
+    `<rect x="${-sw / 2 - w * .06}" y="${-sh / 2}" width="${sw}" height="${sh}" rx="12" fill="#111"/><g clip-path="url(#${id}-cl)"><g transform="translate(${-w * .06},0) scale(${(sw / 400).toFixed(3)})">` +
+    photos.map((ph, i) => `<g id="${id}-p${i}" opacity="0">${ph}</g>`).join('') + `</g></g>` +
+    `<rect x="${-sw / 2 - w * .06}" y="${-sh / 2}" width="${sw}" height="${sh}" rx="12" fill="none" stroke="#555" stroke-width="6"/>` +
+    [0, 1, 2].map(k => `<circle cx="${w * .4}" cy="${-h * .2 + k * h * .2}" r="18" fill="#4A4A52" stroke="${OL}" stroke-width="3"/>`).join('') +
+    `<text id="${id}-n" x="${-w * .06}" y="${sh / 2 + 44}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#ddd"></text></g>`;
+  return s;
+}
+function dslrShow(id, n, i, k = 1) {
+  for (let j = 0; j < n; j++) { const el = $(`${id}-p${j}`); if (!el) continue; op(el, j === i ? 1 : 0); if (j === i) tf(el, (1 - E.out(clamp(k))) * 300, 0, 1); }
+  const t = $(id + '-n'); if (t) t.textContent = i >= 0 ? `${i + 1} / ${n}` : '';
+}

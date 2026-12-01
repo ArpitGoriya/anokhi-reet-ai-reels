@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script approved, voice take 2 sent (2026-12-01)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -63,11 +63,12 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
   `output/photog-parts/female-all.mp3`) and the photographer's two lines (male, `output/photog-parts/male-all.mp3`),
   joined in script order
 - Take 2: `output/duo-photographer-lehenga-take2.mp3` (49 s) = take 1 with the photographer's "Didi, meri behen ki
-  shaadi hai… ye lehenga book ho sakta hai?" recorded again (`output/photog-parts/m2-2.mp3`) and joined in
+  shaadi hai… ye lehenga book ho sakta hai?" recorded again (`output/photog-parts/m2-2.mp3`) and joined in — approved: yes, 2026-12-01
 
 ## Video
 
-- (to come)
+- `output/2026-12-01-photographer-lehenga.mp4` (52 s), video 1 sent 2026-12-01.
+- Pooja wears her teal lehenga at the wedding (the photographer's "chauthi baar"); green suit at home and on the end card.
 
 ## Feedback rounds
 
@@ -93,7 +94,9 @@ Apne outfits rent par do aur kamao? Comment RENT 👇
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- Engine: look option `cap: colour` (a baseball cap) in `engine/lib.js`.
+- `dslrBackSVG` + `dslrShow` (the back of a camera whose screen flips through photos) in `engine/props.js`.
+- New cast: Pooja (suit + teal lehenga), the photographer in a cap (`PHOTOG_CAP`), three brides (`BRIDES_T`).
 
 ## Lessons
 
