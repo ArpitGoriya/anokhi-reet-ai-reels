@@ -1427,3 +1427,42 @@ function outfitPileSVG(id, n = 10) {
   const cols = [[C.red, C.redDark], [C.pink, C.pinkDark], [C.emerald, C.emeraldDark], [C.marigold, '#C9821E'], ['#7A4FA0', '#5D3A7E'], [C.teal, C.tealDark], ['#F2C14E', '#D9A52E']];
   return [...Array(n)].map((_, k) => { const [c, d] = cols[k % cols.length]; return `<g id="${id}-i${k}" transform="translate(${((k * 37) % 9 - 4) * 10},${-k * 30}) rotate(${((k * 53) % 11 - 5) * 2})">${foldedClothSVG(c, d, 200)}</g>`; }).join('');
 }
+
+// ===== Bhaiya ki shaadi, mera budget sirf ₹3,000 (2026-12-01) =====
+// walletSVG(id): an open, empty brown wallet centred on (0,0) (about 220 wide); a moth `${id}-moth` sits inside: fly it
+// out with walletMoth(id, t, t0)
+function walletSVG(id) {
+  return `<g id="${id}"><path d="M-110,-20 L-100,-70 L100,-70 L110,-20 Z" fill="#6B4226" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<rect x="-96" y="-62" width="192" height="40" rx="6" fill="#2A1A10"/>` +
+    `<g id="${id}-moth" transform="translate(0,-50)"><ellipse rx="8" ry="16" fill="#8A7F74" stroke="${OL}" stroke-width="2"/><path d="M0,-6 Q-30,-30 -26,6 Q-14,10 0,2 Q14,10 26,6 Q30,-30 0,-6 Z" fill="#B7AE9C" stroke="${OL}" stroke-width="2.5"/></g>` +
+    `<rect x="-110" y="-24" width="220" height="110" rx="12" fill="#8A5A36" stroke="${OL}" stroke-width="5"/><path d="M-110,10 H110" stroke="#6B4226" stroke-width="4"/>` +
+    `<rect x="60" y="-4" width="56" height="34" rx="10" fill="#6B4226" stroke="${OL}" stroke-width="4"/><circle cx="96" cy="13" r="6" fill="${C.gold}" stroke="${OL}" stroke-width="2"/></g>`;
+}
+function walletMoth(id, t, t0) {
+  const k = clamp((t - t0) / 1.6), m = $(id + '-moth'); if (!m) return;
+  const flap = 1 - Math.abs(Math.sin(t * 22)) * .6;
+  m.setAttribute('transform', `translate(${(Math.sin(k * 7) * 40 * k).toFixed(1)},${(-50 - k * 260).toFixed(1)}) scale(${flap.toFixed(2)},1)`);
+  op(m, k >= 1 ? 0 : 1);
+}
+// budgetMeterSVG(id, w, label): a horizontal budget bar (label on the left above it); fill it with budgetMeter(id, k, text)
+function budgetMeterSVG(id, w = 520, label = 'Budget') {
+  return `<g id="${id}"><text x="${-w / 2}" y="-34" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${label}</text>` +
+    `<rect x="${-w / 2}" y="-20" width="${w}" height="44" rx="22" fill="#fff" stroke="${OL}" stroke-width="5"/>` +
+    `<rect id="${id}-f" x="${-w / 2 + 6}" y="-14" width="0" height="32" rx="16" fill="${C.emerald}"/>` +
+    `<text id="${id}-t" x="${w / 2}" y="-34" text-anchor="end" font-family="Inter" font-weight="900" font-size="34" fill="${C.emerald}"></text></g>`;
+}
+function budgetMeter(id, k, text = '', w = 520) {
+  const f = $(id + '-f'), t = $(id + '-t'); if (!f) return;
+  f.setAttribute('width', ((w - 12) * clamp(k)).toFixed(1)); t.textContent = k > 0 ? text : '';
+}
+// functionBG(kind, id): a function backdrop in its colour: 'haldi' (yellow, marigolds), 'mehendi' (green, leaves),
+// 'sangeet' (purple, stage lights), 'shaadi' (wedding red, mandap arch). Floor at FLOOR.
+function functionBG(kind, id = 'fb') {
+  const P = { haldi: ['#F7D23A', '#F2B92E', '#E8962E'], mehendi: ['#9BC46A', '#6F9E45', '#4E7A2E'], sangeet: ['#5B3A8C', '#45296E', '#2F1A50'], shaadi: ['#C0262D', '#9E1D24', '#6E1418'] }[kind];
+  let s = `<rect width="${W}" height="${H}" fill="${P[0]}"/><circle cx="540" cy="620" r="480" fill="#fff" opacity=".18"/>`;
+  if (kind === 'haldi' || kind === 'shaadi') s += [...Array(12)].map((_, i) => `<path d="M${40 + i * 92},0 V${200 + (i % 2) * 60}" stroke="${C.marigold}" stroke-width="22" stroke-dasharray="20 6" stroke-linecap="round"/>`).join('');
+  if (kind === 'mehendi') s += [...Array(9)].map((_, i) => `<g transform="translate(${70 + i * 118},${150 + (i % 2) * 70}) rotate(${i * 40})"><path d="M0,-36 Q26,0 0,36 Q-26,0 0,-36 Z" fill="${P[2]}" stroke="${OL}" stroke-width="3"/></g>`).join('');
+  if (kind === 'sangeet') s += [[200, '#F7C548'], [540, '#F49AB8'], [880, '#8FD3E8']].map(([x, c]) => `<path d="M${x - 20},120 L${x + 20},120 L${x + 180},${FLOOR} L${x - 180},${FLOOR} Z" fill="${c}" opacity=".22"/>`).join('') + fairyLightsSVG(300);
+  if (kind === 'shaadi') s += `<path d="M180,${FLOOR} V${FLOOR - 560} Q180,${FLOOR - 820} 540,${FLOOR - 840} Q900,${FLOOR - 820} 900,${FLOOR - 560} V${FLOOR}" fill="none" stroke="${C.gold}" stroke-width="34"/>`;
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="${P[1]}"/><rect y="${FLOOR}" width="${W}" height="16" fill="${P[2]}"/>`;
+}

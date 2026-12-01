@@ -452,3 +452,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - **Shot variety:** close-up face shots, over-the-shoulder, top-down table, split screen helpers.
 - **Optional music:** a quiet track under the voice (free, owner-approved), mixed by `render_reel.py`.
 - **Faster renders:** render several frames in parallel pages.
+
+## 2026-12-01 Bhaiya ki shaadi, mera budget sirf ₹3,000
+
+- props: `walletSVG` + `walletMoth` (an empty wallet, a moth flies out), `budgetMeterSVG` + `budgetMeter` (a filling budget bar), `functionBG(kind)` (haldi yellow, mehendi green, sangeet purple, shaadi red backdrops).
+- cast: Aman (5 looks), Aman's Papa `PAPA_A`, Bhaiya the groom `BHAIYA_G`.

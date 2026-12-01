@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script approved, voice take 1 sent (2026-12-01)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -54,11 +54,11 @@ Voice text: [`script.txt`](script.txt) (all lines in order).
 
 ## Voice-over
 
-- Take 1: `output/male-bhaiya-budget-take1.mp3` (52 s), male (Sadachbia), one recording
+- Take 1: `output/male-bhaiya-budget-take1.mp3` (52 s), male (Sadachbia), one recording — approved: yes, 2026-12-01
 
 ## Video
 
-- (to come)
+- `output/2026-12-01-bhaiya-budget.mp4` (55 s), video 1 sent 2026-12-01.
 
 ## Feedback rounds
 
@@ -86,7 +86,8 @@ Apne papa ko bhejo 😄
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `walletSVG` + `walletMoth`, `budgetMeterSVG` + `budgetMeter`, `functionBG` (haldi / mehendi / sangeet / shaadi) in `engine/props.js`.
+- New cast: Aman (home + four function looks), Aman's Papa (`PAPA_A`), Bhaiya the groom (`BHAIYA_G`).
 
 ## Lessons
 

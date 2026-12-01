@@ -100,3 +100,4 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.
+- **Aman** (`AMAN.home / haldi / mehendi / sangeet / shaadi`): college student, younger brother of the groom; four function looks on a ₹3,000 budget. **Aman's Papa** (`PAPA_A`, 50s, glasses, grey hair, cream kurta; not `PAPA` the shop owner). **Bhaiya** (`BHAIYA_G`): the groom, red safa, cream sherwani. (Bhaiya ki shaadi, 2026-12-01)

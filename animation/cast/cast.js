@@ -366,3 +366,15 @@ const SHOPPER_F = { hairStyle: 'long', earrings: true, bangles: true, skin: '#D1
 const SHOPPERS = [['bun', '#7FB3D5', '#C08460', 0], ['pony', '#F2C14E', '#D9A07A', 0], [null, '#5E8C4A', '#B97A55', 1], ['long', '#C9A6E8', '#C98B62', 0], [null, '#E8822E', '#A86B48', 1], ['short', '#8AA0B8', '#D19A72', 0]]
   .map(([hs, c, skin, m]) => m ? { male: true, skin, skin2: skin, hair: '#1E140F', top: c, topD: c, collar: '#F2F4F7', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } }
     : { hairStyle: hs, earrings: true, skin, skin2: skin, top: c, topD: c, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } });
+// Bhaiya ki shaadi, mera budget sirf ₹3,000 (2026-12-01): Aman (college student, AMAN: home + his four function looks),
+// his Papa (PAPA_A, 50s; not PAPA the shop owner) and Bhaiya the groom (BHAIYA_G).
+const AMAN_BASE = { male: true, hairStyle: 'quiff', skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F' };
+const AMAN = {
+  home: dress(AMAN_BASE, { top: '#E8822E', topD: '#C96A1E', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } }),
+  haldi: dress(AMAN_BASE, { top: '#F7D23A', topD: '#D9A52E', embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 220 } }),
+  mehendi: dress(AMAN_BASE, { top: '#5E9C4A', topD: '#467A36', embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 220 } }),
+  sangeet: dress(AMAN_BASE, { top: '#6E3FA0', topD: '#55307E', buttons: true, embroidery: true, sleeveTo: .95, necklace: true, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 160 } }),
+  shaadi: dress(AMAN_BASE, { top: '#8E1B22', topD: '#6E1418', buttons: true, embroidery: true, sleeveTo: .95, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+};
+const PAPA_A = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#B97A55', skin2: '#A0663F', top: '#E8D3A5', topD: '#C9AE6A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };
+const BHAIYA_G = { male: true, safa: '#C0262D', mustache: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F', top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } };
