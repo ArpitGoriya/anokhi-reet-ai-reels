@@ -1514,3 +1514,37 @@ function bookingHistoryScreen(rows, hi = 0, at = '-1') {
   });
   return s;
 }
+
+// ===== Mehendi artist ne poochha (2026-12-01) =====
+// mehendiSetBG(id): a mehendi function: yellow-green wall with marigold strings and green leaf garlands, a low
+// floor seating (a white gaddi with bolster cushions and coloured square cushions) on a green-yellow floor; people sit
+// at y ≈ FLOOR - 40 (seated looks)
+function mehendiSetBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#F6E27A"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#E9D25E"/><circle cx="540" cy="700" r="460" fill="#fff" opacity=".22"/>`;
+  s += [...Array(10)].map((_, i) => `<path d="M${60 + i * 107},0 V${230 + (i % 3) * 60}" stroke="${i % 2 ? C.marigold : '#E8962E'}" stroke-width="22" stroke-dasharray="20 6" stroke-linecap="round"/>`).join('');
+  s += `<path d="M0,120 Q270,230 540,130 Q810,230 1080,120" fill="none" stroke="#4E7A2E" stroke-width="10"/>` +
+    [...Array(12)].map((_, i) => { const x = 45 + i * 90, y = 130 + Math.sin(i / 11 * Math.PI * 2) * 30 + 40; return `<g transform="translate(${x},${y}) rotate(${i * 30})"><path d="M0,-26 Q18,0 0,26 Q-18,0 0,-26 Z" fill="#6F9E45" stroke="${OL}" stroke-width="3"/></g>`; }).join('');
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#9BC46A"/>` + [...Array(8)].map((_, i) => `<path d="M${i * 150},${FLOOR + 40} l150,${H - FLOOR}" stroke="#86B058" stroke-width="18"/>`).join('');
+  s += `<rect x="40" y="${FLOOR - 70}" width="1000" height="110" rx="26" fill="#FFF8EC" stroke="${OL}" stroke-width="${OW}"/><path d="M60,${FLOOR - 40} H1020" stroke="${C.gold}" stroke-width="6" stroke-dasharray="14 10"/>`;
+  [[90, '#C0262D'], [990, '#2F7F7A']].forEach(([x, c]) => { s += `<rect x="${x - 50}" y="${FLOOR - 190}" width="100" height="130" rx="40" fill="${c}" stroke="${OL}" stroke-width="${OW}"/><path d="M${x - 40},${FLOOR - 160} H${x + 40} M${x - 40},${FLOOR - 90} H${x + 40}" stroke="${C.gold}" stroke-width="6"/>`; });
+  return s;
+}
+// mehendiCushionSVG(c): a square floor cushion with a gold border and tassels, centred on (0,0), about 150 wide
+function mehendiCushionSVG(c = C.pink) {
+  return `<rect x="-75" y="-55" width="150" height="110" rx="22" fill="${c}" stroke="${OL}" stroke-width="5"/><rect x="-58" y="-40" width="116" height="80" rx="14" fill="none" stroke="${C.gold}" stroke-width="5" stroke-dasharray="10 6"/>` +
+    [[-75, -55], [75, -55], [-75, 55], [75, 55]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`).join('');
+}
+// phoneGalleryScreen(id, photos, title): a phone screen (528×968) with a photo viewer; photos are inner SVGs drawn in
+// a 400×300 frame like dslrBackSVG, as `${id}-p${i}`; flip them with dslrShow(id, n, i, k) (same ids, "i / n" counter)
+function phoneGalleryScreen(id, photos, title = 'Gallery') {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#1E1A22"/><text y="-400" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#fff">${title}</text>` +
+    `<defs><clipPath id="${id}-cl"><rect x="-240" y="-200" width="480" height="360" rx="18"/></clipPath></defs><g clip-path="url(#${id}-cl)"><g transform="translate(0,-20) scale(1.2)">` +
+    photos.map((ph, i) => `<g id="${id}-p${i}" opacity="0">${ph}</g>`).join('') + `</g></g><rect x="-240" y="-200" width="480" height="360" rx="18" fill="none" stroke="#444" stroke-width="5"/>` +
+    `<text id="${id}-n" y="230" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="#ddd"></text>`;
+  return s;
+}
+// gaddiFrontSVG(): the front edge of the mehendiSetBG floor seating, drawn AFTER seated characters (stand(...,
+// FLOOR - 60, sc) with pants sit: true) so their folded legs are hidden and they sit on the gaddi
+function gaddiFrontSVG() {
+  return `<rect x="40" y="${FLOOR - 40}" width="1000" height="250" rx="24" fill="#FFF8EC" stroke="${OL}" stroke-width="${OW}"/><path d="M60,${FLOOR - 6} H1020" stroke="${C.gold}" stroke-width="6" stroke-dasharray="14 10"/>`;
+}

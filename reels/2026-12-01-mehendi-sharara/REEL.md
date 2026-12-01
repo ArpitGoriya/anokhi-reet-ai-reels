@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script approved, voice take 1 sent (2026-12-01)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -57,11 +57,11 @@ Voice text: [`script.txt`](script.txt) (all lines in order).
 
 ## Voice-over
 
-- Take 1: `output/female-mehendi-sharara-take1.mp3` (44 s), female (Vindemiatrix), one recording
+- Take 1: `output/female-mehendi-sharara-take1.mp3` (44 s), female (Vindemiatrix), one recording — approved: yes, 2026-12-01
 
 ## Video
 
-- (to come)
+- `output/2026-12-01-mehendi-sharara.mp4` (48 s), video 1 sent 2026-12-01.
 
 ## Feedback rounds
 
@@ -85,7 +85,9 @@ Apne outfits rent par do aur kamao? Comment RENT 👇
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `mehendiSetBG`, `gaddiFrontSVG` (floor seating: seated characters sit on the gaddi), `mehendiCushionSVG`,
+  `phoneGalleryScreen` (a phone photo viewer, flipped with `dslrShow`) in `engine/props.js`.
+- New cast: Krupa (`KRUPA_M`: yellow suit + green sharara), Shabnam the mehendi artist, three brides (`BRIDES_S`).
 
 ## Lessons
 

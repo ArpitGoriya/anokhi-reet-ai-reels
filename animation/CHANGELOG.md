@@ -468,3 +468,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `heartBurstSVG` + `heartBurst` (hearts pop out in a ring), `bookingHistoryScreen` (phone list of bookings, one row highlighted).
 - cast: Sneha, Rohan, `KAVYA_G`, `MUMMY_S`, `PINK_LEH_S`.
+
+## 2026-12-01 Mehendi artist ne poochha
+
+- props: `mehendiSetBG` + `gaddiFrontSVG` (floor seating; draw the gaddi front after seated characters at y = FLOOR - 60), `mehendiCushionSVG`, `phoneGalleryScreen` (phone photo viewer; flip with `dslrShow`).
+- cast: `KRUPA_M`, `SHABNAM`, `BRIDES_S`, `GREEN_SHARARA`.
