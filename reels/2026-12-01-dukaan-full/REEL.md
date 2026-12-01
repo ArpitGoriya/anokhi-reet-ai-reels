@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-12-01)
+- **Status:** video 2 sent (2026-12-01)
 
 ## Brief
 
@@ -62,10 +62,12 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 ## Video
 
 - `output/2026-12-01-dukaan-full.mp4` (52 s), video 1 sent 2026-12-01.
+- `output/2026-12-01-dukaan-full-v2.mp4` (52 s), video 2 sent 2026-12-01.
 
 ## Feedback rounds
 
-- (none yet)
+- Video 1 (2026-12-01): in the first frame the shop owner's half body wasn't visible and he looked odd next to the
+  others → Rameshbhai now stands full-body at the same size as the customers (scenes 1, 3 and 12).
 
 ## Caption
 

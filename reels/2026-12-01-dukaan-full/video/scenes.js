@@ -18,12 +18,12 @@ const crowdLife = (p, t, f) => SHOPPERS.forEach((_, i) => life(p + i, t, Object.
 
 // ================= S1 hook: the crowded shop — customers walk out — "DUKAAN FULL… CUSTOMER WAPAS?! 😩" =================
 addScene(0, 'c5', {
-  svg: shop('s1') + bust('s1r', RS, 540, FLOOR + 120, .95) + counterSVG(FLOOR + 40) + crowd('s1c', .56) + `<g id="s1out">${stand('s1o', SHOPPERS[3], 0, 0, .6)}</g>` +
+  svg: shop('s1') + crowd('s1c', .56) + stand('s1r', RS, 540, feet(.62) + 20, .62) + `<g id="s1out">${stand('s1o', SHOPPERS[3], 0, 0, .6)}</g>` +
     banner('s1b', 540, 440, 'c2', 'DUKAAN FULL… CUSTOMER WAPAS?! 😩', '#C0262D', '#fff', 960, -3, '', 46),
   html: '',
   noWm: true, cam: [1, 1.04], fy: 800, capY: 1370,
   upd(t) {
-    life('s1r', t, { pivot: 0, mouth: 'worry', brows: 'worry', look: [Math.sin(t * 3) * .8, 0], sweat: .9, tilt: Math.sin(t * 4) * 4, seed: 5 });
+    life('s1r', t, { mouth: 'worry', brows: 'worry', look: [Math.sin(t * 3) * .8, 0], sweat: .9, R: THINK, hR: 'open', L: [9, -14], seed: 5 });
     crowdLife('s1c', t, i => ({ mouth: i % 2 ? 'o' : 'flat', R: i % 3 === 0 ? [150, -30] : [9, -14], hR: 'point', y: Math.sin(t * 6 + i) * 4 }));
     const g = glide(t, T('c3'), 1.6, 760, 1060, 8), y = feet(.6); tf($('s1out'), g[0], y + g[1], 1); PL['s1o'] = { x: g[0], y: y + g[1], sc: .6 }; op($('s1out'), t > T('c3') - .2 ? 1 : 0);
     life('s1o', t, { mouth: 'flat', brows: 'angry', look: [.9, 0], R: [9, -14], L: [9, -14], seed: 9 });
@@ -41,7 +41,7 @@ addScene('c5', 'c8', {
 
 // ================= S3 "Customers: 20 😰" — 50 outfits each, 1 hour each — the pile grows, the clock spins =================
 addScene('c8', 'c11', {
-  svg: shop('s3') + bust('s3r', RS, 420, FLOOR + 120, .95) + counterSVG(FLOOR + 40) + `<g transform="translate(660,${FLOOR + 20})">${outfitPileSVG('s3p', 10)}</g>` + crowd('s3c', .5) +
+  svg: shop('s3') + crowd('s3c', .5) + `<g transform="translate(640,${FLOOR + 10})">${outfitPileSVG('s3p', 10)}</g>` + stand('s3r', RS, 480, feet(.6) + 20, .6) +
     `<g transform="translate(560,470)"><g data-t="c8" data-k="pop"><rect x="-180" y="-60" width="360" height="120" rx="18" fill="#fff" stroke="${OL}" stroke-width="5"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="48" fill="${C.red}">Customers: 20 😰</text></g></g>`,
   html: UDA(560, 590, 'c8+0.3') + pillH(540, 250 + 90, 'c10', '1 customer = <span class="hl">1 ghanta</span> ⏰', 'gold'),
   noWm: true, cam: [1, 1.03], fy: 800, capY: 1370,
@@ -49,7 +49,7 @@ addScene('c8', 'c11', {
   upd(t) {
     clockTick('s3-clk', t * 8, 0);
     for (let k = 0; k < 10; k++) op($(`s3p-i${k}`), t > T('c9') + k * .25 ? 1 : 0);
-    life('s3r', t, { pivot: 0, mouth: talkMouth(t, true), brows: 'worry', look: [.6, 0], sweat: .8, tilt: Math.sin(t * 5) * 4, seed: 5 });
+    life('s3r', t, { mouth: talkMouth(t, true), brows: 'worry', look: [.6, 0], sweat: .8, R: [100, -40], hR: 'open', L: [9, -14], seed: 5 });
     crowdLife('s3c', t, i => ({ y: Math.sin(t * 7 + i) * 5, mouth: i % 2 ? 'o' : 'flat' }));
   }
 });
@@ -155,12 +155,12 @@ addScene('c27', 'c29', {
 
 // ================= S12 the crowd is the same — everyone leaves with a bag — "BHEED WAHI… KOI KHAALI HAATH NAHI 😎" =================
 addScene('c29', 'c31', {
-  svg: shop('s12') + bust('s12r', RS, 540, FLOOR + 120, .95) + counterSVG(FLOOR + 40) + crowd('s12c', .56) + SHOPPERS.map((_, i) => `<g id="s12bag${i}">${bagSVG()}</g>`).join('') +
+  svg: shop('s12') + crowd('s12c', .56) + stand('s12r', RS, 540, feet(.62) + 20, .62) + SHOPPERS.map((_, i) => `<g id="s12bag${i}">${bagSVG()}</g>`).join('') +
     banner('s12b', 540, 440, 'c29', 'BHEED WAHI… KOI KHAALI HAATH NAHI 😎', '#C0262D', '#fff', 980, -3, '', 42),
   html: '',
   noWm: true, cam: [1, 1.04], fy: 800, capY: 1370,
   upd(t) {
-    life('s12r', t, { pivot: 0, mouth: 'big', brows: 'up', look: [Math.sin(t * 2) * .6, 0], seed: 5 });
+    life('s12r', t, { mouth: 'big', brows: 'up', look: [Math.sin(t * 2) * .6, 0], R: [150, 40], L: [150, 40], hR: 'open', hL: 'open', seed: 5 });
     SHOPPERS.forEach((_, i) => { const B = life('s12c' + i, t, { mouth: 'grin', brows: 'up', look: [i < 3 ? .6 : -.6, 0], R: [40, -20], hR: 'fist', L: [9, -14], seed: i + 2 }); atHand('s12bag' + i, 's12c' + i, B.hr, 0, 40, 0, .4); });
   }
 });
