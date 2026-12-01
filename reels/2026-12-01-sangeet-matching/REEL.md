@@ -1,0 +1,96 @@
+# Reel: Sangeet ka matching drama 💃💃💃
+
+- **Date started:** 2026-12-01
+- **Made by:** dhruvifewtone-wq
+- **Status:** script written (waiting for approval)
+
+## Brief
+
+- **About:** The choreographer wants all 10 cousins in matching outfits for the sangeet, but nobody has the budget;
+  the family group erupts ("Itne paise kahan se?", "Main toh nahi khareedungi!", "Dance hi cancel karo!"). Ten bought
+  sets would cost every cousin thousands for one night. Twist: Riddhi searches on Anokhi Reet and finds 10 matching sets
+  in one shop, on rent; everyone tries them on together in one evening; on the night the whole stage shines alike. And
+  the shop owner Prakashbhai gets his season's biggest booking from one family: "Online list kiya tha… aur poori family
+  ek saath aa gayi!" The dance is a hit, and so is the shop's season. Comment SQUAD.
+- **For:** Cousins and friend groups planning a sangeet (18-30); also shop owners (the Prakashbhai side).
+- **One message:** Matching outfits for your whole squad, on rent from one shop. Comment "SQUAD".
+- **Voice:** **both approved voices** (teammate chose it, 2026-12-01): female (Vindemiatrix) for the narration, the
+  choreographer's and the cousins' lines; male (Sadachbia) for Prakashbhai's line; joined into one track. Who says what:
+  [`voice-parts.txt`](voice-parts.txt) (F = female, M = male).
+- **Characters:** New: **Riddhi** (the organiser cousin; cast id `RIDDHI_C`, not the mother `RIDDHI`), 9 other cousins
+  (small figures), **the choreographer**, **Prakashbhai** (rental shop owner).
+- **Length:** about 55-60 s (the voices decide).
+- **Music:** none (voice only).
+- **Special wishes:** a family living room, a WhatsApp-style group screen (no real logo), a sangeet stage, a rental shop.
+
+## Teammate changes (override the brand defaults for this reel only)
+
+- **Two voices** (teammate chose it, 2026-12-01).
+- **The app name is said mid-reel** ("Riddhi ne Anokhi Reet par dhoondha"), as written.
+- **Story numbers** (10 cousins, "hazaaron rupaye", "₹ ???") are the family's story, with "Udaharan" on screen; never
+  Anokhi Reet's prices or a promise. "Season ki sabse badi booking" is Prakashbhai's own story, not a claim about Anokhi
+  Reet.
+- **Two asks in the reel**, as written: "Comment mein number likho!" (mid-reel) and "comment karo SQUAD" (end); the end
+  card also shows "DUKAAN LIST KARO 🏪" for shop owners. (A shop-owner version would use "SHOP" instead: teammate's
+  note.)
+- On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
+- Hashtags: 5, the suggested set (teammate chose it, 2026-12-01).
+
+## Script and storyboard (approved: no)
+
+| # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
+|---|---|---|---|
+| 1 | Choreographer ne bola, / *"Sangeet mein saare 10 cousins* / *matching outfit* mein!" / Aur *budget?* / *Kisi ke paas nahi.* | **Hook from frame 1:** sangeet rehearsal in the living room: the choreographer claps; 10 cousins freeze 😳; a red banner drops. | Bubble "Saare 10 cousins MATCHING outfit mein! 💃" · **10 COUSINS · MATCHING?! 😭** |
+| 2 | Aur end mein jo hua, / woh sunke aap apne *cousins ke group* mein / ye reel bhejoge. | Riddhi looks at us and grins. | Top pill: **Cousins group mein bhejoge 😄** |
+| 3 | *Family group* mein bawaal: / *"Itne paise kahan se?"* / *"Main toh nahi khareedungi!"* / *"Dance hi cancel karo!"* | A WhatsApp-style group "Sangeet Squad 💃 (10)"; messages pop one by one. | "Itne paise kahan se? 😭" · "Main toh nahi khareedungi!" · "Dance hi cancel karo 🙄" |
+| 4 | *Dus matching outfits* khareedte toh / har cousin ke *hazaaron rupaye* jaate… / *ek hi raat* ke liye. | A calculator card. | **10 cousins × ₹ ??? = 💸💸💸 · Sirf 1 raat ke liye** · Udaharan |
+| 5 | Aapke cousins ka group / *kitna bada* hai? / *Comment* mein *number* likho! | Riddhi points at us; number bubbles pop. | **Aapke cousins ka group kitna bada hai? 🔢** · 8 😅 · 15 🙈 · 25 🤯 |
+| 6 | Lekin *asli twist* / abhi baaki hai. | Dark red screen. | **Asli TWIST! 🔥** |
+| 7 | Riddhi ne *Anokhi Reet* par dhoondha… / aur *ek hi dukaan* mein / *10 matching sets* mil gaye. / *Rent pe.* | Riddhi with her phone: one shop listing; a 📍 shop pin. | **10 matching sets · RENT PAR ✓** |
+| 8 | *Sabka trial* ek saath, / *ek hi shaam* mein. | The shop: all 10 cousins in a row trying the matching outfits. | **Sabka trial · 1 shaam ✅** |
+| 9 | *Sangeet ki raat* / poora stage *ek jaisa chamak* raha tha. | The sangeet stage: 10 cousins in matching pink-gold sets dancing in sync; "WOW!" bursts; guests clap. | WOW! |
+| 10 | Aur us dukaan wale *Prakashbhai?* / Unki season ki *sabse badi booking…* / *ek hi family* se. / Unhone bola, / **M:** *"Online list kiya tha…* / aur *poori family* ek saath aa gayi!" | A split panel: Prakashbhai at his counter, his phone "🔔 Booking × 10 · Same family". | Prakashbhai: "Online list kiya tha… poori family ek saath aa gayi! 😎" |
+| 11 | Cousins ka *dance bhi hit,* / aur dukaan wale ka *season bhi.* | A red banner. | **Dance HIT 💃 · Dukaan ka season HIT 💰** |
+| 12 | Agar aapko bhi apni *squad* ke liye / *matching outfits* chahiye, / toh *comment* karo *"SQUAD"!* | End card: logo; yellow tags "SQUAD KE LIYE RENT KARO 👯" · "DUKAAN LIST KARO 🏪"; a comment box types "SQUAD" → Post. | **Comment SQUAD 👇** |
+
+Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt`](voice-parts.txt) (who says each line).
+
+## Voice-over
+
+- (not made yet)
+
+## Video
+
+- (not made yet)
+
+## Feedback rounds
+
+- (none yet)
+
+## Caption
+
+```
+Choreographer: "Saare 10 cousins MATCHING outfit mein!" 💃
+Family group: "Itne paise kahan se?!" 😭
+
+Phir Riddhi ne ek hi dukaan mein 10 matching sets dhoondh liye, rent pe 😎
+Sabka trial ek shaam mein, aur sangeet ki raat poora stage ek jaisa chamka ✨
+
+Aur dukaan wale Prakashbhai? Poori family ek saath aa gayi 😂
+Dance bhi hit, dukaan ka season bhi 💰
+
+Squad ke liye matching outfits chahiye? Comment SQUAD 👇
+Apne cousins ko tag karo 👯
+
+#SangeetNight #CousinSquad #MatchingOutfits #OutfitOnRent #AnokhiReet
+```
+
+**Pinned comment:** Aapke cousins ka group kitna bada hai? Number likho aur squad ko tag karo 👇💃
+
+## Added to the library (at least two per reel)
+
+- (to come)
+
+## Lessons
+
+- (to come)
