@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** brief and script written, waiting for approval (2026-12-01)
+- **Status:** script approved, voice take 1 sent (2026-12-01)
 
 ## Brief
 
@@ -38,7 +38,7 @@
 - On-screen labels, bubbles and emojis as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-12-01).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-01)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -59,7 +59,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Voice-over
 
-- (to come)
+- Take 1: `output/duo-photographer-lehenga-take1.mp3` (49 s) = Pooja's lines (female, one recording:
+  `output/photog-parts/female-all.mp3`) and the photographer's two lines (male, `output/photog-parts/male-all.mp3`),
+  joined in script order
 
 ## Video
 
