@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** brief and script written, waiting for approval (2026-12-01)
+- **Status:** script approved, voice take 1 sent (2026-12-01)
 
 ## Brief
 
@@ -36,7 +36,7 @@
 - On-screen labels, bubbles and emojis as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-12-01).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-01)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Voice text: [`script.txt`](script.txt) (all lines in order).
 
 ## Voice-over
 
-- (to come)
+- Take 1: `output/female-mehendi-sharara-take1.mp3` (44 s), female (Vindemiatrix), one recording
 
 ## Video
 
