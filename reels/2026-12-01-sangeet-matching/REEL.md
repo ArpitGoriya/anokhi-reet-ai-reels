@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 2 made (waiting for a listen)
+- **Status:** voice take 3 made (waiting for a listen)
 
 ## Brief
 
@@ -19,7 +19,7 @@
   [`voice-parts.txt`](voice-parts.txt) (F = female, M = male).
 - **Characters:** New: **Riddhi** (the organiser cousin; cast id `RIDDHI_C`, not the mother `RIDDHI`), 9 other cousins
   (small figures), **the choreographer**, **Prakashbhai** (rental shop owner).
-- **Length:** about 55-60 s (the voices decide).
+- **Length:** about 72 s (the voices decide; longer after the teammate's added lines).
 - **Music:** none (voice only).
 - **Special wishes:** a family living room, a WhatsApp-style group screen (no real logo), a sangeet stage, a rental shop.
 
@@ -27,7 +27,10 @@
 
 - **Two voices** (teammate chose it, 2026-12-01).
 - **Suspense** (teammate, 2026-12-01): "Riddhi ne ek app par dhoondha… aur sabke liye matching outfits mil gaye, woh bhi
-  budget mein" (no Anokhi Reet, no "rent" in the voice); the phone hides the app name; the end card shows the logo.
+  budget mein" (no Anokhi Reet, no "rent" yet); the phone hides the app name.
+- **The reveal** (teammate, 2026-12-01), after the sangeet: "Saare rishtedaar poochhne lage ki itne saare matching
+  outfits mein toh bahut kharcha ho gaya hoga. Phir Riddhi ne kaha, 'Bilkul bhi nahi. Ye sab rent pe liye hain. Maine bas
+  Anokhi Reet pe date, budget aur occasion choose kiya, ek shop select ki, aur wahan jaake hum sab trial karke aa gaye.'"
 - **Story numbers** (10 cousins, "hazaaron rupaye", "₹ ???") are the family's story, with "Udaharan" on screen; never
   Anokhi Reet's prices or a promise. "Season ki sabse badi booking" is Prakashbhai's own story, not a claim about Anokhi
   Reet.
@@ -50,6 +53,7 @@
 | 7 | Riddhi ne *ek app* par dhoondha… / aur *sabke liye matching outfits* mil gaye, / woh bhi *budget* mein. | Riddhi with her phone (app name hidden): one shop with 10 matching sets; a 📍 shop pin. | **10 matching sets · Budget mein ✓** |
 | 8 | *Sabka trial* ek saath, / *ek hi shaam* mein. | The shop: all 10 cousins in a row trying the matching outfits. | **Sabka trial · 1 shaam ✅** |
 | 9 | *Sangeet ki raat* / poora stage *ek jaisa chamak* raha tha. | The sangeet stage: 10 cousins in matching pink-gold sets dancing in sync; "WOW!" bursts; guests clap. | WOW! |
+| 9b | Saare *rishtedaar* poochhne lage / ki itne saare matching outfits mein / toh *bahut kharcha* ho gaya hoga. / Phir Riddhi ne kaha, / *"Bilkul bhi nahi.* / Ye sab *rent pe* liye hain. / Maine bas *Anokhi Reet* pe / *date, budget aur occasion* choose kiya, / *ek shop* select ki, / aur wahan jaake hum sab *trial* karke aa gaye." | Relatives crowd round Riddhi ("Bahut kharcha hua hoga! 😳"); she shakes her head and shows her phone: the Anokhi Reet app steps appear one by one: 📅 Date ✓ · 💰 Budget ✓ · 🎉 Occasion ✓ · 🏪 Shop ✓ · 👗 Trial ✓. | **Bilkul bhi nahi! RENT pe 😎** |
 | 10 | Aur us dukaan wale *Prakashbhai?* / Unki season ki *sabse badi booking…* / *ek hi family* se. / Unhone bola, / **M:** *"Online list kiya tha…* / aur *poori family* ek saath aa gayi!" | A split panel: Prakashbhai at his counter, his phone "🔔 Booking × 10 · Same family". | Prakashbhai: "Online list kiya tha… poori family ek saath aa gayi! 😎" |
 | 11 | Cousins ka *dance bhi hit,* / aur dukaan wale ka *season bhi.* | A red banner. | **Dance HIT 💃 · Dukaan ka season HIT 💰** |
 | 12 | Agar aapko bhi apni *squad* ke liye / *matching outfits* chahiye, / toh *comment* karo *"SQUAD"!* | End card: logo; yellow tags "SQUAD KE LIYE RENT KARO 👯" · "DUKAAN LIST KARO 🏪"; a comment box types "SQUAD" → Post. | **Comment SQUAD 👇** |
@@ -62,7 +66,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
   `output/sangeet-parts/female-all.mp3`) and Prakashbhai's line (male, `output/sangeet-parts/male-all.mp3`), joined in
   script order
 - Take 2: `output/duo-sangeet-matching-take2.mp3` (57 s) = take 1 with "Riddhi ne ek app par dhoondha… woh bhi budget
-  mein" recorded again and joined in (teammate, 2026-12-01) — waiting for the teammate's listen
+  mein" recorded again and joined in (teammate, 2026-12-01)
+- Take 3: `output/duo-sangeet-matching-take3.mp3` (72 s) = take 2 + the relatives' question and Riddhi's answer (female)
+  joined in after "…ek jaisa chamak raha tha" (teammate, 2026-12-01) — waiting for the teammate's listen
 
 ## Video
 
@@ -72,6 +78,8 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 - Voice take 1 (2026-12-01): at ~26 s don't name Anokhi Reet: "Riddhi ne ek app pr dhunda aur sabke liye matching
   outfits mil gaye vo bhi budget mai" for suspense → take 2; storyboard and caption updated.
+- Voice take 2 (2026-12-01): after 37-38 s add the relatives' question and Riddhi's answer (Anokhi Reet: date, budget,
+  occasion, a shop, trial) → take 3; scene 9b added.
 
 ## Caption
 
@@ -80,6 +88,7 @@ Choreographer: "Saare 10 cousins MATCHING outfit mein!" 💃
 Family group: "Itne paise kahan se?!" 😭
 
 Phir Riddhi ne ek app par dhoondha… sabke liye matching outfits, woh bhi budget mein 😎
+Rishtedaar: "Bahut kharcha hua hoga!" Riddhi: "Bilkul nahi, sab rent pe, Anokhi Reet se 😉"
 Sabka trial ek shaam mein, aur sangeet ki raat poora stage ek jaisa chamka ✨
 
 Aur dukaan wale Prakashbhai? Poori family ek saath aa gayi 😂
