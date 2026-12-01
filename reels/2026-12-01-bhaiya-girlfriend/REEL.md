@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-12-01)
+- **Status:** video 2 sent (2026-12-01)
 
 ## Brief
 
@@ -12,7 +12,7 @@
   week's booking, the same lehenga. Bhaiya laughs: "Isliye toh pasand aayi… bilkul teri jaisi choice hai." Mummy gets
   her future bahu, and Sneha ₹3,000 (her story, "Udaharan"). Anokhi Reet: rent out your outfits and earn. Comment RENT.
 - **For:** Young women 20-32 with wedding outfits worn once; siblings (tag your brother).
-- **One message:** A lehenga worn once can earn on rent, and make someone's day. Comment "RENT".
+- **One message:** A lehenga worn once can earn on rent, and make someone's day. Comment "LIST".
 - **Voice:** **both approved voices** (teammate chose it, 2026-12-01): female (Vindemiatrix) for Sneha (narrator) and
   Kavya's line; male (Sadachbia) for Bhaiya's line; joined into one track. Who says what:
   [`voice-parts.txt`](voice-parts.txt) (F = female, M = male). Female Hindi grammar for Sneha.
@@ -31,7 +31,11 @@
   promise of earnings.
 - **Listing card at 47-50 s: drawn, no price**, as in the photographer reel (teammate's choice, 2026-12-01): "Pink
   Lehenga · Rent par ✓" without a rupee amount.
-- Pink end card (logo rules stay) with "Apne outfits rent par do, aur kamao ✨", a comment box typing "RENT" → Post.
+- **CTA: LIST** (teammate, 2026-12-01, replacing RENT): "…toh comment karo LIST!" in voice, the comment box types
+  "LIST", end card "Comment LIST 👇", post caption to match.
+- **Sneha in a lehenga, hair open** (teammate, 2026-12-01): a royal-blue sequin lehenga (`SNEHA.wedding`) in every
+  scene except the flashback (her pink one).
+- Pink end card (logo rules stay) with "Apne outfits rent par do, aur kamao ✨", a comment box typing "LIST" → Post.
 - On-screen labels, bubbles and emojis as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-12-01).
 
@@ -50,7 +54,7 @@
 | 9 | Bhaiya hasne laga, / **M:** *"Isliye toh pasand aayi…* / *bilkul teri jaisi choice hai."* | Bhaiya laughing. | Bubble "Isliye toh pasand aayi… bilkul teri jaisi choice hai! 😂" |
 | 10 | Mummy ko *hone wali bahu* bhi mil gayi… / aur mujhe *₹3,000* ki kamaai. | Mummy walks in and hugs Kavya; hearts float. | **Mummy ko bahu mili 💕 · Sneha ko kamaai ₹3,000 💰** · Udaharan |
 | 11 | *(end of that line)* | Sneha winks at camera; the drawn listing card "Pink Lehenga · Rent par ✓" (no price). | **Lehenga mera… bhabhi bhi meri choice ki 😎** |
-| 12 | Agar aap bhi apne outfits / *Anokhi Reet* par rent par dekar / *kamana* chahte ho, / toh *comment* karo *"RENT"!* | Pink end card: logo; "Apne outfits rent par do, aur kamao ✨"; a comment box types "RENT" → Post; Sneha waves. | **Comment RENT 👇** |
+| 12 | Agar aap bhi apne outfits / *Anokhi Reet* par rent par dekar / *kamana* chahte ho, / toh *comment* karo *"LIST"!* | Pink end card: logo; "Apne outfits rent par do, aur kamao ✨"; a comment box types "LIST" → Post; Sneha waves. | **Comment LIST 👇** |
 
 Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt`](voice-parts.txt) (who says each line).
 
@@ -58,14 +62,19 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 - Take 1: `output/duo-bhaiya-girlfriend-take1.mp3` (44 s) = Sneha's and Kavya's lines (female, one recording:
   `output/gf-parts/female-all.mp3`) and Bhaiya's line (male, `output/gf-parts/male-all.mp3`), joined in script order — approved: yes, 2026-12-01
+- Take 2: `output/duo-bhaiya-girlfriend-take2.mp3` (44 s) = take 1 with the last line recorded again ending "comment karo
+  LIST" (`output/gf-parts/cta-2.mp3`) (teammate, 2026-12-01)
 
 ## Video
 
 - `output/2026-12-01-bhaiya-girlfriend.mp4` (48 s), video 1 sent 2026-12-01.
+- `output/2026-12-01-bhaiya-girlfriend-v2.mp4` (48 s), video 2 sent 2026-12-01.
 
 ## Feedback rounds
 
-- (none yet)
+- Video 1 (2026-12-01): Sneha should wear a lehenga too, hair open; CTA LIST instead of RENT → `SNEHA.wedding`
+  (royal-blue lehenga), the last voice line recorded again (take 2), end card and caption with LIST; Mummy's hug
+  without her arm over Kavya's face → video 2.
 
 ## Caption
 
@@ -77,7 +86,7 @@ Kavya: "Online rent pe liya… sabse pyaara laga 🥰"
 Bhaiya: "Isliye toh pasand aayi… bilkul teri jaisi choice hai!" 😂
 
 Mummy ko bahu mili 💕 aur mujhe kamaai 💰 (udaharan: ₹3,000)
-Apne outfits rent par do aur kamao? Comment RENT 👇
+Apne outfits rent par do aur kamao? Comment LIST 👇
 Apne bhai ko tag karo 😜
 
 #LehengaOnRent #RentAndEarn #BhaiyaKiShaadi #SangeetLook #AnokhiReet

@@ -6,7 +6,7 @@ const flash = (id, col = '#fff') => `<rect id="${id}" width="${W}" height="${H}"
 const bub = (x, y, w, at, out, html, fs = 36) => `<div class="bubble" style="left:${x}px;top:${y}px;width:${w}px;font-size:${fs}px" data-t="${at}"${out ? ` data-out="${out}"` : ''}>${html}</div>`;
 const sparks = (pts, at) => pts.map(([x, y], i) => `<g transform="translate(${x},${y})"><g data-t="${at}+${(i * .12).toFixed(2)}" data-k="pop" data-bob="6" data-ph="${i}">${sparkleSVG(26, C.gold)}</g></g>`).join('');
 const UDA = (x = 540, y = 450, at = '-1', out = '') => pillH(x, y, at, 'Udaharan 📝', 'gold', out);
-const SS = SNEHA.suit, SL = SNEHA.lehenga, RO = ROHAN, KG = KAVYA_G;
+const SS = SNEHA.wedding, SL = SNEHA.lehenga, RO = ROHAN, KG = KAVYA_G;
 const cream = id => homeBG(id, { noClock: true, noShelf: true, noWindow: true }) + buntingSVG(250);
 const listCard = at => `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() +
   `<circle cx="0" cy="-120" r="190" fill="url(#glow)"/><g transform="translate(0,-130)">${lehengaHangerSVG('', PINK_LEH_S, .62)}</g>` +
@@ -115,7 +115,7 @@ addScene('c23', 'c24', {
   upd(t) {
     const g = glide(t, T('c23'), .9, 1240, 830, 10), y = feet(.8); tf($('s9mw'), g[0], y + g[1], 1); PL['s9m'] = { x: g[0], y: y + g[1], sc: .8 };
     const hug = t > T('c23') + .9;
-    life('s9m', t, { mouth: 'big', brows: 'up', closed: hug, look: [-.8, 0], tilt: hug ? -6 : 0, L: hug ? [140, 10] : [9, -14], hL: 'open', R: [9, -14], seed: 4 });
+    life('s9m', t, { mouth: 'big', brows: 'up', closed: hug, look: [-.8, 0], tilt: hug ? -6 : 0, L: CLASP, hL: 'open', R: CLASP, hR: 'open', seed: 4 });
     life('s9k', t, { mouth: hug ? 'grin' : 'o', brows: 'up', blush: .9, closed: hug, look: [.8, 0], tilt: hug ? 6 : 0, R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 2 });
     life('s9s', t, { mouth: 'grin', brows: 'up', look: [.8, 0], R: CLASP, L: CLASP, hR: 'open', hL: 'open', seed: 1 });
     heartBurst('s9hb', 10, t, T('c23') + 1);
@@ -132,19 +132,19 @@ addScene('c24', 'c25', {
   upd(t) { life('s10s', t, { mouth: 'grin', brows: 'up', wink: t > T('c24') + 1, look: [0, 0], tilt: 6, R: [60, -110], hR: 'two', L: [9, -14], seed: 1 }); }
 });
 
-// ================= S11 pink end card: logo, "Apne outfits rent par do, aur kamao ✨", comment box typing RENT; Sneha waves =================
+// ================= S11 pink end card: logo, "Apne outfits rent par do, aur kamao ✨", comment box typing LIST; Sneha waves =================
 addScene('c25', 9999, {
   svg: `<defs><linearGradient id="s11pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE4EC"/><stop offset="1" stop-color="#F6B4C8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#s11pk)"/>` +
     rosettes('s11r', 540, 760, .16, C.red) + `<g transform="translate(540,1030)"><g data-t="c27" data-k="pop">${commentBoxSVG('s11cb', 760)}</g></g>` +
     sparks([[150, 600], [930, 600]], 'c25') + bust('s11s', SS, 230, 1960, .95),
   html: `<img id="s11wm" style="position:absolute;left:290px;top:250px;width:500px" src="">` +
     `<div class="bubble" style="left:540px;top:790px;width:860px;font-size:46px" data-t="c25+0.2">Apne outfits <span class="hl">rent par do,</span> aur kamao ✨</div>` +
-    pillH(540, 1170, 'c28', 'Comment <span class="hl">RENT</span> 👇', 'big'),
+    pillH(540, 1170, 'c28', 'Comment <span class="hl">LIST</span> 👇', 'big'),
   noWm: true, tin: .3, trans: 'rise', cam: [1, 1.03], fy: 760, capY: 1320,
   init() { $('s11wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },
   upd(t) {
     tf($('s11r'), 540, 760, 1, t * 5);
-    commentType('s11cb', t, T('c28') + .3, 'RENT', 760, 5);
+    commentType('s11cb', t, T('c28') + .3, 'LIST', 760, 5);
     life('s11s', t, { pivot: 0, speak: true, brows: 'up', look: [.3, -.3], tilt: 5, R: WAVE(t, T('c25')), hR: 'open', seed: 1 });
   }
 });

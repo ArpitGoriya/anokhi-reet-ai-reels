@@ -402,3 +402,5 @@ const PINK_LEH_S = { c: '#F06A9A', d: '#D04F80', dupatta: '#FFD3E2' };
 const ROHAN = { male: true, hairStyle: 'quiff', mustache: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F', top: '#8E1B22', topD: '#6E1418', embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 220 } };
 const KAVYA_G = Object.assign({}, SNEHA.lehenga, { hairStyle: 'long', skin: '#E0AE86', skin2: '#C99470' });
 const MUMMY_S = { hairStyle: 'greybun', glasses: true, top: '#7A4FA0', topD: '#5D3A7E', pallu: C.gold, border: C.red, sindoor: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', skirt: { c: '#5D3A7E', d: '#47295F', b: C.gold, w: 205 } };
+// Sneha at the wedding (teammate, 2026-12-01): a royal-blue lehenga with gold, hair open
+SNEHA.wedding = dress(SNEHA_BASE, { hairStyle: 'long', top: '#2F4FB0', topD: '#22398A', pallu: '#F3D58A', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#2F4FB0', d: '#22398A', b: C.gold, w: 195, pattern: 'sequin', pc: '#F8D36A' } });
