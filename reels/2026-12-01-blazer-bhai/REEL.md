@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 2 made (waiting for a listen)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -57,11 +57,11 @@ Voice text: [`script.txt`](script.txt).
 
 - Take 1: `output/male-blazer-bhai-take1.mp3` (53 s) — approved except the last line
 - Take 2: `output/male-blazer-bhai-take2.mp3` (51 s) = take 1 up to "…wahi customer nikla." + the new last line with LIST
-  (teammate, 2026-12-01) — waiting for the teammate's listen
+  (teammate, 2026-12-01) — approved: yes, 2026-12-01
 
 ## Video
 
-- (not made yet)
+- `output/2026-12-01-blazer-bhai.mp4` (54 s), video 1 sent 2026-12-01.
 
 ## Feedback rounds
 
@@ -90,7 +90,8 @@ Office ke "Blazer Bhai" ko tag karo 😄
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `officeBG`, `diyaSVG` in `engine/props.js`.
+- New cast: Kunal and Rohit.
 
 ## Lessons
 

@@ -25,6 +25,12 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-12-01: office, diyas, Kunal and Rohit (Blazer bhai)
+
+- **New props:** `officeBG(id)` (an office: window blinds, desks with monitors, a coffee machine) and `diyaSVG()` (a lit
+  clay diya; line several up along the floor for Diwali).
+- **New cast:** Kunal (`KUNAL.blazer`, `.indo`, `.home`) and Rohit (`ROHIT.office`, `.blazer`).
+
 ## 2026-11-30: Instagram-style story frames, story rings, Mansi and Diya (Har story mein wahi outfit)
 
 - **New props:** `storyFrameSVG(id, handle, n, i, bg, inner, w, h)` + `storyProgress(id, k, n, w)` (a story card with

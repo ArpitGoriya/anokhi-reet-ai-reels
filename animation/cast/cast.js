@@ -333,3 +333,16 @@ const DIYA = {
   shaadi: dress(DIYA_BASE, { top: '#7A1B2A', topD: '#5C1220', pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#7A1B2A', d: '#5C1220', b: C.gold, w: 220 } }),
   home: dress(DIYA_BASE, { top: '#2F7F7A', topD: '#22605C', pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } }),
 };
+// Kunal (late 20s): "Blazer Bhai", the same black blazer at every office function, then a rented royal blue
+// Indo-western; Rohit (late 20s), the colleague who teased him and booked the blazer for his interview. (Blazer bhai, 2026-12-01)
+const KUNAL_BASE = { male: true, hairStyle: 'quiff', skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F' };
+const KUNAL = {
+  blazer: dress(KUNAL_BASE, { top: '#24242B', topD: '#16161A', lapels: '#3A3A44', collar: '#F2F4F7', pants: { c: '#2E3238', d: '#22262B', hem: 40 } }),
+  indo: dress(KUNAL_BASE, { top: '#2F4FB0', topD: '#22398A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 160 } }),
+  home: dress(KUNAL_BASE, { top: '#7FB3D5', topD: '#5E95BB', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } }),
+};
+const ROHIT_BASE = { male: true, mustache: true, glasses: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F' };
+const ROHIT = {
+  office: dress(ROHIT_BASE, { top: '#F2C14E', topD: '#D9A52E', collar: '#FFF6DA', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } }),
+  blazer: dress(ROHIT_BASE, { top: '#24242B', topD: '#16161A', lapels: '#3A3A44', collar: '#F2F4F7', pants: { c: '#2E3238', d: '#22262B', hem: 40 } }),
+};

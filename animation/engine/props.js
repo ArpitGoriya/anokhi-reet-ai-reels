@@ -1369,3 +1369,20 @@ function storyRingSVG(id, x, y, r, inner = '', bg = '#FFE3EC') {
     `<clipPath id="${id}-c"><circle cx="${x}" cy="${y}" r="${r - 10}"/></clipPath></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}-rg)"/><circle cx="${x}" cy="${y}" r="${r - 6}" fill="#fff"/>` +
     `<g clip-path="url(#${id}-c)"><circle cx="${x}" cy="${y}" r="${r - 10}" fill="${bg}"/><g transform="translate(${x},${y})">${inner}</g></g>`;
 }
+
+// ===== Blazer bhai (2026-12-01) =====
+// officeBG(id): an office: grey-blue walls, window blinds, desks with monitors, a coffee machine, a plant
+function officeBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#E3E8EE"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#D3DAE2"/>`;
+  s += `<g transform="translate(760,260)"><rect x="-200" y="0" width="400" height="300" fill="#BFE0F0" stroke="${OL}" stroke-width="${OW}"/>` + [...Array(9)].map((_, i) => `<path d="M-200,${18 + i * 32} H200" stroke="#E8EEF4" stroke-width="14"/>`).join('') + `</g>`;
+  s += `<g transform="translate(150,${FLOOR})"><rect x="-70" y="-300" width="140" height="300" rx="10" fill="#4A4F57" stroke="${OL}" stroke-width="${OW}"/><rect x="-46" y="-270" width="92" height="70" rx="6" fill="#2E3238"/><circle cx="0" cy="-235" r="16" fill="#F7C548"/>` +
+    `<rect x="-30" y="-150" width="60" height="70" rx="6" fill="#2E3238"/><rect x="-16" y="-110" width="32" height="36" rx="4" fill="#fff" stroke="${OL}" stroke-width="3"/><text x="0" y="-330" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#4A4F57">COFFEE ☕</text></g>`;
+  for (const x of [470, 900]) s += `<g transform="translate(${x},${FLOOR - 120})"><rect x="-80" y="-120" width="160" height="104" rx="8" fill="#2E3238" stroke="${OL}" stroke-width="4"/><rect x="-70" y="-110" width="140" height="84" rx="4" fill="#8FD3E8"/><rect x="-8" y="-16" width="16" height="22" fill="#2E3238"/>` +
+    `<rect x="-200" y="6" width="400" height="26" rx="6" fill="${C.woodLight}" stroke="${OL}" stroke-width="4"/><rect x="-180" y="32" width="18" height="${120 + 40}" fill="${C.woodDark}"/><rect x="162" y="32" width="18" height="${160}" fill="${C.woodDark}"/></g>`;
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#9AA3AD"/>` + [...Array(8)].map((_, i) => `<path d="M${i * 160},${FLOOR} L${i * 160 - 120},${H}" stroke="#8C95A0" stroke-width="5"/>`).join('');
+}
+// diyaSVG(): a lit clay diya (put several along the floor for Diwali)
+function diyaSVG() {
+  return `<path d="M-40,0 Q0,34 40,0 Z" fill="#C8642E" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-40,0 H40" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M0,-6 Q-12,-26 0,-46 Q12,-26 0,-6 Z" fill="#F7C548" stroke="#E8822E" stroke-width="3"/><circle cy="-18" r="18" fill="#FFE29A" opacity=".45"/>`;
+}

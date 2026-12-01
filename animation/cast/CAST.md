@@ -89,6 +89,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `ISHITA_B.home` / `.mehendi` / `.haldi` / `.sangeet` / `.shaadi` / `.reception` / `.pagphera` / `.puja` | **Ishita** (not `ISHITA`), the bride's sister with a new rented look for each of 7 functions. | Ponytail; blue tee / green sharara, yellow suit, purple lehenga, red lehenga, silver gown, pink saree, orange suit | Dulhan ki behen ka 7-din ka schedule (2026-11-30) |
 | `MANSI.pink` / `.lavender` / `.home` | **Mansi**, 20s, in the same pink lehenga in every friend's story, then a rented lavender one. | Long hair; pink lehenga / lavender lehenga / yellow top | Har story mein wahi outfit (2026-11-30) |
 | `DIYA.mehendi` / `.sangeet` / `.shaadi` / `.home` | **Diya**, 20s, Mansi's friend with a new rented look at every wedding. | Bun; green sharara, silver sequin gown, maroon lehenga / teal top | Har story mein wahi outfit |
+| `KUNAL.blazer` / `.indo` / `.home` | **Kunal**, late 20s, "Blazer Bhai", the same black blazer at every office function, then a rented royal blue Indo-western. | Quiff; black blazer / royal blue Indo-western / blue tee | Blazer bhai (2026-12-01) |
+| `ROHIT.office` / `.blazer` | **Rohit**, late 20s, the colleague who teased him, then booked his blazer for an interview. | Glasses, moustache; yellow shirt / black blazer | Blazer bhai |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.
