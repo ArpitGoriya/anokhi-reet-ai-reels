@@ -203,11 +203,23 @@ function pantsSVG(p, top, topD) {
     `<path d="M-96,-6 L-104,${hm} Q0,${hm + 16} 104,${hm} L96,-6 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,0 V${hm}" stroke="${topD}" stroke-width="5" opacity=".6"/>`;
 }
 // lehenga skirt shape (used on the character and on hangers)
+let SKIRT_N = 0;
 function skirtSVG(sk, x, y, sc) {
   const c = sk.c || C.lehenga, d = sk.d || C.lehengaDark, b = sk.b || C.gold, h = sk.h || 330, w = sk.w || 235;
   let s = `<g transform="translate(${x},${y}) scale(${sc})">`;
   s += `<path d="M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   for (let i = -3; i <= 3; i++) if (i) s += `<path d="M${i * 20},6 Q${i * 34},${h * .6} ${i * 62},${h + 12}" stroke="${d}" stroke-width="5" fill="none" opacity=".7"/>`;
+  // skirt patterns (sk.pattern): 'polka' dots, 'leheriya' diagonal waves, 'sequin' sparkles, 'border' a heavy wide
+  // border band (Sangeet ka matching drama, 2026-12-01); sk.pc = pattern colour
+  if (sk.pattern) {
+    const id = 'skp' + (SKIRT_N++), pc = sk.pc || '#fff', shape = `M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z`;
+    let g = '';
+    if (sk.pattern === 'polka') for (let r = 0; r < 7; r++) for (let q = -6; q <= 6; q++) g += `<circle cx="${q * 42 + (r % 2) * 21}" cy="${30 + r * 46}" r="9" fill="${pc}"/>`;
+    if (sk.pattern === 'leheriya') for (let k = -8; k <= 8; k++) g += `<path d="M${k * 44 - 140},0 q30,${h * .25} 0,${h * .5} t0,${h * .5} t0,${h * .5}" transform="rotate(-28 ${k * 44} 0)" stroke="${pc}" stroke-width="12" fill="none" opacity=".85"/>`;
+    if (sk.pattern === 'sequin') for (let i = 0; i < 70; i++) { const x = ((i * 53) % 440) - 220, y = 20 + ((i * 71) % (h - 30)); g += `<path d="M${x},${y - 7} L${x + 6},${y} L${x},${y + 7} L${x - 6},${y} Z" fill="${pc}" opacity="${.6 + (i % 3) * .15}"/>`; }
+    if (sk.pattern === 'border') g += `<path d="M-${w},${h - 110} Q0,${h - 70} ${w},${h - 110} L${w},${h + 40} L-${w},${h + 40} Z" fill="${b}"/>` + [...Array(13)].map((_, i) => { const x = (i - 6) * (w / 6.5); return `<path d="M${x},${h - 70} l14,22 l-14,22 l-14,-22 Z" fill="${pc}" stroke="${OL}" stroke-width="2"/>`; }).join('') + `<path d="M-${w},${h - 112} Q0,${h - 72} ${w},${h - 112}" stroke="${OL}" stroke-width="4" fill="none"/>`;
+    s += `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><g clip-path="url(#${id})">${g}</g>`;
+  }
   s += `<path d="M-${w - 8},${h - 34} Q0,${h - 2} ${w - 8},${h - 34}" stroke="${b}" stroke-width="18" fill="none"/>`;
   s += `<path d="M-${w - 2},${h - 6} Q0,${h + 26} ${w - 2},${h - 6}" stroke="${b}" stroke-width="6" fill="none" opacity=".9"/>`;
   for (let i = 0; i < 9; i++) { const k = (i - 4) / 4; s += `<circle cx="${k * (w - 60)}" cy="${h * .55 + Math.abs(k) * -14 + 20}" r="7" fill="${b}"/>`; }

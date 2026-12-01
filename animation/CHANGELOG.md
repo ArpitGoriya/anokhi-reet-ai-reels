@@ -27,6 +27,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 ## 2026-12-01: sangeet stage, guests row, app-steps checklist, the cousin squad (Sangeet ka matching drama)
 
+- **Engine:** lehenga skirt patterns: `skirt: { …, pattern: 'polka' | 'leheriya' | 'sequin' | 'border', pc }`; `MATCH(look, i)`
+  gives the same baby-pink lehenga choli in those four designs.
 - **New props:** `sangeetStageBG(id)` + `stageSway(id, t)` (a night stage with marigold strings and swaying spotlight
   beams), `guestsRowSVG(y, n)` (an audience seen from behind) and `appStepsSVG(steps, ats, w)` (a checklist card of app
   steps, each row popping in with a tick).
