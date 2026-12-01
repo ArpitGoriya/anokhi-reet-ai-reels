@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** brief and script written, waiting for approval (2026-12-01)
+- **Status:** script approved, voice take 1 sent (2026-12-01)
 
 ## Brief
 
@@ -31,7 +31,7 @@
 - On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the groom-brother set (teammate chose it, 2026-12-01).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-01)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Voice text: [`script.txt`](script.txt) (all lines in order).
 
 ## Voice-over
 
-- (to come)
+- Take 1: `output/male-bhaiya-budget-take1.mp3` (52 s), male (Sadachbia), one recording
 
 ## Video
 
