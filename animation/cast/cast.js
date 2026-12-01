@@ -358,3 +358,11 @@ const MATCH_DESIGNS = [{ pattern: 'polka', pc: '#FFFFFF' }, { pattern: 'leheriya
 const MATCH = (o, i = 0) => Object.assign({}, o, { top: '#F8C8D8', topD: '#E9A9C0', pallu: '#FCE4EC', border: '#E8C25E', embroidery: true, pants: undefined, skirt: Object.assign({ c: '#F8C8D8', d: '#E9A9C0', b: '#E8C25E', w: 200 }, MATCH_DESIGNS[i % 4]) });
 const CHOREO = { male: true, hairStyle: 'quiff', hat: false, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#24242B', topD: '#16161A', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } };
 const PRAKASH = { male: true, wide: true, mustache: true, glasses: true, hair: '#5A5550', skin: '#A86B48', skin2: '#93593A', top: '#F2E7D0', topD: '#D9C9A6', buttons: true, pants: { c: '#F2EADF', hem: 150 } };
+// Season mein dukaan full (2026-12-01): Rameshbhai the rental-shop owner (RAMESH_SHOP; not the tailor RAMESH), his son
+// Kartik (KARTIK), the customer who comes in ready to try (SHOPPER_F) and a crowd of customers (SHOPPERS).
+const RAMESH_SHOP = { male: true, wide: true, mustache: true, hair: '#3A2A22', skin: '#A86B48', skin2: '#93593A', top: '#E8D3A5', topD: '#C9AE6A', buttons: true, pants: { c: '#F2EADF', hem: 150 } };
+const KARTIK = { male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#2F7F7A', topD: '#22605C', collar: '#E8EEF4', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } };
+const SHOPPER_F = { hairStyle: 'long', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', top: '#F06A9A', topD: '#D04F80', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 150 } };
+const SHOPPERS = [['bun', '#7FB3D5', '#C08460', 0], ['pony', '#F2C14E', '#D9A07A', 0], [null, '#5E8C4A', '#B97A55', 1], ['long', '#C9A6E8', '#C98B62', 0], [null, '#E8822E', '#A86B48', 1], ['short', '#8AA0B8', '#D19A72', 0]]
+  .map(([hs, c, skin, m]) => m ? { male: true, skin, skin2: skin, hair: '#1E140F', top: c, topD: c, collar: '#F2F4F7', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } }
+    : { hairStyle: hs, earrings: true, skin, skin2: skin, top: c, topD: c, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } });

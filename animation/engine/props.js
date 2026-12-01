@@ -1412,3 +1412,18 @@ function appStepsSVG(steps, ats = [], w = 520) {
       `<circle cx="${w / 2 - 46}" cy="${y}" r="24" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><path d="M${w / 2 - 58},${y} l8,9 l16,-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
   return s;
 }
+
+// ===== Season mein dukaan full (2026-12-01) =====
+// shopDoorSVG(id, x, y, w, h): a glass shop door with an "OPEN" sign and a bell (`${id}-bell` to swing it), bottom at y
+function shopDoorSVG(id, x, y, w = 240, h = 560) {
+  return `<g transform="translate(${x},${y})"><rect x="${-w / 2 - 14}" y="${-h - 14}" width="${w + 28}" height="${h + 14}" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#CFE6EE" opacity=".85" stroke="${OL}" stroke-width="4"/><path d="M${-w / 2 + 30},${-h + 40} l60,-20 M${-w / 2 + 30},${-h + 90} l100,-34" stroke="#fff" stroke-width="10" opacity=".6"/>` +
+    `<rect x="-60" y="${-h * .62}" width="120" height="50" rx="8" fill="${C.red}" stroke="${OL}" stroke-width="3"/><text y="${-h * .62 + 34}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">OPEN</text>` +
+    `<rect x="${w / 2 - 40}" y="${-h * .5}" width="14" height="70" rx="6" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>` +
+    `<g transform="translate(${-w / 2 + 20},${-h - 14})"><g id="${id}-bell"><path d="M0,0 V18" stroke="${OL}" stroke-width="3"/><path d="M-16,46 Q-16,18 0,18 Q16,18 16,46 Z" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><circle cy="50" r="5" fill="${OL}"/></g></g></g>`;
+}
+// outfitPileSVG(id, n): a heap of folded lehengas on a counter, items `${id}-i0..n-1` (pop them in one by one); bottom at 0
+function outfitPileSVG(id, n = 10) {
+  const cols = [[C.red, C.redDark], [C.pink, C.pinkDark], [C.emerald, C.emeraldDark], [C.marigold, '#C9821E'], ['#7A4FA0', '#5D3A7E'], [C.teal, C.tealDark], ['#F2C14E', '#D9A52E']];
+  return [...Array(n)].map((_, k) => { const [c, d] = cols[k % cols.length]; return `<g id="${id}-i${k}" transform="translate(${((k * 37) % 9 - 4) * 10},${-k * 30}) rotate(${((k * 53) % 11 - 5) * 2})">${foldedClothSVG(c, d, 200)}</g>`; }).join('');
+}

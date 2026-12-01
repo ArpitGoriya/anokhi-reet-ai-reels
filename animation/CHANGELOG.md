@@ -25,6 +25,13 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-12-01: shop door with a bell, outfit pile, Rameshbhai's rental shop (Season mein dukaan full)
+
+- **New props:** `shopDoorSVG(id, x, y, w, h)` (a glass shop door with an OPEN sign and a bell, `${id}-bell` swings) and
+  `outfitPileSVG(id, n)` (a heap of folded lehengas on the counter, items pop in one by one).
+- **New cast:** `RAMESH_SHOP` (rental-shop owner; not the tailor `RAMESH`), `KARTIK` (his son), `SHOPPER_F` (the
+  customer who comes ready to try) and `SHOPPERS` (six customers).
+
 ## 2026-12-01: sangeet stage, guests row, app-steps checklist, the cousin squad (Sangeet ka matching drama)
 
 - **Engine:** lehenga skirt patterns: `skirt: { …, pattern: 'polka' | 'leheriya' | 'sequin' | 'border', pc }`; `MATCH(look, i)`

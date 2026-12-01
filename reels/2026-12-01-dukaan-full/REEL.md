@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 1 made (waiting for a listen)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -57,11 +57,11 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 - Take 1: `output/duo-dukaan-full-take1.mp3` (49 s) = Rameshbhai's lines (male, one recording:
   `output/dukaan-parts/male-all.mp3`) and the customer's line (female, `output/dukaan-parts/female-all.mp3`), joined
-  in script order — waiting for the teammate's listen
+  in script order — approved: yes, 2026-12-01
 
 ## Video
 
-- (not made yet)
+- `output/2026-12-01-dukaan-full.mp4` (52 s), video 1 sent 2026-12-01.
 
 ## Feedback rounds
 
@@ -87,7 +87,8 @@ Apni rental dukaan online laani hai? Comment SHOP 👇
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `shopDoorSVG`, `outfitPileSVG` in `engine/props.js`.
+- New cast: Rameshbhai (shop owner), Kartik, the customers.
 
 ## Lessons
 

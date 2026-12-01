@@ -94,6 +94,9 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `RIDDHI_C` + `COUSINS[0..8]` + `MATCH(look)` | **Riddhi** (not `RIDDHI`), the organiser cousin, and nine more cousins; `MATCH()` dresses anyone in the matching pink-gold set. | Everyday kurtis / matching pink-gold lehengas | Sangeet ka matching drama (2026-12-01) |
 | `CHOREO` | The sangeet **choreographer**. | Quiff, black tee | Sangeet ka matching drama |
 | `PRAKASH` | **Prakashbhai**, a rental shop owner whose season's biggest booking came from one family. | Grey hair, glasses, moustache, cream kurta | Sangeet ka matching drama |
+| `RAMESH_SHOP` | **Rameshbhai** (not the tailor `RAMESH`), a rental-shop owner whose season crowd walked out. | Moustache, beige kurta | Season mein dukaan full (2026-12-01) |
+| `KARTIK` | **Kartik**, his son, who listed the shop online. | Quiff, teal shirt, jeans | Season mein dukaan full |
+| `SHOPPER_F` + `SHOPPERS[0..5]` | A customer who comes in ready to try, and a crowd of customers. | Pink top, jeans / everyday clothes | Season mein dukaan full |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.
