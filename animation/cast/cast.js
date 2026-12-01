@@ -390,3 +390,15 @@ const TEAL_LEH = { c: '#1F8A8A', d: '#166B6B', dupatta: '#F3D58A' };
 const PHOTOG_CAP = { male: true, cap: '#C0262D', beard: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#2E2E33', topD: '#1F1F24', pants: { c: '#5C6B7A', d: '#46525E', hem: 30 } };
 const BRIDES_T = [['bun', '#D19A72'], ['long', '#A86B48'], ['braid', '#E0AE86']]
   .map(([hs, skin]) => Object.assign({}, POOJA.lehenga, { hairStyle: hs, skin, skin2: skin, sindoor: true, necklace: true }));
+// Bhaiya ki girlfriend ne mera lehenga pehna tha (2026-12-01): Sneha (blue suit; her pink sangeet lehenga), Bhaiya
+// Rohan (ROHAN, maroon kurta), his girlfriend Kavya (KAVYA_G; KAVYA is someone else) in Sneha's pink lehenga, and
+// their Mummy (MUMMY_S, a cameo; MUMMY is another family's).
+const SNEHA_BASE = { hairStyle: 'pony', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460' };
+const SNEHA = {
+  suit: dress(SNEHA_BASE, { top: '#3E6FB5', topD: '#2E5790', pallu: '#CFE0F5', border: C.gold, pants: { c: '#CFE0F5', d: '#B5CBE6', hem: 150 } }),
+  lehenga: dress(SNEHA_BASE, { hairStyle: 'bun', top: '#F06A9A', topD: '#D04F80', pallu: '#FFD3E2', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 195, pattern: 'border', pc: '#F8D36A' } }),
+};
+const PINK_LEH_S = { c: '#F06A9A', d: '#D04F80', dupatta: '#FFD3E2' };
+const ROHAN = { male: true, hairStyle: 'quiff', mustache: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F', top: '#8E1B22', topD: '#6E1418', embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 220 } };
+const KAVYA_G = Object.assign({}, SNEHA.lehenga, { hairStyle: 'long', skin: '#E0AE86', skin2: '#C99470' });
+const MUMMY_S = { hairStyle: 'greybun', glasses: true, top: '#7A4FA0', topD: '#5D3A7E', pallu: C.gold, border: C.red, sindoor: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', skirt: { c: '#5D3A7E', d: '#47295F', b: C.gold, w: 205 } };

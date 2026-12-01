@@ -463,3 +463,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - engine: look option `cap: colour` (baseball cap).
 - props: `dslrBackSVG` + `dslrShow` (a camera back whose screen flips through photos, with an "i / n" counter).
 - cast: Pooja, `PHOTOG_CAP`, `BRIDES_T`, `TEAL_LEH`.
+
+## 2026-12-01 Bhaiya ki girlfriend ne mera lehenga pehna tha
+
+- props: `heartBurstSVG` + `heartBurst` (hearts pop out in a ring), `bookingHistoryScreen` (phone list of bookings, one row highlighted).
+- cast: Sneha, Rohan, `KAVYA_G`, `MUMMY_S`, `PINK_LEH_S`.

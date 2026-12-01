@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script approved, voice take 1 sent (2026-12-01)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -57,11 +57,11 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 ## Voice-over
 
 - Take 1: `output/duo-bhaiya-girlfriend-take1.mp3` (44 s) = Sneha's and Kavya's lines (female, one recording:
-  `output/gf-parts/female-all.mp3`) and Bhaiya's line (male, `output/gf-parts/male-all.mp3`), joined in script order
+  `output/gf-parts/female-all.mp3`) and Bhaiya's line (male, `output/gf-parts/male-all.mp3`), joined in script order — approved: yes, 2026-12-01
 
 ## Video
 
-- (to come)
+- `output/2026-12-01-bhaiya-girlfriend.mp4` (48 s), video 1 sent 2026-12-01.
 
 ## Feedback rounds
 
@@ -87,7 +87,9 @@ Apne bhai ko tag karo 😜
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `heartBurstSVG` + `heartBurst` (a ring of hearts popping out), `bookingHistoryScreen` (a phone list of bookings with
+  one row highlighted) in `engine/props.js`.
+- New cast: Sneha (suit + pink lehenga), Rohan, Kavya (`KAVYA_G`), their Mummy (`MUMMY_S`).
 
 ## Lessons
 

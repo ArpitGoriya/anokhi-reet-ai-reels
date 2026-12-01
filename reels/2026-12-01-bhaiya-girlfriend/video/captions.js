@@ -1,11 +1,67 @@
 // Caption chunks: [id, Roman Hinglish caption (*gold* words), number of script.txt words it covers]
 // tools/caption_timing.py fills STARTS / VOICE_END / DURATION from the voice (re-run after every voice take).
 const CHUNKS = [
-  ['c1', 'Ek *sawaal*:', 2],
-  ['c2', 'shaadi ka outfit *kitni baar* pehnte ho?', 6],
-  ['c3', 'Ye hain *Hetal ben*.', 4],
-  ['c4', 'Follow karo *Anokhi Reet.*', 4],
+  ['c1', 'Bhaiya ne shaadi mein apni *girlfriend* se milwaya…', 8],
+  ['c2', 'aur usne *MERA lehenga* pehna tha.', 6],
+  ['c3', 'Aur aage jo hua,', 4],
+  ['c4', 'woh sunke aap apne *bhai ko tag* karoge.', 8],
+  ['c5', 'Pichle saal maine cousin ki *sangeet* ke liye', 8],
+  ['c6', '*₹30,000* ka lehenga liya tha.', 6],
+  ['c7', '*Ek baar* pehna,', 3],
+  ['c8', 'aur phir dobara pehnne ka', 5],
+  ['c9', '*mauka hi nahi* mila.', 4],
+  ['c10', 'Toh maine use', 3],
+  ['c11', '*rent ke liye list* kar diya.', 6],
+  ['c12', 'Lekin *asli twist*', 3],
+  ['c13', 'toh ab aaya.', 3],
+  ['c14', '*Kavya* sharma ke boli,', 4],
+  ['c15', '*"Online rent pe liya…*', 4],
+  ['c16', '*sabse pyaara laga."*', 3],
+  ['c17', 'Maine *phone* dekha…', 3],
+  ['c18', '*pichle hafte* ki booking.', 4],
+  ['c19', '*Wahi lehenga.*', 2],
+  ['c20', 'Bhaiya hasne laga,', 3],
+  ['c21', '*"Isliye toh pasand aayi…*', 4],
+  ['c22', '*bilkul teri jaisi choice hai."*', 5],
+  ['c23', 'Mummy ko *hone wali bahu* bhi mil gayi…', 8],
+  ['c24', 'aur mujhe *₹3,000* ki kamaai.', 6],
+  ['c25', 'Agar aap bhi apne outfits', 5],
+  ['c26', '*Anokhi Reet* par rent par dekar', 6],
+  ['c27', '*kamana* chahte ho,', 3],
+  ['c28', 'toh *comment* karo *"RENT"!*', 4],
 ];
-// Chunk start times (s): placeholder until a voice exists.
-const STARTS = [0.2, 1.6, 4.4, 6.6];
-const VOICE_END = 8.6, DURATION = 9.6;
+
+// Chunk start times (s): tools/caption_timing.py (faster-whisper, 100 of 131 words matched), voice duo-bhaiya-girlfriend-take1.mp3.
+const STARTS = [
+  0.00, 3.38, 5.90, 7.00, 9.56, 11.72, 13.79, 14.69, 15.78, 16.85, 17.48, 18.94, 20.18, 21.30, 22.72, 23.98, 25.45, 27.20, 28.64, 29.59, 31.24, 32.86, 34.50, 36.35, 38.76, 40.23, 41.53, 42.27];
+// When each script word of a chunk is spoken (drives the word-by-word highlight).
+const WORDS = [
+  [0.0, 0.42, 0.84, 1.26, 1.68, 2.1, 2.52, 2.94],
+  [3.62, 4.14, 4.6, 4.94, 5.24, 5.46],
+  [6.08, 6.27, 6.47, 6.66],
+  [7.0, 7.32, 7.65, 7.97, 8.29, 8.61, 8.94, 9.26],
+  [10.06, 10.27, 10.47, 10.68, 10.88, 11.09, 11.29, 11.5],
+  [11.72, 12.06, 12.4, 12.74, 13.08, 13.42],
+  [13.94, 14.08, 14.4],
+  [14.8, 15.01, 15.21, 15.41, 15.62],
+  [15.78, 16.08, 16.2, 16.4],
+  [16.92, 17.07, 17.22],
+  [17.48, 17.78, 17.92, 18.34, 18.46, 18.66],
+  [19.5, 19.7, 19.9],
+  [20.18, 20.56, 20.94],
+  [21.68, 21.94, 22.12, 22.38],
+  [23.12, 23.33, 23.55, 23.76],
+  [24.52, 24.78, 25.06],
+  [25.84, 26.14, 26.68],
+  [27.6, 27.92, 28.04, 28.36],
+  [28.98, 28.98],
+  [29.78, 30.34, 30.74],
+  [31.24, 31.61, 31.97, 32.34],
+  [32.86, 33.24, 33.54, 33.76, 34.1],
+  [34.68, 34.87, 35.06, 35.25, 35.45, 35.64, 35.83, 36.02],
+  [36.56, 37.0, 37.22, 37.22, 38.14, 38.46],
+  [39.2, 39.3, 39.4, 39.5, 39.6],
+  [40.24, 40.64, 40.8, 40.94, 41.18, 41.32],
+  [41.53, 41.88, 42.14],
+  [42.48, 42.58, 42.98, 43.18]];
+const VOICE_END = 43.61, DURATION = 47.5;

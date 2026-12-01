@@ -1487,3 +1487,30 @@ function dslrShow(id, n, i, k = 1) {
   for (let j = 0; j < n; j++) { const el = $(`${id}-p${j}`); if (!el) continue; op(el, j === i ? 1 : 0); if (j === i) tf(el, (1 - E.out(clamp(k))) * 300, 0, 1); }
   const t = $(id + '-n'); if (t) t.textContent = i >= 0 ? `${i + 1} / ${n}` : '';
 }
+
+// ===== Bhaiya ki girlfriend ne mera lehenga pehna tha (2026-12-01) =====
+// heartBurstSVG(id, n): n small hearts around (0,0), hidden; heartBurst(id, n, t, t0) pops them outward in a ring
+// and fades them (a hug, a "aww" moment)
+function heartBurstSVG(id, n = 8) {
+  return [...Array(n)].map((_, i) => `<g id="${id}-h${i}" opacity="0"><path d="M0,10 C-26,-8 -18,-30 0,-18 C18,-30 26,-8 0,10 Z" fill="${i % 2 ? '#F06A9A' : C.red}" stroke="${OL}" stroke-width="3"/></g>`).join('');
+}
+function heartBurst(id, n, t, t0) {
+  for (let i = 0; i < n; i++) {
+    const el = $(`${id}-h${i}`); if (!el) continue; const k = clamp((t - t0 - i * .05) / 1.1), a = i / n * Math.PI * 2 - Math.PI / 2;
+    op(el, k > 0 && k < 1 ? 1 - k * k : 0); tf(el, Math.cos(a) * 160 * E.out(k), Math.sin(a) * 130 * E.out(k) - 40 * k, .7 + .6 * E.back(Math.min(1, k * 2)));
+  }
+}
+// bookingHistoryScreen(rows, hi, at): a phone screen (528×968, like arMysteryHeader screens) listing bookings:
+// rows = [[title, when]]; row `hi` gets a gold highlight that pops at `at`
+function bookingHistoryScreen(rows, hi = 0, at = '-1') {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() +
+    `<text x="-220" y="-330" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">Bookings 🔔</text>`;
+  rows.forEach(([title, when], i) => {
+    const y = -250 + i * 150;
+    s += `<g transform="translate(0,${y})">` + (i === hi ? `<g data-t="${at}" data-k="pop"><rect x="-236" y="-12" width="472" height="132" rx="22" fill="${C.gold}" stroke="${OL}" stroke-width="5"/></g>` : '') +
+      `<rect x="-224" y="0" width="448" height="108" rx="18" fill="#fff" stroke="#E6D6CF" stroke-width="4"/><circle cx="-170" cy="54" r="34" fill="#F4B9C8"/><text x="-170" y="66" text-anchor="middle" font-size="34">👗</text>` +
+      `<text x="-116" y="46" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${title}</text><text x="-116" y="84" font-family="Inter" font-weight="700" font-size="24" fill="#8A7F74">${when}</text>` +
+      `<text x="196" y="66" text-anchor="end" font-family="Inter" font-weight="900" font-size="28" fill="${C.emerald}">✓</text></g>`;
+  });
+  return s;
+}
