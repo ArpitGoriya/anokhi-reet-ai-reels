@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 3 made (waiting for a listen)
+- **Status:** video 1 sent (2026-12-01)
 
 ## Brief
 
@@ -68,11 +68,11 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 - Take 2: `output/duo-sangeet-matching-take2.mp3` (57 s) = take 1 with "Riddhi ne ek app par dhoondha… woh bhi budget
   mein" recorded again and joined in (teammate, 2026-12-01)
 - Take 3: `output/duo-sangeet-matching-take3.mp3` (72 s) = take 2 + the relatives' question and Riddhi's answer (female)
-  joined in after "…ek jaisa chamak raha tha" (teammate, 2026-12-01) — waiting for the teammate's listen
+  joined in after "…ek jaisa chamak raha tha" (teammate, 2026-12-01) — approved: yes, 2026-12-01
 
 ## Video
 
-- (not made yet)
+- `output/2026-12-01-sangeet-matching.mp4` (75 s), video 1 sent 2026-12-01.
 
 ## Feedback rounds
 
@@ -104,7 +104,8 @@ Apne cousins ko tag karo 👯
 
 ## Added to the library (at least two per reel)
 
-- (to come)
+- `sangeetStageBG` + `stageSway`, `guestsRowSVG`, `appStepsSVG` in `engine/props.js`.
+- New cast: Riddhi, the cousins with `MATCH()`, the choreographer, Prakashbhai.
 
 ## Lessons
 

@@ -346,3 +346,13 @@ const ROHIT = {
   office: dress(ROHIT_BASE, { top: '#F2C14E', topD: '#D9A52E', collar: '#FFF6DA', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } }),
   blazer: dress(ROHIT_BASE, { top: '#24242B', topD: '#16161A', lapels: '#3A3A44', collar: '#F2F4F7', pants: { c: '#2E3238', d: '#22262B', hem: 40 } }),
 };
+// Sangeet ka matching drama (2026-12-01): Riddhi the organiser cousin (RIDDHI_C; not RIDDHI the mother), nine more
+// cousins (COUSINS, everyday looks; MATCH() puts any of them in the matching pink-gold sangeet set), the choreographer
+// (CHOREO) and the rental shop owner Prakashbhai (PRAKASH).
+const RIDDHI_C = { hairStyle: 'pony', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F', top: '#2F7F7A', topD: '#22605C', pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } };
+const COUSINS = [['long', '#E8822E', '#D19A72'], ['bun', '#7FB3D5', '#C08460'], ['short', '#F06A9A', '#D9A07A'], ['braid', '#5E8C4A', '#B97A55'], ['pony', '#F2C14E', '#C98B62'],
+  ['long', '#7A4FA0', '#A86B48'], ['bun', '#3E6FB5', '#D19A72'], ['short', '#C0262D', '#C08460'], ['pony', '#8AA0B8', '#D9A07A']]
+  .map(([hs, c, skin]) => ({ hairStyle: hs, earrings: true, skin, skin2: skin, top: c, topD: c, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } }));
+const MATCH = o => Object.assign({}, o, { top: '#F49AB8', topD: '#D9779A', pallu: '#F8D36A', border: C.gold, embroidery: true, pants: undefined, skirt: { c: '#F49AB8', d: '#D9779A', b: C.gold, w: 200 } });
+const CHOREO = { male: true, hairStyle: 'quiff', hat: false, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#24242B', topD: '#16161A', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } };
+const PRAKASH = { male: true, wide: true, mustache: true, glasses: true, hair: '#5A5550', skin: '#A86B48', skin2: '#93593A', top: '#F2E7D0', topD: '#D9C9A6', buttons: true, pants: { c: '#F2EADF', hem: 150 } };

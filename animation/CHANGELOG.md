@@ -25,6 +25,14 @@ See [GUIDE.md](GUIDE.md) section 8.
   `addScene(0, 9999, {html, upd})` so every later scene is still the "current" one.
 - **New cast:** Priya (`PRIYA.home`, `.lehenga`).
 
+## 2026-12-01: sangeet stage, guests row, app-steps checklist, the cousin squad (Sangeet ka matching drama)
+
+- **New props:** `sangeetStageBG(id)` + `stageSway(id, t)` (a night stage with marigold strings and swaying spotlight
+  beams), `guestsRowSVG(y, n)` (an audience seen from behind) and `appStepsSVG(steps, ats, w)` (a checklist card of app
+  steps, each row popping in with a tick).
+- **New cast:** `RIDDHI_C` (the organiser cousin), `COUSINS` (nine everyday looks) with `MATCH(look)` for the matching
+  pink-gold sangeet set, `CHOREO` (the choreographer) and `PRAKASH` (Prakashbhai, rental shop owner).
+
 ## 2026-12-01: office, diyas, Kunal and Rohit (Blazer bhai)
 
 - **New props:** `officeBG(id)` (an office: window blinds, desks with monitors, a coffee machine) and `diyaSVG()` (a lit

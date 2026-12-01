@@ -91,6 +91,9 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `DIYA.mehendi` / `.sangeet` / `.shaadi` / `.home` | **Diya**, 20s, Mansi's friend with a new rented look at every wedding. | Bun; green sharara, silver sequin gown, maroon lehenga / teal top | Har story mein wahi outfit |
 | `KUNAL.blazer` / `.indo` / `.home` | **Kunal**, late 20s, "Blazer Bhai", the same black blazer at every office function, then a rented royal blue Indo-western. | Quiff; black blazer / royal blue Indo-western / blue tee | Blazer bhai (2026-12-01) |
 | `ROHIT.office` / `.blazer` | **Rohit**, late 20s, the colleague who teased him, then booked his blazer for an interview. | Glasses, moustache; yellow shirt / black blazer | Blazer bhai |
+| `RIDDHI_C` + `COUSINS[0..8]` + `MATCH(look)` | **Riddhi** (not `RIDDHI`), the organiser cousin, and nine more cousins; `MATCH()` dresses anyone in the matching pink-gold set. | Everyday kurtis / matching pink-gold lehengas | Sangeet ka matching drama (2026-12-01) |
+| `CHOREO` | The sangeet **choreographer**. | Quiff, black tee | Sangeet ka matching drama |
+| `PRAKASH` | **Prakashbhai**, a rental shop owner whose season's biggest booking came from one family. | Grey hair, glasses, moustache, cream kurta | Sangeet ka matching drama |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

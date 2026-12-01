@@ -1386,3 +1386,29 @@ function diyaSVG() {
   return `<path d="M-40,0 Q0,34 40,0 Z" fill="#C8642E" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-40,0 H40" stroke="${OL}" stroke-width="4"/>` +
     `<path d="M0,-6 Q-12,-26 0,-46 Q12,-26 0,-6 Z" fill="#F7C548" stroke="#E8822E" stroke-width="3"/><circle cy="-18" r="18" fill="#FFE29A" opacity=".45"/>`;
 }
+
+// ===== Sangeet ka matching drama (2026-12-01) =====
+// sangeetStageBG(id): a night stage: a deep purple backdrop, marigold strings, spotlight beams (`${id}-b0..2` sway them
+// with stageSway), a raised wooden stage and a row of guests' heads in the front
+function sangeetStageBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#2A1640"/><circle cx="540" cy="560" r="520" fill="#4B2A6E" opacity=".7"/>` + toranSVG(W, 0) + fairyLightsSVG(300);
+  [[200, '#F7C548'], [540, '#F49AB8'], [880, '#8FD3E8']].forEach(([x, c], i) => { s += `<g transform="translate(${x},140)"><path id="${id}-b${i}" d="M-20,0 L20,0 L180,1000 L-180,1000 Z" fill="${c}" opacity=".18"/></g>`; });
+  s += `<rect y="${FLOOR - 20}" width="${W}" height="70" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/><rect y="${FLOOR + 50}" width="${W}" height="${H - FLOOR - 50}" fill="#1C1030"/>`;
+  return s;
+}
+function stageSway(id, t) { for (let i = 0; i < 3; i++) tf($(`${id}-b${i}`), 0, 0, 1, Math.sin(t * .9 + i * 2) * 14); }
+// guestsRowSVG(y, n): a row of guests' heads (back view) at the bottom edge, for audiences
+function guestsRowSVG(y = 1500, n = 7) {
+  const hair = ['#1E140F', '#3A2A22', '#2A1A14', '#5A5550'], tops = ['#C0262D', '#2F7F7A', '#F2C14E', '#7A4FA0', '#E8822E', '#3E6FB5', '#F06A9A'];
+  return [...Array(n)].map((_, i) => { const x = (i + .5) * W / n + (i % 2 ? 10 : -10); return `<g transform="translate(${x},${y + (i % 2) * 24})"><path d="M-90,160 Q-90,40 0,40 Q90,40 90,160 Z" fill="${tops[i % tops.length]}" stroke="${OL}" stroke-width="4"/><circle cy="-10" r="62" fill="${hair[i % hair.length]}" stroke="${OL}" stroke-width="4"/></g>`; }).join('');
+}
+// appStepsSVG(steps, ats, w): a checklist card of app steps [[emoji, label], …], each row pops in with a tick
+function appStepsSVG(steps, ats = [], w = 520) {
+  const h = 60 + steps.length * 92;
+  let s = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="26" fill="#fff" stroke="${OL}" stroke-width="5"/>`;
+  steps.forEach(([e, l], i) => { const y = -h / 2 + 76 + i * 92;
+    s += `<g data-t="${ats[i] || '-1'}" data-k="pop"><circle cx="${-w / 2 + 56}" cy="${y}" r="30" fill="#FFF2DF" stroke="${OL}" stroke-width="3"/><text x="${-w / 2 + 56}" y="${y + 13}" text-anchor="middle" font-size="34">${e}</text>` +
+      `<text x="${-w / 2 + 106}" y="${y + 13}" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${l}</text>` +
+      `<circle cx="${w / 2 - 46}" cy="${y}" r="24" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><path d="M${w / 2 - 58},${y} l8,9 l16,-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
+  return s;
+}
