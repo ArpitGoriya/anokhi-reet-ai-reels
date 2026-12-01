@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 1 made (waiting for a listen)
+- **Status:** voice take 2 made (waiting for a listen)
 
 ## Brief
 
@@ -26,7 +26,8 @@
 ## Teammate changes (override the brand defaults for this reel only)
 
 - **Two voices** (teammate chose it, 2026-12-01).
-- **The app name is said mid-reel** ("Riddhi ne Anokhi Reet par dhoondha"), as written.
+- **Suspense** (teammate, 2026-12-01): "Riddhi ne ek app par dhoondha… aur sabke liye matching outfits mil gaye, woh bhi
+  budget mein" (no Anokhi Reet, no "rent" in the voice); the phone hides the app name; the end card shows the logo.
 - **Story numbers** (10 cousins, "hazaaron rupaye", "₹ ???") are the family's story, with "Udaharan" on screen; never
   Anokhi Reet's prices or a promise. "Season ki sabse badi booking" is Prakashbhai's own story, not a claim about Anokhi
   Reet.
@@ -46,7 +47,7 @@
 | 4 | *Dus matching outfits* khareedte toh / har cousin ke *hazaaron rupaye* jaate… / *ek hi raat* ke liye. | A calculator card. | **10 cousins × ₹ ??? = 💸💸💸 · Sirf 1 raat ke liye** · Udaharan |
 | 5 | Aapke cousins ka group / *kitna bada* hai? / *Comment* mein *number* likho! | Riddhi points at us; number bubbles pop. | **Aapke cousins ka group kitna bada hai? 🔢** · 8 😅 · 15 🙈 · 25 🤯 |
 | 6 | Lekin *asli twist* / abhi baaki hai. | Dark red screen. | **Asli TWIST! 🔥** |
-| 7 | Riddhi ne *Anokhi Reet* par dhoondha… / aur *ek hi dukaan* mein / *10 matching sets* mil gaye. / *Rent pe.* | Riddhi with her phone: one shop listing; a 📍 shop pin. | **10 matching sets · RENT PAR ✓** |
+| 7 | Riddhi ne *ek app* par dhoondha… / aur *sabke liye matching outfits* mil gaye, / woh bhi *budget* mein. | Riddhi with her phone (app name hidden): one shop with 10 matching sets; a 📍 shop pin. | **10 matching sets · Budget mein ✓** |
 | 8 | *Sabka trial* ek saath, / *ek hi shaam* mein. | The shop: all 10 cousins in a row trying the matching outfits. | **Sabka trial · 1 shaam ✅** |
 | 9 | *Sangeet ki raat* / poora stage *ek jaisa chamak* raha tha. | The sangeet stage: 10 cousins in matching pink-gold sets dancing in sync; "WOW!" bursts; guests clap. | WOW! |
 | 10 | Aur us dukaan wale *Prakashbhai?* / Unki season ki *sabse badi booking…* / *ek hi family* se. / Unhone bola, / **M:** *"Online list kiya tha…* / aur *poori family* ek saath aa gayi!" | A split panel: Prakashbhai at his counter, his phone "🔔 Booking × 10 · Same family". | Prakashbhai: "Online list kiya tha… poori family ek saath aa gayi! 😎" |
@@ -59,7 +60,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 - Take 1: `output/duo-sangeet-matching-take1.mp3` (57 s) = the female lines (one recording:
   `output/sangeet-parts/female-all.mp3`) and Prakashbhai's line (male, `output/sangeet-parts/male-all.mp3`), joined in
-  script order — waiting for the teammate's listen
+  script order
+- Take 2: `output/duo-sangeet-matching-take2.mp3` (57 s) = take 1 with "Riddhi ne ek app par dhoondha… woh bhi budget
+  mein" recorded again and joined in (teammate, 2026-12-01) — waiting for the teammate's listen
 
 ## Video
 
@@ -67,7 +70,8 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Feedback rounds
 
-- (none yet)
+- Voice take 1 (2026-12-01): at ~26 s don't name Anokhi Reet: "Riddhi ne ek app pr dhunda aur sabke liye matching
+  outfits mil gaye vo bhi budget mai" for suspense → take 2; storyboard and caption updated.
 
 ## Caption
 
@@ -75,7 +79,7 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 Choreographer: "Saare 10 cousins MATCHING outfit mein!" 💃
 Family group: "Itne paise kahan se?!" 😭
 
-Phir Riddhi ne ek hi dukaan mein 10 matching sets dhoondh liye, rent pe 😎
+Phir Riddhi ne ek app par dhoondha… sabke liye matching outfits, woh bhi budget mein 😎
 Sabka trial ek shaam mein, aur sangeet ki raat poora stage ek jaisa chamka ✨
 
 Aur dukaan wale Prakashbhai? Poori family ek saath aa gayi 😂
