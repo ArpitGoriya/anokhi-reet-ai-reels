@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval)
+- **Status:** voice take 1 made (waiting for a listen)
 
 ## Brief
 
@@ -36,7 +36,7 @@
 - On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects.
 - Hashtags: 5, the suggested set (teammate chose it, 2026-12-01).
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-12-01)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -57,7 +57,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/duo-sangeet-matching-take1.mp3` (57 s) = the female lines (one recording:
+  `output/sangeet-parts/female-all.mp3`) and Prakashbhai's line (male, `output/sangeet-parts/male-all.mp3`), joined in
+  script order — waiting for the teammate's listen
 
 ## Video
 
