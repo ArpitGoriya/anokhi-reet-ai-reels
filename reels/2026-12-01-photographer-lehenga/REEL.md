@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script approved, voice take 1 sent (2026-12-01)
+- **Status:** script approved, voice take 2 sent (2026-12-01)
 
 ## Brief
 
@@ -62,6 +62,8 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 - Take 1: `output/duo-photographer-lehenga-take1.mp3` (49 s) = Pooja's lines (female, one recording:
   `output/photog-parts/female-all.mp3`) and the photographer's two lines (male, `output/photog-parts/male-all.mp3`),
   joined in script order
+- Take 2: `output/duo-photographer-lehenga-take2.mp3` (49 s) = take 1 with the photographer's "Didi, meri behen ki
+  shaadi hai… ye lehenga book ho sakta hai?" recorded again (`output/photog-parts/m2-2.mp3`) and joined in
 
 ## Video
 
@@ -69,7 +71,8 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Feedback rounds
 
-- (none yet)
+- Voice take 1 (2026-12-01): at ~40 s "lehenga" sounded like "lehla" → the photographer's second line recorded
+  again → take 2.
 
 ## Caption
 
