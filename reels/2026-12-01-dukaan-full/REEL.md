@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** script written (waiting for approval)
+- **Status:** voice take 1 made (waiting for a listen)
 
 ## Brief
 
@@ -32,7 +32,7 @@
 - On-screen labels, banners and bubbles as in the teammate's scene list. No sound effects (the door bell is shown).
 - Hashtags: 5, the suggested set (teammate chose it, 2026-12-01).
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-12-01)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title |
 |---|---|---|---|
@@ -55,7 +55,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Voice-over
 
-- (not made yet)
+- Take 1: `output/duo-dukaan-full-take1.mp3` (49 s) = Rameshbhai's lines (male, one recording:
+  `output/dukaan-parts/male-all.mp3`) and the customer's line (female, `output/dukaan-parts/female-all.mp3`), joined
+  in script order — waiting for the teammate's listen
 
 ## Video
 
