@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-01
 - **Made by:** dhruvifewtone-wq
-- **Status:** video 1 sent (2026-12-01)
+- **Status:** video 2 sent (2026-12-01)
 
 ## Brief
 
@@ -62,10 +62,13 @@ Voice text: [`script.txt`](script.txt) (all lines in order).
 ## Video
 
 - `output/2026-12-01-mehendi-sharara.mp4` (48 s), video 1 sent 2026-12-01.
+- `output/2026-12-01-mehendi-sharara-v2.mp4` (48 s), video 2 sent 2026-12-01.
 
 ## Feedback rounds
 
-- (none yet)
+- Video 1 (2026-12-01): the sharara looked like a lehenga → a real sharara: long kurti over two legs fitted to the
+  knee (gota band) then wide flares (engine: pants `flare` + `knee`); the hanger and phone cards show a sharara set
+  (`shararaHangerSVG`) → video 2.
 
 ## Caption
 
@@ -87,6 +90,7 @@ Apne outfits rent par do aur kamao? Comment RENT 👇
 
 - `mehendiSetBG`, `gaddiFrontSVG` (floor seating: seated characters sit on the gaddi), `mehendiCushionSVG`,
   `phoneGalleryScreen` (a phone photo viewer, flipped with `dslrShow`) in `engine/props.js`.
+- Engine: knee-flare sharara legs (pants `flare: true, knee: true`); `shararaHangerSVG` in `engine/props.js`.
 - New cast: Krupa (`KRUPA_M`: yellow suit + green sharara), Shabnam the mehendi artist, three brides (`BRIDES_S`).
 
 ## Lessons

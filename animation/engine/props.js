@@ -1548,3 +1548,12 @@ function phoneGalleryScreen(id, photos, title = 'Gallery') {
 function gaddiFrontSVG() {
   return `<rect x="40" y="${FLOOR - 40}" width="1000" height="250" rx="24" fill="#FFF8EC" stroke="${OL}" stroke-width="${OW}"/><path d="M60,${FLOOR - 6} H1020" stroke="${C.gold}" stroke-width="6" stroke-dasharray="14 10"/>`;
 }
+// shararaHangerSVG(c, d, print, sc): a sharara set on a hanger (long kurti over knee-flare legs), centred on the hook
+// at (0,0), about 300 tall at sc = 1 (Mehendi artist ne poochha, 2026-12-01)
+function shararaHangerSVG(c = '#3E9A5E', d = '#2E7A48', print = '#F8D36A', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,0 V-24 Q0,-44 16,-40" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M-90,30 L0,0 L90,30" fill="none" stroke="${C.woodDark}" stroke-width="10" stroke-linecap="round"/>` +
+    [-1, 1].map(sx => `<path d="M${sx * 4},150 L${sx * 60},120 L${sx * 58},230 Q${sx * 110},300 ${sx * 128},350 Q${sx * 70},368 ${sx * 10},350 Q${sx * 18},290 ${sx * 14},230 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M${sx * 14},230 H${sx * 58}" stroke="${print}" stroke-width="10"/><path d="M${sx * 124},342 Q${sx * 70},360 ${sx * 14},342" fill="none" stroke="${print}" stroke-width="7"/>`).join('') +
+    `<path d="M-40,26 L-100,44 L-116,120 L-90,126 L-74,80 L-78,200 L78,200 L74,80 L90,126 L116,120 L100,44 L40,26 Q0,46 -40,26 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-76,188 H76" stroke="${print}" stroke-width="8"/><path d="M-30,30 Q0,60 30,30" fill="none" stroke="${print}" stroke-width="6"/>` +
+    [...Array(6)].map((_, i) => `<circle cx="${-50 + i * 20}" cy="${110 + (i % 2) * 30}" r="5" fill="${print}"/>`).join('') + `</g>`;
+}

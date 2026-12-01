@@ -410,7 +410,8 @@ SNEHA.wedding = dress(SNEHA_BASE, { hairStyle: 'long', top: '#2F4FB0', topD: '#2
 const KRUPA_M_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F' };
 const KRUPA_M = {
   suit: dress(KRUPA_M_BASE, { top: '#F2C14E', topD: '#D9A52E', pallu: '#FCE7A8', border: C.red, pants: { c: '#F8EBC0', d: '#E8D79E', hem: 150 } }),
-  sharara: dress(KRUPA_M_BASE, { top: '#3E9A5E', topD: '#2E7A48', pallu: '#F8D36A', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#3E9A5E', d: '#2E7A48', b: C.gold, w: 200, pattern: 'leheriya', pc: '#CDEBD6' } }),
+  // a real sharara (teammate, 2026-12-01: "looks like a lehenga"): long green kurti over knee-flare legs (pants flare + knee)
+  sharara: dress(KRUPA_M_BASE, { top: '#3E9A5E', topD: '#2E7A48', pallu: '#F8D36A', border: C.gold, embroidery: true, necklace: true, pants: { c: '#3E9A5E', d: '#2E7A48', flare: true, knee: true, print: '#F8D36A', hem: 200 } }),
 };
 const GREEN_SHARARA = { c: '#3E9A5E', d: '#2E7A48', dupatta: '#F8D36A' };
 const SHABNAM = { hairStyle: 'braid', earrings: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', top: '#8E1B22', topD: '#6E1418', pallu: '#F2C14E', border: C.gold, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } };

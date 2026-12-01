@@ -11,7 +11,7 @@ const KS = KRUPA_M.suit, KSH = KRUPA_M.sharara, SB = SHABNAM;
 const SEAT_Y = FLOOR - 60, SEAT_SC = .8;
 const cream = id => homeBG(id, { noClock: true, noShelf: true, noWindow: true }) + buntingSVG(250);
 const listCard = at => `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() +
-  `<circle cx="0" cy="-120" r="190" fill="url(#glow)"/><g transform="translate(0,-130)">${lehengaHangerSVG('', GREEN_SHARARA, .62)}</g>` +
+  `<circle cx="0" cy="-120" r="190" fill="url(#glow)"/><g transform="translate(0,-130)">${shararaHangerSVG('#3E9A5E', '#2E7A48', '#F8D36A', .62)}</g>` +
   `<text y="190" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="${C.text}">Green Sharara</text>` +
   `<g transform="translate(0,310)"><g data-t="${at}" data-k="pop"><rect x="-210" y="-56" width="420" height="112" rx="56" fill="${C.emerald}" stroke="${OL}" stroke-width="5"/><text y="15" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#fff">Rent par ✓</text></g></g>`;
 const DAYS = [['SOMVAAR', 'c17', '#F7D9A8'], ['BUDHVAAR', 'c18', '#CDEBD6'], ['SHUKRAVAAR', 'c19', '#F4B9C8']];
@@ -53,7 +53,7 @@ addScene('c6', 'c11', {
 
 // ================= S4 she lists it: phone card "Green Sharara · Rent par ✓" (app name hidden) =================
 addScene('c11', 'c13', {
-  svg: cream('s4') + `<g transform="translate(220,560)">${lehengaHangerSVG('', GREEN_SHARARA, .66)}</g>` + stand('s4k', KS, 330, feet(.76), .76) + `<g id="s4ph">${phoneBackSVG(.55)}</g>` +
+  svg: cream('s4') + `<g transform="translate(220,560)">${shararaHangerSVG('#3E9A5E', '#2E7A48', '#F8D36A', .66)}</g>` + stand('s4k', KS, 330, feet(.76), .76) + `<g id="s4ph">${phoneBackSVG(.55)}</g>` +
     `<g transform="translate(770,820) scale(.66)"><g data-t="c11" data-k="pop">${phoneSVG('s4pp', 0, 0, 560, 1000, listCard('c12+0.2'))}</g></g>`,
   html: '',
   noWm: true, cam: [1, 1.03], fy: 800, capY: 1420,

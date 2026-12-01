@@ -473,3 +473,4 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `mehendiSetBG` + `gaddiFrontSVG` (floor seating; draw the gaddi front after seated characters at y = FLOOR - 60), `mehendiCushionSVG`, `phoneGalleryScreen` (phone photo viewer; flip with `dslrShow`).
 - cast: `KRUPA_M`, `SHABNAM`, `BRIDES_S`, `GREEN_SHARARA`.
+- engine: a real sharara: pants `flare: true, knee: true` (fitted to the knee with a gota band, then wide flares, long kurti); props: `shararaHangerSVG` (teammate: the sharara looked like a lehenga).

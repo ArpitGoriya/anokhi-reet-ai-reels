@@ -188,6 +188,17 @@ function person(id, o = {}) {
 function pantsSVG(p, top, topD) {
   const c = p.c || '#F2EADF', d = p.d || '#D8CDBE', hm = p.hem || 150;
   // a sharara (p.flare: true): two wide flared legs with a small print (p.print colour) (Viral cousin)
+  // a knee-flare sharara (p.flare: true, p.knee: true): two separate legs, fitted to the knee with a gota band, then
+  // wide flares to the floor, a long kurti over them (Mehendi artist ne poochha, 2026-12-01)
+  if (p.flare && p.knee) {
+    const pc = p.print || C.gold;
+    let f = [-1, 1].map(sx => `<path d="M${sx * 6},96 L${sx * 84},0 L${sx * 78},200 Q${sx * 150},290 ${sx * 178},360 Q${sx * 100},386 ${sx * 14},360 Q${sx * 26},280 ${sx * 20},200 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+      `<path d="M${sx * 20},200 L${sx * 78},200" stroke="${pc}" stroke-width="14"/><path d="M${sx * 20},200 L${sx * 78},200" stroke="${OL}" stroke-width="2" opacity=".4"/>` +
+      `<path d="M${sx * 40},214 Q${sx * 60},300 ${sx * 60},366 M${sx * 64},214 Q${sx * 110},300 ${sx * 128},370" fill="none" stroke="${d}" stroke-width="5" opacity=".7"/>` +
+      `<path d="M${sx * 172},352 Q${sx * 100},376 ${sx * 18},352" fill="none" stroke="${pc}" stroke-width="10"/>`).join('');
+    for (let i = 0; i < 10; i++) { const sx = i % 2 ? 1 : -1, x = sx * (40 + (i * 37) % 110), y = 240 + (i * 53) % 100; f += `<circle cx="${x}" cy="${y}" r="7" fill="${pc}" opacity=".85"/>`; }
+    return f + `<path d="M-96,-6 L-108,${hm} Q0,${hm + 16} 108,${hm} L96,-6 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-104,${hm - 10} Q0,${hm + 6} 104,${hm - 10}" fill="none" stroke="${pc}" stroke-width="8"/>`;
+  }
   if (p.flare) {
     let f = `<path d="M-84,0 L-170,360 Q-90,384 -6,360 L0,120 L6,360 Q90,384 170,360 L84,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,120 V360" stroke="${d}" stroke-width="5"/>`;
     for (let i = 0; i < 14; i++) { const x = ((i * 53) % 300) - 150, y = 150 + ((i * 71) % 200); f += `<circle cx="${x}" cy="${y}" r="9" fill="${p.print || C.gold}" opacity=".85"/><circle cx="${x + 14}" cy="${y + 10}" r="5" fill="${C.leaf}" opacity=".8"/>`; }
