@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-02
 - **Made by:** dhruvifewtone-wq
-- **Status:** script approved, voice take 1 sent (2026-12-02)
+- **Status:** voice take 1 sent; take 2 waiting for the male voice's daily limit to reset (2026-12-02)
 
 ## Brief
 
@@ -38,7 +38,8 @@
   logo on Krupa's phone and the narrator says "Anokhi Reet".
 - **Sound effects** (teammate, 2026-12-02): a first try with free, code-made sounds (see above). If they don't work,
   voice only.
-- **Two asks**, as written: "Comment BUDGET" and "us bhai ko tag karo".
+- **Two asks** (teammate, 2026-12-02, replacing "us bhai ko tag karo jo bolta hai…"): "Tag karo apne partner ko, jisse
+  aap hamesha shart lagaate rehte ho. Aur outfits budget mein rent pe lene ke liye, comment karo BUDGET!"
 - Hashtags: 5 (teammate chose to drop #GujaratiWedding, 2026-12-02).
 
 ## Script and storyboard (approved: yes, 2026-12-02)
@@ -54,7 +55,7 @@
 | 7 | *Maroon embroidered lehenga…* / *teeno function…* / aur *₹500 bache bhi!* | Krupa taps one: a maroon lehenga gets ✅; the meter stops at "₹500 BACHE 🎉"; confetti; a WINNER stamp; Harshil's face drops. | **3 LOOK ✅ · ₹500 BACHE 🎉 · WINNER 🏆** · Udaharan · 🔊 win jingle |
 | 8 | **F (relative):** *"Krupa, itna kharcha kiya?!"* / **F (Krupa):** *"Budget se bhi kam."* | Montage: Krupa at the mehendi, the sangeet and the wedding in her three looks; a relative compliments her; Krupa winks. | **3 function · 3 naye look · Budget mein 😏** · 🔊 camera clicks |
 | 9 | **M (Harshil):** *"Achha… bol. / Kya chahiye? iPhone?"* / **F (Krupa):** *"Nahi… bas agli teen shaadiyon ke / outfit ka rent tu bharega."* / **M:** *"Bas itna? Achha sun, / mere dost ki shaadi bhi hai… / mere liye bhi ek sherwani / dhoond de na?"* / **F:** *"Dhoond dungi. / Par uska rent bhi… tu hi bharega!"* | Back home: Harshil sits nervously, wallet in hand; Krupa stands like a boss. | **Demand: Agli 3 shaadi ka rent bhai bharega 😂** → **Aur bhai khud client ban gaya 🤵** · 🔊 boing |
-| 10 | **M (VO):** *Anokhi Reet.* / Apne budget mein / *har function ka look.* / *Comment* karo *BUDGET…* / aur us bhai ko *tag* karo jo bolta hai, / *"jo bolegi, woh dilaunga."* | End card: Krupa faces us with her phone showing the Anokhi Reet logo; a comment box types "BUDGET" → Post. | **Anokhi Reet ✨ · Comment BUDGET 👇 · Bhai ko tag karo 😂** · 🔊 jingle |
+| 10 | **M (VO):** *Anokhi Reet.* / Apne budget mein / *har function ka look.* / *Tag* karo apne *partner* ko, / jisse aap hamesha *shart* lagaate rehte ho. / Aur outfits *budget mein rent* pe lene ke liye, / *comment* karo *BUDGET!* | End card: Krupa faces us with her phone showing the Anokhi Reet logo; a comment box types "BUDGET" → Post. | **Anokhi Reet ✨ · Partner ko tag karo 🤝 · Comment BUDGET 👇** · 🔊 jingle |
 
 Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt`](voice-parts.txt) (who says each line).
 
@@ -71,7 +72,10 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Feedback rounds
 
-- (none yet)
+- Voice take 1 (2026-12-02): at ~2 s "teen function" sounded like "do function" → Harshil's opening to be recorded
+  again; the ending changed to "Tag karo apne partner ko, jisse aap hamesha shart lagaate rehte ho. Aur outfits budget
+  mein rent pe lene ke liye, comment karo BUDGET!" Waiting: the male voice's 3.1 daily limit was used up, and two
+  tries on the 3.8 backup read its instructions aloud in English (not usable).
 
 ## Caption
 
@@ -81,7 +85,7 @@ Mehendi 💚 · Sangeet ✨ · Shaadi 👑: teeno look budget mein, aur ₹500 b
 Aur demand? Agli 3 shaadiyon ka rent bhai bharega 😂
 "Impossible" bolne wala bhai… ab khud client hai 🤵
 Apne budget mein outfits dekhne hain? Comment BUDGET 👇
-Us bhai ko tag karo jo bolta hai "jo bolegi, woh dilaunga" 😂
+Us partner ko tag karo jisse aap hamesha shart lagaate rehte ho 🤝😂
 
 #BudgetWedding #OutfitOnRent #SiblingGoals #LehengaOnRent #AnokhiReet
 ```
