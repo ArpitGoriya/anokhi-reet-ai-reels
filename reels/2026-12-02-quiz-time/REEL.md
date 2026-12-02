@@ -49,7 +49,8 @@ speaker tags rephrased so the voice doesn't read "Host:" aloud; no dramatic soun
 
 ## Feedback rounds
 
-1. —
+1. "QUIZ TIME!" ran outside the screen box in the first frame → title 84 px, 640 px wide, and the "Zyaadatar log
+   GALAT…" pill 28 px, both inside the box.
 
 ## Caption
 

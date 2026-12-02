@@ -12,8 +12,8 @@ const spot = (x, op_ = .35) => `<path d="M${x - 40},0 L${x + 40},0 L${x + 230},$
 // ================= S1 hook: the quiz set, an empty spotlit hot seat — "QUIZ TIME!…" =================
 addScene(0, 'c4', {
   svg: quizStageBG('s1') + spot(540, .3) + `<g transform="translate(540,${FLOOR + 40})">${hotSeatSVG()}</g>` + stand('s1r', RAVI, 150, feet(.66), .66),
-  html: `<div class="title" style="top:470px;font-size:120px">QUIZ <span class="g">TIME!</span> 🧠</div>` +
-    tag(540, 640, '-1', 'Zyaadatar log <span class="hl">GALAT</span> jawab dete hain 😳', 'maroon', '', 38),
+  html: `<div class="title" style="top:460px;font-size:84px;width:640px">QUIZ <span class="g">TIME!</span> 🧠</div>` +
+    tag(540, 590, '-1', 'Zyaadatar log <span class="hl">GALAT</span> jawab dete hain 😳', 'maroon', '', 28),
   noWm: true, cam: [1, 1.05], fy: 800, capY: 1420,
   upd(t) { quizBeams('s1', t); life('s1r', t, { speak: true, brows: 'up', look: [.6, 0], L: [9, -14], R: [150, 30], hR: 'open', seed: 1 }); }
 });
