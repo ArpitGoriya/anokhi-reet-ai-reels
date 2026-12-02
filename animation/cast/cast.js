@@ -442,3 +442,15 @@ const PANDIT = { male: true, tilak: true, hair: '#8F8A84', skin: '#A86B48', skin
 const SASUR = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#C08460', skin2: '#A86E4E', top: '#E8D3A5', topD: '#C9AE6A', safa: '#E8578C', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };
 // Hareshbhai's son (20s, not `KARTIK`): lists his father's shop on Anokhi Reet (Ek hi gali, 2026-12-02)
 const HARESH_BETA = { male: true, skin: '#B47A55', skin2: '#9E6646', hair: '#1E140F', top: '#1F8A8A', topD: '#166B6B', collar: '#E8EEF4', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } };
+// Ravi sir (40s): a TV quiz-show host in a navy suit (Quiz time, 2026-12-02)
+const RAVI = { male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#24305E', topD: '#1A2347', lapels: '#1A2347', collar: '#FFFFFF', pants: { c: '#24305E', d: '#1A2347', hem: 30 } };
+// Meera (late 20s, not `BRIDESMAIDS[4]`): the quiz contestant who rents all three function looks (Quiz time)
+const MEERA_Q_BASE = { hairStyle: 'long', earrings: true, skin: '#D19A72', skin2: '#BD8460' };
+const MEERA_Q = {
+  home: dress(MEERA_Q_BASE, { top: '#F08A6C', topD: '#D46E52', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 160 } }),
+  mehendi: dress(MEERA_Q_BASE, { top: '#3E9A5E', topD: '#2E7A48', pallu: '#F8D36A', border: C.gold, pants: { c: '#3E9A5E', d: '#2E7A48', flare: true, knee: true, print: C.gold, hem: 190 } }),
+  sangeet: dress(MEERA_Q_BASE, { top: '#7A4FA0', topD: '#5D3A7E', pallu: '#D9B8F0', border: C.gold, embroidery: true, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold } }),
+  shaadi: dress(MEERA_Q_BASE, { top: C.lehenga, topD: C.lehengaDark, pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, skirt: { c: C.lehenga, d: C.lehengaDark, b: C.gold } }),
+};
+// Prakashbhai standing (the cast's `PRAKASH` with white pajamas) (Quiz time)
+const PRAKASH_S = dress(PRAKASH, { pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } });

@@ -1639,3 +1639,48 @@ function flySVG() {
     `<ellipse cx="-4" cy="-10" rx="10" ry="6" fill="#DDEFF7" stroke="${OL}" stroke-width="2" opacity=".85" transform="rotate(-25)"/><ellipse cx="4" cy="-10" rx="10" ry="6" fill="#DDEFF7" stroke="${OL}" stroke-width="2" opacity=".85" transform="rotate(25)"/>`;
 }
 function flyBuzz(el, t, cx, cy, r = 90) { tf(el, cx + Math.sin(t * 2.3) * r, cy + Math.sin(t * 4.6) * r * .4 + Math.sin(t * 31) * 3); }
+// quizStageBG(id): a TV quiz-show set: deep blue-purple, light beams (`${id}-b0..3`, swing them with quizBeams), a
+// glowing round floor with rings and a back screen (Quiz time, 2026-12-02)
+function quizStageBG(id) {
+  let s = `<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140F3A"/><stop offset=".65" stop-color="#2E1A5E"/><stop offset="1" stop-color="#1A1240"/></linearGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="url(#${id}-g)"/>`;
+  s += [0, 1, 2, 3].map(i => `<g transform="translate(${[120, 400, 680, 960][i]},0)"><path id="${id}-b${i}" d="M-30,0 L30,0 L180,1300 L-180,1300 Z" fill="${i % 2 ? '#7FB8FF' : '#C59BFF'}" opacity=".14"/></g>`).join('');
+  s += `<rect x="190" y="330" width="700" height="360" rx="26" fill="#1E2A6B" stroke="#8FB0FF" stroke-width="8"/><rect x="214" y="354" width="652" height="312" rx="16" fill="#26357F" opacity=".9"/>`;
+  s += [...Array(14)].map((_, i) => `<circle cx="${210 + i * 50}" cy="312" r="7" fill="${i % 2 ? C.gold : '#9FD0FF'}" class="twinkle" data-i="${i}"/>`).join('');
+  s += `<ellipse cx="540" cy="${FLOOR + 120}" rx="620" ry="190" fill="#2A3A8F"/><ellipse cx="540" cy="${FLOOR + 120}" rx="460" ry="130" fill="none" stroke="#8FB0FF" stroke-width="8" opacity=".7"/>` +
+    `<ellipse cx="540" cy="${FLOOR + 120}" rx="300" ry="80" fill="none" stroke="${C.gold}" stroke-width="6" opacity=".6"/><rect y="${FLOOR + 300}" width="${W}" height="${H - FLOOR - 300}" fill="#120D33"/>`;
+  return s;
+}
+function quizBeams(id, t) { for (let i = 0; i < 4; i++) tf($(`${id}-b${i}`), 0, 0, 1, Math.sin(t * .9 + i * 1.7) * 14); }
+// quizOptionSVG(id, letter, text, w, h): an answer box (pointed ends, gold border, letter disc); quizOptionState(id, s)
+// colours it: 'off' (navy), 'on' (lit), 'lock' (orange), 'right' (green), 'dim' (faded) (Quiz time)
+function quizOptionSVG(id, letter, text, w = 900, h = 124, fs = 40) {
+  const d = `M${-w / 2 + 40},${-h / 2} H${w / 2 - 40} L${w / 2},0 L${w / 2 - 40},${h / 2} H${-w / 2 + 40} L${-w / 2},0 Z`;
+  return `<g id="${id}"><path d="M${-w / 2 - 60},0 H${w / 2 + 60}" stroke="${C.gold}" stroke-width="4"/><path id="${id}-f" d="${d}" fill="#1E2A6B" stroke="${C.gold}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<circle cx="${-w / 2 + 90}" cy="0" r="38" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text x="${-w / 2 + 90}" y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#1A1240">${letter}</text>` +
+    `<text x="${-w / 2 + 150}" y="${fs * .36}" font-family="Inter" font-weight="800" font-size="${fs}" fill="#fff">${text}</text></g>`;
+}
+function quizOptionState(id, st) {
+  const f = $(id + '-f'); if (!f) return;
+  f.setAttribute('fill', { off: '#1E2A6B', on: '#3550C8', lock: '#E8862A', right: '#1F9A55', dim: '#1E2A6B' }[st] || '#1E2A6B');
+  op($(id), st === 'dim' ? .45 : 1);
+}
+// hotSeatSVG(): a tall quiz hot seat seen from the front (cushion at y = 0, pole and round base); draw it AFTER a
+// bust whose waist is at y = 0 so the cushion hides the cut (Quiz time)
+function hotSeatSVG() {
+  return `<rect x="-26" y="30" width="52" height="300" fill="#B8C0D0" stroke="${OL}" stroke-width="4"/><ellipse cx="0" cy="340" rx="150" ry="34" fill="#8F98AC" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="-170" y="-34" width="340" height="80" rx="34" fill="#2E3A8F" stroke="${OL}" stroke-width="${OW}"/><path d="M-150,6 H150" stroke="${C.gold}" stroke-width="6"/>`;
+}
+// confettiSVG(id, n, w): confetti pieces (`${id}-c0..n-1`); confettiFall(id, t, t0, n, w, h) rains them from y = 0 (Quiz time)
+function confettiSVG(id, n = 40) {
+  const cols = [C.gold, '#FF5C8A', '#5CC8FF', '#7CE38B', '#C59BFF', '#FF9F43'];
+  return [...Array(n)].map((_, i) => `<rect id="${id}-c${i}" x="-8" y="-4" width="16" height="8" rx="2" fill="${cols[i % cols.length]}" opacity="0"/>`).join('');
+}
+function confettiFall(id, t, t0, n = 40, w = W, h = H) {
+  for (let i = 0; i < n; i++) {
+    const el = $(`${id}-c${i}`); if (!el) continue; const k = t - t0 - (i % 8) * .06;
+    if (k < 0) { op(el, 0); continue; }
+    const x = ((i * 137) % w) + Math.sin(k * 3 + i) * 30, y = -40 + k * (380 + (i * 53) % 220);
+    op(el, y > h ? 0 : 1); tf(el, x, y, 1, k * 300 + i * 40);
+  }
+}

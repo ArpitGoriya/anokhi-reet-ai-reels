@@ -502,3 +502,11 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `flySVG` + `flyBuzz(el, t, cx, cy)` (a buzzing fly for an empty shop).
 - cast: `HARESH_BETA` (Hareshbhai's son).
 - picked from "Next improvements": shot variety (split screen helper) and walking (Pooja trudging, walking in).
+
+## 2026-12-02 Quiz time!
+
+- sets: `quizStageBG` + `quizBeams` (a generic TV quiz set: blue-purple light beams, back screen, round floor).
+- props: `quizOptionSVG` + `quizOptionState` (A/B/C/D answer boxes: off / on / lock / right / dim), `hotSeatSVG`
+  (draw after a bust to seat it), `confettiSVG` + `confettiFall`.
+- cast: `RAVI` (quiz host), `MEERA_Q` (home / mehendi / sangeet / shaadi), `PRAKASH_S` (Prakashbhai standing).
+- reused: `splitPanel` for the phone-a-friend call and the result.

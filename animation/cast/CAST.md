@@ -105,6 +105,9 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `PANDIT` | **Pandit ji**, 60s, keeps checking the muhurat. | Grey hair, tilak (`tilak: true`), saffron kurta, yellow angavastram | Dulha gayab |
 | `SASUR` | **The bride's father**, 50s, suspicious, then relieved. | Glasses, moustache, cream kurta, pink safa | Dulha gayab |
 | `HARESH_BETA` | **Hareshbhai's son**, 20s (not `KARTIK`), lists his father's shop on Anokhi Reet. | Short hair, teal shirt with white collar, jeans | Ek hi gali (2026-12-02) |
+| `RAVI` | **Ravi sir**, 40s, a TV quiz-show host. | Quiff, navy suit with lapels | Quiz time (2026-12-02) |
+| `MEERA_Q.home` / `.mehendi` / `.sangeet` / `.shaadi` | **Meera** (not `BRIDESMAIDS[4]`), late 20s, quiz contestant who rents all three function looks. | Long hair; coral kurti / green sharara, purple lehenga, red lehenga | Quiz time |
+| `PRAKASH_S` | The cast's **Prakashbhai** standing (white pajamas added). | Grey hair, glasses, moustache, cream kurta | Quiz time |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.
