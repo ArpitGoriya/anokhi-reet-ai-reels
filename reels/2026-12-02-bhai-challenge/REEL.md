@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-02
 - **Made by:** dhruvifewtone-wq
-- **Status:** brief and script written, waiting for approval (2026-12-02)
+- **Status:** script approved, voice take 1 sent (2026-12-02)
 
 ## Brief
 
@@ -41,7 +41,7 @@
 - **Two asks**, as written: "Comment BUDGET" and "us bhai ko tag karo".
 - Hashtags: 5 (teammate chose to drop #GujaratiWedding, 2026-12-02).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-02)
 
 | # | Voice line (caption) | On screen (scene, characters and what they do) | Label / title · sound |
 |---|---|---|---|
@@ -60,7 +60,10 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 
 ## Voice-over
 
-- (to come)
+- Take 1: `output/duo-bhai-challenge-take1.mp3` (59 s) = the narrator's and Harshil's lines (male, one recording:
+  `output/challenge-parts/male-all.mp3`; made on the 3.8 model, since 3.1's daily male quota was used up: the approved
+  fallback) and Krupa's and the relative's lines (female, 3.1, `output/challenge-parts/female-all.mp3`), joined in
+  script order (9 parts)
 
 ## Video
 
