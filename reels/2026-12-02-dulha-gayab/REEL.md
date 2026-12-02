@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-02
 - **Made by:** Dhruvi
-- **Status:** script approved
+- **Status:** video sent
 
 ## Brief
 
@@ -46,7 +46,7 @@
 
 ## Voice-over
 
-- File: `output/male-dulha-gayab-take1.mp3` (on the maker's computer) — approved: no
+- File: `output/male-dulha-gayab-take1-fixed.mp3` (take 1, loud burst after "OUTFIT" trimmed at 49.25 s) (on the maker's computer) — approved: no
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
@@ -65,7 +65,9 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 
 ## Added to the library (at least two per reel)
 
-- (filled in after the build)
+- sets: `hotelCorridorBG`, `parkingLotBG` + `carSVG`, `streetBG`
+- props: `tearSVG`; engine: `tilak: true`
+- cast: `AAKASH`, `CHACHA`, `PANDIT`, `SASUR`
 
 ## Suggested default (for the owner)
 
@@ -74,4 +76,7 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 
 ## Lessons
 
-- (after the final)
+- Whisper timed several captions too early on this take; set STARTS by hand from `silencedetect` pauses (each
+  chunk starts where a pause ends).
+- The 3.8 voice model added a loud burst after the last word again: always check and trim the end.
+- `showroomBG` has an "AC SHOWROOM" sign: cover it with the shop's own name.

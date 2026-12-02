@@ -100,6 +100,10 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `INSPECTOR` | **Inspector Patel**, 40s-50s, a serious police inspector with a notebook; his own wife turns out to be a customer. | Khaki uniform with police cap (`police: true`), moustache | Chori ho gayi! (2026-12-02) |
 | `ISHITA_P` | **Ishita** (not `ISHITA` / `ISHITA_B`), 20s, the calm daughter who put the family's lehenge on rent. | Ponytail, purple suit with lilac dupatta | Chori ho gayi! |
 | `PAPA_W` | The cast's **Papa** in a white kurta-pajama. | Grey hair, moustache, white kurta-pajama | Chori ho gayi! |
+| `AAKASH.kurta` / `.cream` / `.royal` | **Aakash**, late 20s, a groom whose tailor-made sherwani tore on the wedding morning; rented a royal one nearby. | Quiff; white kurta-pyjama / cream-gold sherwani / maroon sherwani with red safa | Dulha gayab (2026-12-02) |
+| `CHACHA` | **Chacha ji**, 50s, Aakash's uncle; searches the parking lot with a torch. | Moustache, blue kurta | Dulha gayab |
+| `PANDIT` | **Pandit ji**, 60s, keeps checking the muhurat. | Grey hair, tilak (`tilak: true`), saffron kurta, yellow angavastram | Dulha gayab |
+| `SASUR` | **The bride's father**, 50s, suspicious, then relieved. | Glasses, moustache, cream kurta, pink safa | Dulha gayab |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

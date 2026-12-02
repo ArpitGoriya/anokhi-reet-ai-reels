@@ -167,6 +167,8 @@ function person(id, o = {}) {
   s += `<ellipse cx="-60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/><ellipse cx="60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/>`;
   s += `<g id="${id}-blush" opacity="0"><ellipse cx="-58" cy="-342" rx="24" ry="13" fill="#E26A5E" opacity=".55"/><ellipse cx="58" cy="-342" rx="24" ry="13" fill="#E26A5E" opacity=".55"/><path d="M-70,-346 l8,-8 M-58,-346 l8,-8 M50,-346 l8,-8 M62,-346 l8,-8" stroke="#C24B44" stroke-width="3"/></g>`;
   if (o.bindi !== false && !male) s += `<circle cx="0" cy="-418" r="7" fill="${C.red}"/>`;
+  // a pandit's tilak (look option tilak: true): three sandal lines with a red dot (Dulha gayab, 2026-12-02)
+  if (o.tilak) s += `<path d="M-30,-452 H30 M-34,-438 H34 M-30,-424 H30" stroke="#F3D9A4" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-438" r="7" fill="${C.red}"/>`;
   if (o.glasses) s += `<g fill="none" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="-378" r="27"/><circle cx="38" cy="-378" r="27"/><path d="M-11,-380 Q0,-388 11,-380"/></g>`;
   s += `<g id="${id}-sweat" opacity="0"><path d="M86,-452 Q100,-428 96,-414 Q88,-402 78,-414 Q74,-428 86,-452 Z" fill="#9BD3EA" stroke="${OL}" stroke-width="3.5"/></g>`;
   // sunglasses (look option shades: true), over the eyes (Viral cousin)

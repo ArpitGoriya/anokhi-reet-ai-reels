@@ -483,3 +483,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 - cast: `INSPECTOR` (Inspector Patel), `ISHITA_P` (purple suit), `PAPA_W` (the cast's Papa in a white kurta-pajama).
 - picked from "Next improvements": walking in (a slide with a step bob for the inspector and Ishita) and a laugh
   (grin + closed eyes + bounce, the `LAUGH()` helper in the reel).
+
+## 2026-12-02 Shaadi ke din dulha gayab!
+
+- sets: `hotelCorridorBG` (one-point perspective corridor), `parkingLotBG` (night basement parking) + `carSVG`,
+  `streetBG` (shop fronts, footpath, road).
+- props: `tearSVG` (a torn-cloth rip with threads, for a shoulder).
+- engine: look option `tilak: true` (a pandit's tilak).
+- cast: `AAKASH` (`.kurta` / `.cream` / `.royal`), `CHACHA`, `PANDIT`, `SASUR`.
+- picked from "Next improvements": new sets (street) and walking/running across a scene (`RUN()` arm swing + bob in
+  the reel).

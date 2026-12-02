@@ -426,3 +426,17 @@ const ISHITA_P = { hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#
   pallu: '#D9B8F0', border: '#B28BD0', pants: { c: '#5D3A7E', d: '#47295F', hem: 170 } };
 // Papa in a white kurta-pajama (the cast's Papa) (Chori ho gayi)
 const PAPA_W = dress(PAPA.shop, { top: '#FBF7EF', topD: '#E6DFD2', embroidery: false, pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 200 } });
+// Aakash (late 20s): a groom whose tailor-made sherwani tears on the wedding morning; rents a royal one nearby
+// (Dulha gayab, 2026-12-02)
+const AAKASH_BASE = { male: true, hairStyle: 'quiff', skin: '#C08A62', skin2: '#A87250', hair: '#1E140F' };
+const AAKASH = {
+  kurta: dress(AAKASH_BASE, { top: '#F2EADF', topD: '#D8CDBE', pants: { c: '#F2EADF', d: '#D8CDBE', hem: 200 } }),
+  cream: dress(AAKASH_BASE, { top: '#F2E2C4', topD: '#C9A24A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+  royal: dress(AAKASH_BASE, { top: '#7A1420', topD: '#5A0E18', buttons: true, embroidery: true, sleeveTo: .95, necklace: true, safa: '#C0262D', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+};
+// Chacha ji (50s), the groom's uncle who searches the parking lot with a torch (Dulha gayab)
+const CHACHA = { male: true, mustache: true, hair: '#3A302A', skin: '#B97A55', skin2: '#A0663F', top: '#2F6FB0', topD: '#24578C', pants: { c: '#F2EADF', d: '#D8CDBE', hem: 200 } };
+// Pandit ji (60s): saffron kurta, yellow angavastram, tilak (look option tilak: true) (Dulha gayab)
+const PANDIT = { male: true, tilak: true, hair: '#8F8A84', skin: '#A86B48', skin2: '#93593A', top: '#F28C28', topD: '#D4701A', pallu: '#F7C548', border: C.red, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 230 } };
+// The bride's father (50s): glasses, grey hair, cream kurta, pink safa (Dulha gayab)
+const SASUR = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#C08460', skin2: '#A86E4E', top: '#E8D3A5', topD: '#C9AE6A', safa: '#E8578C', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };

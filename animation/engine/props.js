@@ -1565,3 +1565,61 @@ function emptyAlmirahInside(id, n = 6) {
     `<rect x="-150" y="-190" width="300" height="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="3"/>`;
 }
 function swingHangers(id, t, n = 6, a = 12) { for (let i = 0; i < n; i++) tf($(`${id}-h${i}`), 0, 0, 1, Math.sin(t * 2.6 + i * 1.3) * a, 0, -22); }
+// hotelCorridorBG(id): a hotel corridor in one-point perspective (doors on both walls, red carpet runner, ceiling
+// lights); the far end is at (540, 760) (Dulha gayab, 2026-12-02)
+function hotelCorridorBG(id) {
+  const vx = 540, vy = 760, bw = 220, bh = 300, L = vx - bw / 2, Rr = vx + bw / 2, T0 = vy - bh / 2, B0 = vy + bh / 2;
+  let s = `<rect width="${W}" height="${H}" fill="#EAD9C0"/>`;
+  s += `<path d="M0,0 L${L},${T0} L${L},${B0} L0,${H} Z" fill="#E2CBA8" stroke="${OL}" stroke-width="4"/>`;
+  s += `<path d="M${W},0 L${Rr},${T0} L${Rr},${B0} L${W},${H} Z" fill="#E2CBA8" stroke="${OL}" stroke-width="4"/>`;
+  s += `<path d="M0,0 L${W},0 L${Rr},${T0} L${L},${T0} Z" fill="#F3E6D2" stroke="${OL}" stroke-width="4"/>`;
+  s += `<path d="M0,${H} L${W},${H} L${Rr},${B0} L${L},${B0} Z" fill="#8C6239" stroke="${OL}" stroke-width="4"/>`;
+  s += `<path d="M260,${H} L820,${H} L${vx + 50},${B0} L${vx - 50},${B0} Z" fill="#B3262D" stroke="${OL}" stroke-width="4"/>`;
+  s += `<path d="M330,${H} L${vx - 36},${B0} M750,${H} L${vx + 36},${B0}" stroke="${C.gold}" stroke-width="8"/>`;
+  s += `<rect x="${L}" y="${T0}" width="${bw}" height="${bh}" fill="#D8C2A0" stroke="${OL}" stroke-width="4"/><rect x="${vx - 40}" y="${vy - 60}" width="80" height="${bh / 2 + 60}" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>`;
+  // doors: a point on the left wall at depth k is (lerp(0, L, k), lerp(0, T0, k)..lerp(H, B0, k))
+  const wallPt = (side, k, v) => { const x = side < 0 ? lerp(0, L, k) : lerp(W, Rr, k), top = lerp(0, T0, k), bot = lerp(H, B0, k); return [x, lerp(top, bot, v)]; };
+  for (const side of [-1, 1]) for (const k of [.12, .5]) {
+    const k1 = k + (k < .3 ? .22 : .14), a = wallPt(side, k, .3), b = wallPt(side, k1, .3), c = wallPt(side, k1, 1), d = wallPt(side, k, 1);
+    s += `<path d="M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1]} L${d[0]},${d[1]} Z" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>`;
+    const h = wallPt(side, lerp(k, k1, .8), .62); s += `<circle cx="${h[0]}" cy="${h[1]}" r="${10 * (1 - k)}" fill="${C.gold}" stroke="${OL}" stroke-width="2"/>`;
+  }
+  [.15, .42, .68].forEach(k => { const y = lerp(0, T0, k) + 24, w = lerp(300, 70, k); s += `<ellipse cx="${vx}" cy="${y}" rx="${w / 2}" ry="${w / 9}" fill="#FFF6D8" stroke="${OL}" stroke-width="3"/>`; });
+  return s;
+}
+// carSVG(col): a small hatchback facing right, wheels on y = 0 (Dulha gayab)
+function carSVG(col = '#5B6C8F') {
+  return `<path d="M-200,-30 L-200,-70 Q-196,-96 -160,-104 L-110,-160 Q-96,-176 -70,-176 L90,-176 Q116,-176 130,-160 L170,-104 Q200,-98 200,-70 L200,-30 Q200,-10 180,-10 L-180,-10 Q-200,-10 -200,-30 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-96,-108 L-66,-150 L-6,-150 L-6,-108 Z M14,-108 L14,-150 L84,-150 L116,-108 Z" fill="#9FC3D6" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    [-120, 120].map(x => `<circle cx="${x}" cy="0" r="42" fill="#2A2522" stroke="${OL}" stroke-width="${OW}"/><circle cx="${x}" cy="0" r="16" fill="#8F8A84"/>`).join('') +
+    `<rect x="178" y="-84" width="22" height="18" rx="5" fill="#FFF2B0" stroke="${OL}" stroke-width="3"/>`;
+}
+// parkingLotBG(id): a dark basement parking at night: pillars, lane lines, a tube light, two parked cars (Dulha gayab)
+function parkingLotBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#2B3036"/><rect y="${FLOOR - 120}" width="${W}" height="${H - FLOOR + 120}" fill="#3A4048"/>`;
+  s += [140, 940].map(x => `<rect x="${x - 50}" y="0" width="100" height="${FLOOR - 120}" fill="#4A515A" stroke="${OL}" stroke-width="4"/><path d="M${x - 50},${FLOOR - 320} H${x + 50}" stroke="#E8C84A" stroke-width="22" stroke-dasharray="20 20"/>`).join('');
+  s += `<rect x="380" y="140" width="320" height="26" rx="8" fill="#5A6068"/><rect x="420" y="166" width="240" height="14" fill="#DDE6C8" opacity=".5"/>`;
+  s += [0, 1, 2, 3].map(i => `<path d="M${-60 + i * 380},${FLOOR + 300} L${40 + i * 300},${FLOOR - 120}" stroke="#E6E0D9" stroke-width="10" opacity=".7"/>`).join('');
+  s += `<g transform="translate(250,${FLOOR - 70}) scale(.9)">${carSVG('#7A1F2B')}</g><g transform="translate(850,${FLOOR - 60}) scale(-.95,.95)">${carSVG('#4A5F7A')}</g>`;
+  return s;
+}
+// streetBG(id): a city street by day: sky, a row of shop fronts with awnings, a footpath and a road (Dulha gayab)
+function streetBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#CFE6EE"/>`;
+  [['#E8A33D', '#C0262D'], ['#5E8C4A', '#F7C548'], ['#D9577A', '#FFF2DF'], ['#3D5A80', '#F28C28']].forEach(([wall, awn], i) => {
+    const x = i * 270, top = 360 + (i % 2) * 60;
+    s += `<rect x="${x}" y="${top}" width="270" height="${FLOOR - top}" fill="${wall}" stroke="${OL}" stroke-width="4"/>`;
+    s += `<rect x="${x + 40}" y="${top + 100}" width="190" height="60" rx="8" fill="#FFF8EC" stroke="${OL}" stroke-width="3"/>`;
+    s += `<path d="M${x + 10},620 H${x + 260} L${x + 250},700 H${x + 20} Z" fill="${awn}" stroke="${OL}" stroke-width="4"/>` +
+      [0, 1, 2, 3, 4].map(j => `<path d="M${x + 20 + j * 46},700 q23,24 46,0" fill="${j % 2 ? '#fff' : awn}" stroke="${OL}" stroke-width="3"/>`).join('');
+    s += `<rect x="${x + 50}" y="740" width="170" height="${FLOOR - 740}" fill="#4E3A1E" stroke="${OL}" stroke-width="3"/>`;
+  });
+  s += `<rect y="${FLOOR}" width="${W}" height="80" fill="#C9BBA6" stroke="${OL}" stroke-width="4"/><rect y="${FLOOR + 80}" width="${W}" height="${H - FLOOR - 80}" fill="#5E5A57"/>`;
+  s += [0, 1, 2, 3, 4].map(i => `<rect x="${i * 260 - 40}" y="${FLOOR + 330}" width="140" height="20" rx="6" fill="#F2EADF" opacity=".85"/>`).join('');
+  return s;
+}
+// tearBurstSVG(): a torn-cloth mark (a zig-zag rip with loose threads) to put on a shoulder (Dulha gayab)
+function tearSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-46,-10 L-30,8 L-18,-12 L-4,10 L10,-14 L24,8 L38,-10 L50,6 L40,22 L-40,22 Z" fill="#F7E7D2" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M-30,22 q-4,16 4,26 M0,22 q4,18 -4,30 M30,22 q-2,14 6,22" fill="none" stroke="#C9A24A" stroke-width="4" stroke-linecap="round"/></g>`;
+}
