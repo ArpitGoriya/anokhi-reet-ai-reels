@@ -1623,3 +1623,19 @@ function tearSVG(sc = 1) {
   return `<g transform="scale(${sc})"><path d="M-46,-10 L-30,8 L-18,-12 L-4,10 L10,-14 L24,8 L38,-10 L50,6 L40,22 L-40,22 Z" fill="#F7E7D2" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
     `<path d="M-30,22 q-4,16 4,26 M0,22 q4,18 -4,30 M30,22 q-2,14 6,22" fill="none" stroke="#C9A24A" stroke-width="4" stroke-linecap="round"/></g>`;
 }
+// splitPanel(side, id, inner): one half of a left/right split screen (side -1 = left, 1 = right). Draw `inner` in
+// full-frame coordinates centred on x = 540; it is clipped to its half and shifted to that half's centre (270 / 810).
+// Characters inside are shifted too: use splitX(side) as dx for atHand/toScene. splitLineSVG(id): the gold middle
+// line (scale its `${id}` group to wipe it away). (Ek hi gali, 2026-12-02)
+const splitX = side => side * 270;
+function splitPanel(side, id, inner) {
+  return `<clipPath id="${id}-cp"><rect x="${side < 0 ? 0 : W / 2}" y="0" width="${W / 2}" height="${H}"/></clipPath>` +
+    `<g id="${id}" clip-path="url(#${id}-cp)"><g transform="translate(${splitX(side)},0)">${inner}</g><rect id="${id}-dim" x="${side < 0 ? 0 : W / 2}" y="0" width="${W / 2}" height="${H}" fill="#1A1210" opacity="0"/></g>`;
+}
+function splitLineSVG(id) { return `<g id="${id}"><rect x="${W / 2 - 7}" y="0" width="14" height="${H}" fill="${C.gold}" stroke="${OL}" stroke-width="4"/></g>`; }
+// flySVG(): a small housefly (wings `.wing`); fly it with flyBuzz(el, t, cx, cy) — a lazy figure-eight (Ek hi gali)
+function flySVG() {
+  return `<ellipse cx="0" cy="0" rx="12" ry="8" fill="#2A2522"/><circle cx="11" cy="-2" r="6" fill="#2A2522"/>` +
+    `<ellipse cx="-4" cy="-10" rx="10" ry="6" fill="#DDEFF7" stroke="${OL}" stroke-width="2" opacity=".85" transform="rotate(-25)"/><ellipse cx="4" cy="-10" rx="10" ry="6" fill="#DDEFF7" stroke="${OL}" stroke-width="2" opacity=".85" transform="rotate(25)"/>`;
+}
+function flyBuzz(el, t, cx, cy, r = 90) { tf(el, cx + Math.sin(t * 2.3) * r, cy + Math.sin(t * 4.6) * r * .4 + Math.sin(t * 31) * 3); }

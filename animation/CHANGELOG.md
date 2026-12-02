@@ -493,3 +493,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 - cast: `AAKASH` (`.kurta` / `.cream` / `.royal`), `CHACHA`, `PANDIT`, `SASUR`.
 - picked from "Next improvements": new sets (street) and walking/running across a scene (`RUN()` arm swing + bob in
   the reel).
+
+## 2026-12-02 Ek hi gali, do pareshaaniyan
+
+- engine/props: `splitPanel(side, id, inner)` + `splitX(side)` + `splitLineSVG(id)`: a left/right split screen where
+  each half is drawn in full-frame coordinates and clipped; `${id}-dim` dims the inactive half; scale the line away to
+  merge into one frame.
+- props: `flySVG` + `flyBuzz(el, t, cx, cy)` (a buzzing fly for an empty shop).
+- cast: `HARESH_BETA` (Hareshbhai's son).
+- picked from "Next improvements": shot variety (split screen helper) and walking (Pooja trudging, walking in).

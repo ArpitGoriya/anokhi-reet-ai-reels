@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-02
 - **Made by:** Dhruvi
-- **Status:** script approved
+- **Status:** video sent
 
 ## Brief
 
@@ -64,7 +64,9 @@ Anokhi Reet pe aaye, aur mil gaye 🤝
 
 ## Added to the library (at least two per reel)
 
-- (filled in after the build)
+- engine/props: `splitPanel` + `splitX` + `splitLineSVG` (left/right split screen)
+- props: `flySVG` + `flyBuzz`
+- cast: `HARESH_BETA`
 
 ## Suggested default (for the owner)
 
@@ -72,4 +74,7 @@ Anokhi Reet pe aaye, aur mil gaye 🤝
 
 ## Lessons
 
-- (after the final)
+- Many cast looks (`HARESH`, `MAHESH`, `GUEST_M`, `JIGNESH`, `GUEST_W1/2`) have no pants or skirt: always `dress()`
+  them before `stand()`, or they float with no lower body.
+- `shopBG` defaults to the sign "KAVITA RENTALS": always pass `sign`.
+- `rentalShopBG` draws its sign behind the racks: keep `signY` around 470.

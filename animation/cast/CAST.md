@@ -32,7 +32,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `JIGNESH` | **Jigneshbhai**, 40s, small rental shop owner in Surat ("Jalaram Rental"). Patient, tired, then quietly proud. | Moustache, green-grey kurta | Dukaan ka secret (2026-11-28) |
 | `COLLEGE_GIRL` | A college girl, 20s, who checks shops on her phone first. | Ponytail, blue kurti, cream skirt | Dukaan ka secret |
 | `SHOWROOM_SETH` | The AC showroom owner across the road, 50s. | Glasses, dark blazer | Dukaan ka secret |
-| `HARESH` | **Hareshbhai**, 50s, rental shop owner. Careful, a little doubtful; asks every question before he says yes. | Glasses, moustache, rust kurta | Sawal bahut hain (2026-11-19) |
+| `HARESH` | **Hareshbhai**, 50s, rental shop owner. Careful, a little doubtful; asks every question before he says yes. | Glasses, moustache, rust kurta (no pants: add with `dress()` for `stand()`) | Sawal bahut hain (2026-11-19), Ek hi gali (2026-12-02) |
 | `NEHA` | **Neha**, 20s, friendly Anokhi Reet team member who answers shop owners' questions. | Ponytail, cream kurta, maroon dupatta | Sawal bahut hain |
 | `KOMAL.purani` / `.smart` | **Komal**, 20s, shopping for a reception outfit; shown as two versions of herself (old way vs Anokhi Reet). | Long hair; marigold kurta with pink dupatta (Purani), pink kurta with necklace (Smart) | Dukaan-dukaan ki bhaag-daud (2026-11-19) |
 | `REKHA` | **Rekhaben**, 40s, rental shop owner who priced everything cheap, then learned to set a fair rent. | Bun, sindoor, green saree with yellow pallu | Rent kam rakha (2026-11-19) |
@@ -104,6 +104,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `CHACHA` | **Chacha ji**, 50s, Aakash's uncle; searches the parking lot with a torch. | Moustache, blue kurta | Dulha gayab |
 | `PANDIT` | **Pandit ji**, 60s, keeps checking the muhurat. | Grey hair, tilak (`tilak: true`), saffron kurta, yellow angavastram | Dulha gayab |
 | `SASUR` | **The bride's father**, 50s, suspicious, then relieved. | Glasses, moustache, cream kurta, pink safa | Dulha gayab |
+| `HARESH_BETA` | **Hareshbhai's son**, 20s (not `KARTIK`), lists his father's shop on Anokhi Reet. | Short hair, teal shirt with white collar, jeans | Ek hi gali (2026-12-02) |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

@@ -440,3 +440,5 @@ const CHACHA = { male: true, mustache: true, hair: '#3A302A', skin: '#B97A55', s
 const PANDIT = { male: true, tilak: true, hair: '#8F8A84', skin: '#A86B48', skin2: '#93593A', top: '#F28C28', topD: '#D4701A', pallu: '#F7C548', border: C.red, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 230 } };
 // The bride's father (50s): glasses, grey hair, cream kurta, pink safa (Dulha gayab)
 const SASUR = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#C08460', skin2: '#A86E4E', top: '#E8D3A5', topD: '#C9AE6A', safa: '#E8578C', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };
+// Hareshbhai's son (20s, not `KARTIK`): lists his father's shop on Anokhi Reet (Ek hi gali, 2026-12-02)
+const HARESH_BETA = { male: true, skin: '#B47A55', skin2: '#9E6646', hair: '#1E140F', top: '#1F8A8A', topD: '#166B6B', collar: '#E8EEF4', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } };
