@@ -20,6 +20,8 @@
 
 ## Teammate changes (override the brand defaults for this reel only)
 
+- Never frame Anokhi Reet as a last-minute or backup option; the CTA is "outfits rent par chahiye" + "reel apne dost
+  ko bhejna mat bhoolna".
 - No music.
 - Trial wording softened (same-day trial at the shop not confirmed): "Shop pe jaake dekhi… perfect fit", no
   "trial" in the voice or on screen.
@@ -46,12 +48,15 @@
 
 ## Voice-over
 
-- File: `output/male-dulha-gayab-take1-fixed.mp3` (take 1, loud burst after "OUTFIT" trimmed at 49.25 s) (on the maker's computer) — approved: no
+- File: `output/male-dulha-gayab-take2-fixed.mp3` (take 2 with the new CTA, loud burst after the last word trimmed at 47.30 s) (on the maker's computer) — approved: no
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
 
-1. —
+1. The dhol player (first frame) and the shop owner had no lower body → gave `GUEST_M` and `JIGNESH` pajamas
+   with `dress(…, { pants })`. The CTA "last minute outfit chahiye" made the app sound like a backup → new last
+   line: "अगर आपको भी outfits rent पर चाहिए, तो comment करो OUTFIT... और ये reel अपने दोस्त को भेजना मत भूलना!"
+   (take 2, burst after the last word trimmed at 47.30 s); end card adds "📤 Apne dost ko bhejo!".
 
 ## Caption
 
@@ -59,7 +64,8 @@
 Shaadi ke din DULHA GAYAB! 😱
 Baraat ready, ghodi ready… aur dulha? Sherwani phat gayi thi 😅
 Paas ki rental shop, royal sherwani, 40 minute mein wapas 🤵
-Last minute outfit chahiye? Comment OUTFIT 👇
+Outfits rent par chahiye? Comment OUTFIT 👇
+Ye reel apne dost ko bhejna mat bhoolna 📤
 #Sherwani #GroomStyle #OutfitOnRent #ShaadiSeason #AnokhiReet
 ```
 
@@ -71,6 +77,7 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 
 ## Suggested default (for the owner)
 
+- Teammate: don't present the app as a "last-minute / backup" option in CTAs (feels negative).
 - Optional quiet music under the voice (teammate asked for thriller music; needs a free track + mixing in
   `render_reel.py`, owner's OK).
 
@@ -79,4 +86,5 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 - Whisper timed several captions too early on this take; set STARTS by hand from `silencedetect` pauses (each
   chunk starts where a pause ends).
 - The 3.8 voice model added a loud burst after the last word again: always check and trim the end.
+- `GUEST_M` and `JIGNESH` have no pants: add them with `dress()` before `stand()`.
 - `showroomBG` has an "AC SHOWROOM" sign: cover it with the shop's own name.

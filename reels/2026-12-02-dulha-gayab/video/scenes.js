@@ -12,7 +12,7 @@ const venue = id => weddingHallBG(id) + toranSVG(W, 230);
 // ================= S1 hook: baraat ready, ghodi ready, band ready… empty spotlight — "DULHA GAYAB! 😱" =================
 addScene(0, 'c4', {
   svg: venue('s1') + `<g transform="translate(240,${FLOOR + 60}) scale(1.2)">${ghodiSVG()}</g>` +
-    stand('s1d', GUEST_M, 660, feet(.62), .62) + `<g id="s1dh"><g transform="scale(.62)">${dholSVG()}</g></g>` +
+    stand('s1d', dress(GUEST_M, { pants: { c: '#F2EADF', d: '#D8CDBE', hem: 190 } }), 660, feet(.62), .62) + `<g id="s1dh"><g transform="scale(.62)">${dholSVG()}</g></g>` +
     `<path d="M880,330 L760,${FLOOR + 40} L1000,${FLOOR + 40} Z" fill="#FFF6C8" opacity=".55"/><ellipse cx="880" cy="${FLOOR + 40}" rx="120" ry="24" fill="#FFF6C8" opacity=".8"/>` +
     `<g transform="translate(880,${FLOOR - 160})"><g data-t="c3" data-k="pop" data-bob="8"><text y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="200" fill="${C.red}" stroke="${OL}" stroke-width="8" paint-order="stroke">?</text></g></g>`,
   html: REDTITLE(430, 'DULHA GAYAB! 😱', 'c3', 104) +
@@ -159,7 +159,7 @@ addScene('c24', 'c25', {
 
 // ================= S12 the rental shop: perfect fit — "PERFECT FIT ✓" · "⏱ 40 min" =================
 addScene('c25', 'c27', {
-  svg: showroomBG('s12') + `<rect x="180" y="318" width="720" height="112" rx="14" fill="url(#mar)" stroke="${OL}" stroke-width="${OW}"/><text x="540" y="394" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="${C.gold}">JALARAM RENTAL 🤵</text>` + stand('s12j', JIGNESH, 790, feet(.78), .78) + stand('s12a', dress(AAKASH.royal, { safa: null }), 360, feet(.86), .86) + sparks([[170, 520], [560, 480]], 'c25+0.9'),
+  svg: showroomBG('s12') + `<rect x="180" y="318" width="720" height="112" rx="14" fill="url(#mar)" stroke="${OL}" stroke-width="${OW}"/><text x="540" y="394" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="${C.gold}">JALARAM RENTAL 🤵</text>` + stand('s12j', dress(JIGNESH, { pants: { c: '#F2EADF', d: '#D8CDBE', hem: 200 } }), 790, feet(.78), .78) + stand('s12a', dress(AAKASH.royal, { safa: null }), 360, feet(.86), .86) + sparks([[170, 520], [560, 480]], 'c25+0.9'),
   html: pillH(360, 520, 'c25+0.9', 'PERFECT FIT ✓', 'green') + pillH(790, 520, 'c26', '⏱ <span class="hl">40 min</span>', 'maroon'),
   noWm: true, cam: [1, 1.05], fy: 820,
   upd(t) {
@@ -195,7 +195,7 @@ addScene('c29', 'c31', {
 });
 
 // ================= S15 the listing card (drawn app screen, no price) =================
-addScene('c31', 'c32+0.6', {
+addScene('c31', 'c32', {
   svg: `<rect width="${W}" height="${H}" fill="${C.cream}"/>` + rosettes('s15r', 540, 860, .14, C.goldTan) +
     `<g transform="translate(540,860) scale(.95)"><g data-t="c31" data-k="pop">${phoneSVG('s15p', 0, 0, 560, 1000, sherScreen('Royal Sherwani', 'Paas ki dukaan', ['Sherwani', 'Size L', 'Rent ✓'], 'Book karo'))}</g></g>` +
     sparks([[180, 520], [900, 540], [200, 1180]], 'c31+0.4'),
@@ -205,11 +205,11 @@ addScene('c31', 'c32+0.6', {
 });
 
 // ================= S16 dark red end card: seal, chips, comment box typing OUTFIT =================
-addScene('c32+0.6', 9999, {
+addScene('c32', 9999, {
   svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s16r', 540, 900, .14, C.gold) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".4"/>` +
-    `<g transform="translate(540,900)"><g data-t="c33-0.3" data-k="pop">${commentBoxSVG('s16c', 780)}</g></g>`,
-  html: `<div class="follow" style="left:540px;top:420px" data-t="c32+0.7"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>` +
-    pillH(360, 620, 'c32+1', '🤵 Sherwani', 'gold') + pillH(720, 620, 'c32+1.2', '✨ Indo-western', 'gold'),
+    `<g transform="translate(540,900)"><g data-t="c32+0.1" data-k="pop">${commentBoxSVG('s16c', 780)}</g></g>`,
+  html: `<div class="follow" style="left:540px;top:420px" data-t="c32+0.1"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>` +
+    pillH(360, 620, 'c32+0.3', '🤵 Sherwani', 'gold') + pillH(720, 620, 'c32+0.5', '✨ Indo-western', 'gold') + pillH(540, 1120, 'c33', '📤 Apne <span class="hl">dost</span> ko bhejo!', 'big'),
   noWm: true, tin: .3, trans: 'rise', capY: 1300,
-  upd(t) { tf($('s16r'), 540, 900, 1, t * 5); commentType('s16c', t, T('c33') + .3, 'OUTFIT', 780, 8); }
+  upd(t) { tf($('s16r'), 540, 900, 1, t * 5); commentType('s16c', t, T('c32') + .5, 'OUTFIT', 780, 8); }
 });
