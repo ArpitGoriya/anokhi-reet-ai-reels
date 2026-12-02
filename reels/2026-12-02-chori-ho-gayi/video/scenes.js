@@ -48,7 +48,7 @@ addScene('c6', 'c9', {
 
 // ================= S4 the aunties at the door — "Haaye! Kisne kiya? 😨" =================
 addScene('c9', 'c11', {
-  svg: room('s4') + roomDoorSVG('s4dr', 700, FLOOR + 20, 300, 760) + stand('s4w1', GUEST_W1, 790, feet(.6), .6) + stand('s4w2', GUEST_W2, 950, feet(.58), .58) +
+  svg: room('s4') + roomDoorSVG('s4dr', 700, FLOOR + 20, 300, 760) + stand('s4w1', dress(GUEST_W1, { skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold } }), 765, feet(.6), .6) + stand('s4w2', dress(GUEST_W2, { skirt: { c: '#E07B39', d: '#B95F25', b: C.gold } }), 915, feet(.58), .58) +
     stand('s4m', MUMMY, 300, feet(.8), .8),
   html: bub(760, 420, 520, 'c10', '', '"Haaye! <span class="hl">Kisne kiya?</span>" 😨', 40),
   noWm: true, cam: [1, 1.04], fy: 820,

@@ -34,7 +34,7 @@ const CHUNKS = [
   ['c32', 'toh comment karo *"RENT"!*', 4],
 ];
 
-// Chunk start times (s): tools/caption_timing.py (faster-whisper, 100 of 148 words matched), voice male-chori-ho-gayi-take1.mp3.
+// Chunk start times (s): tools/caption_timing.py (faster-whisper, 100 of 148 words matched), voice male-chori-ho-gayi-take1-fixed.mp3 (end trimmed).
 const STARTS = [
   0.00, 1.51, 2.92, 4.57, 5.78, 7.56, 8.26, 9.40, 11.38, 12.94, 14.42, 16.08, 18.13, 20.18, 20.82, 23.01,
   24.56, 25.90, 27.64, 29.38, 30.55, 31.42, 32.30, 33.84, 35.30, 37.00, 38.74, 40.25, 42.00, 43.26, 44.64, 45.63];
@@ -72,4 +72,4 @@ const WORDS = [
   [43.34, 43.82, 44.0, 44.16, 44.36, 44.5],
   [44.72, 45.1, 45.34],
   [45.71, 45.76, 46.26, 46.66]];
-const VOICE_END = 47.44, DURATION = 48.64;
+const VOICE_END = 46.96, DURATION = 48.22;

@@ -45,12 +45,14 @@
 
 ## Voice-over
 
-- File: `output/male-chori-ho-gayi-take1.mp3` (on the maker's computer) — approved: no
+- File: `output/male-chori-ho-gayi-take1-fixed.mp3` (take 1 with the end trimmed) (on the maker's computer) — approved: no
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
 
-1. —
+1. Aunties at the door had no lower half → gave them saree skirts (`dress(GUEST_W1, {skirt})`). A cracking,
+   strange sound at the very end → the voice file had a loud burst after "RENT" (47.25-47.44 s); trimmed it
+   (`male-chori-ho-gayi-take1-fixed.mp3`, ends 47.02 s with a short fade).
 
 ## Caption
 
@@ -75,5 +77,8 @@ Comment RENT 👇
 
 ## Lessons
 
+- Check the last second of every voice take: Gemini TTS can add a loud burst after the last word (`astats` on
+  the end); trim it.
+- `GUEST_W1` / `GUEST_W2` have no skirt: add one with `dress()` before using `stand()`.
 - Close-up busts need a `counterSVG` in front or their rounded bottom floats in the frame.
 - In GNU `sed`, `\'` means "end of file", not a quote; use Python for quote replacements.
