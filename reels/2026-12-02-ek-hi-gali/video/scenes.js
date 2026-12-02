@@ -165,8 +165,8 @@ addScene('c27', 'c31', {
 // ================= S11 "Itne saal se yahin thi… pehle kyun nahi aayi?" / "Uncle, aap DIKHE hi nahi! 😂" =================
 addScene('c31', 'c35', {
   svg: shop('s11') + stand('s11h', HB, 330, feet(.8), .8) + stand('s11p', POOJA.suit, 760, feet(.8), .8),
-  html: bub(360, 640, 560, 'c32', '', '"Itne saal se <span class="hl">yahin</span> thi… pehle kyun nahi aayi?"', 34) +
-    bub(720, 820, 560, 'c34+0.4', '', '"Uncle, aap <span class="hl">DIKHE</span> hi nahi!" 😂', 36),
+  html: bub(380, 390, 600, 'c32', '', '"Itne saal se <span class="hl">yahin</span> thi… pehle kyun nahi aayi?"', 34) +
+    bub(600, 1120, 540, 'c34+0.4', '', '"Uncle, aap <span class="hl">DIKHE</span> hi nahi!" 😂', 36),
   noWm: true, cam: [1, 1.04], fy: 860,
   upd(t) {
     const laugh = t > T('c34') + 1;

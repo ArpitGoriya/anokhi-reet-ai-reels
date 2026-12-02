@@ -49,7 +49,8 @@
 
 ## Feedback rounds
 
-1. —
+1. At ~50 s both dialogue bubbles covered the faces → Hareshbhai's bubble moved above his head (y 390),
+   Pooja's below hers (y 1120, left of the Instagram buttons).
 
 ## Caption
 
@@ -77,4 +78,6 @@ Anokhi Reet pe aaye, aur mil gaye 🤝
 - Many cast looks (`HARESH`, `MAHESH`, `GUEST_M`, `JIGNESH`, `GUEST_W1/2`) have no pants or skirt: always `dress()`
   them before `stand()`, or they float with no lower body.
 - `shopBG` defaults to the sign "KAVITA RENTALS": always pass `sign`.
+- Put speech bubbles above the heads or below the chest of standing characters, never at face height (~y 520-720
+  at scale .8).
 - `rentalShopBG` draws its sign behind the racks: keep `signY` around 470.
