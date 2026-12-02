@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-02
 - **Made by:** dhruvifewtone-wq
-- **Status:** voice take 1 sent; take 2 waiting for the male voice's daily limit to reset (2026-12-02)
+- **Status:** voice take 1 sent; take 2 waiting for the voices' daily limit to reset (2026-12-02)
 
 ## Brief
 
@@ -75,7 +75,9 @@ Voice text: [`script.txt`](script.txt) (all lines in order) · [`voice-parts.txt
 - Voice take 1 (2026-12-02): at ~2 s "teen function" sounded like "do function" → Harshil's opening to be recorded
   again; the ending changed to "Tag karo apne partner ko, jisse aap hamesha shart lagaate rehte ho. Aur outfits budget
   mein rent pe lene ke liye, comment karo BUDGET!" Waiting: the male voice's 3.1 daily limit was used up, and two
-  tries on the 3.8 backup read its instructions aloud in English (not usable).
+  tries on the 3.8 backup read its instructions aloud in English (not usable). The teammate chose the female voice
+  for the ending, but the female 3.1 limit was used up too and its 3.8 try was also unusable: both lines wait for the
+  daily reset (ending: female voice, as chosen).
 
 ## Caption
 
