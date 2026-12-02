@@ -16,12 +16,12 @@
   `JIGNESH` (shop owner)
 - **Length:** about 55 s
 - **Music:** none (teammate's script asked for thriller music; decided voice-only, 2026-12-02)
-- **Special wishes:** CTA "OUTFIT".
+- **Special wishes:** CTA "LOOK" (was OUTFIT, changed in round 2); app name revealed only at the end.
 
 ## Teammate changes (override the brand defaults for this reel only)
 
-- Never frame Anokhi Reet as a last-minute or backup option; the CTA is "outfits rent par chahiye" + "reel apne dost
-  ko bhejna mat bhoolna".
+- Never frame Anokhi Reet as a last-minute or backup option.
+- The app is "ek app" until the end; "Anokhi Reet…" is said only in the CTA. CTA: comment LOOK.
 - No music.
 - Trial wording softened (same-day trial at the shop not confirmed): "Shop pe jaake dekhi… perfect fit", no
   "trial" in the voice or on screen.
@@ -48,7 +48,7 @@
 
 ## Voice-over
 
-- File: `output/male-dulha-gayab-take2-fixed.mp3` (take 2 with the new CTA, loud burst after the last word trimmed at 47.30 s) (on the maker's computer) — approved: no
+- File: `output/male-dulha-gayab-take3.mp3` (take 3, round 2 lines; no burst) (on the maker's computer) — approved: no
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
@@ -57,6 +57,10 @@
    with `dress(…, { pants })`. The CTA "last minute outfit chahiye" made the app sound like a backup → new last
    line: "अगर आपको भी outfits rent पर चाहिए, तो comment करो OUTFIT... और ये reel अपने दोस्त को भेजना मत भूलना!"
    (take 2, burst after the last word trimmed at 47.30 s); end card adds "📤 Apne dost ko bhejo!".
+2. App name hidden until the end: "आकाश ने एक app पर check किया, size, colour select किया..." (phone shows a plain
+   "Sherwani on rent" header, size and colour chips turn green). New ending: "Anokhi Reet... अगर आपको भी अपने outfits
+   rent पर चाहिए, तो comment करो LOOK!" (the friend line left the voice; the "📤 Apne dost ko bhejo!" label stays on
+   the end card). CTA word OUTFIT → LOOK. Take 3 (main voice model, no burst at the end).
 
 ## Caption
 
@@ -64,7 +68,7 @@
 Shaadi ke din DULHA GAYAB! 😱
 Baraat ready, ghodi ready… aur dulha? Sherwani phat gayi thi 😅
 Paas ki rental shop, royal sherwani, 40 minute mein wapas 🤵
-Outfits rent par chahiye? Comment OUTFIT 👇
+Outfits rent par chahiye? Comment LOOK 👇
 Ye reel apne dost ko bhejna mat bhoolna 📤
 #Sherwani #GroomStyle #OutfitOnRent #ShaadiSeason #AnokhiReet
 ```

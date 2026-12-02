@@ -1,8 +1,12 @@
 // Reel-only drawings for "Dulha gayab"
-// sherScreen(title, sub, chips, btn): an Anokhi Reet app card for one sherwani (no price: brand rule)
-function sherScreen(title, sub, chips, btn) {
-  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arHeader() +
-    chips.map((c, i) => `<g transform="translate(${-170 + i * 170},-330)"><rect x="-80" y="-30" width="160" height="60" rx="30" fill="#F2EEE9" stroke="#E6E0D9" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#141110">${c}</text></g>`).join('') +
+// sherScreen(title, sub, chips, btn, o): an app card for one sherwani (no price: brand rule). o.hide: a plain header
+// without the app name (before the reveal); o.chipAt: when each chip gets picked (it turns green with a tick)
+function sherScreen(title, sub, chips, btn, o = {}) {
+  const head = o.hide ? `<rect x="-264" y="-468" width="528" height="84" fill="#E9DFD0"/><text x="0" y="-414" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">🔎 Sherwani on rent</text>` : arHeader();
+  const chip = (c, i) => `<rect x="-80" y="-30" width="160" height="60" rx="30" fill="#F2EEE9" stroke="#E6E0D9" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#141110">${c}</text>` +
+    (o.chipAt && o.chipAt[i] ? `<g data-t="${o.chipAt[i]}" data-k="pop"><rect x="-80" y="-30" width="160" height="60" rx="30" fill="#1F7A4D" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#fff">${c} ✓</text></g>` : '');
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + head +
+    chips.map((c, i) => `<g transform="translate(${-170 + i * 170},-330)">${chip(c, i)}</g>`).join('') +
     `<rect x="-230" y="-270" width="460" height="560" rx="22" fill="#fff" stroke="#E6E0D9" stroke-width="3"/><rect x="-210" y="-250" width="420" height="360" rx="16" fill="${C.cream}"/>` +
     `<g transform="translate(0,-110)">${sherwaniHangerSVG('', '#7A1420', '#5A0E18', .78)}</g>` +
     `<text x="-200" y="160" font-family="Inter" font-weight="800" font-size="36" fill="#141110">${title}</text>` +

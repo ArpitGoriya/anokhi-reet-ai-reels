@@ -135,9 +135,9 @@ addScene('c19', 'c21', {
 // ================= S10 the app: "Paas ki dukaan 📍 · Royal Sherwani" =================
 addScene('c21', 'c24', {
   svg: homeBG('s10', { noClock: true, noShelf: true, noWindow: true }) + `<circle cx="540" cy="760" r="480" fill="url(#glow)" opacity=".6"/>` +
-    `<g transform="translate(540,810) scale(.7)"><g data-t="c21" data-k="pop">${phoneSVG('s10p', 0, 0, 560, 1000, sherScreen('Royal Sherwani', 'Paas ki dukaan · 📍 1 km', ['📍 Paas', 'Sherwani', 'Maroon'], 'Dukaan dekho'))}</g></g>` +
+    `<g transform="translate(540,810) scale(.7)"><g data-t="c21" data-k="pop">${phoneSVG('s10p', 0, 0, 560, 1000, sherScreen('Royal Sherwani', 'Paas ki dukaan · 📍 1 km', ['Size L', 'Maroon', '📍 Paas'], 'Dukaan dekho', { hide: true, chipAt: ['c21b', 'c21b+0.5', 'c22'] }))}</g></g>` +
     `<g transform="translate(860,520)"><g data-t="c22+0.2" data-k="drop">${mapPinSVG(C.red, 40)}</g></g>` + bust('s10a', AAKASH.cream, 870, 1560, .8) + counterSVG(1500),
-  html: pillH(540, 300, 'c22', 'Paas ki dukaan 📍 · <span class="hl">Royal Sherwani</span>', 'gold'),
+  html: pillH(540, 300, 'c21b', 'Size ✓ · Colour ✓', 'green', 'c22-0.05') + pillH(540, 300, 'c22', 'Paas ki dukaan 📍 · <span class="hl">Royal Sherwani</span>', 'gold'),
   noWm: true, cam: [1, 1.05], fy: 800, capY: 1400,
   upd(t) {
     const yes = t > T('c23');
@@ -199,17 +199,17 @@ addScene('c31', 'c32', {
   svg: `<rect width="${W}" height="${H}" fill="${C.cream}"/>` + rosettes('s15r', 540, 860, .14, C.goldTan) +
     `<g transform="translate(540,860) scale(.95)"><g data-t="c31" data-k="pop">${phoneSVG('s15p', 0, 0, 560, 1000, sherScreen('Royal Sherwani', 'Paas ki dukaan', ['Sherwani', 'Size L', 'Rent ✓'], 'Book karo'))}</g></g>` +
     sparks([[180, 520], [900, 540], [200, 1180]], 'c31+0.4'),
-  html: pillH(540, 330, 'c31+0.3', 'Rent par <span class="hl">available</span> ✓', 'green'),
+  html: pillH(540, 330, 'c31', '<span class="hl">Anokhi Reet</span> ✨', 'maroon big'),
   noWm: true, cam: [1, 1.05], fy: 860, capY: 1420,
   upd(t) { tf($('s15r'), 540, 860, 1, t * 6); }
 });
 
-// ================= S16 dark red end card: seal, chips, comment box typing OUTFIT =================
+// ================= S16 dark red end card: seal, chips, comment box typing LOOK =================
 addScene('c32', 9999, {
   svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s16r', 540, 900, .14, C.gold) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".4"/>` +
     `<g transform="translate(540,900)"><g data-t="c32+0.1" data-k="pop">${commentBoxSVG('s16c', 780)}</g></g>`,
   html: `<div class="follow" style="left:540px;top:420px" data-t="c32+0.1"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>` +
-    pillH(360, 620, 'c32+0.3', '🤵 Sherwani', 'gold') + pillH(720, 620, 'c32+0.5', '✨ Indo-western', 'gold') + pillH(540, 1120, 'c33', '📤 Apne <span class="hl">dost</span> ko bhejo!', 'big'),
+    pillH(360, 620, 'c32+0.3', '🤵 Sherwani', 'gold') + pillH(720, 620, 'c32+0.5', '✨ Indo-western', 'gold') + pillH(540, 1120, 'c33+0.9', '📤 Apne <span class="hl">dost</span> ko bhejo!', 'big'),
   noWm: true, tin: .3, trans: 'rise', capY: 1300,
-  upd(t) { tf($('s16r'), 540, 900, 1, t * 5); commentType('s16c', t, T('c32') + .5, 'OUTFIT', 780, 8); }
+  upd(t) { tf($('s16r'), 540, 900, 1, t * 5); commentType('s16c', t, T('c33') + .3, 'LOOK', 780, 7); }
 });
