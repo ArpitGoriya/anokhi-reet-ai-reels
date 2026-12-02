@@ -474,3 +474,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `mehendiSetBG` + `gaddiFrontSVG` (floor seating; draw the gaddi front after seated characters at y = FLOOR - 60), `mehendiCushionSVG`, `phoneGalleryScreen` (phone photo viewer; flip with `dslrShow`).
 - cast: `KRUPA_M`, `SHABNAM`, `BRIDES_S`, `GREEN_SHARARA`.
 - engine: a real sharara: pants `flare: true, knee: true` (fitted to the knee with a gota band, then wide flares, long kurti); props: `shararaHangerSVG` (teammate: the sharara looked like a lehenga).
+
+## 2026-12-02 Chori ho gayi! Almari khaali!
+
+- engine: look option `police: true` (peaked police cap with a gold badge, shoulder straps with stars, pocket flaps,
+  name badge, brown belt); give the look a khaki top.
+- props: `emptyAlmirahInside(id, n)` + `swingHangers(id, t, n, a)` (an almari with only bare hangers, swinging).
+- cast: `INSPECTOR` (Inspector Patel), `ISHITA_P` (purple suit), `PAPA_W` (the cast's Papa in a white kurta-pajama).
+- picked from "Next improvements": walking in (a slide with a step bob for the inspector and Ishita) and a laugh
+  (grin + closed eyes + bounce, the `LAUGH()` helper in the reel).

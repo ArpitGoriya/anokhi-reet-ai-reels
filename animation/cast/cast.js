@@ -417,3 +417,12 @@ const GREEN_SHARARA = { c: '#3E9A5E', d: '#2E7A48', dupatta: '#F8D36A' };
 const SHABNAM = { hairStyle: 'braid', earrings: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', top: '#8E1B22', topD: '#6E1418', pallu: '#F2C14E', border: C.gold, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } };
 const BRIDES_S = [['bun', '#D19A72'], ['long', '#A86B48'], ['braid', '#E0AE86']]
   .map(([hs, skin]) => Object.assign({}, KRUPA_M.sharara, { hairStyle: hs, skin, skin2: skin, sindoor: true }));
+// Inspector Patel (40s-50s): a serious police inspector with a notebook whose own wife turns out to be a customer
+// (look option police: true) (Chori ho gayi, 2026-12-02)
+const INSPECTOR = { male: true, police: true, mustache: true, wide: true, hair: '#2A1A14', skin: '#A86B48', skin2: '#93593A',
+  top: '#C9A86A', topD: '#A88A4E', pants: { c: '#B59457', d: '#9C7D44', hem: 30 } };
+// Ishita (20s, not `ISHITA` or `ISHITA_B`): the calm daughter who put the family's lehenge on rent (Chori ho gayi)
+const ISHITA_P = { hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B9784F', top: '#7A4FA0', topD: '#5D3A7E',
+  pallu: '#D9B8F0', border: '#B28BD0', pants: { c: '#5D3A7E', d: '#47295F', hem: 170 } };
+// Papa in a white kurta-pajama (the cast's Papa) (Chori ho gayi)
+const PAPA_W = dress(PAPA.shop, { top: '#FBF7EF', topD: '#E6DFD2', embroidery: false, pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 200 } });

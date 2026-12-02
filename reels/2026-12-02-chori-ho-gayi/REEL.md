@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-02
 - **Made by:** Dhruvi
-- **Status:** script approved
+- **Status:** video sent
 
 ## Brief
 
@@ -65,7 +65,9 @@ Comment RENT 👇
 
 ## Added to the library (at least two per reel)
 
-- (filled in after the build)
+- engine: `police: true` look option (cap, shoulder straps, belt, name badge)
+- props: `emptyAlmirahInside` + `swingHangers`
+- cast: `INSPECTOR`, `ISHITA_P`, `PAPA_W`
 
 ## Suggested default (for the owner)
 
@@ -73,4 +75,5 @@ Comment RENT 👇
 
 ## Lessons
 
-- (after the final)
+- Close-up busts need a `counterSVG` in front or their rounded bottom floats in the frame.
+- In GNU `sed`, `\'` means "end of file", not a quote; use Python for quote replacements.

@@ -1,11 +1,75 @@
 // Caption chunks: [id, Roman Hinglish caption (*gold* words), number of script.txt words it covers]
-// tools/caption_timing.py fills STARTS / VOICE_END / DURATION from the voice (re-run after every voice take).
 const CHUNKS = [
-  ['c1', 'Ek *sawaal*:', 2],
-  ['c2', 'shaadi ka outfit *kitni baar* pehnte ho?', 6],
-  ['c3', 'Ye hain *Hetal ben*.', 4],
-  ['c4', 'Follow karo *Anokhi Reet.*', 4],
+  ['c1', 'Ek din *Mummy* ne almari kholi…', 6],
+  ['c2', 'aur poore ghar mein *cheekh* goonj gayi…', 7],
+  ['c3', '"*Chori* ho gayi!"', 3],
+  ['c4', 'Aur aage jo hua, woh sunke', 6],
+  ['c5', 'aap *has-has ke lot-pot* ho jaoge.', 6],
+  ['c6', 'Saare *lehenge* gayab.', 3],
+  ['c7', '*Sarees* gayab.', 2],
+  ['c8', '*Sharara* bhi gayab.', 3],
+  ['c9', 'Padosan *aunties* aa gayi…', 4],
+  ['c10', '"Haaye, *kisne kiya?*"', 3],
+  ['c11', 'Papa ne seedha *police* ko phone laga diya.', 8],
+  ['c12', '*Inspector sahab* aaye, notebook nikaali…', 5],
+  ['c13', '"Bataiye, *kya-kya gaya?*"', 3],
+  ['c14', 'Aapke ghar mein bhi koi', 5],
+  ['c15', 'aise hi *drama* karta hai? *Tag karo!*', 7],
+  ['c16', 'Lekin *asli twist* toh ab aaya.', 6],
+  ['c17', 'Tabhi *Ishita* aayi… bilkul *calm.*', 5],
+  ['c18', '"Mummy, *chori nahi* hui.', 4],
+  ['c19', 'Saare lehenge *shaadiyon* mein gaye hain…', 6],
+  ['c20', '*rent par.*"', 2],
+  ['c21', 'Usne *phone* dikhaya…', 3],
+  ['c22', 'ek ke baad ek *bookings.*', 5],
+  ['c23', 'Inspector ne *screen* dekhi…', 4],
+  ['c24', 'aur *chup* ho gaye.', 4],
+  ['c25', '"Ye *pink* wala lehenga…', 4],
+  ['c26', 'meri *wife* ne book kiya hai."', 6],
+  ['c27', '*Chor* toh nahi pakda…', 4],
+  ['c28', 'par inspector ki wife *customer* nikli.', 6],
+  ['c29', 'Agar aap bhi apne *outfits*', 5],
+  ['c30', '*Anokhi Reet* par rent par dekar', 6],
+  ['c31', '*kamana* chahte ho,', 3],
+  ['c32', 'toh comment karo *"RENT"!*', 4],
 ];
-// Chunk start times (s): placeholder until a voice exists.
-const STARTS = [0.2, 1.6, 4.4, 6.6];
-const VOICE_END = 8.6, DURATION = 9.6;
+
+// Chunk start times (s): tools/caption_timing.py (faster-whisper, 100 of 148 words matched), voice male-chori-ho-gayi-take1.mp3.
+const STARTS = [
+  0.00, 1.51, 2.92, 4.57, 5.78, 7.56, 8.26, 9.40, 11.38, 12.94, 14.42, 16.08, 18.13, 20.18, 20.82, 23.01,
+  24.56, 25.90, 27.64, 29.38, 30.55, 31.42, 32.30, 33.84, 35.30, 37.00, 38.74, 40.25, 42.00, 43.26, 44.64, 45.63];
+// When each script word of a chunk is spoken (drives the word-by-word highlight).
+const WORDS = [
+  [0.0, 0.05, 0.1, 0.57, 0.72, 1.05],
+  [1.59, 1.64, 2.1, 2.26, 2.38, 2.59, 2.84],
+  [3.0, 3.39, 3.44],
+  [4.65, 4.7, 4.75, 5.03, 5.24, 5.42],
+  [5.86, 5.96, 6.28, 6.4, 6.66, 6.78],
+  [7.64, 7.69, 7.99],
+  [8.34, 8.93],
+  [9.48, 9.94, 10.37],
+  [11.46, 11.51, 12.02, 12.54],
+  [13.02, 13.36, 13.5],
+  [14.5, 14.55, 14.6, 15.0, 15.16, 15.28, 15.4, 15.52],
+  [16.16, 16.55, 16.74, 17.15, 17.51],
+  [18.21, 18.26, 19.05],
+  [20.26, 20.31, 20.64, 20.72, 20.78],
+  [20.9, 21.04, 21.15, 21.35, 21.51, 21.92, 21.97],
+  [23.09, 23.14, 23.54, 23.86, 24.0, 24.05],
+  [24.64, 24.69, 25.14, 25.24, 25.72],
+  [25.98, 26.84, 27.24, 27.36],
+  [27.72, 28.07, 28.49, 29.04, 29.16, 29.34],
+  [29.46, 29.76],
+  [30.63, 30.68, 30.94],
+  [31.5, 31.55, 31.6, 31.92, 32.0],
+  [32.38, 32.84, 33.2, 33.66],
+  [33.92, 34.35, 34.4, 34.45],
+  [35.38, 35.7, 36.6, 36.78],
+  [37.08, 37.56, 37.9, 38.0, 38.14, 38.34],
+  [38.82, 39.14, 39.54, 39.64],
+  [40.33, 40.38, 40.71, 40.82, 41.0, 41.31],
+  [42.08, 42.42, 42.56, 42.66, 42.86],
+  [43.34, 43.82, 44.0, 44.16, 44.36, 44.5],
+  [44.72, 45.1, 45.34],
+  [45.71, 45.76, 46.26, 46.66]];
+const VOICE_END = 47.44, DURATION = 48.64;

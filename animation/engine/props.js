@@ -1557,3 +1557,11 @@ function shararaHangerSVG(c = '#3E9A5E', d = '#2E7A48', print = '#F8D36A', sc = 
     `<path d="M-76,188 H76" stroke="${print}" stroke-width="8"/><path d="M-30,30 Q0,60 30,30" fill="none" stroke="${print}" stroke-width="6"/>` +
     [...Array(6)].map((_, i) => `<circle cx="${-50 + i * 20}" cy="${110 + (i % 2) * 30}" r="5" fill="${print}"/>`).join('') + `</g>`;
 }
+// emptyAlmirahInside(id, n): the inside of an almirahSVG with only bare hangers on the rail (ids `${id}-h0..n-1`),
+// for "sab gayab" moments; swingHangers(id, t, n, a) swings them (Chori ho gayi, 2026-12-02)
+function emptyAlmirahInside(id, n = 6) {
+  return `<path d="M-145,-470 H145" stroke="${C.goldTan}" stroke-width="8"/>` +
+    [...Array(n)].map((_, i) => `<g transform="translate(${-118 + i * (236 / (n - 1))},-400)"><g id="${id}-h${i}"><g transform="scale(.32)">${emptyHangerSVG()}</g></g></g>`).join('') +
+    `<rect x="-150" y="-190" width="300" height="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="3"/>`;
+}
+function swingHangers(id, t, n = 6, a = 12) { for (let i = 0; i < n; i++) tf($(`${id}-h${i}`), 0, 0, 1, Math.sin(t * 2.6 + i * 1.3) * a, 0, -22); }

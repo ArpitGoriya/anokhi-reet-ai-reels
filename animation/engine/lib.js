@@ -122,6 +122,15 @@ function person(id, o = {}) {
   if (o.collar) s += `<path d="M-34,-266 L-70,-236 L-20,-214 L0,-250 Z M34,-266 L70,-236 L20,-214 L0,-250 Z" fill="${o.collar}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M0,-250 V-60" stroke="${OL}" stroke-width="3" opacity=".5"/>` + [-200, -150, -100].map(y => `<circle cx="8" cy="${y}" r="5" fill="#fff" stroke="${OL}" stroke-width="2"/>`).join('');
   if (o.mangalsutra) s += `<path d="M-30,-262 Q0,-200 30,-262" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="4 4"/><path d="M-8,-224 L8,-224 L0,-206 Z" fill="${C.gold}" stroke="${OL}" stroke-width="2"/>`;
   if (o.necklace) s += `<path d="M-30,-262 Q0,-226 30,-262" fill="none" stroke="${C.gold}" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="-238" r="8" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+  // a police uniform's body parts (look option police: true): shoulder straps with stars, two pocket flaps, a name
+  // badge and a brown belt with a gold buckle; give the look a khaki top (Chori ho gayi, 2026-12-02)
+  if (o.police) {
+    const pd = o.topD || C.tealDark;
+    s += [-1, 1].map(sx => `<rect x="${sx > 0 ? tw - 64 : -tw + 14}" y="-258" width="50" height="20" rx="7" fill="${pd}" stroke="${OL}" stroke-width="3"/><path d="M${sx * (tw - 39)},-256 l3,6 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1 z" fill="${C.gold}"/>` +
+      `<path d="M${sx * 30},-196 H${sx * 82} L${sx * 80},-170 Q${sx * 56},-160 ${sx * 32},-170 Z" fill="${pd}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`).join('');
+    s += `<rect x="38" y="-150" width="58" height="18" rx="4" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M46,-141 H88" stroke="#3B3B3B" stroke-width="3"/>`;
+    s += `<path d="M${-tw + 8},-48 H${tw - 8} L${tw - 10},-18 H${-tw + 10} Z" fill="#5A3A22" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="-18" y="-50" width="36" height="34" rx="5" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+  }
   // head
   s += `<g id="${id}-head">`;
   if (style === 'bun' || style === 'greybun') s += `<circle cx="0" cy="-498" r="44" fill="${style === 'greybun' ? '#8F8A84' : hair}" stroke="${OL}" stroke-width="${OW}"/>`;
@@ -169,7 +178,12 @@ function person(id, o = {}) {
   // a fedora hat (look option hat: colour); `${id}-hat` can be lifted to tip it (Shaadi scam)
   if (o.hat) s += `<g id="${id}-hat"><path d="M-80,-470 Q-86,-560 0,-566 Q86,-560 80,-470 Z" fill="${o.hat}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-80,-500 Q0,-488 80,-500 L80,-476 Q0,-464 -80,-476 Z" fill="${C.redDark}"/><ellipse cx="0" cy="-468" rx="148" ry="24" fill="${o.hat}" stroke="${OL}" stroke-width="${OW}"/></g>`;
   // a baseball cap (look option cap: colour), peak to the front (Photographer ne mera lehenga pehchaan liya, 2026-12-01)
-  if (o.cap) s += `<path d="M-98,-430 Q-104,-548 0,-552 Q104,-548 98,-430 Z" fill="${o.cap}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,-552 V-432" stroke="${OL}" stroke-width="3" opacity=".5"/><circle cx="0" cy="-552" r="9" fill="${o.cap}" stroke="${OL}" stroke-width="3"/><path d="M-100,-436 Q0,-452 100,-436 L124,-414 Q0,-424 -124,-414 Z" fill="${o.cap}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
+  // a police peaked cap (look option police: true): khaki crown, dark band, black visor, gold badge (Chori ho gayi, 2026-12-02)
+  if (o.police) s += `<path d="M-112,-452 Q-126,-548 0,-560 Q126,-548 112,-452 Z" fill="${o.top || '#C9A86A'}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-104,-470 H104 L106,-440 H-106 Z" fill="#3A2A1E" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M-100,-442 Q0,-452 100,-442 L118,-418 Q0,-430 -118,-418 Z" fill="#1E1A1A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<circle cx="0" cy="-494" r="17" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><path d="M0,-504 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1 z" fill="${C.red}"/>`;
+  if (o.cap) s +=`<path d="M-98,-430 Q-104,-548 0,-552 Q104,-548 98,-430 Z" fill="${o.cap}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,-552 V-432" stroke="${OL}" stroke-width="3" opacity=".5"/><circle cx="0" cy="-552" r="9" fill="${o.cap}" stroke="${OL}" stroke-width="3"/><path d="M-100,-436 Q0,-452 100,-436 L124,-414 Q0,-424 -124,-414 Z" fill="${o.cap}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
   s += `</g>`; // head
   // arms (paths updated each frame)
   for (const side of ['L', 'R']) {

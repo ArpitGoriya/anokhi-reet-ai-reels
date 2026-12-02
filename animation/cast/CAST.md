@@ -97,6 +97,9 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `RAMESH_SHOP` | **Rameshbhai** (not the tailor `RAMESH`), a rental-shop owner whose season crowd walked out. | Moustache, beige kurta | Season mein dukaan full (2026-12-01) |
 | `KARTIK` | **Kartik**, his son, who listed the shop online. | Quiff, teal shirt, jeans | Season mein dukaan full |
 | `SHOPPER_F` + `SHOPPERS[0..5]` | A customer who comes in ready to try, and a crowd of customers. | Pink top, jeans / everyday clothes | Season mein dukaan full |
+| `INSPECTOR` | **Inspector Patel**, 40s-50s, a serious police inspector with a notebook; his own wife turns out to be a customer. | Khaki uniform with police cap (`police: true`), moustache | Chori ho gayi! (2026-12-02) |
+| `ISHITA_P` | **Ishita** (not `ISHITA` / `ISHITA_B`), 20s, the calm daughter who put the family's lehenge on rent. | Ponytail, purple suit with lilac dupatta | Chori ho gayi! |
+| `PAPA_W` | The cast's **Papa** in a white kurta-pajama. | Grey hair, moustache, white kurta-pajama | Chori ho gayi! |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.
