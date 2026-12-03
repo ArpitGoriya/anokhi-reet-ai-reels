@@ -74,20 +74,21 @@ addScene('c9', 'c12', {
 
 // ================= S6 the decision: lehenga on the bed in sunlight, photo; husband peeks in — Is baar… bahar 📸 =================
 addScene('c12', 'c15', {
-  svg: room('s6', { winX: 820 }) + `<path d="M820,420 L1030,420 L900,1300 L420,1300 Z" fill="#FFF2B0" opacity=".35"/>` + bedSVG(620, FLOOR + 40, 600, '#E8A33D') +
-    `<g transform="translate(640,${FLOOR - 40}) rotate(-90)">${lehengaHangerSVG('', ORANGE_LEH, .7)}</g>` + roomDoorSVG('s6dr', 20, FLOOR + 20, 220, 640) +
-    `<g id="s6pin">${bust('s6p', RINKAL_PATI, 150, FLOOR - 40, .62)}</g>` + stand('s6r', RINKAL, 840, feet(.8), .8) + `<g id="s6ph">${phoneBackSVG(.45)}</g>` +
-    `<g transform="translate(660,${FLOOR - 120})"><g data-t="c14+0.6" data-k="pop" data-out="c14+1.1">${flashSVG(120)}</g></g>`,
-  html: bub(330, 420, 560, 'c12', 'c14', '🤨 "Ab kya kar rahi hai? Phir se <span class="hl">dhoop</span> dikha rahi hai?"', 32) +
-    bub(700, 470, 560, 'c14', '', '"Is baar isko <span class="hl">bahar bhej</span> rahi hoon." 📸', 34) + tag(540, 330, 'c14+0.8', 'Is baar… <span class="hl">bahar</span> 📸', 'gold'),
+  svg: room('s6', { winX: 600 }) + `<path d="M600,420 L810,420 L760,${FLOOR + 40} L300,${FLOOR + 40} Z" fill="#FFF2B0" opacity=".35"/>` + roomDoorSVG('s6dr', 10, FLOOR + 20, 200, 640) +
+    `<g id="s6pin">${stand('s6p', RINKAL_PATI, 110, feet(.6), .6)}</g>` + bedSVG(560, FLOOR + 60, 440, '#E8A33D') +
+    `<g transform="translate(590,${FLOOR + 10}) rotate(-90)">${lehengaHangerSVG('', ORANGE_LEH, .62)}</g>` +
+    stand('s6r', RINKAL, 900, feet(.8) + 100, .8) + `<g id="s6ph">${phoneBackSVG(.45)}</g>` +
+    `<g transform="translate(600,${FLOOR - 20})"><g data-t="c14+0.6" data-k="pop" data-out="c14+1.1">${flashSVG(110)}</g></g>`,
+  html: bub(360, 440, 560, 'c12', 'c14', '🤨 "Ab kya kar rahi hai? Phir se <span class="hl">dhoop</span> dikha rahi hai?"', 32) +
+    bub(680, 500, 560, 'c14', '', '"Is baar isko <span class="hl">bahar bhej</span> rahi hoon." 📸', 34) + tag(540, 330, 'c14+0.8', 'Is baar… <span class="hl">bahar</span> 📸', 'gold'),
   noWm: true, cam: [1, 1.04], fy: 820, tin: .25, trans: 'fade',
   upd(t) {
     doorOpen('s6dr', .8);
     tf($('s6pin'), (1 - P(t, T('c12'), .5, E.back)) * -200, 0);
-    life('s6p', t, { pivot: 0, speak: t < T('c14'), mouth: t < T('c14') ? undefined : 'o', brows: 'up', look: [.8, 0], tilt: 8, L: [9, -14], R: [9, -14], seed: 3 });
+    life('s6p', t, { speak: t < T('c14'), mouth: t < T('c14') ? undefined : 'o', brows: 'up', look: [.8, 0], tilt: 8, L: [9, -14], R: [9, -14], seed: 3 });
     const shoot = t > T('c14');
-    const B = life('s6r', t, { speak: shoot, mouth: shoot ? undefined : 'smile', brows: 'sure', look: shoot ? [-.8, .4] : [-.9, 0], L: [100, -70], hL: 'fist', R: [9, -14], seed: 1 });
-    atHand('s6ph', 's6r', B.hl, 10, -30, 10);
+    const B = life('s6r', t, { speak: shoot, mouth: shoot ? undefined : 'smile', brows: 'sure', look: shoot ? [-.9, .5] : [-.9, .2], L: [100, -60], hL: 'fist', R: [9, -14], seed: 1 });
+    atHand('s6ph', 's6r', B.hl, 0, -20, 10);
   }
 });
 
@@ -130,23 +131,23 @@ addScene('c19', 'c22', {
 
 // ================= S9 the phone turns to camera: Anokhi Reet ✨ =================
 addScene('c22', 'c24', {
-  svg: room('s9', { noWindow: true }) + rosettes('s9ro', 540, 760, .12, C.goldTan) + bust('s9r', RINKAL, 540, FLOOR + 60, .95) + `<g id="s9p"><g transform="scale(.36)">${phoneSVG('s9ph', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arPostScreen('Anokhi Reet', 'Rent pe do ✨'))}</g></g>`,
+  svg: room('s9', { noWindow: true }) + rosettes('s9ro', 540, 760, .12, C.goldTan) + stand('s9r', RINKAL, 540, feet(.82), .82) + `<g id="s9p"><g transform="scale(.36)">${phoneSVG('s9ph', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arPostScreen('Anokhi Reet', 'Rent pe do ✨'))}</g></g>`,
   html: tag(540, 330, 'c22', '<span class="hl">Anokhi Reet</span> ✨', 'maroon big') + tag(540, 470, 'c23+0.3', 'Aapka "kabhi toh pehnungi" outfit? 👀', 'gold', '', 34),
   noWm: true, cam: [1, 1.04], fy: 800, capY: 1300,
   upd(t) {
     tf($('s9ro'), 540, 760, 1, t * 6);
     const turn = P(t, T('c22'), .5, E.back);
-    const B = life('s9r', t, { pivot: 0, speak: false, mouth: 'grin', brows: 'up', look: [0, 0], tilt: 4, R: [70, -110], hR: 'fist', L: t > T('c23') ? [150, -40] : [9, -14], hL: 'point', seed: 1 });
+    const B = life('s9r', t, { speak: false, mouth: 'grin', brows: 'up', look: [0, 0], tilt: 4, R: [70, -110], hR: 'fist', L: t > T('c23') ? [150, -40] : [9, -14], hL: 'point', seed: 1 });
     atHand('s9p', 's9r', B.hr, 50, -10, 8, lerp(.3, 1, turn));
   }
 });
 
-// ================= S10 follow card + Comment RENT =================
+// ================= S10 follow card + Comment OUTFIT =================
 addScene('c24', 9999, {
   svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s10r', 540, 900, .14, C.gold) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".4"/>` +
     `<g transform="translate(540,880)"><g data-t="c24+0.2" data-k="pop">${commentBoxSVG('s10c', 760)}</g></g>`,
   html: `<div class="follow" style="left:540px;top:420px" data-t="c24"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>` +
-    `<div class="title" style="top:640px;font-size:76px" data-t="c24+0.3">Comment <span class="g">RENT</span> 👇</div>`,
+    `<div class="title" style="top:640px;font-size:76px" data-t="c24+0.3">Comment <span class="g">OUTFIT</span> 👇</div>`,
   noWm: true, tin: .3, trans: 'rise', capY: 1360,
-  upd(t) { tf($('s10r'), 540, 900, 1, t * 5); commentType('s10c', t, T('c26') + .4, 'RENT', 760, 7); }
+  upd(t) { tf($('s10r'), 540, 900, 1, t * 5); commentType('s10c', t, T('c26') + .4, 'OUTFIT', 760, 9); }
 });

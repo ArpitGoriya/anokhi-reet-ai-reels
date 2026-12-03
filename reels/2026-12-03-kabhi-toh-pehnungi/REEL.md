@@ -16,7 +16,7 @@
   `BRIDE_O` (new, in the orange lehenga)
 - **Length:** about 41 s
 - **Music:** none
-- **Special wishes:** CTA RENT.
+- **Special wishes:** CTA OUTFIT (was RENT, changed in round 1).
 
 ## Teammate changes (override the brand defaults for this reel only)
 
@@ -34,16 +34,19 @@
 | 6 | "अब क्या कर रही है?…" / "नहीं... इस बार इसको बाहर भेज रही हूँ।" | Lehenga on the bed in sunlight, phone photo; husband peeks in | Is baar… bahar 📸 |
 | 7 | तीन दिन में पहली booking… पूरी रात dance किया। | "3 din baad", New booking ✓, photo of the bride twirling | 3 din · Pehli booking ✅ · Poori raat dance 💃 |
 | 8 | "मैं नहीं पहन पाई... पर किसी और ने पहन लिया। और पैसे भी आए!" | Rinkal laughing at the photo, coins | Main nahi pehen payi… kisi aur ne pehen liya 😄 |
-| 9 | Anokhi Reet. … comment करो RENT. | Phone turns to camera: Anokhi Reet → follow card, RENT typed | Anokhi Reet ✨ · Comment RENT 👇 |
+| 9 | Anokhi Reet. … comment करो RENT. | Phone turns to camera: Anokhi Reet → follow card, RENT typed | Anokhi Reet ✨ · Comment OUTFIT 👇 |
 
 ## Voice-over
 
-- File: `output/female-kabhi-toh-pehnungi-take1.mp3` (on the maker's computer; no burst at the end) — approved: no
+- File: `output/female-kabhi-toh-pehnungi-take2.mp3` (take 2 with "comment करो OUTFIT"; no burst at the end) — approved: no
 - Captions timed by hand from pauses + whisper words
 
 ## Feedback rounds
 
-1. —
+1. At ~33 s Rinkal had no lower body → full standing figure. At ~18 s the husband had no lower body and Rinkal
+   looked like she stood on the bed → bed moved left with the lehenga on it, the husband stands full-length in the
+   doorway, Rinkal stands on the floor at the right and photographs the lehenga. CTA word RENT → OUTFIT (take 2,
+   main voice model, no burst; captions re-timed by hand, end card types OUTFIT).
 
 ## Caption
 
@@ -51,7 +54,7 @@
 "Kabhi toh pehnungi…" 4 saal baad bhi almari mein 😅
 2023: bahut heavy hai · 2024: sab ne dekha hai · 2025: agli baar pakka
 Kabhi aaya hi nahi… toh usse kisi aur ki shaadi mein bhej diya 💃
-Comment RENT, listing ke steps DM mein 👇
+Comment OUTFIT, listing ke steps DM mein 👇
 #KabhiTohPehnungi #LehengaOnRent #WardrobeGoals #GujaratiWedding #SideIncome #AnokhiReet
 ```
 Pin comment: "Aapka sabse bada 'kabhi toh pehnungi' excuse kya hai? 😂👇"
