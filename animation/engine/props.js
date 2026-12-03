@@ -1684,3 +1684,10 @@ function confettiFall(id, t, t0, n = 40, w = W, h = H) {
     op(el, y > h ? 0 : 1); tf(el, x, y, 1, k * 300 + i * 40);
   }
 }
+// dustSpecksSVG(id, n, w, h): soft dust specks (`${id}-d0..n-1`) around something left unused for years; float them
+// with dustFloat(id, t, n, w, h) (centred on the group's origin) (Kabhi toh pehnungi, 2026-12-03)
+function dustSpecksSVG(id, n = 18) { return [...Array(n)].map((_, i) => `<circle id="${id}-d${i}" r="${3 + (i % 3) * 2}" fill="#E9DFC9" opacity=".85" stroke="#B8A98A" stroke-width="1.5"/>`).join(''); }
+function dustFloat(id, t, n = 18, w = 320, h = 420) {
+  for (let i = 0; i < n; i++) { const el = $(`${id}-d${i}`); if (!el) continue; const ph = i * 1.37;
+    tf(el, Math.sin(t * .35 + ph) * w / 2, ((((t * 22 + i * 47) % h) + h) % h) - h / 2 + Math.sin(t * .8 + ph) * 10); op(el, .4 + .45 * Math.abs(Math.sin(t * .6 + ph))); }
+}

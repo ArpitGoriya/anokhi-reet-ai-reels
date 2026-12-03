@@ -454,3 +454,11 @@ const MEERA_Q = {
 };
 // Prakashbhai standing (the cast's `PRAKASH` with white pajamas) (Quiz time)
 const PRAKASH_S = dress(PRAKASH, { pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } });
+// Rinkal (30s): kept saying "kabhi toh pehnungi" about her orange lehenga for four years, then put it on rent
+// (Kabhi toh pehnungi, 2026-12-03)
+const RINKAL = { hairStyle: 'long', sindoor: true, mangalsutra: true, earrings: true, skin: '#C98B62', skin2: '#B9784F', top: '#2F7F7A', topD: '#22605C', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 160 } };
+// Rinkal's husband (30s), who teases her from the doorway (Kabhi toh pehnungi)
+const RINKAL_PATI = { male: true, beard: true, skin: '#B47A55', skin2: '#9E6646', hair: '#1E140F', top: '#8F98AC', topD: '#737C90', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 30 } };
+// The orange lehenga and the bride who danced all night in it at her sangeet (Kabhi toh pehnungi)
+const ORANGE_LEH = { c: '#F28C28', d: '#D4701A', b: C.gold, dupatta: '#F7C548' };
+const BRIDE_O = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, skin: '#D19A72', skin2: '#BD8460', top: '#F28C28', topD: '#D4701A', pallu: '#F7C548', border: C.red, embroidery: true, skirt: { c: '#F28C28', d: '#D4701A', b: C.gold, w: 215 } };

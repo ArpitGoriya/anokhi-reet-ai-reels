@@ -510,3 +510,10 @@ See [GUIDE.md](GUIDE.md) section 8.
   (draw after a bust to seat it), `confettiSVG` + `confettiFall`.
 - cast: `RAVI` (quiz host), `MEERA_Q` (home / mehendi / sangeet / shaadi), `PRAKASH_S` (Prakashbhai standing).
 - reused: `splitPanel` for the phone-a-friend call and the result.
+
+## 2026-12-03 Kabhi toh pehnungi…
+
+- props: `dustSpecksSVG` + `dustFloat` (soft dust floating around something unused for years).
+- cast: `RINKAL`, `RINKAL_PATI`, `BRIDE_O`, `ORANGE_LEH` (the orange lehenga colours).
+- reel pattern: one `excuse(n, year, from, to, label)` helper builds the repeated "year after year" beats (calendar
+  page, invite, lift the outfit out and put it back) so each year is one line.

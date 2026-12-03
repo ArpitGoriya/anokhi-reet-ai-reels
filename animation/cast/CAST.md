@@ -108,6 +108,9 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `RAVI` | **Ravi sir**, 40s, a TV quiz-show host. | Quiff, navy suit with lapels | Quiz time (2026-12-02) |
 | `MEERA_Q.home` / `.mehendi` / `.sangeet` / `.shaadi` | **Meera** (not `BRIDESMAIDS[4]`), late 20s, quiz contestant who rents all three function looks. | Long hair; coral kurti / green sharara, purple lehenga, red lehenga | Quiz time |
 | `PRAKASH_S` | The cast's **Prakashbhai** standing (white pajamas added). | Grey hair, glasses, moustache, cream kurta | Quiz time |
+| `RINKAL` | **Rinkal**, 30s, said "kabhi toh pehnungi" about her orange lehenga for four years, then put it on rent. | Long hair, sindoor, mangalsutra, teal kurti | Kabhi toh pehnungi (2026-12-03) |
+| `RINKAL_PATI` | **Rinkal's husband**, 30s, teases her from the doorway. | Short beard, grey tee, jeans | Kabhi toh pehnungi |
+| `BRIDE_O` + `ORANGE_LEH` | **A bride** who danced all night at her sangeet in Rinkal's orange lehenga (and the lehenga's colours for `lehengaHangerSVG`). | Bun with gajra, orange lehenga, yellow dupatta | Kabhi toh pehnungi |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.
