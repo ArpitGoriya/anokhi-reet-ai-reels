@@ -1716,3 +1716,27 @@ function albumOpen(id, k) {
   tf($(id + '-cl'), 0, 0, sx, 0, 0, 0, 1); tf($(id + '-cr'), 0, 0, sx, 0, 0, 0, 1);
   op($(id + '-cl'), k > .97 ? 0 : 1); op($(id + '-cr'), k > .97 ? 0 : 1);
 }
+// laptopSVG(sc): an open laptop seen from the side facing the user (screen back towards us, a soft glow), base on
+// (0,0); deskSVG(x, y, w): a plain wooden work desk, top surface at y (Sasural ki pehli shaadi, 2026-12-04)
+function laptopSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><ellipse cx="0" cy="6" rx="130" ry="10" fill="${OL}" opacity=".15"/>` +
+    `<path d="M-120,0 L120,0 L132,10 L-132,10 Z" fill="#B9BEC6" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M-105,-2 L-92,-170 L92,-170 L105,-2 Z" fill="#8E949C" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<circle cx="0" cy="-88" r="14" fill="#C9CED6" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M-92,-170 Q0,-215 92,-170" fill="none" stroke="#DDEFF7" stroke-width="10" opacity=".6"/></g>`;
+}
+function deskSVG(x, y, w = 420) {
+  return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="0" width="${w}" height="26" rx="6" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w / 2 + 20}" y="26" width="22" height="${FLOOR + 40 - y - 26}" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="${w / 2 - 42}" y="26" width="22" height="${FLOOR + 40 - y - 26}" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="${w / 2 - 170}" y="26" width="130" height="90" fill="${C.wood}" stroke="${OL}" stroke-width="4"/><circle cx="${w / 2 - 105}" cy="70" r="6" fill="${C.goldTan}"/></g>`;
+}
+// standMirrorSVG(id): a tall oval dressing mirror on a wooden stand, base on (0,0), about 660 tall; put a reflection
+// in `${id}-ref` (drawn around (0,-380), clipped to the glass) (Sasural ki pehli shaadi, 2026-12-04)
+function standMirrorSVG(id) {
+  return `<g id="${id}"><path d="M-120,0 L-70,-150 M120,0 L70,-150" stroke="${C.woodDark}" stroke-width="18" stroke-linecap="round"/>` +
+    `<ellipse cx="0" cy="-380" rx="170" ry="260" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<clipPath id="${id}-cp"><ellipse cx="0" cy="-380" rx="142" ry="232"/></clipPath><ellipse cx="0" cy="-380" rx="142" ry="232" fill="#D8ECF2" stroke="${OL}" stroke-width="4"/>` +
+    `<g clip-path="url(#${id}-cp)"><g id="${id}-ref" opacity=".7"></g></g>` +
+    `<path d="M-90,-520 L-40,-570 M-100,-460 L-20,-540" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/></g>`;
+}

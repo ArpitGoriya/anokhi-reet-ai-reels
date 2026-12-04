@@ -3,6 +3,13 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: laptop, desk, dressing mirror (Sasural ki pehli shaadi)
+
+- **New props:** `laptopSVG(sc)`, `deskSVG(x, y, w)` (a bust behind it reads as sitting at work), `standMirrorSVG(id)`
+  (tall oval mirror; put a reflection in `${id}-ref`).
+- **New cast:** Dhwani (`DHWANI.home / .saree`), her husband (`KUNAL_D`), her Saas (`USHABEN`).
+- **Tip:** saree looks with `drape` need `dress(look, { drape: null })` for busts.
+
 ## 2026-12-04: wedding photo album (Bhai ki shaadi ke 6 outfit)
 
 - **New props:** `photoAlbumSVG(id, photos, title)` (open album, four clipped photo frames you fill with busts) +
