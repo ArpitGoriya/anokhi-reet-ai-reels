@@ -111,6 +111,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `RINKAL` | **Rinkal**, 30s, said "kabhi toh pehnungi" about her orange lehenga for four years, then put it on rent. | Long hair, sindoor, mangalsutra, teal kurti | Kabhi toh pehnungi (2026-12-03) |
 | `RINKAL_PATI` | **Rinkal's husband**, 30s, teases her from the doorway. | Short beard, grey tee, jeans | Kabhi toh pehnungi |
 | `BRIDE_O` + `ORANGE_LEH` | **A bride** who danced all night at her sangeet in Rinkal's orange lehenga (and the lehenga's colours for `lehengaHangerSVG`). | Bun with gajra, orange lehenga, yellow dupatta | Kabhi toh pehnungi |
+| `DIYA_B` | **Diya** (not `DIYA`), 20s, the groom's sister: six outfits for her Bhai's wedding, kept two, rented four. | Ponytail, purple kurta, cream pants | Bhai ki shaadi ke 6 outfit (2026-12-04) |
+| `BHABHI_D` | **Diya's Bhabhi**, late 20s, the new bride of the house who says "rent pe de de". | Bun, sindoor, red suit with gold dupatta | Bhai ki shaadi ke 6 outfit |
 
 Ideas for the cast's next members (make them when a story needs them): a young woman who rents for college
 functions, a vendor on the Anokhi Reet app.

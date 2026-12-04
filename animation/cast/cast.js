@@ -462,3 +462,8 @@ const RINKAL_PATI = { male: true, beard: true, skin: '#B47A55', skin2: '#9E6646'
 // The orange lehenga and the bride who danced all night in it at her sangeet (Kabhi toh pehnungi)
 const ORANGE_LEH = { c: '#F28C28', d: '#D4701A', b: C.gold, dupatta: '#F7C548' };
 const BRIDE_O = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, skin: '#D19A72', skin2: '#BD8460', top: '#F28C28', topD: '#D4701A', pallu: '#F7C548', border: C.red, embroidery: true, skirt: { c: '#F28C28', d: '#D4701A', b: C.gold, w: 215 } };
+// Diya (20s), the groom's sister: six outfits for her Bhai's wedding, kept two and put four on rent; purple kurta
+// (Bhai ki shaadi ke 6 outfit, 2026-12-04)
+const DIYA_B = { hairStyle: 'pony', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#7A4FA0', topD: '#5D3A7E', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 160 } };
+// Diya's Bhabhi (late 20s), the new bride of the house, who says "rent pe de de"; red suit with a gold dupatta
+const BHABHI_D = { hairStyle: 'bun', sindoor: true, mangalsutra: true, earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#16100C', top: '#C8283A', topD: '#A01E2E', pallu: '#E8C25E', border: C.gold, pants: { c: '#C8283A', d: '#A01E2E', hem: 150 } };

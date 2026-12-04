@@ -1,0 +1,55 @@
+// Caption chunks: [id, Roman Hinglish caption (*gold* words), number of script.txt words it covers]
+const CHUNKS = [
+  ['c1', 'Bhai ki shaadi mein *6 outfit* banwaye the…', 8],
+  ['c2', '*6 mahine* ho gaye,', 4],
+  ['c3', 'dobara *ek bhi nahi* pehna.', 5],
+  ['c4', '*Haldi*, *mehendi*, *sangeet*,', 3],
+  ['c5', '*shaadi*, *reception*,', 2],
+  ['c6', 'aur *grah pravesh*.', 3],
+  ['c7', 'Bhai ki shaadi thi,', 4],
+  ['c8', 'toh sabse zyada *photos meri* hi aayi.', 7],
+  ['c9', 'Ab kisi bhi *function* mein pehnu…', 6],
+  ['c10', 'sab *pehchaan* lenge.', 3],
+  ['c11', '*Bhabhi* ne poochha,', 3],
+  ['c12', '"Diya, *sach mein* kitne pehnegi?"', 5],
+  ['c13', '"Bas *do*…', 2],
+  ['c14', 'baaki *chaar*?"', 2],
+  ['c15', '"Toh chaar *kisi aur ki behen* ke liye.', 8],
+  ['c16', '*Photo* daal, *rent* likh…', 4],
+  ['c17', '*rent pe* de de."', 4],
+  ['c18', '*Ek mahine* mein…', 3],
+  ['c19', 'mere outfits doosre bhaiyon ki shaadiyon mein', 7],
+  ['c20', '*behenon* ne pehne.', 3],
+  ['c21', '*Anokhi Reet*.', 2],
+  ['c22', 'Apne outfits *rent pe* dene hain?', 6],
+  ['c23', 'Toh comment karo *RENT*.', 4],
+];
+
+// Chunk start times (s): tools/caption_timing.py (faster-whisper, 81 of 98 words matched), voice female-bhai-ki-shaadi-6-outfit-take1.mp3.
+const STARTS = [0.23, 2.89, 3.66, 5.44, 7.26, 8.38, 9.47, 10.60, 12.22, 14.27, 15.29, 16.52, 18.55, 19.38, 20.22, 22.24, 23.66, 24.56, 25.76, 27.90, 29.20, 29.82, 31.50];
+// When each script word of a chunk is spoken (drives the word-by-word highlight).
+const WORDS = [
+  [0.23, 0.81, 1.01, 1.31, 1.43, 1.67, 2.17, 2.61],
+  [2.89, 2.94, 3.22, 3.48],
+  [3.66, 4.22, 4.58, 4.7, 4.82],
+  [5.44, 6.1, 6.62],
+  [7.26, 7.86],
+  [8.38, 8.5, 8.83],
+  [9.47, 9.8, 9.96, 10.22],
+  [10.6, 10.72, 10.94, 11.27, 11.57, 11.93, 12.07],
+  [12.22, 12.76, 13.14, 13.26, 13.58, 13.72],
+  [14.27, 14.75, 15.07],
+  [15.29, 16.01, 16.13],
+  [16.52, 17.2, 17.58, 17.78, 18.16],
+  [18.55, 18.6],
+  [19.38, 20.07],
+  [20.22, 20.27, 20.8, 21.08, 21.26, 21.4, 21.52, 21.68],
+  [22.24, 22.55, 23.09, 23.29],
+  [23.66, 23.88, 24.0, 24.11],
+  [24.56, 25.24, 25.61],
+  [25.76, 26.08, 26.52, 26.98, 27.24, 27.38, 27.72],
+  [27.9, 28.24, 28.38],
+  [29.2, 29.67],
+  [29.82, 30.46, 30.83, 31.04, 31.14, 31.35],
+  [31.5, 31.78, 32.12, 32.3]];
+const VOICE_END = 32.93, DURATION = 34.44;

@@ -3,6 +3,12 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: wedding photo album (Bhai ki shaadi ke 6 outfit)
+
+- **New props:** `photoAlbumSVG(id, photos, title)` (open album, four clipped photo frames you fill with busts) +
+  `albumOpen(id, k)` (maroon covers fold to the spine).
+- **New cast:** Diya (`DIYA_B`, not `DIYA`), her Bhabhi (`BHABHI_D`).
+
 ## 2026-11-28: sepia flashback, tearing board, AC showroom, Gujarat map, chalkboard (Dukaan ka secret)
 
 - **New props:** `SEPIA_DEF` + `<g filter="url(#sepia)">` (flashback), `tearBoardSVG(id, lines)` (halves `${id}-L/-R`

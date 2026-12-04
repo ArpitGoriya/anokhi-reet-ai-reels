@@ -1691,3 +1691,28 @@ function dustFloat(id, t, n = 18, w = 320, h = 420) {
   for (let i = 0; i < n; i++) { const el = $(`${id}-d${i}`); if (!el) continue; const ph = i * 1.37;
     tf(el, Math.sin(t * .35 + ph) * w / 2, ((((t * 22 + i * 47) % h) + h) % h) - h / 2 + Math.sin(t * .8 + ph) * 10); op(el, .4 + .45 * Math.abs(Math.sin(t * .6 + ph))); }
 }
+// photoAlbumSVG(id, photos, title): an open wedding album (860x560, centred) with four photo frames, two per page;
+// photos[i] is SVG drawn in a 300x190 frame centred on (0,0) (clipped), e.g. busts of the family. Two maroon cover
+// flaps (`${id}-cl`, `${id}-cr`) start closed over the pages; albumOpen(id, k) folds them to the spine (k 0 → 1).
+// (Bhai ki shaadi ke 6 outfit, 2026-12-04)
+function photoAlbumSVG(id, photos = [], title = 'SHAADI ALBUM') {
+  const F = [[-215, -125], [-215, 125], [215, -125], [215, 125]];
+  let s = `<rect x="-450" y="-290" width="900" height="580" rx="18" fill="#7A1F2B" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-430" y="-270" width="860" height="540" rx="8" fill="#FFF8EC" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M0,-270 V270" stroke="#E6D8C2" stroke-width="10"/><path d="M0,-270 V270" stroke="${OL}" stroke-width="2" opacity=".35"/>`;
+  F.forEach(([x, y], i) => {
+    s += `<g transform="translate(${x},${y}) rotate(${i % 2 ? 1.5 : -1.5})"><rect x="-162" y="-107" width="324" height="214" rx="6" fill="#fff" stroke="${OL}" stroke-width="3.5"/>` +
+      `<clipPath id="${id}-cp${i}"><rect x="-150" y="-95" width="300" height="190"/></clipPath><rect x="-150" y="-95" width="300" height="190" fill="#F7DCC8"/>` +
+      `<g clip-path="url(#${id}-cp${i})">${photos[i] || ''}</g>` +
+      [[-162, -107], [162, -107], [-162, 107], [162, 107]].map(([cx, cy]) => `<path d="M${cx - Math.sign(cx) * 0},${cy} l${-Math.sign(cx) * 26},0 l${Math.sign(cx) * 26},${-Math.sign(cy) * 26} Z" fill="${C.goldTan}" stroke="${OL}" stroke-width="2"/>`).join('') + `</g>`;
+  });
+  const flap = side => `<g id="${id}-c${side}"><rect x="${side === 'l' ? -450 : 0}" y="-290" width="450" height="580" rx="16" fill="#8E2433" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${side === 'l' ? -420 : 30}" y="-260" width="390" height="520" rx="10" fill="none" stroke="${C.gold}" stroke-width="5"/>` +
+    (side === 'r' ? `<text x="225" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="${C.gold}">${title}</text><g transform="translate(225,-80)">${heartPath(0, 0, 2, C.gold)}</g>` : '') + `</g>`;
+  return s + flap('l') + flap('r');
+}
+function albumOpen(id, k) {
+  const sx = lerp(1, .02, k);
+  tf($(id + '-cl'), 0, 0, sx, 0, 0, 0, 1); tf($(id + '-cr'), 0, 0, sx, 0, 0, 0, 1);
+  op($(id + '-cl'), k > .97 ? 0 : 1); op($(id + '-cr'), k > .97 ? 0 : 1);
+}
