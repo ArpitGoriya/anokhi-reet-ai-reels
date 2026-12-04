@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: tie, cabin, glass door (Boss ne Instagram pe pakad liya)
+
+- **New look option:** `tie: colour` draws an office tie under the collar.
+- **New props:** `cabinBG(id)` (a manager's cabin), `glassDoorSVG(x, y, w, h, part, label)` (draw part 'back', then the
+  people peeking, then part 'front' for the glass; squash their busts a little to look pressed to the glass),
+  `glassesInHand(sc)`.
+- **New cast:** Prerna (`PRERNA.office / .mehendi / .sangeet / .reception`), her boss (`MR_SHAH`, `MR_SHAH_NG`),
+  three colleagues (`COLLEAGUES_P`).
+
 ## 2026-12-04: gift box, hills, dumbbell, specs (Mere lehenge ne kya-kya dilaya)
 
 - **New props:** `giftBoxSVG(id, col, ribbon)` (lift `${id}-lid`, fade in `${id}-pop` sparkles), `hillsBG(id)` (a

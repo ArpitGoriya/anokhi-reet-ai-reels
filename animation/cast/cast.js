@@ -491,3 +491,21 @@ const MITALI = {
 const MUMMY_MT = { hairStyle: 'greybun', sindoor: true, necklace: true, bangles: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', top: '#2F7A4A', topD: '#225C37', pallu: '#E8C25E', border: C.gold, skirt: { c: '#2F7A4A', d: '#225C37', b: C.gold, w: 205 } };
 // Riya (teen; not RIYA), Mitali's chhoti behen in a blue top
 const RIYA_M = { hairStyle: 'pony', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#3E8EC4', topD: '#2F6E99', pants: { c: '#2E4A72', d: '#22385A', hem: 20 } };
+
+// Boss ne Instagram pe pakad liya (2026-12-04): Prerna (late 20s), took one day's leave for her cousin's wedding and
+// wore three rented looks (.office kurti, .mehendi green sharara, .sangeet sequin lehenga, .reception silver gown);
+// her boss Mr. Shah (MR_SHAH, 50s, glasses, grey hair, tie; MR_SHAH_NG = glasses off); three colleagues (COLLEAGUES_P)
+const PRERNA_BASE = { hairStyle: 'long', earrings: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const PRERNA = {
+  office: dress(PRERNA_BASE, { top: '#6FA8C8', topD: '#5089AB', embroidery: true, pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 150 } }),
+  mehendi: dress(PRERNA_BASE, { top: '#3E9A5E', topD: '#2E7A48', pallu: '#F8D36A', border: C.gold, embroidery: true, necklace: true, pants: { c: '#3E9A5E', d: '#2E7A48', flare: true, knee: true, print: '#F8D36A', hem: 200 } }),
+  sangeet: dress(PRERNA_BASE, { top: '#D94A8C', topD: '#B23570', pallu: '#F4B9D2', border: C.gold, necklace: true, bangles: true, skirt: { c: '#D94A8C', d: '#B23570', b: C.gold, w: 205, pattern: 'sequin', pc: '#FFE7A0' } }),
+  reception: dress(PRERNA_BASE, { hairStyle: 'bun', top: '#C9CED6', topD: '#A8AEB8', necklace: true, earrings: true, skirt: { c: '#C9CED6', d: '#A8AEB8', b: '#EEF1F5', w: 190, pattern: 'sequin', pc: '#FFFFFF' } }),
+};
+const MR_SHAH = { male: true, glasses: true, mustache: true, hairStyle: 'short', hair: '#8E8A86', skin: '#C08460', skin2: '#A86E4E', top: '#DCE8F2', topD: '#BFD0DE', collar: '#FFFFFF', tie: '#8E1F2C', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } };
+const MR_SHAH_NG = dress(MR_SHAH, { glasses: false });
+const COLLEAGUES_P = [
+  { male: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#F2C14E', topD: '#D9A52E', collar: '#FFF6DA', pants: { c: '#3B3A48', d: '#2B2A36', hem: 30 } },
+  { hairStyle: 'pony', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#9B6BC4', topD: '#7E52A6', pants: { c: '#2E3238', d: '#22262B', hem: 40 } },
+  { hairStyle: 'bun', glasses: true, earrings: true, skin: '#B07856', skin2: '#9A6446', hair: '#16100C', top: '#E8823A', topD: '#C8682A', pallu: '#FCE7A8', border: C.red, pants: { c: '#F8EBC0', d: '#E8D79E', hem: 150 } },
+];

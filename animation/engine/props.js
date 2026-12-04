@@ -1773,3 +1773,27 @@ function specsSVG(sc = 1) {
     `<path d="M-16,-6 Q0,-18 16,-6 M-96,-14 L-124,-20 M96,-14 L124,-20" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>` +
     `<path d="M-80,-14 L-56,-22 M32,-14 L56,-22" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
 }
+
+// ===== Boss ne Instagram pe pakad liya (2026-12-04) =====
+// cabinBG(id): a manager's cabin: warm wall, a framed certificate, a window with blinds on the right, a grey floor; the
+// glass door sits on the left (x 50-410), see glassDoorSVG
+function cabinBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#EDE4D6"/><rect y="${FLOOR - 260}" width="${W}" height="260" fill="#E2D6C4"/>`;
+  s += `<g transform="translate(850,330)"><rect x="-150" y="0" width="300" height="250" fill="#BFE0F0" stroke="${OL}" stroke-width="${OW}"/>` + [...Array(7)].map((_, i) => `<path d="M-150,${18 + i * 34} H150" stroke="#F2F5F8" stroke-width="16"/>`).join('') + `</g>`;
+  s += `<g transform="translate(620,420)"><rect x="-70" y="-50" width="140" height="100" fill="#F8F2E6" stroke="${C.goldTan}" stroke-width="10"/><path d="M-40,-14 H40 M-40,8 H30" stroke="#B9AC98" stroke-width="6"/><circle cx="36" cy="30" r="12" fill="${C.red}"/></g>`;
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#A9B0B8"/>` + [...Array(8)].map((_, i) => `<path d="M${i * 160},${FLOOR} L${i * 160 - 120},${H}" stroke="#9AA2AB" stroke-width="5"/>`).join('');
+}
+// glassDoorSVG(x, y, w, h, part, label): a cabin's glass door, top-left corner (x, y). part 'back' = the office seen
+// through it (put peeking colleagues after it), part 'front' = the glass, shine, frame, handle and a name sticker.
+function glassDoorSVG(x, y, w, h, part, label = 'Manager') {
+  if (part === 'back') return `<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" fill="#DCE5EC"/><rect y="${h * .62}" width="${w}" height="${h * .38}" fill="#C8D2DB"/>` +
+    `<rect x="${w * .1}" y="${h * .5}" width="${w * .5}" height="18" fill="#B9C3CC"/><rect x="${w * .2}" y="${h * .32}" width="${w * .26}" height="${h * .17}" rx="6" fill="#AEB8C2"/></g>`;
+  return `<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" fill="#BFE3F2" opacity=".32"/>` +
+    `<path d="M${w * .12},${h * .08} L${w * .42},${h * .02} M${w * .12},${h * .2} L${w * .62},${h * .1} M${w * .5},${h * .9} L${w * .9},${h * .8}" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".55"/>` +
+    `<rect width="${w}" height="${h}" fill="none" stroke="#5A6470" stroke-width="16"/><rect x="${w - 46}" y="${h * .45}" width="16" height="120" rx="8" fill="#9AA3AD" stroke="${OL}" stroke-width="4"/>` +
+    `<g transform="translate(${w / 2},${h * .3})"><rect x="-110" y="-30" width="220" height="60" rx="8" fill="#fff" opacity=".85" stroke="#5A6470" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="#3A424C">${label}</text></g></g>`;
+}
+// glassesInHand(sc): a pair of folded spectacles (for a character taking their glasses off), centred on (0,0)
+function glassesInHand(sc = 1) {
+  return `<g transform="scale(${sc})"><g fill="#DDEFF7" fill-opacity=".6" stroke="${OL}" stroke-width="5"><ellipse cx="-24" cy="0" rx="28" ry="22"/><ellipse cx="24" cy="0" rx="28" ry="22"/></g><path d="M-4,-4 Q0,-10 4,-4" fill="none" stroke="${OL}" stroke-width="5"/></g>`;
+}

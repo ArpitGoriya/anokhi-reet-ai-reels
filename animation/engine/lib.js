@@ -116,6 +116,8 @@ function person(id, o = {}) {
   if (o.buttons) for (let i = 0; i < 5; i++) s += `<circle cx="0" cy="${-215 + i * 46}" r="8" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
   if (o.embroidery && !o.pallu) for (let i = 0; i < 5; i++) s += `<circle cx="${-60 + i * 30}" cy="-150" r="5" fill="${C.gold}"/>`;
   if (male) s += `<path d="M-26,-262 L0,-226 L26,-262" fill="none" stroke="${OL}" stroke-width="${OW}"/>`;
+  // an office tie (look option tie: colour), knot under the collar (Boss ne Instagram pe pakad liya, 2026-12-04)
+  if (o.tie) s += `<path d="M-13,-256 L13,-256 L8,-232 L-8,-232 Z" fill="${o.tie}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-8,-232 L8,-232 L18,-120 L0,-98 L-18,-120 Z" fill="${o.tie}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-4,-200 L10,-186 M-8,-166 L12,-146" stroke="#fff" stroke-width="4" opacity=".35"/>`;
   // neck
   s += `<path d="M-24,-300 L-24,-258 Q0,-244 24,-258 L24,-300 Z" fill="${skin2}" stroke="${OL}" stroke-width="${OW}"/>`;
   // a shirt collar (look option collar: colour) and a mangalsutra (look option mangalsutra: true) (Pati-patni)
