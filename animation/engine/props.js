@@ -1797,3 +1797,26 @@ function glassDoorSVG(x, y, w, h, part, label = 'Manager') {
 function glassesInHand(sc = 1) {
   return `<g transform="scale(${sc})"><g fill="#DDEFF7" fill-opacity=".6" stroke="${OL}" stroke-width="5"><ellipse cx="-24" cy="0" rx="28" ry="22"/><ellipse cx="24" cy="0" rx="28" ry="22"/></g><path d="M-4,-4 Q0,-10 4,-4" fill="none" stroke="${OL}" stroke-width="5"/></g>`;
 }
+
+// ===== Lehenga mera tha (2026-12-04) =====
+// reelScreenSVG(id, handle, inner, likes): a generic vertical-video screen for phoneSVG (528 x 968, centred on (0,0)):
+// dark backdrop, `inner` (the video), heart / comment / share icons on the right, @handle and a follow chip at the
+// bottom, and a like counter `${id}-likes` (set its textContent to count up). No real app logo.
+function reelScreenSVG(id, handle, inner = '', likes = '0') {
+  return `<defs><clipPath id="${id}-cp"><rect x="-264" y="-484" width="528" height="968" rx="42"/></clipPath><linearGradient id="${id}-sh" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>` +
+    `<g clip-path="url(#${id}-cp)"><rect x="-264" y="-484" width="528" height="968" fill="#2A2233"/>${inner}<rect x="-264" y="-484" width="528" height="968" fill="url(#${id}-sh)"/></g>` +
+    `<g transform="translate(212,40)"><path d="M0,14 C-36,-12 -26,-44 0,-26 C26,-44 36,-12 0,14 Z" fill="#F0476E" stroke="#fff" stroke-width="4"/><text id="${id}-likes" y="54" text-anchor="middle" font-family="Inter" font-weight="900" font-size="24" fill="#fff">${likes}</text>` +
+    `<g transform="translate(0,130)"><path d="M-24,-18 h48 a8,8 0 0 1 8,8 v26 a8,8 0 0 1 -8,8 h-30 l-14,12 v-12 h-4 a8,8 0 0 1 -8,-8 v-26 a8,8 0 0 1 8,-8 z" fill="none" stroke="#fff" stroke-width="5"/></g>` +
+    `<g transform="translate(0,230)"><path d="M-22,10 L22,-14 L10,24 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></g>` +
+    `<circle cx="-220" cy="400" r="24" fill="#F4A0B8" stroke="#fff" stroke-width="3"/><text x="-186" y="410" font-family="Inter" font-weight="800" font-size="26" fill="#fff">@${handle}</text>` +
+    `<rect x="40" y="380" width="104" height="40" rx="10" fill="none" stroke="#fff" stroke-width="3"/><text x="92" y="408" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#fff">Follow</text>`;
+}
+// commentChipsSVG(id, texts): comment chips (`${id}-k0..`), hidden; commentChips(id, n, t, t0, gap) floats them up one
+// after another from the bottom of a reel screen and fades them out (viewers asking "kahan se liya?")
+function commentChipsSVG(id, texts) {
+  return texts.map((tx, i) => `<g id="${id}-k${i}" opacity="0"><rect x="-10" y="-30" width="${tx.length * 17 + 80}" height="60" rx="30" fill="#fff" stroke="${OL}" stroke-width="3"/><circle cx="20" cy="0" r="16" fill="${['#F4A0B8', '#8FD3E8', '#F7C548', '#9BD39B'][i % 4]}"/>` +
+    `<text x="46" y="10" font-family="Inter" font-weight="800" font-size="28" fill="${C.text}">${tx}</text></g>`).join('');
+}
+function commentChips(id, n, t, t0, gap = .55, x = -240, y0 = 330) {
+  for (let i = 0; i < n; i++) { const el = $(`${id}-k${i}`); if (!el) continue; const k = (t - t0 - i * gap) / 2.2; op(el, k > 0 && k < 1 ? Math.min(1, k * 6, (1 - k) * 4) : 0); tf(el, x + (i % 2) * 30, y0 - clamp(k) * 420, 1); }
+}

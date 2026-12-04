@@ -509,3 +509,15 @@ const COLLEAGUES_P = [
   { hairStyle: 'pony', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#9B6BC4', topD: '#7E52A6', pants: { c: '#2E3238', d: '#22262B', hem: 40 } },
   { hairStyle: 'bun', glasses: true, earrings: true, skin: '#B07856', skin2: '#9A6446', hair: '#16100C', top: '#E8823A', topD: '#C8682A', pallu: '#FCE7A8', border: C.red, pants: { c: '#F8EBC0', d: '#E8D79E', hem: 150 } },
 ];
+
+// Lehenga mera tha (2026-12-04): Aditi (20s; .home grey hoodie, .lehenga her lavender reception lehenga, rented out),
+// Tanvi the influencer (TANVI_I, fictional @style.with.tanvi, not TANVI; wears Aditi's lavender lehenga), Pooja the
+// roommate (POOJA_R, not POOJA)
+const LAVENDER = { c: '#B9A3DC', d: '#9A82C4', dupatta: '#E6DAF5' };
+const ADITI_BASE = { hairStyle: 'long', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const ADITI = {
+  home: dress(ADITI_BASE, { top: '#9AA0A8', topD: '#7E858E', collar: '#C9CDD2', pants: { c: '#3E4A5E', d: '#2E3848', hem: 40 } }),
+  lehenga: dress(ADITI_BASE, { top: '#B9A3DC', topD: '#9A82C4', pallu: '#E6DAF5', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#B9A3DC', d: '#9A82C4', b: C.gold, w: 200, pattern: 'border', pc: '#E8C25E' } }),
+};
+const TANVI_I = dress(ADITI.lehenga, { hairStyle: 'bun', gajra: true, skin: '#D9A47E', skin2: '#C48E68', hair: '#2A1A12' });
+const POOJA_R = { hairStyle: 'pony', glasses: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#E8823A', topD: '#C8682A', pants: { c: '#2E4A72', d: '#22385A', hem: 30 } };

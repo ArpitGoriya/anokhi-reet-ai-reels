@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: reel screen, flying comments (Lehenga mera tha)
+
+- **New props:** `reelScreenSVG(id, handle, inner, likes)` (a generic vertical-video screen for `phoneSVG`, with a like
+  counter `${id}-likes` to count up; no real app logo), `commentChipsSVG(id, texts)` + `commentChips(id, n, t, t0)`
+  (viewers' comments floating up the screen).
+- **New cast:** Aditi (`ADITI.home / .lehenga`), the influencer (`TANVI_I`), the roommate (`POOJA_R`).
+- **Tip:** floating hearts drift upward: start them beside faces, never under them.
+
 ## 2026-12-04: tie, cabin, glass door (Boss ne Instagram pe pakad liya)
 
 - **New look option:** `tie: colour` draws an office tie under the collar.
