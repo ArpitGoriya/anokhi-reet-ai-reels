@@ -1740,3 +1740,36 @@ function standMirrorSVG(id) {
     `<g clip-path="url(#${id}-cp)"><g id="${id}-ref" opacity=".7"></g></g>` +
     `<path d="M-90,-520 L-40,-570 M-100,-460 L-20,-540" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/></g>`;
 }
+// giftBoxSVG(id, col, ribbon): a wrapped gift box, base on (0,0), 200 wide; the lid `${id}-lid` lifts off (move it up /
+// rotate it) and `${id}-pop` (hidden) holds sparkles that burst out (Mere lehenge ne kya-kya dilaya, 2026-12-04)
+function giftBoxSVG(id, col = '#E2384D', ribbon = C.gold) {
+  return `<g id="${id}"><g id="${id}-pop" opacity="0">` + [[-70, -200], [0, -240], [70, -200], [-40, -150], [50, -150]].map(([x, y]) => `<g transform="translate(${x},${y})">${sparkleSVG(18, C.gold)}</g>`).join('') + `</g>` +
+    `<rect x="-100" y="-150" width="200" height="150" rx="10" fill="${col}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-16" y="-150" width="32" height="150" fill="${ribbon}" stroke="${OL}" stroke-width="3"/>` +
+    `<g id="${id}-lid"><rect x="-112" y="-186" width="224" height="44" rx="8" fill="${col}" stroke="${OL}" stroke-width="${OW}"/><rect x="-16" y="-186" width="32" height="44" fill="${ribbon}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M0,-186 C-60,-250 -90,-196 0,-188 C90,-196 60,-250 0,-186 Z" fill="${ribbon}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/></g></g>`;
+}
+// hillsBG(id): a weekend-trip view: sky, sun, layered green hills with pine trees, a railing in front (the ground line
+// is FLOOR, so stand() characters work as usual)
+function hillsBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#CFE8F2"/><circle cx="820" cy="360" r="90" fill="#F7D57A" stroke="${OL}" stroke-width="4"/>` +
+    [[180, 300], [620, 260]].map(([x, y]) => `<g transform="translate(${x},${y})"><ellipse rx="90" ry="34" fill="#fff"/><ellipse cx="-50" cy="10" rx="60" ry="28" fill="#fff"/><ellipse cx="60" cy="8" rx="64" ry="26" fill="#fff"/></g>`).join('') +
+    `<path d="M0,${FLOOR - 520} L200,${FLOOR - 820} L380,${FLOOR - 600} L560,${FLOOR - 900} L800,${FLOOR - 620} L1080,${FLOOR - 860} V${H} H0 Z" fill="#8DB5A0" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M520,${FLOOR - 870} L560,${FLOOR - 900} L600,${FLOOR - 868} L580,${FLOOR - 850} L560,${FLOOR - 864} L540,${FLOOR - 850} Z" fill="#fff"/>` +
+    `<path d="M0,${FLOOR - 300} Q270,${FLOOR - 520} 540,${FLOOR - 360} T1080,${FLOOR - 420} V${H} H0 Z" fill="#5E9C6E" stroke="${OL}" stroke-width="4"/>`;
+  [[90, FLOOR - 330], [300, FLOOR - 420], [760, FLOOR - 360], [980, FLOOR - 400], [180, FLOOR - 250], [880, FLOOR - 270]].forEach(([x, y]) =>
+    s += `<g transform="translate(${x},${y})"><rect x="-7" y="0" width="14" height="40" fill="${C.woodDark}"/><path d="M0,-110 L44,0 L-44,0 Z" fill="#2F6E4A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M0,-150 L34,-60 L-34,-60 Z" fill="#2F6E4A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/></g>`);
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#B9A27A"/><path d="M0,${FLOOR} H${W}" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M0,${FLOOR - 120} H${W} M0,${FLOOR - 60} H${W}" stroke="${C.woodDark}" stroke-width="12"/>` + [...Array(7)].map((_, i) => `<rect x="${40 + i * 170}" y="${FLOOR - 140}" width="16" height="150" fill="${C.wood}" stroke="${OL}" stroke-width="3"/>`).join('');
+  return s;
+}
+// dumbbellSVG(sc): a small dumbbell centred on (0,0), 200 wide; specsSVG(sc): a pair of new spectacles centred on (0,0)
+function dumbbellSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><rect x="-70" y="-9" width="140" height="18" rx="6" fill="#9AA0A8" stroke="${OL}" stroke-width="4"/>` +
+    [-1, 1].map(k => `<rect x="${k > 0 ? 54 : -94}" y="-40" width="40" height="80" rx="10" fill="#3A3F48" stroke="${OL}" stroke-width="${OW}"/><rect x="${k > 0 ? 88 : -106}" y="-28" width="18" height="56" rx="6" fill="#3A3F48" stroke="${OL}" stroke-width="4"/>`).join('') + `</g>`;
+}
+function specsSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><g fill="#DDEFF7" fill-opacity=".7" stroke="${OL}" stroke-width="6"><rect x="-96" y="-30" width="80" height="60" rx="18"/><rect x="16" y="-30" width="80" height="60" rx="18"/></g>` +
+    `<path d="M-16,-6 Q0,-18 16,-6 M-96,-14 L-124,-20 M96,-14 L124,-20" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="M-80,-14 L-56,-22 M32,-14 L56,-22" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
+}

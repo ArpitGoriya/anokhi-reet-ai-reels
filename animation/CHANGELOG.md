@@ -3,6 +3,13 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: gift box, hills, dumbbell, specs (Mere lehenge ne kya-kya dilaya)
+
+- **New props:** `giftBoxSVG(id, col, ribbon)` (lift `${id}-lid`, fade in `${id}-pop` sparkles), `hillsBG(id)` (a
+  weekend-trip view with hills, pines and a railing; FLOOR stays the ground), `dumbbellSVG(sc)`, `specsSVG(sc)`.
+- **New cast:** Mitali (`MITALI.home / .gym / .trip`), her Mummy (`MUMMY_MT`), her sister (`RIYA_M`).
+- **Tip:** a scene wrapped in `filter="url(#sepia)"` needs `SEPIA_DEF` in its svg, or the wrapped part is not drawn.
+
 ## 2026-12-04: laptop, desk, dressing mirror (Sasural ki pehli shaadi)
 
 - **New props:** `laptopSVG(sc)`, `deskSVG(x, y, w)` (a bust behind it reads as sitting at work), `standMirrorSVG(id)`

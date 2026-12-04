@@ -478,3 +478,16 @@ const DHWANI = {
 const KUNAL_D = { male: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#5B7FA6', topD: '#46668A', pants: { c: '#3E4A5E', d: '#2E3848', hem: 30 } };
 // Ushaben (50s), Dhwani's saasu maa: grey bun, green silk saree
 const USHABEN = { hairStyle: 'greybun', sindoor: true, necklace: true, bangles: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', top: '#2F7A4A', topD: '#225C37', pallu: '#E8C25E', border: C.gold, skirt: { c: '#2F7A4A', d: '#225C37', b: C.gold, w: 205 }, drape: { c: '#2F7A4A', b: C.gold } };
+// Mitali (late 20s): rented out her red wedding lehenga, and its bookings paid for Mummy's specs, a month of gym, a
+// weekend trip and her sister's gift; .home = pink kurta, .gym = tee and track pants, .trip = denim jacket
+// (Mere lehenge ne kya-kya dilaya, 2026-12-04)
+const MITALI_BASE = { hairStyle: 'long', sindoor: true, mangalsutra: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#16100C' };
+const MITALI = {
+  home: dress(MITALI_BASE, { top: '#E8578C', topD: '#C23F70', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 160 } }),
+  gym: dress(MITALI_BASE, { hairStyle: 'pony', earrings: false, top: '#3A3F48', topD: '#2A2E35', pants: { c: '#2E3238', d: '#22262B', hem: 20 } }),
+  trip: dress(MITALI_BASE, { top: '#5B7FA6', topD: '#46668A', collar: '#F2F4F7', pants: { c: '#3E4A5E', d: '#2E3848', hem: 20 } })
+};
+// Mitali's Mummy (50s; not MUMMY): green saree drawn as a flared skirt, gets new specs from the first booking
+const MUMMY_MT = { hairStyle: 'greybun', sindoor: true, necklace: true, bangles: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', top: '#2F7A4A', topD: '#225C37', pallu: '#E8C25E', border: C.gold, skirt: { c: '#2F7A4A', d: '#225C37', b: C.gold, w: 205 } };
+// Riya (teen; not RIYA), Mitali's chhoti behen in a blue top
+const RIYA_M = { hairStyle: 'pony', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#3E8EC4', topD: '#2F6E99', pants: { c: '#2E4A72', d: '#22385A', hem: 20 } };
