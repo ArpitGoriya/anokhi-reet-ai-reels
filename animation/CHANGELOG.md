@@ -7,11 +7,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - **New props:** `laptopSVG(sc)`, `deskSVG(x, y, w)` (a bust behind it reads as sitting at work), `standMirrorSVG(id)`
   (tall oval mirror; put a reflection in `${id}-ref`).
-- **New cast:** Dhwani (`DHWANI.home / .saree`), her husband (`KUNAL_D`), her Saas (`USHABEN`).
+- **New cast:** Dhwani (`DHWANI.home / .lehenga`), her husband (`KUNAL_D`), her Saas (`USHABEN`).
 - **Tip:** saree looks with `drape` need `dress(look, { drape: null })` for busts.
 - **Real saree:** `skirt: { saree: true, c, d, b, sw }` draws a saree instead of a lehenga: fitted to the knee, soft
   flare to the floor, bordered diagonal pleat edge, hem border, no lehenga dots (after the maker's reference). Use it
-  for every saree look (Dhwani, Ushaben and the aunties now do).
+  for a slim saree look. (In Sasural ki pehli shaadi the maker preferred the flared lehenga look, so that reel went
+  back to it.)
 
 ## 2026-12-04: wedding photo album (Bhai ki shaadi ke 6 outfit)
 

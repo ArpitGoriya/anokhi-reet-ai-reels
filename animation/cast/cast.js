@@ -467,14 +467,14 @@ const BRIDE_O = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, 
 const DIYA_B = { hairStyle: 'pony', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#7A4FA0', topD: '#5D3A7E', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 160 } };
 // Diya's Bhabhi (late 20s), the new bride of the house, who says "rent pe de de"; red suit with a gold dupatta
 const BHABHI_D = { hairStyle: 'bun', sindoor: true, mangalsutra: true, earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#16100C', top: '#C8283A', topD: '#A01E2E', pallu: '#E8C25E', border: C.gold, pants: { c: '#C8283A', d: '#A01E2E', hem: 150 } };
-// Dhwani (late 20s), a new bahu at her sasural's first family wedding; .home = mint kurti, .saree = the peach saree
-// she rents (Sasural ki pehli shaadi, 2026-12-04)
+// Dhwani (late 20s), a new bahu at her sasural's first family wedding; .home = mint kurti, .lehenga = the peach
+// lehenga she rents (Sasural ki pehli shaadi, 2026-12-04)
 const DHWANI_BASE = { hairStyle: 'long', sindoor: true, mangalsutra: true, earrings: true, bangles: true, skin: '#D6A07C', skin2: '#C08A66', hair: '#16100C' };
 const DHWANI = {
   home: dress(DHWANI_BASE, { top: '#8CC7B0', topD: '#6BA890', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 160 } }),
-  saree: dress(DHWANI_BASE, { top: '#F6A98E', topD: '#E08A6F', pallu: '#F8D8C8', border: C.gold, embroidery: true, necklace: true, skirt: { saree: true, c: '#F6A98E', d: '#E08A6F', b: C.gold }, sleeveTo: .95, drape: { c: '#F8C7B4', b: C.gold } })
+  lehenga: dress(DHWANI_BASE, { top: '#F6A98E', topD: '#E08A6F', pallu: '#F8D8C8', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#F6A98E', d: '#E08A6F', b: C.gold, w: 200 }, drape: { c: '#F8C7B4', b: C.gold } })
 };
 // Dhwani's husband (not KUNAL), works on his laptop at home
 const KUNAL_D = { male: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#5B7FA6', topD: '#46668A', pants: { c: '#3E4A5E', d: '#2E3848', hem: 30 } };
 // Ushaben (50s), Dhwani's saasu maa: grey bun, green silk saree
-const USHABEN = { hairStyle: 'greybun', sindoor: true, necklace: true, bangles: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', top: '#2F7A4A', topD: '#225C37', pallu: '#E8C25E', border: C.gold, skirt: { saree: true, c: '#2F7A4A', d: '#225C37', b: C.gold }, drape: { c: '#2F7A4A', b: C.gold } };
+const USHABEN = { hairStyle: 'greybun', sindoor: true, necklace: true, bangles: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', top: '#2F7A4A', topD: '#225C37', pallu: '#E8C25E', border: C.gold, skirt: { c: '#2F7A4A', d: '#225C37', b: C.gold, w: 205 }, drape: { c: '#2F7A4A', b: C.gold } };

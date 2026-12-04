@@ -7,9 +7,9 @@ const sparks = (pts, at) => pts.map(([x, y], i) => `<g transform="translate(${x}
 const room = (id, o = {}) => homeBG(id, Object.assign({ noClock: true, noShelf: true, noWindow: true }, o));
 // three aunties in silk sarees (from the cast's wedding guests, with full saree skirts)
 const AUNT = [
-  dress(GUEST_W1, { hairStyle: 'bun', sindoor: true, necklace: true, bangles: true, skirt: { saree: true, c: '#7A4FA0', d: '#5D3A7E', b: C.gold, w: 205 }, drape: { c: '#B28BD0', b: C.gold } }),
-  dress(GUEST_W2, { hairStyle: 'greybun', glasses: true, sindoor: true, bangles: true, skirt: { saree: true, c: '#E07B39', d: '#B95F25', b: C.gold, w: 210 }, drape: { c: '#F4B183', b: C.gold } }),
-  dress(GUEST_W2, { hairStyle: 'bun', top: '#D94F7A', topD: '#B23A62', pallu: '#F4B9C8', skin: '#D19A72', skin2: '#BD8460', sindoor: true, necklace: true, skirt: { saree: true, c: '#D94F7A', d: '#B23A62', b: C.gold, w: 205 }, drape: { c: '#F4B9C8', b: C.gold } })];
+  dress(GUEST_W1, { hairStyle: 'bun', sindoor: true, necklace: true, bangles: true, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold, w: 205 }, drape: { c: '#B28BD0', b: C.gold } }),
+  dress(GUEST_W2, { hairStyle: 'greybun', glasses: true, sindoor: true, bangles: true, skirt: { c: '#E07B39', d: '#B95F25', b: C.gold, w: 210 }, drape: { c: '#F4B183', b: C.gold } }),
+  dress(GUEST_W2, { hairStyle: 'bun', top: '#D94F7A', topD: '#B23A62', pallu: '#F4B9C8', skin: '#D19A72', skin2: '#BD8460', sindoor: true, necklace: true, skirt: { c: '#D94F7A', d: '#B23A62', b: C.gold, w: 205 }, drape: { c: '#F4B9C8', b: C.gold } })];
 // busts stop at the waist: no floor-length saree drape on them
 const nd = lk => dress(lk, { drape: null });
 const OUT3 = [[C.lehenga, C.lehengaDark, 'Shaadi mein<br>pehna ✓'], ['#2F6FB0', '#24578C', 'Reception mein<br>pehna ✓'], [C.pink, C.pinkDark, 'Pagphera mein<br>pehna ✓']];
@@ -86,14 +86,14 @@ addScene('c15', 'c18', {
   upd(t) { life('s5d', t, { pivot: 0, speak: true, brows: 'up', look: [0, 0], L: [9, -14], R: t > T('c17') ? [150, -40] : [60, -100], hR: 'point', tilt: 4, seed: 2 }); }
 });
 
-// ================= S6 Anokhi Reet: City → Occasion → peach saree → Appointment =================
+// ================= S6 Anokhi Reet: City → Occasion → peach lehenga → Appointment =================
 addScene('c18', 'c22+1.3', {
   svg: room('s6', { noWindow: false, winX: 90 }) + stand('s6d', DHWANI.home, 270, feet(.76), .76) + `<g id="s6ph">${phoneBackSVG(.5)}</g>` +
-    `<g transform="translate(760,840) scale(.68)"><g data-t="c18+0.2" data-k="pop">${phoneSVG('s6p', 0, 0, 560, 1000, arPickScreen('s6k', { chips: ['City', 'Occasion', 'Saree'], mystery: true }))}</g></g>` +
+    `<g transform="translate(760,840) scale(.68)"><g data-t="c18+0.2" data-k="pop">${phoneSVG('s6p', 0, 0, 560, 1000, arPickScreen('s6k', { chips: ['City', 'Occasion', 'Lehenga'], mystery: true }))}</g></g>` +
     `<g transform="translate(760,1150)"><g data-t="c22+0.2" data-k="pop"><rect x="-200" y="-44" width="400" height="88" rx="44" fill="${C.emerald}" stroke="${OL}" stroke-width="5"/>` +
     `<text y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#fff">📅 Appointment ✓</text></g></g>`,
   html: pillH(540, 330, 'c18', 'Ek <span class="hl">app</span> khola 📲', 'maroon', 'c19-0.05') +
-    `<div class="pill" style="left:540px;top:330px;font-size:32px" data-t="c19">📍 City ✓<span data-t="c20" data-k="fade"> → 🎉 Occasion ✓</span><span data-t="c21+0.6" data-k="fade"> → 🥻 Saree ✓</span></div>`,
+    `<div class="pill" style="left:540px;top:330px;font-size:32px" data-t="c19">📍 City ✓<span data-t="c20" data-k="fade"> → 🎉 Occasion ✓</span><span data-t="c21+0.6" data-k="fade"> → 👗 Lehenga ✓</span></div>`,
   noWm: true,
   cam: [1, 1.03], fy: 820, capY: 1340,
   upd(t) {
@@ -105,14 +105,14 @@ addScene('c18', 'c22+1.3', {
   }
 });
 
-// ================= S7 at the mirror in the peach saree — PERFECT ✓ =================
+// ================= S7 at the mirror in the peach lehenga — PERFECT ✓ =================
 addScene('c22+1.3', 'c24', {
-  svg: room('s7', { noWindow: false, winX: 860 }) + `<g transform="translate(330,${FLOOR + 40})">${standMirrorSVG('s7m')}</g>` + stand('s7d', DHWANI.saree, 760, feet(.78), .78) +
+  svg: room('s7', { noWindow: false, winX: 860 }) + `<g transform="translate(330,${FLOOR + 40})">${standMirrorSVG('s7m')}</g>` + stand('s7d', DHWANI.lehenga, 760, feet(.78), .78) +
     sparks([[560, 520], [980, 560], [180, 900]], 'c23'),
   html: `<div class="pill" style="left:540px;top:340px;background:${C.emerald};color:#fff;border-color:${C.emerald}" data-t="c23">PERFECT ✓</div>`,
   noWm: true,
   cam: [1, 1.04], fy: 820, tin: .25, trans: 'fade',
-  init(s) { $('s7m-ref').innerHTML = `<g transform="translate(0,-130) scale(.62)">${bust('s7r', nd(DHWANI.saree), 0, 0, 1)}</g>`; },
+  init(s) { $('s7m-ref').innerHTML = `<g transform="translate(0,-130) scale(.62)">${bust('s7r', nd(DHWANI.lehenga), 0, 0, 1)}</g>`; },
   upd(t) {
     life('s7d', t, { mouth: t > T('c23') ? 'grin' : 'smile', brows: 'up', look: [-.9, 0], blush: .4, L: [9, -14], R: [9, -14], tilt: Math.sin(t * 2) * 4, seed: 2 });
     life('s7r', t, { pivot: 0, mouth: 'smile', brows: 'up', look: [.9, 0], L: [9, -14], R: [9, -14], seed: 2 });
@@ -121,7 +121,7 @@ addScene('c22+1.3', 'c24', {
 
 // ================= S8 the wedding: Saas introduces her — "Ye dekho, hamari BAHU!" =================
 addScene('c24', 'c27', {
-  svg: weddingHallBG('s8') + stand('s8a0', AUNT[0], 920, feet(.62), .62) + stand('s8u', USHABEN, 640, feet(.76), .76) + stand('s8d', DHWANI.saree, 380, feet(.76), .76) +
+  svg: weddingHallBG('s8') + stand('s8a0', AUNT[0], 920, feet(.62), .62) + stand('s8u', USHABEN, 640, feet(.76), .76) + stand('s8d', DHWANI.lehenga, 380, feet(.76), .76) +
     sparks([[200, 700], [520, 600], [160, 1000]], 'c24+0.6'),
   html: bub(640, 420, 500, 'c26', '', '"Ye dekho, hamari <span class="hl">BAHU</span>!" 😍', 38),
   noWm: true,
@@ -138,7 +138,7 @@ addScene('c24', 'c27', {
 
 // ================= S9 an aunty whispers: "Kitni sundar lag rahi hai!" — Dhwani's shy smile =================
 addScene('c27', 'c29', {
-  svg: weddingHallBG('s9') + bust('s9a1', nd(AUNT[1]), 230, FLOOR + 70, .82) + bust('s9a2', nd(AUNT[2]), 470, FLOOR + 80, .8) + bust('s9d', nd(DHWANI.saree), 830, FLOOR + 60, .86) +
+  svg: weddingHallBG('s9') + bust('s9a1', nd(AUNT[1]), 230, FLOOR + 70, .82) + bust('s9a2', nd(AUNT[2]), 470, FLOOR + 80, .8) + bust('s9d', nd(DHWANI.lehenga), 830, FLOOR + 60, .86) +
     sparks([[700, 650], [990, 700]], 'c28+0.3'),
   html: bub(330, 520, 520, 'c28', '', '"Kitni <span class="hl">sundar</span> lag rahi hai!" 😍', 36),
   noWm: true,
@@ -153,7 +153,7 @@ addScene('c27', 'c29', {
 // ================= S10 Pehli impression ✅ · Budget safe ✅ =================
 addScene('c29', 'c30b', {
   svg: room('s10', { noWindow: false, winX: 90 }) + `<circle cx="540" cy="760" r="420" fill="url(#glow)" opacity=".8"/>` +
-    bust('s10u', nd(USHABEN), 700, FLOOR + 70, .86) + bust('s10d', nd(DHWANI.saree), 420, FLOOR + 60, .9) + sparks([[160, 520], [920, 500]], 'c30+0.3'),
+    bust('s10u', nd(USHABEN), 700, FLOOR + 70, .86) + bust('s10d', nd(DHWANI.lehenga), 420, FLOOR + 60, .9) + sparks([[160, 520], [920, 500]], 'c30+0.3'),
   html: pillH(540, 560, 'c29', 'Pehli <span class="hl">impression</span> ✅', 'gold') + pillH(540, 680, 'c30', 'Budget <span class="hl">safe</span> ✅ 😌', 'gold'),
   noWm: true,
   cam: [1, 1.03], fy: 860, capY: 1380, tin: .2, trans: 'fade',
@@ -166,15 +166,15 @@ addScene('c29', 'c30b', {
 // ================= S11 listing card (no price) → Comment OUTFIT =================
 function listingCard() {
   return `<rect x="-300" y="-380" width="600" height="760" rx="30" fill="#fff" stroke="${OL}" stroke-width="${OW}"/>` + `<g transform="translate(0,-40) scale(1.07)">${arHeader(-310)}</g>` +
-    `<rect x="-260" y="-260" width="520" height="400" rx="20" fill="${C.cream}"/><circle cx="0" cy="-70" r="170" fill="#FBE3D6"/>${stand('s11m', DHWANI.saree, 0, 128 - 372 * .4, .4)}` +
-    `<text x="-250" y="200" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">Elegant peach saree 🥻</text>` +
+    `<rect x="-260" y="-260" width="520" height="400" rx="20" fill="${C.cream}"/><circle cx="0" cy="-70" r="170" fill="#FBE3D6"/>${stand('s11m', DHWANI.lehenga, 0, 128 - 372 * .4, .4)}` +
+    `<text x="-250" y="200" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">Peach lehenga 👗</text>` +
     `<text x="-250" y="250" font-family="Inter" font-weight="700" font-size="30" fill="#655C57">Family function · Rent</text>` +
     `<g transform="translate(0,315)"><rect x="-160" y="-38" width="320" height="76" rx="38" fill="${C.emerald}" stroke="${OL}" stroke-width="4"/><text y="13" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#fff">Booked ✓</text></g>`;
 }
 addScene('c30b', 'c33e+0.3', {
   svg: room('s11', { noWindow: false, winX: 90 }) + rosettes('s11r', 540, 760, .12, C.goldTan) +
     `<g transform="translate(540,820)"><g data-t="c30b" data-k="pop" data-out="c33-0.35"><g transform="scale(.8)">${listingCard()}</g></g></g>` +
-    `<g data-t="c33-0.35" data-k="fade">${bust('s11d', nd(DHWANI.saree), 540, FLOOR + 60, .95)}</g>` +
+    `<g data-t="c33-0.35" data-k="fade">${bust('s11d', nd(DHWANI.lehenga), 540, FLOOR + 60, .95)}</g>` +
     `<g transform="translate(540,520)"><g data-t="c33-0.2" data-k="pop">${commentBoxSVG('s11c', 720)}</g></g>`,
   html: pillH(540, 330, 'c30b', '<span class="hl">Anokhi Reet</span> ✨', 'maroon', 'c31-0.05') + pillH(540, 330, 'c31', 'Family function ka <span class="hl">outfit</span> chahiye? 👗', 'gold', 'c33-0.35') +
     `<div class="title" style="top:350px;font-size:72px" data-t="c33">Comment <span class="g">OUTFIT</span> 👇</div>`,
@@ -188,7 +188,7 @@ addScene('c30b', 'c33e+0.3', {
 
 // ================= follow card =================
 addScene('c33e+0.3', 9999, {
-  svg: room('s12') + rosettes('s12r', 540, 780, .1, C.goldTan) + bust('s12u', nd(USHABEN), 720, FLOOR + 20, 1) + bust('s12d', nd(DHWANI.saree), 400, FLOOR + 10, 1.05) + counterSVG(),
+  svg: room('s12') + rosettes('s12r', 540, 780, .1, C.goldTan) + bust('s12u', nd(USHABEN), 720, FLOOR + 20, 1) + bust('s12d', nd(DHWANI.lehenga), 400, FLOOR + 10, 1.05) + counterSVG(),
   html: `<div class="follow" style="left:540px;top:500px" data-t="c33e+0.4"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>`,
   noWm: true, tin: .3, trans: 'rise',
   upd(t) {

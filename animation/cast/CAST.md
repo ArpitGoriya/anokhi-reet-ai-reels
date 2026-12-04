@@ -113,7 +113,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `BRIDE_O` + `ORANGE_LEH` | **A bride** who danced all night at her sangeet in Rinkal's orange lehenga (and the lehenga's colours for `lehengaHangerSVG`). | Bun with gajra, orange lehenga, yellow dupatta | Kabhi toh pehnungi |
 | `DIYA_B` | **Diya** (not `DIYA`), 20s, the groom's sister: six outfits for her Bhai's wedding, kept two, rented four. | Ponytail, purple kurta, cream pants | Bhai ki shaadi ke 6 outfit (2026-12-04) |
 | `BHABHI_D` | **Diya's Bhabhi**, late 20s, the new bride of the house who says "rent pe de de". | Bun, sindoor, red suit with gold dupatta | Bhai ki shaadi ke 6 outfit |
-| `DHWANI.home` / `.saree` | **Dhwani**, late 20s, a new bahu at her sasural's first family wedding; rents a peach saree. | Long hair, sindoor, mangalsutra; mint kurti / peach saree with drape | Sasural ki pehli shaadi (2026-12-04) |
+| `DHWANI.home` / `.lehenga` | **Dhwani**, late 20s, a new bahu at her sasural's first family wedding; rents a peach lehenga. | Long hair, sindoor, mangalsutra; mint kurti / peach lehenga with dupatta | Sasural ki pehli shaadi (2026-12-04) |
 | `KUNAL_D` | **Dhwani's husband** (not `KUNAL`), works on his laptop at home. | Short hair, blue shirt, dark pants | Sasural ki pehli shaadi |
 | `USHABEN` | **Ushaben**, 50s, Dhwani's saasu maa who proudly says "hamari bahu!". | Grey bun, green silk saree with gold border | Sasural ki pehli shaadi |
 
