@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: courtroom, gavel, case file (Adalat mein case: Customer vs Dukaan)
+
+- **New props:** `courtroomBG(id)` (wood panels, judge's raised bench, clock), `courtBenchSVG(label)`,
+  `witnessBoxSVG(x, w)` (open spindles so legs stay visible), `gavelSVG(id)` + `gavelHit(id, t, t0)` (swing and
+  bounce), `caseFileSVG(id, title)` + `fileOpen(id, k)` (the cover folds to zero width, no mirrored text).
+- **New cast:** Judge sahab (`JUDGE_S`), Nisha (`NISHA_C.court / .lehenga`), Bhaveshbhai (`BHAVESH_D`), two lawyers
+  (`VAKIL_N`, `VAKIL_B`).
+- **Tip:** thought clouds and tags leave (`data-out`) before a speech bubble comes in at the same height.
+
 ## 2026-12-04: society corridor, engagement ring (Aunty ki beti ne mera lehenga pehna)
 
 - **New props:** `societyCorridorBG(id, names)` (two flat doors with nameplates and torans, a shoe rack, tiled floor;

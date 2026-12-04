@@ -1848,3 +1848,41 @@ function ringSVG(sc = 1) {
   return `<g transform="scale(${sc})"><circle cy="14" r="34" fill="none" stroke="${OL}" stroke-width="16"/><circle cy="14" r="34" fill="none" stroke="${C.gold}" stroke-width="9"/>` +
     `<path d="M-18,-22 L0,-46 L18,-22 L0,-10 Z" fill="#DDF3FF" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-6,-30 L4,-38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
 }
+
+// ===== Adalat: Customer vs Dukaan (2026-12-04) =====
+// courtroomBG(id): a courtroom: wood-panelled wall, a scales-of-justice emblem, the judge's high bench in the middle
+// (top edge at y = FLOOR - 430; put the judge's bust behind it at about y = FLOOR - 330, then courtBenchSVG() in front),
+// spectator benches at the sides, a wooden floor
+function courtroomBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#E9D9BF"/>` + [...Array(7)].map((_, i) => `<rect x="${i * 160 - 10}" y="${FLOOR - 520}" width="150" height="520" rx="6" fill="#B98A5A" stroke="#8C6038" stroke-width="5"/>`).join('') +
+    `<rect y="${FLOOR - 540}" width="${W}" height="26" fill="#8C6038"/>`;
+  s += `<g transform="translate(540,380)"><circle r="110" fill="#F6E7C8" stroke="${C.goldTan}" stroke-width="10"/><path d="M0,-70 V60 M-60,-40 H60 M-40,70 H40" stroke="#8C6038" stroke-width="8" stroke-linecap="round"/>` +
+    `<path d="M-60,-40 L-82,10 H-38 Z M60,-40 L38,10 H82 Z" fill="${C.gold}" stroke="#8C6038" stroke-width="5" stroke-linejoin="round"/></g>`;
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#9C6B40"/>` + [...Array(6)].map((_, i) => `<path d="M0,${FLOOR + 60 + i * 120} H${W}" stroke="#8A5C35" stroke-width="5"/>`).join('');
+  return s;
+}
+// courtBenchSVG(): the front of the judge's high bench (draw after the judge's bust), with a nameplate
+function courtBenchSVG(label = 'JUDGE') {
+  return `<g transform="translate(540,${FLOOR - 430})"><rect x="-300" y="0" width="600" height="40" rx="8" fill="#7A4E2A" stroke="${OL}" stroke-width="${OW}"/><rect x="-280" y="40" width="560" height="200" fill="#9C6B40" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-120" y="90" width="240" height="70" rx="8" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text y="138" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#5A3A1A">${label}</text></g>`;
+}
+// witnessBoxSVG(x): a waist-high witness box with open spindles (the legs of whoever stands in it stay visible); draw
+// it after the character, centred on x, standing on the floor
+function witnessBoxSVG(x, w = 320) {
+  return `<g transform="translate(${x},${FLOOR + 40})"><rect x="${-w / 2}" y="-330" width="${w}" height="30" rx="8" fill="#7A4E2A" stroke="${OL}" stroke-width="${OW}"/>` +
+    [...Array(7)].map((_, i) => `<rect x="${-w / 2 + 14 + i * (w - 40) / 6}" y="-300" width="14" height="300" fill="#9C6B40" stroke="${OL}" stroke-width="3"/>`).join('') +
+    `<rect x="${-w / 2}" y="-20" width="${w}" height="24" fill="#7A4E2A" stroke="${OL}" stroke-width="4"/></g>`;
+}
+// gavelSVG(id): a judge's gavel and its round block; gavelHit(id, t, t0) swings it down at t0 (a "THAK!" moment)
+function gavelSVG(id) {
+  return `<ellipse cx="0" cy="18" rx="70" ry="18" fill="#5A3A1A" stroke="${OL}" stroke-width="4"/><g id="${id}"><rect x="-8" y="-170" width="16" height="150" rx="6" fill="#8C6038" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="-60" y="-34" width="120" height="44" rx="12" fill="#7A4E2A" stroke="${OL}" stroke-width="${OW}"/><path d="M-40,-34 V10 M40,-34 V10" stroke="${C.gold}" stroke-width="6"/></g>`;
+}
+function gavelHit(id, t, t0) { const k = t - t0, a = k < 0 ? -40 : k < .12 ? lerp(-40, 0, k / .12) : k < .5 ? Math.sin((k - .12) / .38 * Math.PI) * -10 : 0; const el = $(id); if (el) el.setAttribute('transform', `rotate(${(t < t0 - .5 ? 0 : a).toFixed(1)},0,-170)`); }
+// caseFileSVG(id): a buff case file with a red tape; fileOpen(id, k) folds its cover `${id}-cv` away to the left
+function caseFileSVG(id, title = 'CASE FILE') {
+  return `<rect x="-200" y="-140" width="400" height="280" rx="12" fill="#F8F2E6" stroke="${OL}" stroke-width="${OW}"/><path d="M-160,-90 H160 M-160,-40 H120 M-160,10 H140" stroke="#C9BBA4" stroke-width="10"/>` +
+    `<g id="${id}-cv"><rect x="-200" y="-140" width="400" height="280" rx="12" fill="#E3C27E" stroke="${OL}" stroke-width="${OW}"/><rect x="-200" y="-14" width="400" height="28" fill="${C.red}"/>` +
+    `<text y="-50" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#5A3A1A">${title}</text></g>`;
+}
+function fileOpen(id, k) { const el = $(id + '-cv'); if (el) el.setAttribute('transform', `translate(-200,0) scale(${Math.max(.001, 1 - clamp(k)).toFixed(3)},1) translate(200,0)`); }

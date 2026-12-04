@@ -536,3 +536,16 @@ const PUSHPA = { hairStyle: 'greybun', glasses: true, sindoor: true, bindi: true
 const KRUPA_P = dress(RIYA_P.lehenga, { hairStyle: 'bun', gajra: true, skin: '#D19A72', skin2: '#BD8460', hair: '#22160F' });
 const MANGETAR_K = { male: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 240 } };
 const MUMMY_RP = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#3A2A20', top: '#2F7A8A', topD: '#225C68', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F7A8A', d: '#225C68', b: C.gold, w: 200 } };
+
+// Adalat: Customer vs Dukaan (2026-12-04): Judge sahab (JUDGE_S, big moustache, black robe, white bands); Nisha the
+// customer (NISHA_C.court / .lehenga; not NISHA); Bhaveshbhai the rental shop owner (BHAVESH_D, full-body; not BHAVESH);
+// their two lawyers (VAKIL_N for Nisha, VAKIL_B for Bhaveshbhai)
+const JUDGE_S = { male: true, mustache: true, glasses: true, wide: true, hairStyle: 'short', hair: '#9A948E', skin: '#B97A55', skin2: '#A0663F', top: '#1E1E24', topD: '#121216', lapels: '#2E2E36', collar: '#FFFFFF', pants: { c: '#1E1E24', d: '#121216', hem: 220 } };
+const NISHA_C_BASE = { hairStyle: 'braid', earrings: true, bindi: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const NISHA_C = {
+  court: dress(NISHA_C_BASE, { top: '#2F9C95', topD: '#227A74', pallu: '#F8D36A', border: C.gold, pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 150 } }),
+  lehenga: dress(NISHA_C_BASE, { top: C.pink, topD: C.pinkDark, pallu: '#F4B9C8', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: C.pink, d: C.pinkDark, b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
+};
+const BHAVESH_D = { male: true, mustache: true, wide: true, hair: '#3A2A22', skin: '#A8704C', skin2: '#93603F', top: '#7A3B6B', topD: '#5E2C52', embroidery: true, buttons: true, sleeveTo: .95, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 170 } };
+const VAKIL_N = { hairStyle: 'bun', glasses: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', top: '#1E1E24', topD: '#121216', lapels: '#2E2E36', collar: '#FFFFFF', pants: { c: '#1E1E24', d: '#121216', hem: 40 } };
+const VAKIL_B = { male: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#1E1E24', topD: '#121216', lapels: '#2E2E36', collar: '#FFFFFF', pants: { c: '#1E1E24', d: '#121216', hem: 40 } };
