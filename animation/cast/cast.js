@@ -560,3 +560,17 @@ const ISHANI_R = {
   home: dress(ISHANI_R_BASE, { top: '#7CC5A8', topD: '#5EA88B', pallu: '#F8E3B8', border: C.gold, pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 150 } }),
   lehenga: dress(ISHANI_R_BASE, { hairStyle: 'bun', gajra: true, top: C.lehenga, topD: C.lehengaDark, pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: C.lehenga, d: C.lehengaDark, b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
 };
+
+// Gym wala bhai, size hi nahi milta (2026-12-04): Vikram the gym guy with a buff body (VIKRAM.gym tee / .tight an
+// undersized cream sherwani / .sherwani the maroon one that fits); the sherwani shopkeeper (DUKAANDAR_V); the tailor
+// with a tape (DARZI_V); two gym friends (GYM_D1 red tee, GYM_D2 blue tee)
+const VIKRAM_BASE = { male: true, buff: true, skin: '#B07856', skin2: '#98653F', hair: '#1A120D' };
+const VIKRAM = {
+  gym: dress(VIKRAM_BASE, { top: '#2B2B30', topD: '#18181C', pants: { c: '#3E4A5C', d: '#2E3848', hem: 24 } }),
+  tight: dress(VIKRAM_BASE, { top: '#E8D3A5', topD: '#C9AE6A', buttons: true, sleeveTo: .55, pants: { c: '#F8EEDC', d: '#E2D3BA', hem: 110 } }),
+  sherwani: dress(VIKRAM_BASE, { top: '#7A1F2B', topD: '#5C1520', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#F8EEDC', d: '#E2D3BA', hem: 250 } }),
+};
+const DUKAANDAR_V = { male: true, wide: true, mustache: true, glasses: true, hairStyle: 'short', hair: '#4A423C', skin: '#C08460', skin2: '#A86E4E', top: '#C9A24A', topD: '#A8842F', buttons: true, sleeveTo: .95, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 170 } };
+const DARZI_V = { male: true, glasses: true, tape: true, mustache: true, hairStyle: 'short', hair: '#8A847E', skin: '#B97A55', skin2: '#A0663F', top: '#E8E2D6', topD: '#CFC6B6', sleeveTo: .95, pants: { c: '#5A6270', d: '#454C58', hem: 150 } };
+const GYM_D1 = { male: true, buff: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A14', top: '#C0262D', topD: '#97151B', pants: { c: '#4A4F58', d: '#383C44', hem: 24 } };
+const GYM_D2 = { male: true, buff: true, mustache: true, skin: '#A8704C', skin2: '#93603F', hair: '#1E140F', top: '#2F6FB5', topD: '#22548C', pants: { c: '#2E3440', d: '#22272F', hem: 24 } };

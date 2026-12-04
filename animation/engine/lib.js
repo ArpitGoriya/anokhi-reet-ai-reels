@@ -80,7 +80,7 @@ const BROWS = {
 
 const PERS = {};
 function person(id, o = {}) {
-  PERS[id] = { tw: (o.wide ? 135 : (o.male ? 118 : 108)) - 8, skin: o.skin || C.skin, sleeveTo: o.sleeveTo };
+  PERS[id] = { tw: (o.buff ? 158 : o.wide ? 135 : (o.male ? 118 : 108)) - 8, skin: o.skin || C.skin, sleeveTo: o.sleeveTo };
   const skin = o.skin || C.skin, skin2 = o.skin2 || C.skin2, hair = o.hair || C.hair;
   const top = o.top || C.teal, topD = o.topD || C.tealDark, border = o.border || C.gold;
   const style = o.hairStyle || (o.male ? 'crop' : 'bun'); // men: short crop (no bun) unless told otherwise
@@ -97,8 +97,11 @@ function person(id, o = {}) {
   if (style === 'braid') s += `<path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${hair}" stroke-width="24" stroke-linecap="round"/>`;
   // torso
   const male = o.male;
-  const tw = o.wide ? 135 : (male ? 118 : 108);
-  s += `<path d="M${-tw},-205 Q${-tw - 6},-250 -60,-262 L60,-262 Q${tw + 6},-250 ${tw},-205 L${tw - 14},0 L${-tw + 14},0 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
+  const tw = o.buff ? 158 : o.wide ? 135 : (male ? 118 : 108);
+  // a gym body (look option buff: true): broad shoulders tapering to a narrow waist, chest lines (Gym wala bhai, 2026-12-04)
+  const wb = o.buff ? 52 : 14;
+  s += `<path d="M${-tw},-205 Q${-tw - 6},-250 -60,-262 L60,-262 Q${tw + 6},-250 ${tw},-205 L${tw - wb},0 L${-tw + wb},0 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
+  if (o.buff && !o.buttons) s += `<path d="M-92,-170 Q-46,-140 -6,-168 M92,-170 Q46,-140 6,-168" fill="none" stroke="${topD}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
   if (o.wide) s += `<path d="M-60,-120 Q0,-60 60,-120 Q70,-40 0,-20 Q-70,-40 -60,-120 Z" fill="${topD}" opacity=".35"/>`;
   if (o.apron) s += `<path d="M-62,-200 L62,-200 L72,0 L-72,0 Z" fill="${o.apron}" stroke="${OL}" stroke-width="${OW}"/>`;
   // saree pallu / dupatta across the chest

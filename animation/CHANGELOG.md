@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: buff body (Gym wala bhai, size hi nahi milta)
+
+- **Engine:** look option `buff: true` in `person()`: broad shoulders tapering to a narrow waist, chest lines on a
+  plain top; the arms attach to the wider shoulders.
+- **New cast:** Vikram (`VIKRAM.gym / .tight / .sherwani`), the sherwani shopkeeper (`DUKAANDAR_V`), the tailor
+  (`DARZI_V`), two gym friends (`GYM_D1`, `GYM_D2`).
+- **Tip:** to show an outfit that doesn't fit, draw it inside the character's group, narrower than the body, with red
+  strain marks (see the reel's `STUCK` and `standX`).
+
 ## 2026-12-04: Laali, a lehenga with a face (Rack number 7 ka lehenga)
 
 - **New props:** `laaliSVG(id, sc, {plastic, look})` (a lehenga on a hanger with a face on the skirt, optional
