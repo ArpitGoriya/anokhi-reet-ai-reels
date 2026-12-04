@@ -31,7 +31,7 @@ addScene(0, 'c5', {
 
 // ================= S2 flashback: last year's reception, worn once, photos =================
 addScene('c5', 'c9', {
-  svg: SEPIA_DEF + `<g filter="url(#sepia)">` + weddingBG() + stand('s2a', ADITI.lehenga, 540, feet(.8), .8) + `</g>` +
+  svg: weddingBG() + stand('s2a', ADITI.lehenga, 540, feet(.8), .8) +
     `<g transform="translate(820,620)"><g data-t="c8" data-k="pop" data-out="c8+0.5">${flashSVG(110)}</g></g>` + tick(800, 900, 'c7+0.2', 34),
   html: pillH(540, 300, 'c5', '⏪ <span class="hl">Pichle saal…</span>', 'maroon', 'c7-0.05') + pillH(540, 300, 'c7', '<span class="hl">1 baar</span> pehna ✓', 'gold'),
   noWm: true, cam: [1, 1.05], fy: 820, capY: 1380, tin: .3, trans: 'fade',

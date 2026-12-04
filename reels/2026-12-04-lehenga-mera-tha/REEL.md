@@ -29,7 +29,7 @@ say: no prices or amounts); the real listing photo with "Rent ₹____" becomes a
 | # | Voice line | On screen | Label / title |
 |---|---|---|---|
 | 1 | एक influencer की reel... tag करोगे। | Phone: Tanvi twirling in the lavender lehenga, likes counting up to 2,00,000; Aditi stunned | 2 LAKH likes… lehenga MERA?! 😳 · Insta wale dost ko tag karo 📲 · Wahi rang ✓ · Wahi kaam ✓ |
-| 2 | पिछले साल... photos भी आईं... | Sepia flashback: Aditi in the lehenga at the reception, photo flash | ⏪ Pichle saal… · 1 baar pehna ✓ |
+| 2 | पिछले साल... photos भी आईं... | Flashback (full colour): Aditi in the lehenga at the reception, photo flash | ⏪ Pichle saal… · 1 baar pehna ✓ |
 | 3 | फिर अलमारी में। | Almari doors close on the lehenga | Phir almari mein 🔒 |
 | 4 | तो मैंने उसे rent के लिए list कर दिया। | Phone with the name hidden ("? ? ?"): Lavender Lehenga ✓, Rent par ✓ | Lavender Lehenga · Rent par ✓ |
 | 5 | लेकिन असली twist तो अब आया। | Dark red card | Asli TWIST! 🔥 |
@@ -47,7 +47,8 @@ say: no prices or amounts); the real listing photo with "Rent ₹____" becomes a
 
 ## Feedback rounds
 
-- (none yet)
+1. "From 8 to 12 seconds the colours are not visible" → the reception flashback is in full colour now (the old-photo
+   sepia filter is gone); the "⏪ Pichle saal…" pill still marks it as a flashback.
 
 ## Caption
 
@@ -78,3 +79,4 @@ If DMs get too many: change the CTA line to "Link hamari story aur bio mein hai 
 ## Lessons
 
 - Floating hearts rise: keep them away from faces (they crossed Tanvi's face twice and were taken out).
+- The maker wants flashbacks in full colour, not sepia: mark them with a "⏪" pill instead.
