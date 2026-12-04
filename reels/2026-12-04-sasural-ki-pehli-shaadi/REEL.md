@@ -14,9 +14,9 @@
 - **Voice:** female (the aunties' and Saas's lines in the same voice, shown with speech bubbles)
 - **Characters:** `DHWANI` (.home / .saree, new), `KUNAL_D` (new, not `KUNAL`), `USHABEN` (new), three aunties from
   `GUEST_W1` / `GUEST_W2` in full silk sarees
-- **Length:** about 47 s
+- **Length:** about 50 s
 - **Music:** none
-- **Special wishes:** CTA OUTFIT.
+- **Special wishes:** CTA OUTFIT. The app's name only at the end (round 1).
 
 ## Teammate changes (override the brand defaults for this reel only)
 
@@ -36,21 +36,25 @@ card with no price (Never say). To check before posting: that "appointment" is a
 | 4 | Repeat किया... "शादी वाला है ना?" | Dhwani worried, aunties pointing in a thought cloud | "Arre, ye toh shaadi wala hai na? 👀" |
 | 5 | और नया खरीदना? ... शर्म आ रही थी। | Kunal at his laptop, Dhwani hesitating | 💭 Naya khareedne ko kaise bolun? 🙊 |
 | 6 | आपको भी... Comment में बताओ! | Bubbles Haan 😭 · Har function 😩 · Aunties 🙈 | Sasural mein aisa pressure laga hai? 👇 |
-| 7 | फिर मैंने Anokhi Reet खोला... appointment book किया | Phone: City → Occasion → Saree chips, peach saree picked, Appointment ✓ | Anokhi Reet ✨ · 📍 City ✓ → 🎉 Occasion ✓ → 🥻 Saree ✓ |
+| 7 | फिर मैंने एक app खोला... appointment book किया | Phone (app name hidden: "? ? ?"): City → Occasion → Saree chips, peach saree picked, Appointment ✓ | Ek app khola 📲 · 📍 City ✓ → 🎉 Occasion ✓ → 🥻 Saree ✓ |
 | 8 | ...साड़ी एकदम perfect निकली। | Dhwani in the peach saree at her mirror | PERFECT ✓ |
 | 9 | शादी में पहुँची... "हमारी बहू!" | She walks into the hall, Saas Ushaben introduces her | "Ye dekho, hamari BAHU! 😍" |
 | 10 | और एक aunty धीरे से बोली... | Two aunties whisper, Dhwani's shy smile | "Kitni sundar lag rahi hai! 😍" |
 | 11 | ससुराल में पहली impression... budget भी safe. | Dhwani and Saas | Pehli impression ✅ · Budget safe ✅ 😌 |
-| 12 | आपको भी... Comment करो OUTFIT. | Drawn listing card (peach saree, Booked ✓, no price) → OUTFIT typed → follow card | Family function ka outfit chahiye? 👗 · Comment OUTFIT 👇 |
+| 12 | Anokhi Reet. आपको भी... Comment करो OUTFIT. | Name reveal: "Anokhi Reet ✨" with a drawn listing card (peach saree, Booked ✓, no price) → OUTFIT typed → follow card | Family function ka outfit chahiye? 👗 · Comment OUTFIT 👇 |
 
 ## Voice-over
 
-- File: `output/female-sasural-ki-pehli-shaadi-take1-fixed.mp3` (take 1 with a tiny click after "OUTFIT" trimmed) — approved: no
+- File: `output/female-sasural-ki-pehli-shaadi-take2-fixed.mp3` (take 2: "एक app खोला", "Anokhi Reet." before the CTA; tiny click after "OUTFIT" trimmed) — approved: no
 - Captions timed by hand from pauses + whisper words
 
 ## Feedback rounds
 
-- —
+1. "That saree looks like lehenga" (maker's reference: fitted to the knee, flared hem, bordered diagonal pleat
+   edge, long sleeves) → new engine option `skirt.saree` for every saree in the reel; the listing card shows Dhwani
+   wearing the saree instead of a lehenga on a hanger. "Don't disclose Anokhi Reet this soon" → "फिर मैंने एक app
+   खोला", the phone header shows "? ? ?", the corner Anokhi Reet badge is hidden until the end, and "Anokhi Reet." is
+   said just before the CTA with the listing card (take 2, captions re-timed).
 
 ## Caption
 
@@ -78,6 +82,10 @@ Pin comment: "Sasural ki pehli shaadi mein aapne kya pehna tha? 👇"
 - —
 
 ## Lessons
+
+- For "app name at the end": change the voice line, use `mystery: true` on the phone screen and `noWm: true` on every
+  scene before the reveal.
+- Sarees use `skirt: { saree: true, … }`; the default skirt is a lehenga.
 
 - A saree look's `drape` reaches the floor: take it off for busts (`dress(look, { drape: null })`), or a strip hangs
   below the waist.

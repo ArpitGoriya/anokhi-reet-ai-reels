@@ -235,6 +235,7 @@ function pantsSVG(p, top, topD) {
 let SKIRT_N = 0;
 function skirtSVG(sk, x, y, sc) {
   const c = sk.c || C.lehenga, d = sk.d || C.lehengaDark, b = sk.b || C.gold, h = sk.h || 330, w = sk.w || 235;
+  if (sk.saree) return sareeSkirtSVG(sk, x, y, sc);
   let s = `<g transform="translate(${x},${y}) scale(${sc})">`;
   s += `<path d="M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   for (let i = -3; i <= 3; i++) if (i) s += `<path d="M${i * 20},6 Q${i * 34},${h * .6} ${i * 62},${h + 12}" stroke="${d}" stroke-width="5" fill="none" opacity=".7"/>`;
@@ -255,6 +256,31 @@ function skirtSVG(sk, x, y, sc) {
   for (let i = 0; i < 6; i++) { const k = (i - 2.5) / 2.5; s += `<circle cx="${k * 120}" cy="${h * .28}" r="5.5" fill="${b}"/>`; }
   s += `<rect x="-96" y="-12" width="192" height="22" rx="8" fill="${b}" stroke="${OL}" stroke-width="4"/>`;
   s += `</g>`;
+  return s;
+}
+
+// sk.saree: true draws a saree's lower half instead of a lehenga: fitted through the hips to the knee, then a soft
+// flare to the floor (sk.sw = hem half-width, default 190); the pleated front panel is marked off by a bordered edge
+// running from the left hip down to the hem on the right, with long folds and a border all along the hem; no lehenga
+// dots (Sasural ki pehli shaadi, 2026-12-04, after the maker's saree reference)
+function sareeSkirtSVG(sk, x, y, sc) {
+  const c = sk.c || C.lehenga, d = sk.d || C.lehengaDark, b = sk.b || C.gold, h = sk.h || 330, w = sk.sw || 190;
+  const shape = `M-90,0 C-96,${h * .3} -78,${h * .55} -86,${h * .68} Q-${w - 30},${h * .9} -${w},${h} Q0,${h + 18} ${w},${h} Q${w - 30},${h * .9} 86,${h * .68} C78,${h * .55} 96,${h * .3} 90,0 Z`;
+  const id = 'sar' + (SKIRT_N++);
+  let s = `<g transform="translate(${x},${y}) scale(${sc})"><path d="${shape}" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
+  s += `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><g clip-path="url(#${id})">`;
+  // the pleated front panel (right of the diagonal edge) a shade darker, with long folds flaring to the hem
+  s += `<path d="M-84,6 Q-10,${h * .45} ${w * .55},${h + 20} L${w + 20},${h + 20} L${w + 20},0 Z" fill="${d}" opacity=".28"/>`;
+  for (let i = 0; i < 5; i++) s += `<path d="M${-30 + i * 22},${h * .25 + i * 18} Q${-10 + i * 30},${h * .7} ${w * .62 + i * 26 - 10},${h + 10}" stroke="${d}" stroke-width="4" fill="none" opacity=".75"/>`;
+  for (let i = 0; i < 3; i++) s += `<path d="M${-70 + i * 20},${h * .72} Q${-90 + i * 18},${h * .88} ${-w + 40 + i * 40},${h + 8}" stroke="${d}" stroke-width="3.5" fill="none" opacity=".6"/>`;
+  // the bordered pleat edge: left hip → hem on the right, with little sparkle dots
+  s += `<path d="M-86,4 Q-12,${h * .45} ${w * .52},${h + 10}" fill="none" stroke="${b}" stroke-width="14"/>`;
+  for (let k = 1; k < 8; k++) { const t = k / 8, px = (1 - t) * (1 - t) * -86 + 2 * (1 - t) * t * -12 + t * t * w * .52, py = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * h * .45 + t * t * (h + 10); s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#FFF6DA"/>`; }
+  s += `</g>`;
+  // hem border with sparkles, and a slim waist line
+  s += `<path d="M-${w - 6},${h - 10} Q0,${h + 8} ${w - 6},${h - 10}" stroke="${b}" stroke-width="15" fill="none"/>`;
+  for (let i = 0; i < 11; i++) { const k = (i - 5) / 5; s += `<circle cx="${(k * (w - 20)).toFixed(1)}" cy="${(h - 8 + (1 - k * k) * 8).toFixed(1)}" r="3" fill="#FFF6DA"/>`; }
+  s += `<rect x="-92" y="-8" width="184" height="12" rx="5" fill="${d}" stroke="${OL}" stroke-width="3"/></g>`;
   return s;
 }
 

@@ -9,6 +9,9 @@ See [GUIDE.md](GUIDE.md) section 8.
   (tall oval mirror; put a reflection in `${id}-ref`).
 - **New cast:** Dhwani (`DHWANI.home / .saree`), her husband (`KUNAL_D`), her Saas (`USHABEN`).
 - **Tip:** saree looks with `drape` need `dress(look, { drape: null })` for busts.
+- **Real saree:** `skirt: { saree: true, c, d, b, sw }` draws a saree instead of a lehenga: fitted to the knee, soft
+  flare to the floor, bordered diagonal pleat edge, hem border, no lehenga dots (after the maker's reference). Use it
+  for every saree look (Dhwani, Ushaben and the aunties now do).
 
 ## 2026-12-04: wedding photo album (Bhai ki shaadi ke 6 outfit)
 
