@@ -46,7 +46,8 @@ Changes agreed before approval: every rupee amount and the total were taken out 
 
 ## Feedback rounds
 
-- (none yet)
+1. "During CTA part the lower half body of the girl is not visible" → Mitali stands full-body in the CTA scene
+   (smaller phone in her hand), and the follow card shows Riya, Mitali and Mummy full-body instead of behind a counter.
 
 ## Caption
 
@@ -77,4 +78,5 @@ Pin comment: "Aap apne lehenge ki kamaai se kya karoge? 👇"
 ## Lessons
 
 - A flashback wrapped in `filter="url(#sepia)"` needs `SEPIA_DEF` in the same svg, or nothing inside it is drawn.
+- In CTA and follow-card scenes, use full-body `stand()` characters, not busts (maker's wish).
 - Keep a gift box beside the character, not in front of her: the lifting lid crossed her face.

@@ -154,14 +154,14 @@ addScene('c21', 'c25', {
 // ================= S10 Anokhi Reet reveal + CTA: Comment RENT =================
 addScene('c25', 'c27e+0.3', {
   svg: room('s10', { noWindow: false, winX: 90 }) + rosettes('s10r', 540, 760, .12, C.goldTan) +
-    bust('s10m', MITALI.home, 540, FLOOR + 60, .95) + `<g id="s10p"><g transform="scale(.34)">${phoneSVG('s10ph', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arPostScreen('Anokhi Reet', 'Rent pe do ✨'))}</g></g>` +
+    stand('s10m', MITALI.home, 540, feet(.8), .8) + `<g id="s10p"><g transform="scale(.27)">${phoneSVG('s10ph', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arPostScreen('Anokhi Reet', 'Rent pe do ✨'))}</g></g>` +
     `<g transform="translate(540,520)"><g data-t="c27-0.3" data-k="pop">${commentBoxSVG('s10c', 720)}</g></g>`,
   html: pillH(540, 330, 'c25', '<span class="hl">Anokhi Reet</span> ✨', 'maroon', 'c26-0.05') + pillH(540, 330, 'c26', 'Apne outfits <span class="hl">rent pe</span> dene hain? 👗', 'gold', 'c27-0.35') +
     `<div class="title" style="top:350px;font-size:72px" data-t="c27">Comment <span class="g">RENT</span> 👇</div>`,
-  cam: [1, 1.04], fy: 800, capY: 1380, tin: .2, trans: 'fade',
+  cam: [1, 1.04], fy: 860, capY: 1360, tin: .2, trans: 'fade',
   upd(t) {
     tf($('s10r'), 540, 760, 1, t * 6);
-    const B = life('s10m', t, { pivot: 0, speak: true, brows: 'up', look: t < T('c26') ? [-.3, .5] : [0, 0], R: [70, -110], hR: 'fist', L: t > T('c27') ? [150, -40] : [9, -14], hL: 'point', tilt: 4, seed: 2 });
+    const B = life('s10m', t, { speak: true, brows: 'up', look: t < T('c26') ? [-.3, .5] : [0, 0], R: [70, -110], hR: 'fist', L: t > T('c27') ? [150, -40] : [9, -14], hL: 'point', tilt: 4, seed: 2 });
     atHand('s10p', 's10m', B.hr, 60, -20, 8);
     commentType('s10c', t, T('c27') + .2, 'RENT', 720, 8);
   }
@@ -169,13 +169,13 @@ addScene('c25', 'c27e+0.3', {
 
 // ================= follow card =================
 addScene('c27e+0.3', 9999, {
-  svg: room('s11') + rosettes('s11r', 540, 780, .1, C.goldTan) + bust('s11u', MUMMY_MT, 760, FLOOR + 30, .95) + bust('s11r2', RIYA_M, 330, FLOOR + 60, .9) + bust('s11m', MITALI.home, 545, FLOOR + 10, 1.05) + counterSVG(),
-  html: `<div class="follow" style="left:540px;top:500px" data-t="c27e+0.4"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>`,
+  svg: room('s11') + rosettes('s11r', 540, 780, .1, C.goldTan) + stand('s11u', MUMMY_MT, 780, feet(.74), .74) + stand('s11r2', RIYA_M, 300, feet(.68), .68) + stand('s11m', MITALI.home, 540, feet(.76), .76),
+  html: `<div class="follow" style="left:540px;top:430px" data-t="c27e+0.4"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>`,
   noWm: true, tin: .3, trans: 'rise',
   upd(t) {
     tf($('s11r'), 540, 780, 1, t * 5);
-    life('s11u', t, { pivot: 0, mouth: 'grin', brows: 'up', tilt: -4, L: CLASP, R: CLASP, seed: 6 });
-    life('s11r2', t, { pivot: 0, mouth: 'grin', brows: 'up', tilt: 4, L: CLASP, R: CLASP, seed: 7 });
-    life('s11m', t, { pivot: 0, mouth: 'grin', brows: 'up', tilt: 2, L: CLASP, R: CLASP, seed: 2 });
+    life('s11u', t, { mouth: 'grin', brows: 'up', tilt: -4, L: CLASP, R: CLASP, seed: 6 });
+    life('s11r2', t, { mouth: 'grin', brows: 'up', tilt: 4, L: CLASP, R: CLASP, seed: 7 });
+    life('s11m', t, { mouth: 'grin', brows: 'up', tilt: 2, L: CLASP, R: CLASP, seed: 2 });
   }
 });
