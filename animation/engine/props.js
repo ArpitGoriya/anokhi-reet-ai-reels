@@ -911,10 +911,10 @@ function chaiTapriBG(id) {
     `<g transform="translate(110,${FLOOR})"><path d="M0,0 V-760" stroke="#2A2A30" stroke-width="14"/><path d="M0,-760 Q40,-800 90,-770" fill="none" stroke="#2A2A30" stroke-width="12"/><circle cx="96" cy="-740" r="26" fill="#FFE9A8"/><circle cx="96" cy="-740" r="130" fill="url(#glow)" opacity=".8"/></g>`;
 }
 // bookingCalendarSVG(id, n): a month page (7 x 5 days) where `${id}-t0..n-1` booking ticks can be popped in
-function bookingCalendarSVG(id, month = 'BOOKINGS', n = 9) {
+function bookingCalendarSVG(id, month = 'BOOKINGS', n = 9, dayList) { // dayList: which dates get ticks (e.g. one a week)
   let s = `<rect x="-300" y="-300" width="600" height="600" rx="24" fill="#fff" stroke="${OL}" stroke-width="${OW}"/><path d="M-300,-276 Q-300,-300 -276,-300 L276,-300 Q300,-300 300,-276 L300,-200 L-300,-200 Z" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/>` +
     `<text y="-232" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="${C.cream}" letter-spacing="4">${month}</text>`;
-  const days = [2, 5, 9, 13, 16, 20, 23, 27, 30, 11, 18, 25];
+  const days = dayList || [2, 5, 9, 13, 16, 20, 23, 27, 30, 11, 18, 25];
   for (let i = 0; i < 35; i++) { const x = -255 + (i % 7) * 85, y = -150 + (i / 7 | 0) * 92; s += `<rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="10" fill="#F6F1EA"/><text x="${x}" y="${y + 10}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="#8A8178">${i + 1 <= 31 ? i + 1 : ''}</text>`; }
   for (let k = 0; k < n; k++) { const i = days[k % days.length] - 1, x = -255 + (i % 7) * 85, y = -150 + (i / 7 | 0) * 92; s += `<g transform="translate(${x},${y})"><g id="${id}-t${k}" opacity="0"><circle r="32" fill="${C.emerald}" stroke="${OL}" stroke-width="4"/><path d="M-14,0 L-4,11 L15,-11" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; }
   return s;
@@ -1886,3 +1886,56 @@ function caseFileSVG(id, title = 'CASE FILE') {
     `<text y="-50" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#5A3A1A">${title}</text></g>`;
 }
 function fileOpen(id, k) { const el = $(id + '-cv'); if (el) el.setAttribute('transform', `translate(-200,0) scale(${Math.max(.001, 1 - clamp(k)).toFixed(3)},1) translate(200,0)`); }
+
+// ===== Rack number 7 ka lehenga (2026-12-04): Laali, a lehenga with a face; garment stand; sunlight beam =====
+// laaliFaceSVG(id): a cute face centred on (0,0) with parts that laaliMood switches: open eyes `-eo` (pupils `-pp`),
+// happy closed eyes `-ec`, star eyes `-es`, sunglasses `-sh`, sad brows `-bs`, mouths `-msad/-mo/-msmile/-mgrin`,
+// blush `-bl`, tear `-tr`. Put it on any skirt (a hanger lehenga or a worn one, see the reel's standL helper).
+function laaliFaceSVG(id) {
+  const eye = x => `<ellipse cx="${x}" cy="-6" rx="15" ry="19" fill="#fff" stroke="${OL}" stroke-width="4"/>`;
+  return `<g id="${id}-face">` +
+    `<g id="${id}-bl"><ellipse cx="-58" cy="20" rx="15" ry="9" fill="#FF9BB0" opacity=".85"/><ellipse cx="58" cy="20" rx="15" ry="9" fill="#FF9BB0" opacity=".85"/></g>` +
+    `<g id="${id}-eo">${eye(-32)}${eye(32)}<g id="${id}-pp"><circle cx="-32" cy="-3" r="9" fill="${OL}"/><circle cx="32" cy="-3" r="9" fill="${OL}"/><circle cx="-29" cy="-7" r="3" fill="#fff"/><circle cx="35" cy="-7" r="3" fill="#fff"/></g></g>` +
+    `<g id="${id}-ec" opacity="0"><path d="M-46,-2 Q-32,-20 -18,-2 M18,-2 Q32,-20 46,-2" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/></g>` +
+    `<g id="${id}-es" opacity="0"><g transform="translate(-32,-6)">${sparkleSVG(20, '#F7D23A')}</g><g transform="translate(32,-6)">${sparkleSVG(20, '#F7D23A')}</g></g>` +
+    `<g id="${id}-sh" opacity="0"><rect x="-56" y="-22" width="46" height="30" rx="10" fill="#1E1715" stroke="${OL}" stroke-width="3"/><rect x="10" y="-22" width="46" height="30" rx="10" fill="#1E1715" stroke="${OL}" stroke-width="3"/><path d="M-10,-12 H10" stroke="#1E1715" stroke-width="5"/><path d="M-48,-14 l12,0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>` +
+    `<g id="${id}-bs" opacity="0"><path d="M-48,-30 L-20,-38 M48,-30 L20,-38" stroke="${OL}" stroke-width="5" stroke-linecap="round"/></g>` +
+    `<path id="${id}-msad" d="M-16,32 Q0,20 16,32" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>` +
+    `<ellipse id="${id}-mo" cx="0" cy="28" rx="8" ry="10" fill="${OL}" opacity="0"/>` +
+    `<path id="${id}-msmile" d="M-18,22 Q0,38 18,22" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round" opacity="0"/>` +
+    `<g id="${id}-mgrin" opacity="0"><path d="M-22,20 Q0,50 22,20 Z" fill="#6E1018" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-10,36 Q0,30 10,36 Q0,44 -10,36 Z" fill="#F48A9A"/></g>` +
+    `<path id="${id}-tr" d="M-40,14 q-8,14 0,18 q8,-4 0,-18 Z" fill="#8FD3F4" stroke="${OL}" stroke-width="2.5" opacity="0"/></g>`;
+}
+// laaliSVG(id, sc, o): Laali on her hanger (red lehenga with a gold border; o.look = another skirt look for her
+// rack-mates), face on the skirt, o.plastic = a plastic cover `${id}-pl` over her. Hook at (0, -98 * sc).
+const LAALI_LOOK = { c: C.lehenga, d: C.lehengaDark, b: C.gold, pattern: 'border', pc: '#E8C25E', dupatta: '#E8C25E' };
+const LAALI_SC = {};
+function laaliSVG(id, sc = 1, o = {}) {
+  LAALI_SC[id] = sc;
+  return `<g id="${id}-sw"><g transform="scale(${sc})">${lehengaHangerSVG(id + '-h', o.look || LAALI_LOOK)}<g transform="translate(0,118) scale(.85)">${laaliFaceSVG(id)}</g>` +
+    (o.plastic ? `<g id="${id}-pl"><path d="M-96,-60 L96,-60 L170,290 Q0,320 -170,290 Z" fill="#E9F4F8" fill-opacity=".45" stroke="#9FB7C2" stroke-width="5" stroke-linejoin="round"/><path d="M-60,-20 L-110,200" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7"/></g>` : '') + `</g></g>`;
+}
+// laaliMood(id, t, mood, o): mood = sad | worry | shy | star | happy | cool; o.look [x, y] moves the pupils,
+// o.tear shows a tear, o.sway swings her on the hook (degrees), o.blinkSeed staggers blinks
+const LAALI_MOODS = { sad: { e: 'eo', m: 'msad', bs: 1 }, worry: { e: 'eo', m: 'mo', bs: 1 }, shy: { e: 'ec', m: 'msmile', bl: 1 }, star: { e: 'es', m: 'mgrin', bl: .6 }, happy: { e: 'eo', m: 'mgrin', bl: .5 }, cool: { e: 'sh', m: 'msmile' } };
+function laaliMood(id, t, mood = 'happy', o = {}) {
+  const M = LAALI_MOODS[mood] || LAALI_MOODS.happy;
+  for (const e of ['eo', 'ec', 'es', 'sh']) op($(`${id}-${e}`), M.e === e ? 1 : 0);
+  for (const m of ['msad', 'mo', 'msmile', 'mgrin']) op($(`${id}-${m}`), M.m === m ? 1 : 0);
+  op($(`${id}-bs`), M.bs || 0); op($(`${id}-bl`), M.bl || 0); op($(`${id}-tr`), o.tear ? 1 : 0);
+  const ph = ((t + (o.blinkSeed || 0) * .9) % 3.6 + 3.6) % 3.6, bl = ph < .13 ? .12 : 1;
+  tf($(`${id}-eo`), 0, 0, 1, 0, 0, -6, bl);
+  const lk = o.look || [0, 0]; tf($(`${id}-pp`), lk[0] * 6, lk[1] * 5);
+  if (M.e === 'es') tf($(`${id}-es`), 0, 0, 1 + .12 * Math.sin(t * 8), 0, 0, -6);
+  if (o.sway !== undefined && LAALI_SC[id]) tf($(`${id}-sw`), 0, o.y || 0, 1, Math.sin(t * 1.7 + (o.blinkSeed || 0)) * o.sway, 0, -98 * LAALI_SC[id]);
+}
+// garmentStandSVG(x, topY): a chrome stand with a top bar to hang one outfit (hook point (x, topY)) on the floor
+function garmentStandSVG(x, topY) {
+  return `<g transform="translate(${x},0)"><path d="M0,${topY - 10} V${FLOOR}" stroke="${OL}" stroke-width="16"/><path d="M0,${topY - 10} V${FLOOR}" stroke="#C9CDD2" stroke-width="8"/>` +
+    `<path d="M-70,${topY - 10} H70" stroke="${OL}" stroke-width="14" stroke-linecap="round"/><path d="M-70,${topY - 10} H70" stroke="#C9CDD2" stroke-width="7" stroke-linecap="round"/>` +
+    `<path d="M-110,${FLOOR + 6} L0,${FLOOR - 30} L110,${FLOOR + 6}" fill="none" stroke="${OL}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+// sunBeamSVG(id, x0, x1, tx, w): a soft slanted beam of sunlight from a window (x0..x1 at the top) to a spot around tx
+function sunBeamSVG(id, x0, x1, tx, w = 380) {
+  return `<g id="${id}"><path d="M${x0},380 L${x1},380 L${tx + w / 2},${FLOOR} L${tx - w / 2},${FLOOR} Z" fill="#FFF3B0" opacity=".5"/><ellipse cx="${tx}" cy="${FLOOR}" rx="${w / 2 + 40}" ry="40" fill="#FFF3B0" opacity=".6"/></g>`;
+}

@@ -549,3 +549,14 @@ const NISHA_C = {
 const BHAVESH_D = { male: true, mustache: true, wide: true, hair: '#3A2A22', skin: '#A8704C', skin2: '#93603F', top: '#7A3B6B', topD: '#5E2C52', embroidery: true, buttons: true, sleeveTo: .95, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 170 } };
 const VAKIL_N = { hairStyle: 'bun', glasses: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', top: '#1E1E24', topD: '#121216', lapels: '#2E2E36', collar: '#FFFFFF', pants: { c: '#1E1E24', d: '#121216', hem: 40 } };
 const VAKIL_B = { male: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#1E1E24', topD: '#121216', lapels: '#2E2E36', collar: '#FFFFFF', pants: { c: '#1E1E24', d: '#121216', hem: 40 } };
+
+// Rack number 7 ka lehenga (2026-12-04): Mukeshbhai the rental shop owner (MUKESH_R, 50s, glasses, blue kurta; not
+// MUKESH);
+// Ishani the customer (ISHANI_R.home; not ISHANI on the sofa / .lehenga = wearing Laali, the red lehenga from rack 7).
+// Laali herself is a prop: laaliSVG / laaliFaceSVG in props.js.
+const MUKESH_R = { male: true, mustache: true, glasses: true, wide: true, hairStyle: 'short', hair: '#6E6660', skin: '#B07856', skin2: '#98653F', top: '#2F6F8F', topD: '#245770', buttons: true, sleeveTo: .95, pants: { c: '#F2EADF', d: '#DCD2C4', hem: 170 } };
+const ISHANI_R_BASE = { hairStyle: 'long', earrings: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' };
+const ISHANI_R = {
+  home: dress(ISHANI_R_BASE, { top: '#7CC5A8', topD: '#5EA88B', pallu: '#F8E3B8', border: C.gold, pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 150 } }),
+  lehenga: dress(ISHANI_R_BASE, { hairStyle: 'bun', gajra: true, top: C.lehenga, topD: C.lehengaDark, pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: C.lehenga, d: C.lehengaDark, b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
+};

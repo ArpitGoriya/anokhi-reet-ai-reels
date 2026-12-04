@@ -3,6 +3,16 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: Laali, a lehenga with a face (Rack number 7 ka lehenga)
+
+- **New props:** `laaliSVG(id, sc, {plastic, look})` (a lehenga on a hanger with a face on the skirt, optional
+  plastic cover), `laaliFaceSVG(id)` (the face alone, to draw on a worn skirt), `laaliMood(id, t, mood, o)` (sad,
+  worry, shy, star, happy, cool; blinks, looks, tear, sway on the hook), `garmentStandSVG(x, topY)`,
+  `sunBeamSVG(id, x0, x1, tx, w)`; `bookingCalendarSVG` takes a `dayList` (e.g. one tick a week).
+- **New cast:** Mukeshbhai (`MUKESH_R`), Ishani (`ISHANI_R.home / .lehenga`).
+- **Tip:** to put a face on a worn lehenga, insert `laaliFaceSVG` inside the character's own group (see the reel's
+  `standL`) so it sways with her.
+
 ## 2026-12-04: courtroom, gavel, case file (Adalat mein case: Customer vs Dukaan)
 
 - **New props:** `courtroomBG(id)` (wood panels, judge's raised bench, clock), `courtBenchSVG(label)`,
