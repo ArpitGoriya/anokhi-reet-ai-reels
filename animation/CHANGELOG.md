@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-04: society corridor, engagement ring (Aunty ki beti ne mera lehenga pehna)
+
+- **New props:** `societyCorridorBG(id, names)` (two flat doors with nameplates and torans, a shoe rack, tiled floor;
+  `doorPeek(id, k)` swings the left door open so a neighbour drawn behind it peeks out), `ringSVG(sc)`.
+- **New cast:** Riya (`RIYA_P.home / .lehenga`), Pushpa aunty (`PUSHPA`), her daughter (`KRUPA_P`), the fiance
+  (`MANGETAR_K`), Riya's Mummy (`MUMMY_RP`).
+- **Tip:** for a couple side by side, keep reaching arms low (`[50, -20]`): a raised arm crosses the partner's face.
+
 ## 2026-12-04: reel screen, flying comments (Lehenga mera tha)
 
 - **New props:** `reelScreenSVG(id, handle, inner, likes)` (a generic vertical-video screen for `phoneSVG`, with a like

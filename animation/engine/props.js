@@ -1820,3 +1820,31 @@ function commentChipsSVG(id, texts) {
 function commentChips(id, n, t, t0, gap = .55, x = -240, y0 = 330) {
   for (let i = 0; i < n; i++) { const el = $(`${id}-k${i}`); if (!el) continue; const k = (t - t0 - i * gap) / 2.2; op(el, k > 0 && k < 1 ? Math.min(1, k * 6, (1 - k) * 4) : 0); tf(el, x + (i % 2) * 30, y0 - clamp(k) * 420, 1); }
 }
+
+// ===== Aunty ki beti ne mera lehenga pehna (2026-12-04) =====
+// societyCorridorBG(id): a housing-society corridor: two flat doors with nameplates and toran, a shoe rack, a plant,
+// tiled floor. The left door's panel `${id}-d0` hinges on its left edge: doorPeek(id, k) opens it (0 shut .. 1 ajar),
+// so a neighbour standing behind it (drawn before the door front) peeks out. Doors span x 90-370 and 690-970.
+function societyCorridorBG(id, names = ['B-12', 'B-13']) {
+  let s = `<rect width="${W}" height="${H}" fill="#EFE3CF"/><rect y="${FLOOR - 220}" width="${W}" height="220" fill="#E3D2B6"/>` +
+    `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#CDB797"/>` + [...Array(8)].map((_, i) => `<path d="M${i * 150},${FLOOR} L${i * 150 - 90},${H}" stroke="#BCA483" stroke-width="5"/>`).join('') +
+    `<path d="M0,${FLOOR + 140} H${W} M0,${FLOOR + 330} H${W}" stroke="#BCA483" stroke-width="5"/>`;
+  [90, 690].forEach((x, i) => {
+    s += `<rect x="${x - 20}" y="${FLOOR - 700}" width="320" height="720" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/><rect x="${x}" y="${FLOOR - 680}" width="280" height="680" fill="#3A2A20"/>` +
+      `<g id="${id}-d${i}" transform="translate(${x},0)"><rect x="0" y="${FLOOR - 680}" width="280" height="680" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/>` +
+      `<rect x="30" y="${FLOOR - 640}" width="220" height="260" rx="10" fill="none" stroke="${C.woodDark}" stroke-width="6"/><rect x="30" y="${FLOOR - 340}" width="220" height="300" rx="10" fill="none" stroke="${C.woodDark}" stroke-width="6"/>` +
+      `<circle cx="244" cy="${FLOOR - 340}" r="12" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><rect x="90" y="${FLOOR - 560}" width="100" height="44" rx="6" fill="#F8F2E6" stroke="${OL}" stroke-width="3"/>` +
+      `<text x="140" y="${FLOOR - 528}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${names[i]}</text></g>` +
+      `<path d="M${x - 20},${FLOOR - 690} Q${x + 140},${FLOOR - 630} ${x + 300},${FLOOR - 690}" fill="none" stroke="#F49A2E" stroke-width="14" stroke-dasharray="4 14" stroke-linecap="round"/>` +
+      [...Array(6)].map((_, k) => `<path d="M${x + 10 + k * 50},${FLOOR - 676 + (k % 2) * 8} l12,28 l12,-28 z" fill="#4E8A3E" stroke="${OL}" stroke-width="2"/>`).join('');
+  });
+  s += `<g transform="translate(530,${FLOOR})"><rect x="-80" y="-130" width="160" height="130" fill="${C.woodLight}" stroke="${OL}" stroke-width="4"/><path d="M-80,-66 H80" stroke="${OL}" stroke-width="4"/>` +
+    `<ellipse cx="-36" cy="-82" rx="26" ry="10" fill="#7A4FA0"/><ellipse cx="30" cy="-82" rx="26" ry="10" fill="${C.red}"/><ellipse cx="-30" cy="-16" rx="26" ry="10" fill="#3A3F48"/></g>`;
+  return s;
+}
+function doorPeek(id, k) { const el = $(id + '-d0'); if (el) el.setAttribute('transform', `translate(90,0) scale(${(1 - .72 * clamp(k)).toFixed(3)},1)`); }
+// ringSVG(sc): an engagement ring (gold band, sparkling stone) centred on (0,0)
+function ringSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><circle cy="14" r="34" fill="none" stroke="${OL}" stroke-width="16"/><circle cy="14" r="34" fill="none" stroke="${C.gold}" stroke-width="9"/>` +
+    `<path d="M-18,-22 L0,-46 L18,-22 L0,-10 Z" fill="#DDF3FF" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-6,-30 L4,-38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+}

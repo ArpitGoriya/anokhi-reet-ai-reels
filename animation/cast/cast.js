@@ -521,3 +521,18 @@ const ADITI = {
 };
 const TANVI_I = dress(ADITI.lehenga, { hairStyle: 'bun', gajra: true, skin: '#D9A47E', skin2: '#C48E68', hair: '#2A1A12' });
 const POOJA_R = { hairStyle: 'pony', glasses: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#E8823A', topD: '#C8682A', pants: { c: '#2E4A72', d: '#22385A', hem: 30 } };
+
+// Aunty ki beti ne mera lehenga pehna (2026-12-04): Riya (RIYA_P; not RIYA / RIYA_M), 20s, .home yellow kurti, .lehenga
+// her red lehenga (rented out); Pushpa aunty (PUSHPA, the padosan: purple saree, specs, grey bun; funny, not a villain);
+// her daughter Krupa (KRUPA_P; not KRUPA / KRUPA_M) in Riya's red lehenga; Krupa's fiance (MANGETAR_K); Riya's Mummy
+// (MUMMY_RP)
+const RED_LEHENGA = { c: C.lehenga, d: C.lehengaDark, dupatta: '#E8C25E' };
+const RIYA_P_BASE = { hairStyle: 'long', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const RIYA_P = {
+  home: dress(RIYA_P_BASE, { top: '#F2C14E', topD: '#D9A52E', embroidery: true, pants: { c: '#F8EBC0', d: '#E8D79E', hem: 150 } }),
+  lehenga: dress(RIYA_P_BASE, { top: C.lehenga, topD: C.lehengaDark, pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: C.lehenga, d: C.lehengaDark, b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
+};
+const PUSHPA = { hairStyle: 'greybun', glasses: true, sindoor: true, bindi: true, necklace: true, bangles: true, earrings: true, wide: true, skin: '#C08460', skin2: '#A86E4E', top: '#7A4FA0', topD: '#5E3A80', pallu: '#C9A6E0', border: C.gold, skirt: { c: '#7A4FA0', d: '#5E3A80', b: C.gold, w: 210 } };
+const KRUPA_P = dress(RIYA_P.lehenga, { hairStyle: 'bun', gajra: true, skin: '#D19A72', skin2: '#BD8460', hair: '#22160F' });
+const MANGETAR_K = { male: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F', top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 240 } };
+const MUMMY_RP = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#3A2A20', top: '#2F7A8A', topD: '#225C68', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F7A8A', d: '#225C68', b: C.gold, w: 200 } };
