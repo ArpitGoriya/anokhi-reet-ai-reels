@@ -1939,3 +1939,20 @@ function garmentStandSVG(x, topY) {
 function sunBeamSVG(id, x0, x1, tx, w = 380) {
   return `<g id="${id}"><path d="M${x0},380 L${x1},380 L${tx + w / 2},${FLOOR} L${tx - w / 2},${FLOOR} Z" fill="#FFF3B0" opacity=".5"/><ellipse cx="${tx}" cy="${FLOOR}" rx="${w / 2 + 40}" ry="40" fill="#FFF3B0" opacity=".6"/></g>`;
 }
+
+// ===== Boutique full, booking zero (2026-12-05): dressed mannequin, mini shop front =====
+// mannequinSVG(c, d, dup, sc): a dress form wearing a complete look (lehenga, blouse, dupatta, necklace), centred on its stand foot
+function mannequinSVG(c = C.lehenga, d = C.lehengaDark, dup = '#E8C25E', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-40,0 H40 M0,0 V-60" stroke="${OL}" stroke-width="10" stroke-linecap="round"/>` +
+    skirtSVG({ c, d, b: C.gold, w: 170, h: 300 }, 0, -380, .95) +
+    `<path d="M-70,-470 Q-80,-520 -50,-540 L50,-540 Q80,-520 70,-470 L60,-380 L-60,-380 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-30,-540 Q0,-500 30,-540" fill="none" stroke="${C.gold}" stroke-width="7"/><circle cy="-570" r="30" fill="#E8E2D8" stroke="${OL}" stroke-width="${OW}"/><path d="M0,-600 V-620" stroke="${OL}" stroke-width="8"/>` +
+    `<path d="M-30,-532 Q0,-480 30,-532" fill="none" stroke="${C.gold}" stroke-width="9" stroke-linecap="round"/><circle cy="-500" r="10" fill="#C0262D" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M-74,-470 Q-110,-300 -96,-120 L-70,-126 Q-80,-300 -46,-470 Z" fill="${dup}" stroke="${OL}" stroke-width="4" opacity=".95"/><path d="M60,-540 Q120,-380 100,-160 L74,-166 Q90,-380 36,-534 Z" fill="${dup}" stroke="${OL}" stroke-width="4" opacity=".95"/></g>`;
+}
+// miniShopSVG(col, label): a small shop front (awning + door) centred on its base, for "aage teen dukaanein" beats
+function miniShopSVG(col = C.teal, label = 'SHOP') {
+  return `<rect x="-120" y="-260" width="240" height="260" fill="#F3E3C0" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-140,-260 L140,-260 L120,-200 L-120,-200 Z" fill="${col}" stroke="${OL}" stroke-width="4"/>` + [0, 1, 2, 3].map(i => `<path d="M${-120 + i * 60 + 30},-260 L${-120 + i * 60 + 30},-200" stroke="#fff" stroke-width="10" opacity=".6"/>`).join('') +
+    `<text y="-222" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#fff">${label}</text><rect x="-40" y="-150" width="80" height="150" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>`;
+}

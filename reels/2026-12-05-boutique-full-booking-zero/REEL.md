@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-05
 - **Made by:** teammate (script, from `Anokhireet Reel Script - Boutique Full Booking Zero.pdf`) + Claude
-- **Status:** script approved; voice take 1 waiting for a listen
+- **Status:** video 1 (high quality) rendered (2026-12-05); sent to the teammate
 
 ## Brief
 
@@ -14,7 +14,7 @@
 - **For:** Rental boutiques and outfit owners.
 - **One message:** Customers don't just want an outfit, they want an easy decision.
 - **Voice:** female
-- **Characters:** new: **Kavya** (boutique owner, 30s); brides (`BRIDE`, `CUSTOMER_W` looks).
+- **Characters:** **Kavya** = the cast's existing `KAVYA` look (lavender kurta), reused as the boutique owner; brides (`BRIDE`, `CUSTOMER_W` looks).
 - **Length:** about 60 s (189 words; the PDF planned ~45 s)
 - **Music:** none
 - **Special wishes (PDF):** captions all through, text in the middle of the screen, hook on screen in 2 s, scene change
@@ -52,12 +52,13 @@ Voice script: [`script.txt`](script.txt) (Devanagari, female voice).
 
 ## Voice-over
 
-- Take 1: `output/female-boutique-full-booking-zero-take1.mp3` (67.0 s) — approved: pending
+- Take 1: `output/female-boutique-full-booking-zero-take1.mp3` (67.0 s) — approved: yes (2026-12-05)
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
 
 1. (round 0) PDF converted; female voice; Kavya's prices kept as her own offer.
+2. Video 1: 14 scenes, `--hq` → `output/2026-12-05-boutique-full-booking-zero-HQ.mp4` (70 s; end card held ~4 s).
 
 ## Caption
 
@@ -71,7 +72,8 @@ Aapki boutique bhi Anokhi Reet pe list karein. Link bio mein.
 
 ## Added to the library (at least two per reel)
 
-- (planned) Kavya in the cast; a dressed mannequin (full look); three-shops "bhaagdaud" strip; rent tag slash.
+- Props: `mannequinSVG(c, d, dup, sc)` (a dress form in a complete look), `miniShopSVG(col, label)` (small shop front).
+- Reused: `KAVYA` (cast), `rangeSlider`, `cityMapSVG`, `toastSVG`, `dupattaIcon`, `blouseIcon`, `jewelBoxSVG`.
 
 ## Suggested default (for the owner)
 
@@ -79,4 +81,8 @@ Aapki boutique bhi Anokhi Reet pe list karein. Link bio mein.
 
 ## Lessons
 
--
+- Whisper matched well (151 of 188 words).
+- `KAVYA` already existed in the cast (another teammate's reel): a second `const KAVYA` would have stopped every reel.
+  Grep cast.js and the engine for a name before adding one.
+- Found two names defined twice by other teammates (`caseFileSVG`, `streetBG`): the later one silently replaces the
+  earlier, which can change an older reel. Flagged to the teammate; not changed here.

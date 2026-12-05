@@ -80,6 +80,13 @@ See [GUIDE.md](GUIDE.md) section 8.
   `albumOpen(id, k)` (maroon covers fold to the spine).
 - **New cast:** Diya (`DIYA_B`, not `DIYA`), her Bhabhi (`BHABHI_D`).
 
+## 2026-12-05: dressed mannequin, mini shop front (Boutique full, booking zero)
+
+- **New props:** `mannequinSVG(c, d, dup, sc)` (a dress form wearing lehenga, blouse, dupatta and necklace: "complete
+  look"), `miniShopSVG(col, label)` (a small shop front with an awning).
+- **Watch out:** `caseFileSVG` and `streetBG` are each defined twice (props.js / sets.js, by different reels). In JS the
+  later definition replaces the earlier one everywhere, so one of those reels may look different: rename one of each.
+
 ## 2026-11-28: sepia flashback, tearing board, AC showroom, Gujarat map, chalkboard (Dukaan ka secret)
 
 - **New props:** `SEPIA_DEF` + `<g filter="url(#sepia)">` (flashback), `tearBoardSVG(id, lines)` (halves `${id}-L/-R`
