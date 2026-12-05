@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-05
 - **Made by:** teammate (script, from `Anokhireet Reel Script - Boutique Full Booking Zero.pdf`) + Claude
-- **Status:** script waiting for approval
+- **Status:** script approved; voice take 1 waiting for a listen
 
 ## Brief
 
@@ -29,7 +29,7 @@ Everything here is applied in every round and never silently reverted.
   before the final edit if known. (round 0)
 - **Brand name** "Anokhi Reet". (round 0)
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes)
 
 Voice script: [`script.txt`](script.txt) (Devanagari, female voice).
 
@@ -52,7 +52,7 @@ Voice script: [`script.txt`](script.txt) (Devanagari, female voice).
 
 ## Voice-over
 
-- File: — approved: no
+- Take 1: `output/female-boutique-full-booking-zero-take1.mp3` (67.0 s) — approved: pending
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
