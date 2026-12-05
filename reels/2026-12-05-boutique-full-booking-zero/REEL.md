@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-05
 - **Made by:** teammate (script, from `Anokhireet Reel Script - Boutique Full Booking Zero.pdf`) + Claude
-- **Status:** video 1 (high quality) rendered (2026-12-05); sent to the teammate
+- **Status:** final (approved 2026-12-05)
 
 ## Brief
 
