@@ -1977,3 +1977,44 @@ function faceTagLehengaSVG(id, sc = 1, look = LAALI_LOOK) {
     `<path d="M18,-86 Q60,-70 92,-40" fill="none" stroke="${OL}" stroke-width="3"/><g transform="translate(112,-20)"><circle r="46" fill="#FFF2DF" stroke="${OL}" stroke-width="4"/><circle cx="-28" cy="-28" r="6" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
     `<g transform="scale(.5)">${laaliFaceSVG(id)}</g></g></g></g>`;
 }
+
+// ===== Mera lehenga 9 shaadiyon mein (2026-12-07): the lehenga's travel kit, a TV, a passport =====
+// PINK_LOOK: a pink lehenga look for laaliSVG / faceTagLehengaSVG (o.look), gold border and dupatta
+const PINK_LOOK = { c: '#F06A9A', d: '#D14E80', b: C.gold, pattern: 'border', pc: '#F8D36A', dupatta: '#F8D36A' };
+// travelBagSVG(col, sc): a tiny trolley suitcase with a pulled-up handle and two travel stickers, centred on its
+// wheels' line (0,0); about 150 tall at sc 1
+function travelBagSVG(col = '#2F8FA8', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-22,-112 V-160 H22 V-112" fill="none" stroke="${OL}" stroke-width="12" stroke-linejoin="round"/><path d="M-22,-112 V-160 H22 V-112" fill="none" stroke="#C9CDD2" stroke-width="5" stroke-linejoin="round"/>` +
+    `<rect x="-54" y="-116" width="108" height="104" rx="18" fill="${col}" stroke="${OL}" stroke-width="5"/><path d="M-24,-108 V-20 M24,-108 V-20" stroke="${OL}" stroke-width="3" opacity=".35"/>` +
+    `<circle cx="-30" cy="-84" r="13" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><text x="-30" y="-78" text-anchor="middle" font-size="14">✈</text>` +
+    `<rect x="4" y="-52" width="40" height="24" rx="6" fill="#fff" stroke="${OL}" stroke-width="3" transform="rotate(-10 24 -40)"/><text x="24" y="-34" text-anchor="middle" font-family="Inter" font-weight="900" font-size="12" fill="${C.red}" transform="rotate(-10 24 -40)">RJT</text>` +
+    `<circle cx="-34" cy="-4" r="9" fill="${OL}"/><circle cx="34" cy="-4" r="9" fill="${OL}"/></g>`;
+}
+// passportSVG(id, title): a little maroon booklet. `${id}-cl` = closed cover, `${id}-op` = the open spread with
+// six stamp slots `${id}-s0..5` (fill / pop them); toggle with passportOpen(id, k) (k 0 closed → 1 open)
+function passportSVG(id, title = 'SHAADI PASSPORT') {
+  let s = `<g id="${id}-op" opacity="0"><rect x="-200" y="-130" width="400" height="260" rx="16" fill="#FFF8EC" stroke="${OL}" stroke-width="5"/><path d="M0,-126 V126" stroke="#E2CBA6" stroke-width="5"/>`;
+  for (let i = 0; i < 6; i++) s += `<g transform="translate(${(i % 2 ? 100 : -100)},${-80 + Math.floor(i / 2) * 80})"><g id="${id}-s${i}"></g></g>`;
+  s += `</g><g id="${id}-cl"><rect x="-100" y="-130" width="200" height="260" rx="16" fill="${C.red}" stroke="${OL}" stroke-width="5"/>` +
+    `<circle cy="-10" r="40" fill="none" stroke="${C.gold}" stroke-width="5"/><text y="4" text-anchor="middle" font-size="40">💍</text>` +
+    title.split(' ').map((w, i) => `<text y="${66 + i * 30}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="24" fill="${C.gold}" letter-spacing="2">${w}</text>`).join('') + `</g>`;
+  return s;
+}
+function passportOpen(id, k) {
+  const a = Math.max(.02, 1 - 2 * k), b = Math.max(.02, 2 * k - 1);
+  $(`${id}-cl`).setAttribute('transform', `scale(${a},1)`); op($(`${id}-cl`), k < .5 ? 1 : 0);
+  $(`${id}-op`).setAttribute('transform', `scale(${b},1)`); op($(`${id}-op`), k >= .5 ? 1 : 0);
+}
+// tvSVG(id, w): a flat TV on a low wooden cabinet, centred on the cabinet's floor line (0,0). The screen `${id}-scr`
+// shows soft moving colour blocks (tvUpd) and `${id}-glow` lights the room in front of it.
+function tvSVG(id, w = 420) {
+  const h = w * .58;
+  return `<ellipse id="${id}-glow" cx="0" cy="${-h - 60}" rx="${w * .9}" ry="${w * .6}" fill="#BFE3FF" opacity=".25"/>` +
+    `<rect x="${-w * .6}" y="-120" width="${w * 1.2}" height="120" rx="12" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><path d="M0,-110 V-10" stroke="${C.woodDark}" stroke-width="5"/>` +
+    `<path d="M-40,-120 L-20,-150 H20 L40,-120" fill="#2A2A2A" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="${-w / 2}" y="${-150 - h}" width="${w}" height="${h}" rx="14" fill="#1E1715" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<clipPath id="${id}-cp"><rect x="${-w / 2 + 14}" y="${-136 - h}" width="${w - 28}" height="${h - 28}" rx="6"/></clipPath>` +
+    `<g clip-path="url(#${id}-cp)"><rect x="${-w / 2}" y="${-150 - h}" width="${w}" height="${h}" fill="#3A2A5E"/><g id="${id}-scr">` +
+    [['#E2384D', -90, -40, 90], ['#4F86C6', 60, 10, 110], ['#F8D36A', -10, 50, 70]].map(([c, x, y, r], i) => `<circle id="${id}-c${i}" cx="${x}" cy="${-150 - h / 2 + y}" r="${r}" fill="${c}" opacity=".55"/>`).join('') + `</g></g>`;
+}
+function tvUpd(id, t) { for (let i = 0; i < 3; i++) tf($(`${id}-c${i}`), Math.sin(t * (1.1 + i * .4) + i) * 50, Math.cos(t * (.9 + i * .3)) * 20); op($(`${id}-glow`), .2 + .08 * Math.sin(t * 5)); }

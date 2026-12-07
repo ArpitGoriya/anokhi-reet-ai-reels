@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-07: the lehenga's travel kit (Mera lehenga 9 shaadiyon mein)
+
+- **New props:** `PINK_LOOK` (pink lehenga look for `laaliSVG`), `travelBagSVG(col, sc)` (tiny trolley bag with
+  stickers), `passportSVG(id, title)` + `passportOpen(id, k)` (a booklet that flips open; stamp slots `${id}-s0..5`),
+  `tvSVG(id, w)` + `tvUpd(id, t)` (TV on a cabinet, moving screen, glow).
+- **New cast:** young Rajkot Hetal in a pyjama set (`HETAL_R`), her Mummy (`MUMMY_H`).
+- **Tip:** a garment character lies down by rotating its hanger group -90° on the bed.
+
 ## 2026-12-07: year-end Wrapped slides, a face on a hanger tag (Lehenga Wrapped 2026)
 
 - **New props:** `wrappedBG(id, c1, c2, c3, bars)` (bold gradient stat slide in our own look, soft floating blobs,

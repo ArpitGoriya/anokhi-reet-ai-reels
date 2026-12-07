@@ -577,3 +577,8 @@ const GYM_D2 = { male: true, buff: true, mustache: true, skin: '#A8704C', skin2:
 
 // Lehenga Wrapped 2026 (2026-12-07): Khushi in a white kurta with her phone (KHUSHI_W; not KHUSHI the yellow-top customer)
 const KHUSHI_W = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#FBF7F0', topD: '#E8E0D2', pallu: '#F4B9C8', border: C.gold, embroidery: true, pants: { c: '#F4B9C8', d: '#E39AAE', hem: 160 } };
+
+// Mera lehenga 9 shaadiyon mein (2026-12-07): young Rajkot Hetal in a sky-blue pyjama set (HETAL_R; not lead HETAL),
+// and her Mummy (MUMMY_H, a cameo)
+const HETAL_R = { hairStyle: 'bun', earrings: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F', top: '#9FC7E8', topD: '#7FAED6', pants: { c: '#9FC7E8', d: '#7FAED6', hem: 30 } };
+const MUMMY_H = { hairStyle: 'greybun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', top: '#C2410C', topD: '#9A330A', pallu: '#F8D36A', border: C.gold, skirt: { c: '#C2410C', d: '#9A330A', b: C.gold, w: 205 } };
