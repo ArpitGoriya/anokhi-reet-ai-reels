@@ -574,3 +574,6 @@ const DUKAANDAR_V = { male: true, wide: true, mustache: true, glasses: true, hai
 const DARZI_V = { male: true, glasses: true, tape: true, mustache: true, hairStyle: 'short', hair: '#8A847E', skin: '#B97A55', skin2: '#A0663F', top: '#E8E2D6', topD: '#CFC6B6', sleeveTo: .95, pants: { c: '#5A6270', d: '#454C58', hem: 150 } };
 const GYM_D1 = { male: true, buff: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A14', top: '#C0262D', topD: '#97151B', pants: { c: '#4A4F58', d: '#383C44', hem: 24 } };
 const GYM_D2 = { male: true, buff: true, mustache: true, skin: '#A8704C', skin2: '#93603F', hair: '#1E140F', top: '#2F6FB5', topD: '#22548C', pants: { c: '#2E3440', d: '#22272F', hem: 24 } };
+
+// Lehenga Wrapped 2026 (2026-12-07): Khushi in a white kurta with her phone (KHUSHI_W; not KHUSHI the yellow-top customer)
+const KHUSHI_W = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#FBF7F0', topD: '#E8E0D2', pallu: '#F4B9C8', border: C.gold, embroidery: true, pants: { c: '#F4B9C8', d: '#E39AAE', hem: 160 } };

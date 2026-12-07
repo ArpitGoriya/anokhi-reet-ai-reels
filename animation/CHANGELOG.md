@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-07: year-end Wrapped slides, a face on a hanger tag (Lehenga Wrapped 2026)
+
+- **New props:** `wrappedBG(id, c1, c2, c3, bars)` (bold gradient stat slide in our own look, soft floating blobs,
+  story-style progress bars), `wrappedUpd(id, t)`, `wrappedBars(id, n)`; `faceTagLehengaSVG(id, sc, look)` (a
+  lehenga whose round hanger tag has a face; laaliMood drives it, `cool` = sunglasses).
+- **New cast:** Khushi in a white kurta (`KHUSHI_W`).
+- **Tip:** big slide words read on any gradient with a dark outline drawn under the fill (`paint-order="stroke"`).
+
 ## 2026-12-04: buff body (Gym wala bhai, size hi nahi milta)
 
 - **Engine:** look option `buff: true` in `person()`: broad shoulders tapering to a narrow waist, chest lines on a

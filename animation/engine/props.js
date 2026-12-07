@@ -1956,3 +1956,24 @@ function miniShopSVG(col = C.teal, label = 'SHOP') {
     `<path d="M-140,-260 L140,-260 L120,-200 L-120,-200 Z" fill="${col}" stroke="${OL}" stroke-width="4"/>` + [0, 1, 2, 3].map(i => `<path d="M${-120 + i * 60 + 30},-260 L${-120 + i * 60 + 30},-200" stroke="#fff" stroke-width="10" opacity=".6"/>`).join('') +
     `<text y="-222" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#fff">${label}</text><rect x="-40" y="-150" width="80" height="150" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>`;
 }
+
+// ===== Lehenga Wrapped 2026 (2026-12-07): year-end stat slides, a lehenga with a face on its hanger tag =====
+// wrappedBG(id, c1, c2, c3): a bold year-end "Wrapped" slide (our own look, not any app's): a diagonal gradient
+// c1 → c2, big soft blobs `${id}-b0..3` in c3 (float them with wrappedUpd) and story-style progress bars at y 300
+// (`${id}-p0..5`, light the first n with wrappedBars; bars = false leaves them out).
+function wrappedBG(id, c1, c2, c3 = '#FFFFFF', bars = true) {
+  let s = `<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="url(#${id}-g)"/>`;
+  [[180, 520, 260], [900, 760, 320], [260, 1240, 300], [880, 1500, 240]].forEach(([x, y, r], i) => { s += `<g transform="translate(${x},${y})"><circle id="${id}-b${i}" r="${r}" fill="${c3}" opacity=".16"/></g>`; });
+  if (bars) for (let i = 0; i < 6; i++) s += `<rect x="${90 + i * 152}" y="296" width="140" height="10" rx="5" fill="#fff" opacity=".35"/><rect id="${id}-p${i}" x="${90 + i * 152}" y="296" width="140" height="10" rx="5" fill="#fff" opacity="0"/>`;
+  return s;
+}
+function wrappedUpd(id, t) { for (let i = 0; i < 4; i++) tf($(`${id}-b${i}`), Math.sin(t * .8 + i * 1.7) * 40, Math.cos(t * .6 + i) * 30, 1 + .06 * Math.sin(t * 1.3 + i)); }
+function wrappedBars(id, n) { for (let i = 0; i < 6; i++) op($(`${id}-p${i}`), i < n ? 1 : 0); }
+// faceTagLehengaSVG(id, sc, look): a lehenga on its hanger with a round tag at the hook that has a little face
+// (laaliFaceSVG ids `${id}-…`, so laaliMood(id, t, mood) drives it: star eyes, sunglasses = 'cool', …)
+function faceTagLehengaSVG(id, sc = 1, look = LAALI_LOOK) {
+  return `<g id="${id}-sw"><g transform="scale(${sc})">${lehengaHangerSVG(id + '-h', look)}` +
+    `<path d="M18,-86 Q60,-70 92,-40" fill="none" stroke="${OL}" stroke-width="3"/><g transform="translate(112,-20)"><circle r="46" fill="#FFF2DF" stroke="${OL}" stroke-width="4"/><circle cx="-28" cy="-28" r="6" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+    `<g transform="scale(.5)">${laaliFaceSVG(id)}</g></g></g></g>`;
+}
