@@ -2018,3 +2018,30 @@ function tvSVG(id, w = 420) {
     [['#E2384D', -90, -40, 90], ['#4F86C6', 60, 10, 110], ['#F8D36A', -10, 50, 70]].map(([c, x, y, r], i) => `<circle id="${id}-c${i}" cx="${x}" cy="${-150 - h / 2 + y}" r="${r}" fill="${c}" opacity=".55"/>`).join('') + `</g></g>`;
 }
 function tvUpd(id, t) { for (let i = 0; i < 3; i++) tf($(`${id}-c${i}`), Math.sin(t * (1.1 + i * .4) + i) * 50, Math.cos(t * (.9 + i * .3)) * 20); op($(`${id}-glow`), .2 + .08 * Math.sin(t * 5)); }
+
+// ===== Mera Wedding Season Wrapped 2026 (2026-12-07): event icon badges, a row of outfit thumbnails, look frames =====
+// eventIconsSVG(id, items, cols, gap): round badges [[emoji, label], …] in rows of `cols`, centred on (0,0); each
+// `${id}-i${k}` (pop them in one by one: put data-t on them or scale with pop())
+function eventIconsSVG(id, items, cols = 4, gap = 200) {
+  const rows = Math.ceil(items.length / cols);
+  return items.map(([e, label], k) => {
+    const r = Math.floor(k / cols), n = Math.min(cols, items.length - r * cols), c = k - r * cols;
+    const x = (c - (n - 1) / 2) * gap, y = (r - (rows - 1) / 2) * gap * 1.05;
+    return `<g transform="translate(${x},${y})"><g id="${id}-i${k}"><circle r="74" fill="#fff" stroke="${OL}" stroke-width="5"/><text y="22" text-anchor="middle" font-size="66">${e}</text>` +
+      `<text y="112" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff" stroke="${OL}" stroke-width="5" paint-order="stroke">${label}</text></g></g>`;
+  }).join('');
+}
+// thumbRowSVG(id, looks, s): outfit thumbnails in one row centred on (0,0) (looks = [[c, d], …]); each `${id}-i${k}`
+// and a green tick badge `${id}-t${k}` on its corner (opacity 0; show it for "no repeat ✓")
+function thumbRowSVG(id, looks, s = 118) {
+  const gap = s + 12;
+  return looks.map(([c, d], k) => `<g transform="translate(${(k - (looks.length - 1) / 2) * gap},0)"><g id="${id}-i${k}">${outfitTile(c, d, s)}` +
+    `<g id="${id}-t${k}" opacity="0" transform="translate(${s / 2 - 10},${-s / 2 + 10})"><circle r="22" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><path d="M-10,0 l7,8 13,-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`).join('');
+}
+// lookFrameSVG(label, w, h, bg): a polaroid-style frame centred on (0,0) with a coloured backdrop and a label strip at
+// the bottom; draw a small stand() inside it (feet about h/2 - 55, scale about h / 1150)
+function lookFrameSVG(label, w = 220, h = 300, bg = '#FFE3EC') {
+  return `<rect x="${-w / 2 + 6}" y="${-h / 2 + 10}" width="${w}" height="${h}" rx="18" fill="${OL}" opacity=".2"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${OL}" stroke-width="5"/>` +
+    `<rect x="${-w / 2 + 12}" y="${-h / 2 + 12}" width="${w - 24}" height="${h - 74}" rx="10" fill="${bg}"/>` +
+    `<text y="${h / 2 - 20}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${label}</text>`;
+}

@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-07: event badges, outfit thumbnails, look cards (Mera Wedding Season Wrapped 2026)
+
+- **New props:** `eventIconsSVG(id, items, cols, gap)` (round event badges with labels, in rows; `${id}-i${k}`),
+  `thumbRowSVG(id, looks, s)` (a row of outfit thumbnails with tick badges `${id}-t${k}`), `lookFrameSVG(label, w, h,
+  bg)` (a polaroid-style look card; draw a small stand() inside).
+- **New cast:** Pooja with seven wedding looks (`POOJA_W`).
+- **Tip:** a fast collage = tilted look cards popping in 0.2 s apart.
+
 ## 2026-12-07: the lehenga's travel kit (Mera lehenga 9 shaadiyon mein)
 
 - **New props:** `PINK_LOOK` (pink lehenga look for `laaliSVG`), `travelBagSVG(col, sc)` (tiny trolley bag with
