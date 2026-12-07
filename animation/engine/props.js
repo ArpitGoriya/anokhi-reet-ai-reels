@@ -2045,3 +2045,43 @@ function lookFrameSVG(label, w = 220, h = 300, bg = '#FFE3EC') {
     `<rect x="${-w / 2 + 12}" y="${-h / 2 + 12}" width="${w - 24}" height="${h - 74}" rx="10" fill="${bg}"/>` +
     `<text y="${h / 2 - 20}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${label}</text>`;
 }
+
+// ===== Papa: itna mehenga kyun liya (2026-12-07): Paisa Wasool Meter, an open newspaper, specs to take off =====
+// paisaMeterSVG(id, h, goal): a big vertical thermometer "PAISA WASOOL METER", centred on its tube's x, bulb centre at
+// (0,0), tube going up h, title above the flag. Fill with meterSet(id, k): k 0..1 fills the tube (red → gold), k > 1 = past the top:
+// the tube glows gold and rays `${id}-ry` burst from the top. Goal flag at the top (`goal` text).
+function paisaMeterSVG(id, h = 640, goal = 'Poora paisa 🎯') {
+  const w = 74;
+  let s = `<g id="${id}-ry" opacity="0" transform="translate(0,${-h - 10})">${[...Array(10)].map((_, i) => `<path transform="rotate(${-90 + (i - 4.5) * 20})" d="M70,0 L130,0" stroke="${C.gold}" stroke-width="12" stroke-linecap="round"/>`).join('')}</g>` +
+    `<circle id="${id}-gl" cx="0" cy="${-h / 2}" r="${h * .55}" fill="${C.gold}" opacity="0"/>` +
+    `<rect x="${-w / 2 - 8}" y="${-h - 8}" width="${w + 16}" height="${h + 8}" rx="${w / 2 + 8}" fill="#fff" stroke="${OL}" stroke-width="${OW + 1}"/>` +
+    `<circle r="78" fill="#fff" stroke="${OL}" stroke-width="${OW + 1}"/>` +
+    `<clipPath id="${id}-cp"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="${w / 2}"/></clipPath>` +
+    `<g clip-path="url(#${id}-cp)"><rect id="${id}-f" x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#E2384D"/></g>` +
+    `<circle id="${id}-b" r="62" fill="#E2384D"/><text y="22" text-anchor="middle" font-size="58">💰</text>`;
+  for (let i = 1; i < 10; i++) s += `<path d="M${w / 2 + 8},${-i * h / 10} h${i % 5 ? 16 : 28}" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<g transform="translate(0,${-h - 60})"><path d="M0,30 V-40" stroke="${OL}" stroke-width="6"/><path d="M0,-40 L110,-24 L0,-8 Z" fill="${C.emerald}" stroke="${OL}" stroke-width="4"/></g>` +
+    `<g transform="translate(-24,${-h - 64})"><text text-anchor="end" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}" stroke="#fff" stroke-width="8" paint-order="stroke">${goal}</text></g>` +
+    `<g transform="translate(0,${-h - 150})"><text text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${C.red}" stroke="#fff" stroke-width="8" paint-order="stroke">PAISA WASOOL</text><text y="36" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${C.red}" stroke="#fff" stroke-width="8" paint-order="stroke">METER</text></g>`;
+  return s;
+}
+const METER_H = {};
+function meterSet(id, k, t = 0, h = 640) {
+  const f = $(`${id}-f`); if (!f) return;
+  const kk = clamp(k), y = -h * kk;
+  f.setAttribute('y', y.toFixed(1)); f.setAttribute('height', (h * kk + 40).toFixed(1));
+  const col = kk < .5 ? '#E2384D' : kk < .99 ? '#F29A2E' : C.gold;
+  f.setAttribute('fill', k > 1 ? (Math.sin(t * 10) > 0 ? C.gold : '#FFE58A') : col); $(`${id}-b`).setAttribute('fill', k >= .99 ? C.gold : col);
+  op($(`${id}-gl`), k > 1 ? .25 + .15 * Math.sin(t * 6) : 0);
+  const r = $(`${id}-ry`); op(r, k > 1 ? 1 : 0); if (k > 1) tf(r, 0, -h - 10, 1 + .12 * Math.sin(t * 8));
+}
+// newspaperSVG(w, h): an open newspaper (front page facing us: masthead, headline bars, a photo box, columns), centred
+function newspaperSVG(w = 300, h = 220) {
+  return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="#F7F2E6" stroke="${OL}" stroke-width="5"/><path d="M0,${-h / 2} V${h / 2}" stroke="#D8CFBC" stroke-width="4"/>` +
+    `<text x="${-w / 2 + 16}" y="${-h / 2 + 34}" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">SAMACHAR</text>` +
+    `<rect x="${-w / 2 + 16}" y="${-h / 2 + 50}" width="${w / 2 - 32}" height="14" rx="4" fill="#5A5048"/><rect x="${-w / 2 + 16}" y="${-h / 2 + 76}" width="${w / 2 - 70}" height="60" rx="4" fill="#C9C0AE"/>` +
+    [0, 1, 2, 3].map(i => `<rect x="${16}" y="${-h / 2 + 24 + i * 30}" width="${w / 2 - 34}" height="10" rx="5" fill="#B9AF9C"/><rect x="${-w / 2 + 16}" y="${-h / 2 + 150 + i * 16}" width="${w / 2 - 34}" height="8" rx="4" fill="#CFC6B4"/>`).join('');
+}
+// faceSpecsSVG(): round specs with the same shape as the look option glasses: true, centred between the eyes; put
+// them at toScene(id, [0, -378]) scaled by the person's scale, and move them to a hand to "take them off"
+function faceSpecsSVG() { return `<g fill="#DDEFF7" fill-opacity=".35" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="0" r="27"/><circle cx="38" cy="0" r="27"/></g><path d="M-11,-2 Q0,-10 11,-2" fill="none" stroke="${OL}" stroke-width="5"/>`; }

@@ -597,3 +597,14 @@ const POOJA_W = {
   shaadi: PW_L('#C0262D', '#8E1B20', '#F8D36A'),
   reception: PW_L('#1F8A8A', '#166B6B', '#F3D58A'),
 };
+
+// Papa: itna mehenga kyun liya (2026-12-07): Nirali (NIRALI_P.home peach kurti / .lehenga), her Papa (PAPA_N, white
+// kurta-pyjama, specs; to take his specs off use dress(PAPA_N, { glasses: false }) + the faceSpecsSVG prop),
+// her Mummy (MUMMY_N, green saree)
+const NIRALI_P_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const NIRALI_P = {
+  home: dress(NIRALI_P_BASE, { top: '#F7B38F', topD: '#E39672', pallu: '#FFE3D2', border: C.gold, embroidery: true, pants: { c: '#FFF1E6', d: '#F2DCCB', hem: 150 } }),
+  lehenga: dress(NIRALI_P_BASE, { top: '#C0262D', topD: '#8E1B20', pallu: '#F8D36A', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#C0262D', d: '#8E1B20', b: C.gold, w: 200, pattern: 'border', pc: '#E8C25E' } }),
+};
+const PAPA_N = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#B07150', skin2: '#9A6143', top: '#FBF7EF', topD: '#E6DFD2', pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 40 } };
+const MUMMY_N = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, skin: '#B97A55', skin2: '#A0663F', top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 205 } };

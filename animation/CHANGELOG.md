@@ -3,6 +3,13 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-07: Paisa Wasool Meter, newspaper, removable specs (Papa: itna mehenga kyun liya)
+
+- **New props:** `paisaMeterSVG(id, h, goal)` + `meterSet(id, k, t, h)` (vertical thermometer meter, red → gold, rays
+  and glow past the top), `newspaperSVG(w, h)` (open newspaper to hold up), `faceSpecsSVG()` (specs to take off).
+- **New cast:** Nirali (`NIRALI_P`), her Papa (`PAPA_N`), her Mummy (`MUMMY_N`).
+- **Tip:** one small reaction per beat (peek, lower the paper, wipe the specs, jaw drop) keeps a fill-up reel moving.
+
 ## 2026-12-07: event badges, outfit thumbnails, look cards (Mera Wedding Season Wrapped 2026)
 
 - **New props:** `eventIconsSVG(id, items, cols, gap)` (round event badges with labels, in rows; `${id}-i${k}`),
