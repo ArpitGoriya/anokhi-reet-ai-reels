@@ -608,3 +608,14 @@ const NIRALI_P = {
 };
 const PAPA_N = { male: true, mustache: true, glasses: true, hair: '#8F8A84', skin: '#B07150', skin2: '#9A6143', top: '#FBF7EF', topD: '#E6DFD2', pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 40 } };
 const MUMMY_N = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, skin: '#B97A55', skin2: '#A0663F', top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 205 } };
+
+// Dream board vs Real life (2026-12-07): Sakshi (SAKSHI_D.home lounge tee and pyjama / .lehenga, her dream look: sage
+// green with a pink dupatta; DREAM_L is the same look for pinCardSVG / mannequins) and her best friend Nidhi (NIDHI_D,
+// mustard lehenga; not NIDHI)
+const DREAM_L = ['#9CC9A8', '#78AE87', '#F4B9C8'];
+const SAKSHI_D_BASE = { hairStyle: 'long', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const SAKSHI_D = {
+  home: dress(SAKSHI_D_BASE, { top: '#B9A3DC', topD: '#9A82C4', pants: { c: '#8A8F9A', d: '#6E737E', hem: 40 } }),
+  lehenga: dress(SAKSHI_D_BASE, { bindi: true, bangles: true, necklace: true, embroidery: true, top: '#9CC9A8', topD: '#78AE87', pallu: '#F4B9C8', border: C.gold, skirt: { c: '#9CC9A8', d: '#78AE87', b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
+};
+const NIDHI_D = { hairStyle: 'bun', earrings: true, bangles: true, bindi: true, necklace: true, embroidery: true, skin: '#B97A55', skin2: '#A0663F', top: '#E8A317', topD: '#C98A0E', pallu: '#C0262D', border: C.gold, skirt: { c: '#E8A317', d: '#C98A0E', b: C.red, w: 200, pattern: 'border', pc: '#C0262D' } };

@@ -2085,3 +2085,24 @@ function newspaperSVG(w = 300, h = 220) {
 // faceSpecsSVG(): round specs with the same shape as the look option glasses: true, centred between the eyes; put
 // them at toScene(id, [0, -378]) scaled by the person's scale, and move them to a hand to "take them off"
 function faceSpecsSVG() { return `<g fill="#DDEFF7" fill-opacity=".35" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="0" r="27"/><circle cx="38" cy="0" r="27"/></g><path d="M-11,-2 Q0,-10 11,-2" fill="none" stroke="${OL}" stroke-width="5"/>`; }
+
+// ===== Dream board vs Real life (2026-12-07): a generic pin-board app (our own look: no real app's name, logo or red) =====
+// pinCardSVG(c, d, dup, w, h, bg): a saved "pin" card centred on (0,0): a dress form wearing a lookalike lehenga (c, d,
+// dupatta dup) on a soft backdrop, a little saved-pin badge in the corner
+function pinCardSVG(c, d, dup, w = 300, h = 420, bg = '#EFE6F7') {
+  const sc = (h - 60) / 640;
+  return `<rect x="${-w / 2 + 6}" y="${-h / 2 + 10}" width="${w}" height="${h}" rx="26" fill="${OL}" opacity=".18"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="26" fill="${bg}" stroke="${OL}" stroke-width="5"/>` +
+    `<g transform="translate(0,${h / 2 - 22})">${mannequinSVG(c, d, dup, sc)}</g>` +
+    `<g transform="translate(${w / 2 - 34},${-h / 2 + 34})"><circle r="22" fill="#7A4FA0" stroke="${OL}" stroke-width="3"/><text y="9" text-anchor="middle" font-size="24">📌</text></g>`;
+}
+// pinBoardScreen(id, pins, title): a generic dream-board app inside phoneSVG(id, 0, 0, 560, 1000, …): purple header
+// with the title, then a two-column masonry of pins [[c, d, dup], …]; each pin `${id}-p${k}` (pop them in)
+function pinBoardScreen(id, pins, title = 'My Dream Board 📌') {
+  let s = `<rect x="-248" y="-468" width="496" height="936" rx="30" fill="#FBF7FF"/><path d="M-248,-430 Q-248,-468 -210,-468 L210,-468 Q248,-468 248,-430 L248,-370 L-248,-370 Z" fill="#7A4FA0"/>` +
+    `<text y="-406" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">${title}</text>`;
+  const hs = [300, 230, 250, 320, 280, 220], bgs = ['#EFE6F7', '#FFE3EC', '#E3F3EA', '#FFF1C2', '#E0F0F5', '#FCE4D6'];
+  const col = [-350, -350];
+  pins.forEach(([c, d, dup], k) => { const i = k % 2, h = hs[k % hs.length], x = i ? 118 : -118, y = col[i] + h / 2 + 14; col[i] += h + 14;
+    s += `<g transform="translate(${x},${y})"><g id="${id}-p${k}">${pinCardSVG(c, d, dup, 220, h, bgs[k % bgs.length])}</g></g>`; });
+  return s;
+}

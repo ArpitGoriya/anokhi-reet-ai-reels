@@ -3,6 +3,13 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-07: a generic dream-board app (Dream board vs Real life)
+
+- **New props:** `pinCardSVG(c, d, dup, w, h, bg)` (a saved pin with a lookalike lehenga on a dress form),
+  `pinBoardScreen(id, pins, title)` (our own purple pin-board app screen, two-column masonry, pins `${id}-p${k}`).
+- **New cast:** Sakshi (`SAKSHI_D`, `DREAM_L`), Nidhi (`NIDHI_D`).
+- **Tip:** waist-up in bed = bedSVG + bust() + a blanket path over the waist; a twirl = scale-x 1 → -1 → 1.
+
 ## 2026-12-07: Paisa Wasool Meter, newspaper, removable specs (Papa: itna mehenga kyun liya)
 
 - **New props:** `paisaMeterSVG(id, h, goal)` + `meterSet(id, k, t, h)` (vertical thermometer meter, red → gold, rays
