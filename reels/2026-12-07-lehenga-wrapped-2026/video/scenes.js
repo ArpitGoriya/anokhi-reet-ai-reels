@@ -15,13 +15,16 @@ const wrapScreen = `<defs><linearGradient id="s1g" x1="0" y1="0" x2="1" y2="1"><
   `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="url(#s1g)"/><circle cx="-120" cy="-220" r="150" fill="#fff" opacity=".18"/><circle cx="150" cy="260" r="190" fill="#fff" opacity=".14"/>` +
   `<text y="-40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="74" fill="#fff">Your 2026</text><text y="60" text-anchor="middle" font-family="Inter" font-weight="900" font-size="84" fill="#fff">Wrapped 🎁</text>`;
 addScene(0, 'c3', {
-  svg: room('s1', { noWindow: false, winX: 860 }) + stand('s1k', KHUSHI_W, 300, feet(.8), .8) + `<g id="s1ph">${phoneSVG('s1phn', 0, 0, 110, 200, `<rect x="-40" y="-70" width="80" height="140" rx="10" fill="#FF7A8A"/>`)}</g>` +
-    `<g transform="translate(770,800) scale(.5)"><g data-t="c1+0.3" data-k="pop">${phoneSVG('s1big', 0, 0, 560, 1000, wrapScreen)}</g></g>` + sparks([[600, 560], [950, 600]], 'c1+0.5'),
+  svg: room('s1', { noWindow: false, winX: 860 }) + stand('s1k', KHUSHI_W, 300, feet(.8), .8) + `<defs><linearGradient id="s1hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5FA2"/><stop offset="1" stop-color="#FF9A62"/></linearGradient></defs>` +
+    `<g id="s1ph"><g id="s1glow" opacity="0">${[...Array(8)].map((_, i) => `<path transform="rotate(${i * 45})" d="M0,-150 L0,-185" stroke="#FFD84D" stroke-width="10" stroke-linecap="round"/>`).join('')}</g>` +
+    `<rect x="-64" y="-116" width="128" height="232" rx="20" fill="#1E1715" stroke="${OL}" stroke-width="5"/><rect x="-54" y="-104" width="108" height="208" rx="12" fill="url(#s1hg)"/>` +
+    `<rect x="-18" y="-100" width="36" height="8" rx="4" fill="#1E1715"/><text y="0" text-anchor="middle" font-size="58">🎁</text><text y="58" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#fff">2026</text></g>` +
+    `<g transform="translate(815,800) scale(.5)"><g data-t="c1+0.3" data-k="pop">${phoneSVG('s1big', 0, 0, 560, 1000, wrapScreen)}</g></g>` + sparks([[600, 560], [950, 600]], 'c1+0.5'),
   html: `<div class="title" style="top:330px;font-size:58px;color:#E2384D" data-t="c2">Mere <span class="hl">LEHENGE</span> ka<br>Wrapped 2026 😎</div>`,
   noWm: true, cam: [1, 1.04], fy: 760, capY: 1330,
   upd(t) {
-    const K = life('s1k', t, { mouth: t > T('c2') ? 'grin' : 'o', brows: 'up', look: [.7, 0], L: [9, -14], R: [90, -130], seed: 2 });
-    const p = toScene('s1k', K.hr); tf($('s1ph'), p[0], p[1] - 40);
+    const K = life('s1k', t, { mouth: t > T('c2') ? 'grin' : 'o', brows: 'up', look: [.7, 0], L: [9, -14], R: [150, -70], seed: 2 });
+    const p = toScene('s1k', K.hr); tf($('s1ph'), p[0] + 40, p[1] - 70, .9, -8); const g = t - T('c1') - .1; op($('s1glow'), g > 0 && g < 1.2 ? (Math.sin(g * 12) > 0 ? 1 : .3) : 0);
   }
 });
 

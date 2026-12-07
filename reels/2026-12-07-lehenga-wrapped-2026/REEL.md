@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-07
 - **Made by:** Dhruvi
-- **Status:** video made, waiting for feedback (`output/2026-12-07-lehenga-wrapped-2026.mp4`)
+- **Status:** round 1 done, waiting for feedback (`output/2026-12-07-lehenga-wrapped-2026.mp4`)
 
 ## Brief
 
@@ -58,7 +58,7 @@ Script: [script.txt](script.txt)
 
 ## Feedback rounds
 
-- —
+- **Round 1 (2026-12-07):** "The video is perfect, just in the 1st scene the screen in the girl's hands looks a bit weird and not understandable." Redrew the phone in Khushi's hand as a clear phone (dark frame, pink-orange screen with 🎁 2026, flashing rays) held up beside her face, not over it; the big "Your 2026 Wrapped" screen moved slightly right.
 
 ## Caption
 
