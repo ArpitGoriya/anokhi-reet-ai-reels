@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-07
 - **Made by:** Dhruvi
-- **Status:** video made (round 0), waiting for feedback
+- **Status:** round 1 done, waiting for feedback
 
 ## Brief
 
@@ -12,7 +12,7 @@
 - **For:** Wedding guests who hate repeating outfits (renters).
 - **One message:** A new look for every shaadi. Comment OUTFIT.
 - **Voice:** female (Pooja narrates)
-- **Characters:** Pooja (new: `POOJA_W`, black co-ord set, phone in hand; not `POOJA` the engagement-lehenga lister
+- **Characters:** Pooja (new: `POOJA_W`, coral co-ord set (was black, changed in round 1), phone in hand; not `POOJA` the engagement-lehenga lister
   or `POOJA_R` the roommate), plus her seven looks (lavender lehenga for the sangeet)
 - **Length:** about 40 s
 - **Music:** none (as in our recent reels; tell us if you want music)
@@ -22,6 +22,7 @@
 ## Teammate changes (override the brand defaults for this reel only)
 
 - No music.
+- Pooja's co-ord set is coral, not black (round 1, Dhruvi).
 - Stat slides in a "Wrapped" look (our own gradients, reusing `wrappedBG` from Lehenga Wrapped 2026).
 
 ## Not applied (brand "Never say")
@@ -39,7 +40,7 @@ Script: [script.txt](script.txt)
 
 | # | Time (s) | Voice | On screen |
 |---|---|---|---|
-| 1 | 0–4.4 | Is season saat shaadiyan… aur ek bhi outfit repeat nahi! | Pooja (black co-ord set) gasps at her phone; a big phone pops up: "Your Wedding Season Wrapped 🎁"; title "7 shaadi… 0 REPEAT 😎" |
+| 1 | 0–4.4 | Is season saat shaadiyan… aur ek bhi outfit repeat nahi! | Pooja (coral co-ord set) gasps at her phone; a big phone pops up: "Your Wedding Season Wrapped 🎁"; title "7 shaadi… 0 REPEAT 😎" |
 | 2 | 4.4–6.6 | Ye raha mera Wedding Season Wrapped. | Pink slide: "Mera / WEDDING SEASON / Wrapped 2026 ✨"; progress bar 1 |
 | 3 | 6.6–8.6 | Total shaadiyan attend ki: saat. | Purple slide: "Shaadiyan attend ki 💃", giant "7", seven event badges pop (Engagement, Haldi, Mehendi, Sangeet, Garba, Shaadi, Reception) |
 | 4 | 8.6–11.5 | Alag-alag looks: saat. Repeat: zero. | Orange slide: "Alag looks: 7 👗", seven outfit thumbnails; "Repeat: 0 🙅‍♀️", each gets a green tick |
@@ -61,7 +62,8 @@ Script: [script.txt](script.txt)
 
 ## Feedback rounds
 
-- —
+- Round 1 (2026-12-07): "the outfit the girl is wearing the black one, change its colour" → her co-ord set is now
+  coral (`POOJA_W.coord`), collar removed; everything else unchanged.
 
 ## Caption
 

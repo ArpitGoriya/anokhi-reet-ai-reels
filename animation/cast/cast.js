@@ -583,12 +583,12 @@ const KHUSHI_W = { hairStyle: 'long', earrings: true, bindi: true, bangles: true
 const HETAL_R = { hairStyle: 'bun', earrings: true, skin: '#C98B62', skin2: '#B9784F', hair: '#1E140F', top: '#9FC7E8', topD: '#7FAED6', pants: { c: '#9FC7E8', d: '#7FAED6', hem: 30 } };
 const MUMMY_H = { hairStyle: 'greybun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', top: '#C2410C', topD: '#9A330A', pallu: '#F8D36A', border: C.gold, skirt: { c: '#C2410C', d: '#9A330A', b: C.gold, w: 205 } };
 
-// Mera Wedding Season Wrapped 2026 (2026-12-07): Pooja in a black co-ord set with her phone, and her seven wedding
+// Mera Wedding Season Wrapped 2026 (2026-12-07): Pooja in a coral co-ord set with her phone (round 1: was black), and her seven wedding
 // looks (POOJA_W; not POOJA / POOJA_R). POOJA_W.coord, .engagement, .haldi, .mehendi, .sangeet (lavender), .garba, .shaadi, .reception
 const POOJA_W_BASE = { hairStyle: 'long', earrings: true, bangles: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
 const PW_L = (c, d, pallu, o = {}) => dress(POOJA_W_BASE, Object.assign({ top: c, topD: d, pallu, border: C.gold, embroidery: true, necklace: true, skirt: { c, d, b: C.gold, w: 200, pattern: 'border', pc: '#E8C25E' } }, o));
 const POOJA_W = {
-  coord: dress(POOJA_W_BASE, { top: '#26262B', topD: '#141417', collar: '#3A3A42', pants: { c: '#26262B', d: '#141417', hem: 40 } }),
+  coord: dress(POOJA_W_BASE, { top: '#F28C7A', topD: '#D9705F', pants: { c: '#F28C7A', d: '#D9705F', hem: 40 } }),
   engagement: PW_L('#F06A9A', '#D14E80', '#F8D36A'),
   haldi: dress(POOJA_W_BASE, { top: '#F7C548', topD: '#E0A92E', pallu: '#FFF1C2', border: C.gold, embroidery: true, pants: { c: '#FFF1C2', d: '#F2DDA0', hem: 150 } }),
   mehendi: PW_L('#3E9A5E', '#2E7A48', '#F8D36A'),
