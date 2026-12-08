@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-08
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (round 1), waiting for feedback
 
 ## Brief
 
@@ -34,7 +34,7 @@
 - "Soft music swell" in the trial room: no music (the standing preference for these reels); the beat is held with a
   silent pause instead. Say so if you want it different for this reel.
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-12-08)
 
 Script: [script.txt](script.txt)
 
@@ -51,3 +51,56 @@ Script: [script.txt](script.txt)
 | 9 | 33-38 s | Shaadi mein sab rishtedaar bole, "Dulhe ki maa toh dulhan se kam nahi lag rahi!" | Wedding hall: Mummy walks in glowing, three relatives turn | Bubble "Dulhe ki maa toh DULHAN se kam nahi lag rahi! 😍" |
 | 10 | 38-41 s | Aur Mummy… sharma gayi. | Mummy blushes behind her pallu; Bhai in his sherwani gives a thumbs up | "Mummy ka moment 💕" |
 | 11 | 41-44 s | Aapko bhi Mummy ke liye saree chahiye? Comment karo SAREE. | End card, everyone full-body: comment box types "SAREE" → Post; Anokhi Reet | "Mummy ke liye bhi saree dhoondho 🥻" · "Comment SAREE 👇" |
+
+## Voice-over
+
+- Take 1: `output/female-mummy-take1.mp3` (41.9 s); `output/female-mummy-take1-pause.mp3` (44.5 s) = take 1 with a
+  2.5 s silent pause after "…kuch bol hi nahi paayi" (the trial-room peak). The video uses the paused one.
+
+## Video
+
+- `output/2026-12-08-mummy-kharcha-mat-karo.mp4` (45.4 s, 1080x1920, no music), video 1 sent 2026-12-08.
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0-5.2 s | Warm cream home: Mummy in her cotton saree, hand raised gently | Title "Bhai ki shaadi… aur Mummy ne APNE liye kuch nahi liya 🥺", bubble "Mere liye kharcha mat karo 🙂" |
+| 2 | 5.2-10.7 s | Bags pop up for Bhai, Bhabhi, Riddhi; an empty dashed "?" bag; Mummy aside, smiling | "Bhai 🤵 · Bhabhi 👰 · Main 💃", "Mummy ke liye? Kuch nahi 🥺" |
+| 3 | 10.7-15.7 s | The old steel trunk opens: faded folded sarees; she holds one up | "Purani sarees 😔", "Chalega 🙂" |
+| 4 | 15.7-17.7 s | Riddhi watching from the doorway | Thought cloud "Chalega nahi… 💭" |
+| 5 | 17.7-22.9 s | Riddhi on her phone, secretly: Saree → Wedding → maroon designer saree on a mannequin | "🤫 Chupke se…", "Bilkul Mummy ke liye ✨" |
+| 6 | 22.9-25.7 s | Trial calendar ✓; Riddhi leads Mummy by the hand | "📅 Appointment ✓", "Kahan le ja rahi hai? 😅" |
+| 7 | 25.7-29 s | Trial room: the curtains open, Mummy in the maroon saree at the mirror, a tear; Riddhi leans in from behind | no text |
+| 8 | 29-32 s | Close-up: Mummy's eyes, the tear rolls, Riddhi's cheek on her shoulder | no text, no captions (quiet pause) |
+| 9 | 32-35.5 s | Mummy and Riddhi at home | "Aapki Mummy bhi mana karti hai? 👇", "Har baar 🥺" "Bilkul 😭" "Ab nahi 💪" |
+| 10 | 35.5-39.8 s | Marigold wedding hall with fairy lights: Mummy walks in glowing, three relatives turn | "Dulhe ki maa toh DULHAN se kam nahi lag rahi! 😍" |
+| 11 | 39.8-41.4 s | Mummy blushes behind her pallu; Bhai gives a thumbs up; hearts | "Mummy ka moment 💕" |
+| 12 | 41.4-45.4 s | End card: Anokhi Reet logo, Riddhi, Mummy and Bhai full-body; comment box types SAREE | "Mummy ke liye bhi saree dhoondho 🥻" → "Comment SAREE 👇" |
+
+## Caption
+
+```
+Bhai ki shaadi mein Mummy boli: "Main purani saree pehen lungi. Mere liye kharcha mat karo." 🥺
+
+Maine chupke se Anokhi Reet pe unke liye ek maroon designer saree rent ki 🥻
+Trial pe Mummy ne mirror mein khud ko dekha… aur kuch bol hi nahi paayi 🥹
+
+Shaadi mein sab bole: "Dulhe ki maa toh dulhan se kam nahi lag rahi!" 😍
+
+Mummy ke liye saree chahiye? Comment SAREE 👇
+Ye reel apni Mummy ko bhejo 💕
+
+#MummyLove #DulheKiMaa #SareeOnRent #WeddingSeason2026 #AnokhiReet
+```
+
+**Pinned comment:** Aapki Mummy ne aakhri baar apne liye kuch kab khareeda tha? 🥺👇
+
+## Added to the library
+
+- Engine: face option `tear: 0..1` (a tear wells under the eye, then rolls down) in `engine/lib.js`.
+- Props: `steelTrunkSVG` + `trunkOpen` (old steel trunk with faded sarees), `sareeMannequinSVG` (a saree on a
+  mannequin), `curtainPairSVG` + `curtainOpen` (full-frame curtains that part) in `engine/props.js`.
+- New cast: Riddhi (`RIDDHI_M`), her Mummy (`MUMMY_RD.cotton / .maroon`, `MAROON_SAREE`), Bhai (`BHAI_RD`).
+
+## Feedback rounds
+
+(none yet)

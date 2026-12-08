@@ -170,6 +170,7 @@ function person(id, o = {}) {
   if (o.mustache) s += `<path d="M-30,-334 Q-14,-346 0,-338 Q14,-346 30,-334 Q14,-330 0,-334 Q-14,-330 -30,-334 Z" fill="${hair}"/>`;
   s += `<path id="${id}-mouth" d="${MOUTH.smile}" fill="#6E2A22" stroke="${OL}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   s += `<ellipse cx="-60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/><ellipse cx="60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/>`;
+  s += `<g id="${id}-tear" opacity="0"><path d="M-46,-356 Q-56,-338 -46,-330 Q-36,-338 -46,-356 Z" fill="#9FD3F0" stroke="${OL}" stroke-width="2.5"/><circle cx="-49" cy="-339" r="2.5" fill="#fff"/></g>`;
   s += `<g id="${id}-blush" opacity="0"><ellipse cx="-58" cy="-342" rx="24" ry="13" fill="#E26A5E" opacity=".55"/><ellipse cx="58" cy="-342" rx="24" ry="13" fill="#E26A5E" opacity=".55"/><path d="M-70,-346 l8,-8 M-58,-346 l8,-8 M50,-346 l8,-8 M62,-346 l8,-8" stroke="#C24B44" stroke-width="3"/></g>`;
   if (o.bindi !== false && !male) s += `<circle cx="0" cy="-418" r="7" fill="${C.red}"/>`;
   // a pandit's tilak (look option tilak: true): three sandal lines with a red dot (Dulha gayab, 2026-12-02)
@@ -341,6 +342,8 @@ function face(id, t, f = {}) {
   if (f.brows) { const b = BROWS[f.brows]; $(`${id}-bl`).setAttribute('d', b[0]); $(`${id}-br`).setAttribute('d', b[1]); }
   op($(`${id}-blush`), f.blush || 0);
   op($(`${id}-sweat`), f.sweat || 0);
+  // tear: 0..1, a tear wells under the left eye (0..0.3) and then rolls down the cheek (Mummy kharcha mat karo, 2026-12-08)
+  if ($(`${id}-tear`)) { const k = f.tear || 0; op($(`${id}-tear`), k > 0 ? Math.min(1, k / .3) : 0); tf($(`${id}-tear`), 0, Math.max(0, k - .3) * 60, 1); }
   if (f.sweat) tf($(`${id}-sweat`), 0, ((t * 1.2) % 1) * 18, 1);
   // breathing + gentle head sway
   const br = 1 + wave(t, .28, seed) * .008;

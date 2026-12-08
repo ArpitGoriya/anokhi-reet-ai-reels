@@ -2107,3 +2107,40 @@ function pinBoardScreen(id, pins, title = 'My Dream Board 📌') {
     s += `<g transform="translate(${x},${y})"><g id="${id}-p${k}">${pinCardSVG(c, d, dup, 220, h, bgs[k % bgs.length])}</g></g>`; });
   return s;
 }
+
+// ===== Mummy kharcha mat karo (2026-12-08) =====
+// steelTrunkSVG(id, w): an old steel trunk, base on (0,0), w wide; faded folded sarees inside; open it with trunkOpen(id, k)
+// (the lid `${id}-lid` folds up, its lining `${id}-lidIn` rises behind)
+function steelTrunkSVG(id, w = 440, cols = ['#C9B8A6', '#B7C2B0', '#D2B5B5', '#BFB3CC']) {
+  const h = 190, x0 = -w / 2;
+  let s = `<g id="${id}"><g id="${id}-lidIn" transform="scale(1,0)"><rect x="${x0 + 6}" y="${-h - 150}" width="${w - 12}" height="150" rx="10" fill="#6E7780" stroke="${OL}" stroke-width="${OW}"/><rect x="${x0 + 26}" y="${-h - 130}" width="${w - 52}" height="110" rx="6" fill="#8A939C"/></g>`;
+  s += cols.map((c, i) => `<rect x="${x0 + 30 + i * (w - 60) / cols.length}" y="${-h - 34 + (i % 2) * 6}" width="${(w - 60) / cols.length - 6}" height="44" rx="6" fill="${c}" stroke="${OL}" stroke-width="3"/><path d="M${x0 + 34 + i * (w - 60) / cols.length},${-h - 22 + (i % 2) * 6} h${(w - 60) / cols.length - 14}" stroke="#E8DCC4" stroke-width="5"/>`).join('');
+  s += `<rect x="${x0}" y="${-h}" width="${w}" height="${h}" rx="10" fill="#A7B0B9" stroke="${OL}" stroke-width="${OW}"/>`;
+  s += [.25, .5, .75].map(k => `<path d="M${x0 + w * k},${-h + 6} V-6" stroke="#8C959E" stroke-width="6"/>`).join('');
+  s += `<path d="M${x0 + 6},${-h + 60} H${-x0 - 6}" stroke="#8C959E" stroke-width="6"/>`;
+  s += [x0 + 4, -x0 - 44].map(x => `<rect x="${x}" y="-44" width="40" height="40" rx="6" fill="#C9A24A" stroke="${OL}" stroke-width="3"/>`).join('');
+  s += `<g id="${id}-lid"><rect x="${x0 - 8}" y="${-h - 44}" width="${w + 16}" height="48" rx="12" fill="#B9C2CB" stroke="${OL}" stroke-width="${OW}"/><rect x="-26" y="${-h - 6}" width="52" height="40" rx="6" fill="#C9A24A" stroke="${OL}" stroke-width="3"/></g>`;
+  return s + `</g>`;
+}
+function trunkOpen(id, k) {
+  k = clamp(k); const h = 190;
+  tf($(id + '-lid'), 0, 0, 1, 0, 0, -h, Math.max(0.001, 1 - k * 2));
+  tf($(id + '-lidIn'), 0, 0, 1, 0, 0, -h, Math.max(0.001, k * 2 - 1));
+  op($(id + '-lid'), k < .5 ? 1 : 0);
+}
+// sareeMannequinSVG(c, d, b, pallu, sc): a mannequin dressed in a saree (pleated skirt + pallu over the shoulder), base on (0,0)
+function sareeMannequinSVG(c, d, b = C.gold, pallu = c, sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-40,0 H40 M0,0 V-60" stroke="${OL}" stroke-width="10" stroke-linecap="round"/>` +
+    sareeSkirtSVG({ c, d, b, saree: true, sw: 160, h: 300 }, 0, -380, .95) +
+    `<path d="M-70,-470 Q-80,-520 -50,-540 L50,-540 Q80,-520 70,-470 L60,-380 L-60,-380 Z" fill="${d}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<circle cy="-570" r="30" fill="#E8E2D8" stroke="${OL}" stroke-width="${OW}"/><path d="M0,-600 V-620" stroke="${OL}" stroke-width="8"/>` +
+    `<path d="M-56,-540 Q-20,-540 60,-380 L20,-380 Q-30,-480 -66,-500 Z" fill="${pallu}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-56,-540 Q-20,-540 60,-380" fill="none" stroke="${b}" stroke-width="7"/>` +
+    `<path d="M50,-540 Q120,-380 104,-150 L70,-156 Q86,-380 30,-536 Z" fill="${pallu}" stroke="${OL}" stroke-width="4"/><path d="M104,-150 L70,-156" stroke="${b}" stroke-width="9"/></g>`;
+}
+// curtainPairSVG(id, col): two full-height curtains that meet in the middle of the frame; curtainOpen(id, k) pulls them aside
+function curtainPairSVG(id, col = C.red, dark = '#6E0A0C') {
+  const panel = (sd) => { const x0 = sd < 0 ? 0 : W, x1 = W / 2; let s = `<path d="M${x0},0 L${x1},0 L${x1},${H} L${x0},${H} Z" fill="${col}" stroke="${OL}" stroke-width="${OW}"/>`;
+    for (let k = 1; k < 6; k++) s += `<path d="M${lerp(x0, x1, k / 6)},0 V${H}" stroke="${dark}" stroke-width="8" opacity=".45"/>`; return s; };
+  return `<g id="${id}-L">${panel(-1)}</g><g id="${id}-R">${panel(1)}</g><rect x="0" y="0" width="${W}" height="40" fill="${C.goldTan}" stroke="${OL}" stroke-width="4"/>`;
+}
+function curtainOpen(id, k) { k = E.io(clamp(k)); tf($(id + '-L'), 0, 0, lerp(1, .12, k), 0, 0, 0, 1); tf($(id + '-R'), 0, 0, lerp(1, .12, k), 0, W, 0, 1); }

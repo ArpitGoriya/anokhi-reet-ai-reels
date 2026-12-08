@@ -619,3 +619,15 @@ const SAKSHI_D = {
   lehenga: dress(SAKSHI_D_BASE, { bindi: true, bangles: true, necklace: true, embroidery: true, top: '#9CC9A8', topD: '#78AE87', pallu: '#F4B9C8', border: C.gold, skirt: { c: '#9CC9A8', d: '#78AE87', b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
 };
 const NIDHI_D = { hairStyle: 'bun', earrings: true, bangles: true, bindi: true, necklace: true, embroidery: true, skin: '#B97A55', skin2: '#A0663F', top: '#E8A317', topD: '#C98A0E', pallu: '#C0262D', border: C.gold, skirt: { c: '#E8A317', d: '#C98A0E', b: C.red, w: 200, pattern: 'border', pc: '#C0262D' } };
+
+// Mummy kharcha mat karo (2026-12-08): Riddhi (RIDDHI_M; not RIDDHI / RIDDHI_C), the daughter in a peach suit; her Mummy
+// (MUMMY_RD.cotton simple off-white cotton saree with a thin blue border / .maroon the heavy maroon designer saree); Bhai
+// (BHAI_RD, the groom: marigold safa, ivory sherwani). MAROON_SAREE = the saree's colours for props (sareeMannequinSVG).
+const RIDDHI_M = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F', top: '#F6B38E', topD: '#DB9470', pallu: '#FFE0CC', border: C.gold, pants: { c: '#FFE0CC', d: '#EFC8AE', hem: 160 } };
+const MUMMY_RD_BASE = { hairStyle: 'greybun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F' };
+const MAROON_SAREE = { c: '#7A1220', d: '#5A0C17', b: C.gold, pallu: '#8E1A2A' };
+const MUMMY_RD = {
+  cotton: dress(MUMMY_RD_BASE, { top: '#EDE3CF', topD: '#D3C6AC', pallu: '#EDE3CF', border: '#6F93BD', skirt: { c: '#EDE3CF', d: '#D3C6AC', b: '#6F93BD', w: 200, saree: true }, drape: { c: '#EDE3CF', b: '#6F93BD' } }),
+  maroon: dress(MUMMY_RD_BASE, { top: MAROON_SAREE.c, topD: MAROON_SAREE.d, pallu: MAROON_SAREE.pallu, border: C.gold, embroidery: true, necklace: true, skirt: { c: MAROON_SAREE.c, d: MAROON_SAREE.d, b: C.gold, w: 205, saree: true }, drape: { c: MAROON_SAREE.pallu, b: C.gold } }),
+};
+const BHAI_RD = Object.assign({}, BHAIYA_G, { safa: '#E3A83A', top: '#FFF3DA', topD: '#D6B97A', skin: '#B97A55', skin2: '#A0663F' });

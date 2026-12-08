@@ -646,3 +646,11 @@ See [GUIDE.md](GUIDE.md) section 8.
   (two strings of fairy lights instead of the marigold toran). Defaults unchanged.
 - reel pattern: a repost recolours cast looks inside the reel's scenes.js with `dress(POOJA_BASE, {...})` /
   `Object.assign({}, PHOTOG_CAP, {...})`, so the shared cast stays as approved.
+
+## 2026-12-08: Mummy kharcha mat karo
+
+- engine: face option `tear: 0..1` (lib.js): a tear wells under the left eye (0-0.3), then rolls down the cheek.
+- props: `steelTrunkSVG(id, w)` + `trunkOpen(id, k)`, `sareeMannequinSVG(c, d, b, pallu, sc)`, `curtainPairSVG(id, col)` +
+  `curtainOpen(id, k)`.
+- cast: `RIDDHI_M`, `MUMMY_RD.cotton / .maroon`, `MAROON_SAREE`, `BHAI_RD`.
+- reel pattern: a silent beat is a few seconds of silence spliced into the voice (ffmpeg) plus a scene with `noCap: true`.
