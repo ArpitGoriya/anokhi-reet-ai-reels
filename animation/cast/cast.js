@@ -641,7 +641,7 @@ const YASH_R = {
   home: dress(YASH_BASE, { top: '#9AA5B1', topD: '#7D8894', pants: { c: '#4A6FA5', d: '#3A5A8A', hem: 30 } }),
   haldi: dress(YASH_BASE, { top: '#F2C14E', topD: '#D9A52E', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
   indo: dress(YASH_BASE, { top: '#24242B', topD: '#16161A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#24242B', d: '#16161A', hem: 170 } }),
-  sherwani: dress(YASH_BASE, { top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+  sherwani: dress(YASH_BASE, { top: '#1F7A4D', topD: '#165C39', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#F6EAD2', d: '#DCCBA8', hem: 260 } }),
   jodhpuri: dress(YASH_BASE, { top: '#1F3260', topD: '#15244A', buttons: true, sleeveTo: .95, pants: { c: '#1F3260', d: '#15244A', hem: 40 } }),
 };
 const HARSH_Y_BASE = { male: true, glasses: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14' };

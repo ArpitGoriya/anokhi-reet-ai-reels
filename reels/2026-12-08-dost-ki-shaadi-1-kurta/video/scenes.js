@@ -109,7 +109,7 @@ addScene('c14', 'c17', {
 
 // ================= S7 four looks, each stamped RENT ✓: 💛 yellow kurta · 💃 black Indo-western · ❤️ ivory sherwani · ✨ navy jodhpuri =================
 const LOOKS = [['💛 Haldi', 'Peela kurta', '#F2C14E', '#D9A52E', 'c17', '#FFF1B8'], ['💃 Sangeet', 'Indo-western', '#24242B', '#16161A', 'c18', '#E9DDF7'],
-  ['❤️ Shaadi', 'Sherwani', '#F2E2C4', '#C9A24A', 'c19', '#FBE3D6'], ['✨ Reception', 'Jodhpuri suit', '#1F3260', '#15244A', 'c20', '#DCE6F5']];
+  ['❤️ Shaadi', 'Sherwani', '#1F7A4D', '#165C39', 'c19', '#DDF0E4'], ['✨ Reception', 'Jodhpuri suit', '#1F3260', '#15244A', 'c20', '#DCE6F5']];
 const PAN = [[290, 600], [790, 600], [290, 1060], [790, 1060]];
 addScene('c17', 'c21', {
   svg: `<rect width="${W}" height="${H}" fill="#FFF2DF"/>` + rosettes('s7r', 540, 780, .12, C.goldTan) +

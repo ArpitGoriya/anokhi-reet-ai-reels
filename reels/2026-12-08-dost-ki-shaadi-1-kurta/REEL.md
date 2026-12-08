@@ -57,10 +57,11 @@ Script: [script.txt](script.txt)
 ## Voice-over
 
 - Take 1: `output/male-1kurta-take1.mp3` (47.0 s, male voice).
+- Take 2 (round 1, in use): `output/male-1kurta-take2.mp3`, every pause cut to 0.3 s → `output/male-1kurta-take2-tight.mp3` (42.5 s). Same approved male voice and speed.
 
 ## Video
 
-- `output/2026-12-08-dost-ki-shaadi-1-kurta.mp4` (48.2 s, 1080x1920, no music), video 1 sent 2026-12-08.
+- `output/2026-12-08-dost-ki-shaadi-1-kurta.mp4` (48.2 s, 1080x1920, no music), video 1 sent 2026-12-08. Video 2 (round 1): 43.7 s; the scene times below run about 10% earlier.
 - Not drawn: the "📅 trial → Yash posing in the mirror" beat (no voice line for it; the four RENT ✓ looks fill that time).
 
 | # | Time | Scene | On screen |
@@ -106,4 +107,7 @@ Ladkon ko bhi har look chahiye? Comment LOOK 👇 Apne 1-kurta wale dost ko tag 
 
 ## Feedback rounds
 
-(none yet)
+**Round 1 (2026-12-08)**
+- Teammate: "The voiceover's voice sounds really tuff and slow" → new take, every gap cut to 0.3 s (47.0 s → 42.5 s of voice). The voice, its delivery notes and speed 1.15 are owner-approved and stay; a softer or faster feel needs the owner's OK.
+- Teammate: Yash's cream wedding outfit matched the groom (Rohit) → Yash's sherwani is now emerald green with gold embroidery (`YASH_R.sherwani` in cast.js and the Shaadi look card).
+- Captions re-timed to the new take. Video 2 sent.
