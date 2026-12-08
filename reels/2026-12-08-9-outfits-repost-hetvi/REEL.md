@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-08
 - **Made by:** Dhruvi
-- **Status:** video made (round 1), waiting for feedback
+- **Status:** feedback round 1 done, waiting for feedback
 
 ## Brief
 
@@ -58,4 +58,7 @@ Script: [script.txt](script.txt)
 
 ## Feedback rounds
 
-(none yet)
+### Round 1 (2026-12-08, Dhruvi)
+
+- "At 38 seconds the lower half of Hetvi is not visible" → Hetvi now stands full-body in the "1 mahina baad" scene, the reveal and the follow card.
+- "In the mirror she is not fully visible, it looks creepy" → the round mirror now shows Hetvi's whole reflection, clear (not faded), holding the coral lehenga and moving with her.
