@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-08
 - **Made by:** Dhruvi
-- **Status:** video made (round 1), waiting for feedback
+- **Status:** feedback round 1 done, waiting for feedback
 
 ## Brief
 
@@ -103,4 +103,9 @@ Ye reel apni Mummy ko bhejo 💕
 
 ## Feedback rounds
 
-(none yet)
+### Round 1 (2026-12-08, Dhruvi)
+
+- "From 29 seconds… there is a really long gap between the voice-over" → the quiet pause after "…kuch bol hi nahi
+  paayi" is cut from about 3 s to about 1 s (`output/female-mummy-take1-pause.mp3` now has 0.5 s added instead of
+  2.5 s). The close-up with the tear now starts during that line (with its caption), so the moment stays without the
+  dead air. Video now 43.4 s.

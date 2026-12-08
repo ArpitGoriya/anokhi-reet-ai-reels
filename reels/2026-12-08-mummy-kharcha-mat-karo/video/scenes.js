@@ -1,5 +1,6 @@
 // ===== Mummy boli "mere liye kharcha mat karo"… (warm cream home, old steel trunk, trial room, marigold wedding hall; female voice, no music) =====
-// The app is named at c12 (teammate's script), so the watermark shows from S5; the trial-room pause (29.0 s → c19) has no text and no captions.
+// The app is named at c12 (teammate's script), so the watermark shows from S5; the trial-room close-up (c18+0.3 → c19) has no on-screen text,
+// only the voice line's caption and a short quiet pause (round 1: the pause was cut from about 3 s to about 1 s).
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
 const feet = sc => FLOOR + 40 - 372 * sc;
 const bub = (x, y, w, at, out, html, fs = 36) => `<div class="bubble" style="left:${x}px;top:${y}px;width:${w}px;font-size:${fs}px" data-t="${at}"${out ? ` data-out="${out}"` : ''}>${html}</div>`;
@@ -106,7 +107,7 @@ addScene('c15', 'c17', {
 });
 
 // ================= S7 trial room: the curtain opens — Mummy in the maroon saree at the mirror — Riddhi hugs her from behind (NO TEXT) =================
-addScene('c17', 29.0, {
+addScene('c17', 'c18+0.3', {
   svg: trialRoomBG('s7') + `<g transform="translate(300,${FLOOR + 40})">${standMirrorSVG('s7mi')}</g>` + stand('s7r', RD, 860, feet(.74), .74) + stand('s7m', MM, 700, feet(.8), .8) +
     sparks([[560, 470], [900, 520]], 'c17+1', '#FFFFFF') + curtainPairSVG('s7c', C.red),
   html: '',
@@ -122,14 +123,14 @@ addScene('c17', 29.0, {
   }
 });
 
-// ================= S7b the quiet pause: close on Mummy's eyes, a tear rolls; Riddhi's cheek on her shoulder (no text, no captions) =================
-addScene(29.0, 'c19', {
+// ================= S7b close on Mummy's eyes, a tear rolls; Riddhi's cheek on her shoulder (no on-screen text; a short quiet pause before c19) =================
+addScene('c18+0.3', 'c19', {
   svg: `<rect width="${W}" height="${H}" fill="#F3DCC0"/><circle cx="540" cy="820" r="560" fill="url(#glow)" opacity=".8"/>` +
-    bust('s7br', nd(RD), 820, 1960, 2.0) + bust('s7bm', nd(MM), 450, 1960, 2.5) + sparks([[180, 520], [900, 420], [860, 820]], '29.4', '#FFFFFF'),
+    bust('s7br', nd(RD), 820, 1960, 2.0) + bust('s7bm', nd(MM), 450, 1960, 2.5) + sparks([[180, 520], [900, 420], [860, 820]], 'c18+0.7', '#FFFFFF'),
   html: '',
-  noCap: true, tin: .4, trans: 'fade', cam: [1, 1.06], fy: 1000,
+  tin: .4, trans: 'fade', cam: [1, 1.06], fy: 1000, capY: 1380,
   upd(t) {
-    const lt = t - 29.0;
+    const lt = t - T('c18') - .3;
     life('s7bm', t, { pivot: 0, mouth: lt > 1.3 ? 'shy' : 'o', brows: 'worry', look: [-.2, -.3], closed: lt > 2.1, tear: .3 + clamp(lt / 2.4) * .7, tilt: 4, seed: 4 });
     life('s7br', t, { pivot: 0, mouth: 'smile', brows: 'up', closed: true, tilt: -10, lean: -6, seed: 7 });
   }
