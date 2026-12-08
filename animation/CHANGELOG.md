@@ -639,3 +639,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 - cast: `RINKAL`, `RINKAL_PATI`, `BRIDE_O`, `ORANGE_LEH` (the orange lehenga colours).
 - reel pattern: one `excuse(n, year, from, to, label)` helper builds the repeated "year after year" beats (calendar
   page, invite, lift the outfit out and put it back) so each year is one line.
+
+## 2026-12-08: Photographer chauthi baar (repost)
+
+- props: `archStageBG(id, o)` takes colour options: `arch`, `flowers: [c1, c2]`, `carpet`, `floor`, and `lights: y`
+  (two strings of fairy lights instead of the marigold toran). Defaults unchanged.
+- reel pattern: a repost recolours cast looks inside the reel's scenes.js with `dress(POOJA_BASE, {...})` /
+  `Object.assign({}, PHOTOG_CAP, {...})`, so the shared cast stays as approved.

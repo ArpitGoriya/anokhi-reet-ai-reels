@@ -1099,16 +1099,17 @@ function doorstepSVG() {
 
 // ===== Repeat wala ladka (2026-11-27) =====
 // a peach wedding stage: marigold toran on top, a red-and-gold arch with marigold strings, a red carpet
+// o: wall, low, x, w, top; arch (arch colour), flowers ([c1, c2] side flower strings), carpet, floor, lights (y of fairy lights instead of the toran)
 function archStageBG(id, o = {}) {
   const wall = o.wall || '#F9D9C2', ax = o.x || 540, aw = o.w || 330, top = o.top || 380;
   let s = `<rect width="${W}" height="${H}" fill="${wall}"/><rect y="${FLOOR - 260}" width="${W}" height="260" fill="${o.low || '#F4C9AE'}"/>`;
   s += `<g transform="translate(${ax},${FLOOR})"><path d="M${-aw},0 V${-(FLOOR - top) + aw * .9} Q${-aw},${-(FLOOR - top) - aw * .05} 0,${-(FLOOR - top)} Q${aw},${-(FLOOR - top) - aw * .05} ${aw},${-(FLOOR - top) + aw * .9} V0" fill="none" stroke="${OL}" stroke-width="64"/>` +
-    `<path d="M${-aw},0 V${-(FLOOR - top) + aw * .9} Q${-aw},${-(FLOOR - top) - aw * .05} 0,${-(FLOOR - top)} Q${aw},${-(FLOOR - top) - aw * .05} ${aw},${-(FLOOR - top) + aw * .9} V0" fill="none" stroke="#B3202A" stroke-width="54"/>` +
+    `<path d="M${-aw},0 V${-(FLOOR - top) + aw * .9} Q${-aw},${-(FLOOR - top) - aw * .05} 0,${-(FLOOR - top)} Q${aw},${-(FLOOR - top) - aw * .05} ${aw},${-(FLOOR - top) + aw * .9} V0" fill="none" stroke="${o.arch || '#B3202A'}" stroke-width="54"/>` +
     `<path d="M${-aw},0 V${-(FLOOR - top) + aw * .9} Q${-aw},${-(FLOOR - top) - aw * .05} 0,${-(FLOOR - top)} Q${aw},${-(FLOOR - top) - aw * .05} ${aw},${-(FLOOR - top) + aw * .9} V0" fill="none" stroke="${C.gold}" stroke-width="10" stroke-dasharray="26 18"/>`;
-  for (const x of [-aw + 60, aw - 60]) for (let k = 0; k < 11; k++) s += `<circle cx="${x}" cy="${-(FLOOR - top) + 170 + k * 52}" r="${k % 3 === 2 ? 12 : 17}" fill="${k % 2 ? C.marigold : '#E8962E'}" stroke="${OL}" stroke-width="3"/>`;
+  for (const x of [-aw + 60, aw - 60]) for (let k = 0; k < 11; k++) s += `<circle cx="${x}" cy="${-(FLOOR - top) + 170 + k * 52}" r="${k % 3 === 2 ? 12 : 17}" fill="${o.flowers ? o.flowers[k % 2] : (k % 2 ? C.marigold : '#E8962E')}" stroke="${OL}" stroke-width="3"/>`;
   s += `</g>`;
-  s += toranSVG(W, 0) + `<g transform="translate(0,70)">${toranSVG(W, 0)}</g>`;
-  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#E8B48F"/><path d="M${ax - 230},${FLOOR} L${ax + 230},${FLOOR} L${ax + 420},${H} L${ax - 420},${H} Z" fill="#B3202A" stroke="${OL}" stroke-width="4"/>` +
+  s += o.lights ? fairyLightsSVG(o.lights) + fairyLightsSVG(o.lights + 110) : toranSVG(W, 0) + `<g transform="translate(0,70)">${toranSVG(W, 0)}</g>`;
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="${o.floor || '#E8B48F'}"/><path d="M${ax - 230},${FLOOR} L${ax + 230},${FLOOR} L${ax + 420},${H} L${ax - 420},${H} Z" fill="${o.carpet || '#B3202A'}" stroke="${OL}" stroke-width="4"/>` +
     `<path d="M${ax - 200},${FLOOR} L${ax - 380},${H} M${ax + 200},${FLOOR} L${ax + 380},${H}" stroke="${C.gold}" stroke-width="8"/>`;
   return s;
 }
