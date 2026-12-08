@@ -2144,3 +2144,36 @@ function curtainPairSVG(id, col = C.red, dark = '#6E0A0C') {
   return `<g id="${id}-L">${panel(-1)}</g><g id="${id}-R">${panel(1)}</g><rect x="0" y="0" width="${W}" height="40" fill="${C.goldTan}" stroke="${OL}" stroke-width="4"/>`;
 }
 function curtainOpen(id, k) { k = E.io(clamp(k)); tf($(id + '-L'), 0, 0, lerp(1, .12, k), 0, 0, 0, 1); tf($(id + '-R'), 0, 0, lerp(1, .12, k), 0, W, 0, 1); }
+
+// ===== Dost ki shaadi, 1 kurta (2026-12-08) =====
+// chairClothesSVG(x, y, sc): a wooden chair heaped with clothes (a tee hanging off the back, jeans over the seat), feet on y
+function chairClothesSVG(x, y, sc = 1) {
+  return `<g transform="translate(${x},${y}) scale(${sc})">` +
+    `<path d="M-90,0 V-170 M90,0 V-170 M-90,-170 H90 M-80,-170 V-400 M80,-170 V-400" stroke="${C.woodDark}" stroke-width="18" stroke-linecap="round"/>` +
+    `<rect x="-100" y="-190" width="200" height="30" rx="8" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><rect x="-92" y="-410" width="184" height="40" rx="10" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-60,-400 L60,-400 L74,-300 L40,-310 L36,-230 L-36,-230 L-40,-310 L-74,-300 Z" fill="#E07B39" stroke="${OL}" stroke-width="5" stroke-linejoin="round" transform="rotate(-8,0,-400)"/>` +
+    `<path d="M-110,-200 Q-40,-240 60,-196 L100,-150 Q120,-60 96,-20 L70,-24 Q80,-90 54,-150 Q-20,-180 -100,-160 Z" fill="#4A6FA5" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-120,-196 Q-150,-120 -130,-60 L-108,-64 Q-118,-120 -96,-186 Z" fill="#F2EADF" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M150,-6 q20,-26 50,-10 q16,10 -6,16 Z" fill="#F7F3EC" stroke="${OL}" stroke-width="4"/></g>`;
+}
+// crumpledKurtaSVG(c, d): a creased kurta held up by the shoulders (top centre on (0,0)), about 220 tall
+function crumpledKurtaSVG(c = '#F2EADF', d = '#D8CDBE') {
+  return `<path d="M-60,0 L-20,-6 Q0,14 20,-6 L60,0 L110,40 L90,80 L66,64 L72,200 Q30,214 0,204 Q-34,216 -70,206 L-62,64 L-90,82 L-112,42 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-40,60 l18,22 l-14,18 l20,20 M30,70 l-16,24 l18,14 l-12,26 M-10,150 l14,16 l-10,14" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/><path d="M0,10 V70" stroke="${d}" stroke-width="5"/>`;
+}
+// chandelierSVG(x, y, sc): a gold chandelier hanging from the top (chain to y), crystals and candle glows; `.twinkle` drops
+function chandelierSVG(x, y, sc = 1) {
+  let s = `<g transform="translate(${x},${y}) scale(${sc})"><path d="M0,-${y / sc} V-60" stroke="#C9A24A" stroke-width="8"/><circle cx="0" cy="40" r="170" fill="url(#glow)" opacity=".9"/>`;
+  s += `<path d="M-200,40 Q0,150 200,40" fill="none" stroke="#C9A24A" stroke-width="12"/><path d="M-130,-10 Q0,70 130,-10" fill="none" stroke="#C9A24A" stroke-width="10"/><circle cy="-50" r="24" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`;
+  for (let i = -3; i <= 3; i++) { const cx = i * 64, cy = 40 + (1 - Math.abs(i) / 3) * 50; s += `<path d="M${cx},${cy} V${cy - 46}" stroke="#FFF2DF" stroke-width="12" stroke-linecap="round"/><path d="M${cx},${cy - 66} q8,10 0,18 q-8,-8 0,-18 Z" fill="#FFD36A"/>` +
+    `<path class="twinkle" d="M${cx},${cy + 10} l10,22 l-10,22 l-10,-22 Z" fill="#DDF2FF" stroke="${OL}" stroke-width="2.5"/>`; }
+  return s + `</g>`;
+}
+// receptionBG(id): an evening reception hall: deep blue walls with gold panels, a chandelier, a polished floor
+function receptionBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#1F2B4D"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#26355C"/>`;
+  for (const x of [120, 400, 680, 960]) s += `<rect x="${x - 90}" y="380" width="180" height="${FLOOR - 720}" rx="14" fill="none" stroke="#C9A24A" stroke-width="5" opacity=".7"/>`;
+  s += chandelierSVG(540, 300, 1) + fairyLightsSVG(560);
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#3A2F45"/><path d="M0,${FLOOR + 60} H${W} M0,${FLOOR + 180} H${W}" stroke="#55486A" stroke-width="5"/><rect x="-10" y="${FLOOR - 14}" width="${W + 20}" height="18" fill="#C9A24A" stroke="${OL}" stroke-width="4"/>`;
+  return s;
+}

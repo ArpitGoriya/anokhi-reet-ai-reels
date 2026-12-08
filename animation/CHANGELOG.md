@@ -654,3 +654,10 @@ See [GUIDE.md](GUIDE.md) section 8.
   `curtainOpen(id, k)`.
 - cast: `RIDDHI_M`, `MUMMY_RD.cotton / .maroon`, `MAROON_SAREE`, `BHAI_RD`.
 - reel pattern: a silent beat is a few seconds of silence spliced into the voice (ffmpeg) plus a scene with `noCap: true`.
+
+## 2026-12-08: Dost ki shaadi, 1 kurta
+
+- props: `chairClothesSVG(x, y, sc)`, `crumpledKurtaSVG(c, d)`, `chandelierSVG(x, y, sc)`, `receptionBG(id)` (deep blue hall,
+  chandelier, fairy lights).
+- cast: `YASH_R.home / haldi / indo / sherwani / jodhpuri`, `HARSH_Y`, `DEV_Y` (.home / .party), `ROHIT_D`, `PIHU`, `GIRL_10`.
+- reel pattern: four quick venue shots as four short scenes made in one `SHOTS.forEach`, with a fast 0.12 s fade.

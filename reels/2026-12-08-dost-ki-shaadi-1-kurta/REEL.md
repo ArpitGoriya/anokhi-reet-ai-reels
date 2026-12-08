@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-08
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (round 1), waiting for feedback
 
 ## Brief
 
@@ -36,7 +36,7 @@
 
 - Check the app has enough men's listings (Indo-western, jodhpuri) in the target city.
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-12-08)
 
 Script: [script.txt](script.txt)
 
@@ -53,3 +53,57 @@ Script: [script.txt](script.txt)
 | 9 | 30-36 s | Har function mein sab bole, "Bhai, tu toh dulhe se zyada handsome lag raha hai!" | 4 quick shots: Yash in each look at each venue; friends cheer; Rohit (groom) mock-annoyed 😤😂 | Bubble "Bhai, tu toh DULHE se zyada handsome! 🔥" |
 | 10 | 36-39 s | Aur reception mein… dulhan ki cousin ne smile kiya. | Reception under the chandelier: Pihu glances and smiles shyly; Yash fixes his collar | "Look ka asar 😎" |
 | 11 | 39-42 s | Ladkon ko bhi har look chahiye? Comment karo LOOK. | End card, everyone full-body: comment box types "LOOK" → Post; Anokhi Reet | "Ladkon ke liye bhi har look rent pe 🤵" · "Comment LOOK 👇" |
+
+## Voice-over
+
+- Take 1: `output/male-1kurta-take1.mp3` (47.0 s, male voice).
+
+## Video
+
+- `output/2026-12-08-dost-ki-shaadi-1-kurta.mp4` (48.2 s, 1080x1920, no music), video 1 sent 2026-12-08.
+- Not drawn: the "📅 trial → Yash posing in the mirror" beat (no voice line for it; the four RENT ✓ looks fill that time).
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0-5.4 s | Split: a girl at her almari full of outfits / Yash holding one crumpled kurta | "Ladke ke paas sirf 1 KURTA 😂", "10 outfits 💃", "1 kurta 😅", "Press bhi nahi 😩" |
+| 2 | 5.4-10.9 s | Phone invite "Rohit weds Simran 💍" | "Best friend ki shaadi 🤵" → "4 functions 😳", Haldi 💛 · Sangeet 💃 · Wedding ❤️ · Reception ✨ |
+| 3 | 10.9-15.5 s | Messy boys' room: the almari opens on 1 kurta, an old blazer, 2 jeans; dust floats | "Bas itna hi 🥲" |
+| 4 | 15.5-18.9 s | Harsh on the bed laughing; Yash annoyed with his kurta | "Bhai, tu toh har function mein SAME lagega 😂" |
+| 5 | 18.9-22.7 s | Calculator "4 × 👔" → "💸💸💸💸"; Yash shakes his head | "4 naye outfit = 💸💸💸💸", "Bahut kharcha 😵", "Na bhai, na 🙅" |
+| 6 | 22.7-26.8 s | Yash opens the app: 👔 Men → four results load | "Sab mil gaya 🙌" |
+| 7 | 26.8-33.5 s | Four panels, each stamped RENT ✓: peela kurta, Indo-western, sherwani, jodhpuri suit | 💛 Haldi · 💃 Sangeet · ❤️ Shaadi · ✨ Reception |
+| 8 | 33.5-37.1 s | Harsh, Yash and Dev | "Bhai log, aap kitne outfit repeat karte ho? 👇", "Sab 😭" "1 kurta gang 🙋‍♂️" "Ab nahi 😎" |
+| 9 | 37.1-41.1 s | Four quick shots: haldi (yellow), sangeet (neon stage), shaadi (marigold, Rohit mock-annoyed), reception (chandelier) | "Bhai, tu toh DULHE se zyada handsome! 🔥" |
+| 10 | 41.1-44.2 s | Reception: Pihu smiles shyly, Yash fixes his collar and winks | "Look ka asar 😎" |
+| 11 | 44.2-48.2 s | End card: logo, Harsh, Rohit, Yash, Dev full-body; comment box types LOOK | "Ladkon ke liye bhi har look rent pe 🤵" → "Comment LOOK 👇" |
+
+## Caption
+
+```
+Ladkiyon ke paas 10 outfits… aur mere paas 1 kurta, woh bhi press nahi 😅
+
+Best friend ki shaadi, 4 functions:
+💛 Haldi: peela kurta
+💃 Sangeet: Indo-western
+❤️ Shaadi: sherwani
+✨ Reception: jodhpuri suit
+Sab Anokhi Reet pe rent pe 📲
+
+Har function mein: "Bhai, tu toh dulhe se zyada handsome!" 🔥😂
+
+Ladkon ko bhi har look chahiye? Comment LOOK 👇 Apne 1-kurta wale dost ko tag karo
+
+#MensWedding #SherwaniOnRent #GroomsSquad #WeddingSeason2026 #AnokhiReet
+```
+
+**Pinned comment:** Us dost ko tag karo jo har shaadi mein same kurta pehenta hai 😂👇
+
+## Added to the library
+
+- Props: `chairClothesSVG` (a chair heaped with clothes), `crumpledKurtaSVG`, `chandelierSVG`, `receptionBG` (evening
+  reception hall) in `engine/props.js`.
+- New cast: Yash (`YASH_R` with 5 looks), Harsh (`HARSH_Y`), Dev (`DEV_Y`), Rohit (`ROHIT_D`), Pihu (`PIHU`), `GIRL_10`.
+
+## Feedback rounds
+
+(none yet)

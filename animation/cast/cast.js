@@ -631,3 +631,29 @@ const MUMMY_RD = {
   maroon: dress(MUMMY_RD_BASE, { top: MAROON_SAREE.c, topD: MAROON_SAREE.d, pallu: MAROON_SAREE.pallu, border: C.gold, embroidery: true, necklace: true, skirt: { c: MAROON_SAREE.c, d: MAROON_SAREE.d, b: C.gold, w: 205, saree: true }, drape: { c: MAROON_SAREE.pallu, b: C.gold } }),
 };
 const BHAI_RD = Object.assign({}, BHAIYA_G, { safa: '#E3A83A', top: '#FFF3DA', topD: '#D6B97A', skin: '#B97A55', skin2: '#A0663F' });
+
+// Dost ki shaadi, 1 kurta (2026-12-08): Yash (YASH_R.home crumpled grey tee + jeans / .haldi yellow kurta / .indo black
+// Indo-western / .sherwani ivory sherwani / .jodhpuri navy jodhpuri suit), his friends Harsh (HARSH_Y, glasses; not HARSH) and
+// Dev (DEV_Y, beard; not DEV) in .home tees / .party kurtas, the groom Rohit (ROHIT_D; not ROHIT), the bride's cousin Pihu
+// (PIHU, pink lehenga) and a girl at her overflowing almari for the hook (GIRL_10).
+const YASH_BASE = { male: true, hairStyle: 'quiff', skin: '#C68A62', skin2: '#AE7350', hair: '#1E140F' };
+const YASH_R = {
+  home: dress(YASH_BASE, { top: '#9AA5B1', topD: '#7D8894', pants: { c: '#4A6FA5', d: '#3A5A8A', hem: 30 } }),
+  haldi: dress(YASH_BASE, { top: '#F2C14E', topD: '#D9A52E', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  indo: dress(YASH_BASE, { top: '#24242B', topD: '#16161A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#24242B', d: '#16161A', hem: 170 } }),
+  sherwani: dress(YASH_BASE, { top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } }),
+  jodhpuri: dress(YASH_BASE, { top: '#1F3260', topD: '#15244A', buttons: true, sleeveTo: .95, pants: { c: '#1F3260', d: '#15244A', hem: 40 } }),
+};
+const HARSH_Y_BASE = { male: true, glasses: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14' };
+const HARSH_Y = {
+  home: dress(HARSH_Y_BASE, { top: '#E07B39', topD: '#B95F25', pants: { c: '#5C6B7A', d: '#46525E', hem: 30 } }),
+  party: dress(HARSH_Y_BASE, { top: '#7A4FA0', topD: '#5D3A7E', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+};
+const DEV_Y_BASE = { male: true, beard: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const DEV_Y = {
+  home: dress(DEV_Y_BASE, { top: '#2F8A4E', topD: '#22693A', pants: { c: '#C9B79C', d: '#B09D80', hem: 30 } }),
+  party: dress(DEV_Y_BASE, { top: '#2F7A8A', topD: '#225C68', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+};
+const ROHIT_D = Object.assign({}, BHAIYA_G, { safa: '#C0262D', skin: '#B97A55', skin2: '#A0663F', top: '#F7E7C6', topD: '#D6B97A' });
+const PIHU = { hairStyle: 'long', earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66', top: '#F28CB1', topD: '#D96E96', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F28CB1', d: '#D96E96', b: C.gold, w: 190 } };
+const GIRL_10 = { hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B9784F', top: '#F06A9A', topD: '#D24F80', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 150 } };
