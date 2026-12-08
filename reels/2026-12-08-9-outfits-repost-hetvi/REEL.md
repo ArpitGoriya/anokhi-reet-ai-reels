@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-08
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (round 1), waiting for feedback
 
 ## Brief
 
@@ -36,6 +36,26 @@
   with "Kamaai shuru 💰". No prices or amounts in our own words, even as "udaharan".
 - Caption line "₹9,500 kamaai (udaharan)" → "Aur kamaai bhi shuru 💰".
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes, 2026-12-08)
 
 Script: [script.txt](script.txt)
+
+**Voice:** female take 1 (42.8 s). **Video:** 44 s, 1080x1920, no music (file `output/repost-9-outfit-hetvi.mp4`, not on GitHub).
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0–7.5 s | Hetvi's mint room, almari opens on 9 covered outfits, framed wedding photo | "Shaadi ke 9 outfit 👗", "9 outfit · 1 saal · 0 baar dobara 😅" |
+| 2 | 7.5–13.6 s | Inside the almari: peach, mint, coral, lilac, sky blue, lemon, rose, sea green, beige | Function tags (Mehendi 💚 … Reception 💙 … Katha 🙏), "Har function ka alag outfit" |
+| 3 | 13.6–20.1 s | Round gold mirror, coral lehenga in hand, two relatives whispering in a thought cloud | "Ye toh iske sangeet wala hai na? 👀", "Sab ne album mein dekha hai 😬" |
+| 4 | 20.1–26.6 s | Friend (teal kurta) on the bed with an idea bulb | "Mere paas ek idea hai 💡", "Sach mein kitne pehnne hain? 🤔" |
+| 5 | 26.6–29.3 s | Royal blue lehenga + mustard suit on the left, seven covered outfits on the right | "2 rakho ❤️", "7 ka kya? 🤔" |
+| 6 | 29.3–35.4 s | Friend photographs a peach lehenga; new listing on the phone (no app name) | "Photo → Size → Rent → ✅" |
+| 7 | 35.4–40.9 s | "1 mahina baad…", three booking notifications | "🔔 Bookings: 1 → 2 → 3 ✓", "Kamaai shuru 💰" |
+| 8 | 40.9–44 s | Reveal: Hetvi with the app on her phone, comment box typing RENT, follow card | "Anokhi Reet ✨", "Comment RENT 👇" |
+
+**Caption:** as the brief, with "₹9,500 kamaai (udaharan)" changed to "Aur kamaai bhi shuru 💰".
+**Pin comment:** Aapne apni shaadi ke kitne outfits dobara pehne hain? Honestly batao 😂👇
+
+## Feedback rounds
+
+(none yet)
