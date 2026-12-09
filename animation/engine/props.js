@@ -2444,3 +2444,38 @@ function lookPhoto(id, look, label, bg = '#F7D9A8') {
     bust(id, look, 0, 190, .52) + `<rect x="-190" y="96" width="380" height="44" rx="22" fill="#141110" opacity=".75"/>` +
     `<text y="127" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#fff">${label}</text>`;
 }
+// ===== Shaadi hacks: galti (2026-12-09): flat sticker style =====
+// tapeBorderSVG(): black-and-white diagonal tape strips across the top and bottom edges (put last in svg)
+function tapeBorderSVG(h = 46) {
+  let s = '';
+  for (const y of [0, H - h]) {
+    s += `<rect x="0" y="${y}" width="${W}" height="${h}" fill="#141110"/>`;
+    for (let x = -h; x < W + h; x += 56) s += `<path d="M${x},${y + h} L${x + 28},${y} L${x + 56},${y} L${x + 28},${y + h} Z" fill="#FFFDF7"/>`;
+    s += `<path d="M0,${y === 0 ? h : y} H${W}" stroke="${OL}" stroke-width="5"/>`;
+  }
+  return s;
+}
+// flatBG(col): a solid-colour card background with a soft paper grain of dots
+function flatBG(col) {
+  let s = `<rect width="${W}" height="${H}" fill="${col}"/>`;
+  for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 263) % W}" cy="${(i * 419) % H}" r="${3 + (i % 3)}" fill="#fff" opacity=".18"/>`;
+  return s;
+}
+// burstStickerSVG(text, col, fs): a spiky comic sticker ("TING!", "GALTI!") with a white outline; (0,0) = centre
+function burstStickerSVG(text, col = C.red, fs = 64) {
+  const r = text.length * fs * .36 + 50, n = 14;
+  let p = ''; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, rr = i % 2 ? r * .78 : r; p += `${i ? 'L' : 'M'}${(Math.cos(a) * rr).toFixed(0)},${(Math.sin(a) * rr * .62).toFixed(0)} `; }
+  return `<path d="${p}Z" fill="#FFFDF7" stroke="${OL}" stroke-width="5" transform="scale(1.08)"/><path d="${p}Z" fill="${col}" stroke="${OL}" stroke-width="5"/>` +
+    `<text y="${fs * .35}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${fs}" fill="#fff" stroke="${OL}" stroke-width="3" paint-order="stroke">${text}</text>`;
+}
+// crownSVG(sc): a gold cartoon crown, base at (0,0)
+function crownSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-90,0 L-100,-90 L-50,-40 L0,-110 L50,-40 L100,-90 L90,0 Z" fill="${C.gold}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<rect x="-92" y="-8" width="184" height="26" rx="6" fill="#E8B23A" stroke="${OL}" stroke-width="5"/>` +
+    [[-100, -90], [0, -110], [100, -90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="${C.red}" stroke="${OL}" stroke-width="3"/>`).join('') + `</g>`;
+}
+// coverBagSVG(look): a lehenga hanging in a clear plastic garment cover (for an almari), hook at (0,0)
+function coverBagSVG(look, sc = .5) {
+  return `<g transform="scale(${sc})">${lehengaHangerSVG('', look, 1)}<path d="M-110,-70 L110,-70 L130,420 L-130,420 Z" fill="#EAF2F6" fill-opacity=".45" stroke="#9FB3BF" stroke-width="5"/>` +
+    `<path d="M-60,-40 L-70,380" stroke="#fff" stroke-width="8" opacity=".7"/><path d="M0,-70 V420" stroke="#9FB3BF" stroke-width="3" stroke-dasharray="10 8"/></g>`;
+}

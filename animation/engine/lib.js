@@ -172,12 +172,15 @@ function person(id, o = {}) {
   }
   // face
   s += `<g id="${id}-brows" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"><path id="${id}-bl" d="${BROWS.norm[0]}"/><path id="${id}-br" d="${BROWS.norm[1]}"/></g>`;
+  s += `<g id="${id}-stars" opacity="0"><path transform="translate(-38,-378)" d="M0,-24 L7,-8 L24,-7 L11,4 L15,22 L0,12 L-15,22 L-11,4 L-24,-7 L-7,-8 Z" fill="#F7C548" stroke="${OL}" stroke-width="3"/><path transform="translate(38,-378)" d="M0,-24 L7,-8 L24,-7 L11,4 L15,22 L0,12 L-15,22 L-11,4 L-24,-7 L-7,-8 Z" fill="#F7C548" stroke="${OL}" stroke-width="3"/></g>`;
   s += `<g id="${id}-eyes"><g id="${id}-eyeL"><ellipse cx="-38" cy="-378" rx="13" ry="17" fill="#2A1A14"/><circle cx="-34" cy="-384" r="5" fill="#fff"/></g><g id="${id}-eyeR"><ellipse cx="38" cy="-378" rx="13" ry="17" fill="#2A1A14"/><circle cx="42" cy="-384" r="5" fill="#fff"/></g></g>`;
   s += `<path id="${id}-lids" d="" fill="${skin}" stroke="${OL}" stroke-width="4"/>`;
   s += `<path d="M-4,-360 Q4,-346 -6,-340" fill="none" stroke="${skin2}" stroke-width="5" stroke-linecap="round"/>`;
   // a short trimmed beard along the jaw (look option beard: true) (Pati-patni)
   if (o.beard) s += `<path d="M-96,-380 Q-98,-300 -50,-286 Q0,-270 50,-286 Q98,-300 96,-380 Q90,-330 60,-320 Q30,-306 0,-306 Q-30,-306 -60,-320 Q-90,-330 -96,-380 Z" fill="${hair}" opacity=".92"/><path d="M-30,-334 Q-14,-346 0,-338 Q14,-346 30,-334 Q14,-330 0,-334 Q-14,-330 -30,-334 Z" fill="${hair}"/>`;
-  if (o.mustache) s += `<path d="M-30,-334 Q-14,-346 0,-338 Q14,-346 30,-334 Q14,-330 0,-334 Q-14,-330 -30,-334 Z" fill="${hair}"/>`;
+  // mustache: 'big' = a thick handlebar moustache with curled ends (Shaadi hacks, 2026-12-09)
+  if (o.mustache === 'big') s += `<path d="M-62,-322 Q-74,-340 -56,-346 Q-30,-356 0,-342 Q30,-356 56,-346 Q74,-340 62,-322 Q50,-336 30,-332 Q12,-328 0,-334 Q-12,-328 -30,-332 Q-50,-336 -62,-322 Z" fill="${hair}" stroke="${OL}" stroke-width="3"/>`;
+  else if (o.mustache) s += `<path d="M-30,-334 Q-14,-346 0,-338 Q14,-346 30,-334 Q14,-330 0,-334 Q-14,-330 -30,-334 Z" fill="${hair}"/>`;
   s += `<path id="${id}-mouth" d="${MOUTH.smile}" fill="#6E2A22" stroke="${OL}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   s += `<ellipse cx="-60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/><ellipse cx="60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/>`;
   s += `<g id="${id}-tear" opacity="0"><path d="M-46,-356 Q-56,-338 -46,-330 Q-36,-338 -46,-356 Z" fill="#9FD3F0" stroke="${OL}" stroke-width="2.5"/><circle cx="-49" cy="-339" r="2.5" fill="#fff"/></g>`;
@@ -353,6 +356,8 @@ function face(id, t, f = {}) {
   if (f.mouth) { const m = $(`${id}-mouth`); if (m.dataset.k !== f.mouth) { m.dataset.k = f.mouth; m.setAttribute('d', MOUTH[f.mouth]); m.setAttribute('fill', /big|grin|o|talk/.test(f.mouth) ? '#6E2A22' : 'none'); } }
   if (f.brows) { const b = BROWS[f.brows]; $(`${id}-bl`).setAttribute('d', b[0]); $(`${id}-br`).setAttribute('d', b[1]); }
   op($(`${id}-blush`), f.blush || 0);
+  // stars: 0..1 swaps the eyes for gold stars (dazzled, 'aankhein chamak gayi') (Shaadi hacks, 2026-12-09)
+  { const st = $(`${id}-stars`); if (st) { op(st, f.stars || 0); op($(`${id}-eyes`), 1 - (f.stars || 0)); } }
   op($(`${id}-sweat`), f.sweat || 0);
   // tear: 0..1, a tear wells under the left eye (0..0.3) and then rolls down the cheek (Mummy kharcha mat karo, 2026-12-08)
   if ($(`${id}-tear`)) { const k = f.tear || 0; op($(`${id}-tear`), k > 0 ? Math.min(1, k / .3) : 0); tf($(`${id}-tear`), 0, Math.max(0, k - .3) * 60, 1); }

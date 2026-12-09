@@ -721,3 +721,15 @@ const RIYA_I = {
 };
 // Mehul the wedding photographer: PHOTOG_CAP's look with a green cap (black shirt, big camera)
 const MEHUL_P = dress(PHOTOG_CAP, { cap: '#2F8F4E' });
+
+// Shaadi hacks: galti (2026-12-09): Chintu (20s, mustard t-shirt, jeans), his sister Komal (lavender suit, plait; a red
+// bought lehenga, and a pink-gold rented one), shopkeeper Seth ji (maroon jacket, big moustache; funny, never greedy).
+// Not CHINTU / KOMAL / KOMAL_MUA.
+const CHINTU_S = { male: true, hairStyle: 'quiff', skin: '#C98B62', skin2: '#B9784F', hair: '#1E1410', top: '#E8B23A', topD: '#C9951E', pants: { c: '#3E5F8A', d: '#2E4A6E', hem: 20 } };
+const KOMAL_S_BASE = { hairStyle: 'braid', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const KOMAL_S = {
+  suit: dress(KOMAL_S_BASE, { top: '#C7B3E6', topD: '#A892CC', pallu: '#F2E6FA', border: C.gold, bangles: true, pants: { c: '#F2E6FA', d: '#D9CCE8', hem: 20 } }),
+  red: dress(KOMAL_S_BASE, { top: '#C0262D', topD: '#97151B', pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 210 } }),
+  pink: dress(KOMAL_S_BASE, { top: '#F49AB8', topD: '#D9779A', pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, gajra: true, bangles: true, skirt: { c: '#F49AB8', d: '#D9779A', b: C.gold, w: 215, pattern: 'border', pc: '#F2C14E' } }),
+};
+const SETH_JI = { male: true, mustache: 'big', wide: true, skin: '#B07150', skin2: '#9A6143', hair: '#6E6A64', top: '#7A1B2A', topD: '#5E1420', buttons: true, sleeveTo: .9, pants: { c: '#F2E2C4', d: '#D9C39A', hem: 200 } };

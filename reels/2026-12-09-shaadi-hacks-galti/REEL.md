@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -44,7 +44,7 @@
 - Appointment + trial flow: the same flow (book an appointment, try on, then decide) is in our earlier approved reels.
 - DM note: the end stays "comment OUTFIT" (no change asked).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-09)
 
 Script: [script.txt](script.txt)
 
@@ -99,11 +99,43 @@ Outfit chahiye? Comment OUTFIT 👇
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-sh-take1.mp3` (50.5 s, female voice); pauses over 0.35 s cut (`output/female-sh-take1-tight.mp3`,
+  48.5 s). Whisper matched only 83 of 146 words, so every caption start was snapped by hand to the pauses in the voice.
 
 ## Video
 
-(not yet)
+- `output/2026-12-09-shaadi-hacks-galti.mp4` (49.7 s, 1080x1920, no music), video 1 sent 2026-12-09.
+- Tape border top and bottom on every frame; yellow label below Instagram's header; no logo until the last frame.
+
+| # | Time | Background | On screen |
+|---|------|-------|-----------|
+| 1 | 0–2.8 s | market | Chintu and Komal walking past the shops with bags · "Shaadi ka outfit 👗" → "SABSE BADI GALTI? 😳" |
+| 2 | 2.8–4.2 s | coral | Chintu, hand at his mouth, in front of a giant ❌, sticker "GALTI!" · "Ek din ke liye KHAREEDNA!" |
+| 3 | 4.2–4.9 s | pink | Chintu points up, thinking · "Maan lo… 🤔" |
+| 4 | 4.9–7.0 s | shop | Chintu points to Komal (shy), Seth ji smiling behind the counter · "Behen ki shaadi hai! 💍" |
+| 5 | 7.0–9.0 s | yellow | Seth ji close-up, star eyes, hands folded, sticker "TING! ✨" · "Seth ji ki aankhein chamak gayi! ⭐" |
+| 6 | 9.0–10.6 s | sky blue | Red lehenga on a mannequin, swinging tag 💸 · "Mehenga lehenga 💸" |
+| 7 | 10.6–11.6 s | pink | Komal in the red lehenga, one camera flash · "1 baar ✓" |
+| 8 | 11.6–13.4 s | cream | The almari opens: the lehenga in a plastic cover, cobwebs, 🔒 · "Almari mein… 🔒" |
+| 9 | 13.4–16.6 s | coral | Sad Chintu and a giant "TAX" calculator; a crown drops on it · "Ise kehte hain…" → "WEDDING TAX! 😩" |
+| 10 | 16.6–20.5 s | yellow | 4 outfit cards pop: Mehendi, Sangeet, Shaadi, Reception, sticker "😵 x4" · "1 shaadi · 4 outfit 😵" |
+| 11 | 20.5–22.3 s | mint | "TRICK NO. 1" |
+| 12 | 22.3–26.9 s | mint | Komal holding a red lehenga, thought cloud "Dobara kab? 🤷‍♀️", then a big ❌ · "Dobara kab pehnoge?" → "Pata nahi? MAT khareedo ❌" |
+| 13 | 26.9–27.9 s | sky blue | "TRICK NO. 2" |
+| 14 | 27.9–32.4 s | sky blue | Komal points at the app ("? ? ?"): City → Occasion → a lehenga ticked → "Rent" on every card, "Daam" chip · "Rent pe lo 📲" → "Daam pehle se likha ✅" |
+| 15 | 32.4–33.0 s | yellow | "TRICK NO. 3" |
+| 16 | 33.0–36.1 s | yellow | "📅 Appointment · Booked ✓" card, then Komal twirls at a mirror in the pink-gold lehenga · "Pehle TRIAL, phir faisla 🪞" |
+| 17 | 36.1–38.1 s | pink | Komal glowing, Chintu thumbs up and winks, a full wallet 💰 · "Ek din ki shaadi · Ek din ka kharcha 😎" |
+| 18 | 38.1–40.3 s | coral | The crowned TAX calculator gets a "CANCEL" stamp · "WEDDING TAX: CANCEL ❌😂" |
+| 19 | 40.3–42.0 s | maroon | Reveal: the phone's "? ? ?" flips to Anokhi Reet · "Woh app? 🤔" → "Anokhi Reet ✨" |
+| 20 | 42.0–49.7 s | night venue | Chintu holds up a phone 📤, Komal full-body waving; comment box types OUTFIT; small logo · "Jiski shaadi aane wali hai…" → "Use ABHI bhejo! 📤" → "Comment OUTFIT 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `tapeBorderSVG`, `flatBG`, `burstStickerSVG` ("TING!", "GALTI!"),
+  `crownSVG`, `coverBagSVG` (lehenga in a plastic garment cover).
+- New look options in `animation/engine/lib.js`: `mustache: 'big'` (handlebar), face `stars: 0..1` (star eyes).
+- Cast: `CHINTU_S`, `KOMAL_S` (suit / red / pink), `SETH_JI`.
 
 ## Feedback rounds
 

@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-09: flat sticker style, star eyes, big moustache (Shaadi hacks)
+
+- **New props:** `tapeBorderSVG()` (black-and-white tape top and bottom), `flatBG(col)`, `burstStickerSVG(text, col, fs)`,
+  `crownSVG(sc)`, `coverBagSVG(look, sc)`.
+- **New look options:** `mustache: 'big'`, face `stars: 0..1`.
+- **New cast:** `CHINTU_S`, `KOMAL_S` (suit / red / pink), `SETH_JI`.
+- **Tip:** a thumbs-up reads best with the arm straight up: `R: [150, -30], hR: 'thumb'`.
+- **Next:** a real "carry a bag" hand pose.
+
 ## 2026-12-09: Indo-western cape, blue home, camera photo of a look (Photographer influencer)
 
 - **New look option:** `cape: colour` (open floor-length cape / long jacket; drop it for busts with `cape: null`).
