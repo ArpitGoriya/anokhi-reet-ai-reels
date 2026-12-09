@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-09: bedroom, white-flower venue, slow-mo entry, hoodie, smirk (Ex ki shaadi)
+
+- **New props:** `girlsBedroomBG(id, {noBed})`, `inviteScreen(a, b)` (an e-invite for phoneSVG), `jaimalaSVG(w, drop)`,
+  `flowerVenueBG(id, {stage})`, `guestRowSVG(id, xs, y, sc)` + `guestRowTurn(id, n, t, t0, gap)`,
+  `sparkleTrailSVG(id, n)` + `sparkleTrail(id, n, t, x, y, r)`, `venueGateBG(id)`.
+- **New look options:** `hoodie: true` (use with `sleeveTo: 1`), mouth `'smirk'`, face `squint: 0..1`.
+- **New cast:** `TANVI_X`, `SIMRAN_X`, `NEHA_X`, `ROHAN_X`, `ROHAN_MOM`, `PRIYA_X`.
+- **Next:** flowing hair for slow-motion shots.
+
 ## 2026-12-09: wedding lunch area, big bindi, My Rentals screen (Aunty: papa ki kamaai)
 
 - **New props:** `lunchAreaBG(id, o)` (marigold canopy, back tables with guests `${id}-g0..3` who turn round with

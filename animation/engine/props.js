@@ -2363,3 +2363,72 @@ function rentalsScreen(id, looks, labels, o = {}) {
   });
   return s;
 }
+// ===== Ex ki shaadi (2026-12-09) =====
+// girlsBedroomBG(id): a girl's bedroom: pastel yellow wall, a window, posters, fairy lights, a bed with pillows (left)
+// and a polka-dot rug. o.noBed hides the bed.
+function girlsBedroomBG(id, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#FBEFB8"/><rect y="${FLOOR - 260}" width="${W}" height="260" fill="#F6E3A0"/>` +
+    windowSVG(760, 430, 220, 260, { night: false, curtain: '#F4B9C8' }) +
+    `<g transform="translate(250,560) rotate(-4)"><rect x="-80" y="-100" width="160" height="200" rx="8" fill="#BFE3D8" stroke="${OL}" stroke-width="5"/><circle cx="0" cy="-20" r="40" fill="#F49AB8"/><text y="70" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">GOOD VIBES</text></g>` +
+    `<g transform="translate(450,520) rotate(5)"><rect x="-60" y="-70" width="120" height="140" rx="8" fill="#fff" stroke="${OL}" stroke-width="5"/><path d="M-30,10 Q0,-40 30,10 Z" fill="#F2C14E"/></g>` +
+    fairyLightsSVG(300) + fairyLightsSVG(370);
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#E8C9A0"/><ellipse cx="560" cy="${FLOOR + 170}" rx="420" ry="90" fill="#F4B9C8" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 9; i++) s += `<circle cx="${220 + i * 85}" cy="${FLOOR + 150 + (i % 2) * 40}" r="12" fill="#fff" opacity=".8"/>`;
+  if (!o.noBed) s += `<g id="${id}-bed">${bedSVG(o.bedX || 260, FLOOR - 120, 520, '#9CCDEB')}</g>`;
+  return s;
+}
+// inviteScreen(a, b): a phone screen (for phoneSVG 560x1000) with a wedding e-invite "<a> weds <b> 💍"
+function inviteScreen(a, b) {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#7A1B2A"/><rect x="-224" y="-430" width="448" height="860" rx="24" fill="none" stroke="${C.gold}" stroke-width="6"/>` +
+    `<g transform="translate(0,-250)"><path d="M-60,-30 Q-70,40 0,50 Q70,40 60,-30 Z" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><path d="M-26,-30 Q0,-90 26,-30" fill="#3E8E4A" stroke="${OL}" stroke-width="4"/></g>` +
+    `<text y="-90" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#F6D58E">SHUBH VIVAH</text>` +
+    `<text y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="72" fill="#fff">${a}</text>` +
+    `<text y="90" text-anchor="middle" font-family="Inter" font-weight="700" font-size="40" fill="#F6D58E">weds</text>` +
+    `<text y="180" text-anchor="middle" font-family="Inter" font-weight="900" font-size="72" fill="#fff">${b} 💍</text>` +
+    `<text y="300" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#F6D58E">You are invited ✨</text>`;
+}
+// jaimalaSVG(w): a wedding garland of white and rose flowers hanging as a U from two hands w apart; (0,0) = mid-point of the hands
+function jaimalaSVG(w = 160, drop = 150) {
+  let s = '';
+  for (let i = 0; i <= 14; i++) { const k = i / 14, x = -w / 2 + k * w, y = Math.sin(k * Math.PI) * drop; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="15" fill="${i % 3 === 1 ? '#E8627E' : '#FFFDF7'}" stroke="${OL}" stroke-width="3"/>`; }
+  return s;
+}
+// flowerVenueBG(id, o): a white wedding venue: a white flower arch (arch stage with white/rose flowers), a chandelier,
+// fairy lights and a soft blush floor; o.stage draws a low stage under the arch
+function flowerVenueBG(id, o = {}) {
+  let s = archStageBG(id, { wall: '#FBF4EE', low: '#F3E6DC', arch: '#E9D6C4', flowers: ['#FFFFFF', '#F6C6D3'], lights: 520, floor: '#EED9CF', carpet: '#F8E9EE' });
+  s += chandelierSVG(540, 210, .8);
+  if (o.stage) s += `<rect x="300" y="${FLOOR - 70}" width="480" height="70" rx="10" fill="#FFFDF7" stroke="${OL}" stroke-width="5"/>`;
+  return s;
+}
+// guestRowSVG(id, xs, y, sc): a row of seated wedding guests (busts) at y; each `${id}-g<i>` can turn (op its `-f` face)
+const GUEST_LOOKS = [['#2F7F7A', '#1E140F', 'long', '#C98B62'], ['#7A4FA0', '#3A2A22', 'bun', '#D19A72'], ['#E8822E', '#1E140F', 'short', '#B07150'], ['#3E8EC4', '#2A1A14', 'pony', '#E0AE86'], ['#C0262D', '#5A5550', 'greybun', '#C08460'], ['#F2C14E', '#1E140F', 'long', '#A86B48']];
+function guestRowSVG(id, xs, y, sc = .55) {
+  return xs.map((x, i) => { const [top, hair, style, skin] = GUEST_LOOKS[i % GUEST_LOOKS.length];
+    return `<g id="${id}-g${i}w" transform="translate(${x},${y}) scale(${sc})"><path d="M-110,200 Q-110,40 0,40 Q110,40 110,200 Z" fill="${top}" stroke="${OL}" stroke-width="6"/>` +
+      `<circle cx="0" cy="-40" r="80" fill="${skin}" stroke="${OL}" stroke-width="6"/>` +
+      `<g id="${id}-g${i}-b"><path d="M-84,-30 Q-90,-140 0,-136 Q90,-140 84,-30 Q84,30 0,40 Q-84,30 -84,-30 Z" fill="${hair}"/></g>` +
+      `<g id="${id}-g${i}-f" opacity="0"><path d="M-84,-50 Q-80,-136 0,-132 Q80,-136 84,-50 Q40,-96 0,-96 Q-40,-96 -84,-50 Z" fill="${hair}"/><circle cx="-26" cy="-34" r="9" fill="${OL}"/><circle cx="26" cy="-34" r="9" fill="${OL}"/>` +
+      `<path d="M-30,-20 l-6,-14 l14,8 M30,-20 l6,-14 l-14,8" fill="#E8627E" opacity=".9"/><ellipse cx="0" cy="12" rx="14" ry="18" fill="#6E2A22"/><circle cx="-46" cy="0" r="10" fill="#E8A0A8" opacity=".6"/><circle cx="46" cy="0" r="10" fill="#E8A0A8" opacity=".6"/></g></g>`;
+  }).join('');
+}
+// guestRowTurn(id, n, t, t0, gap): guests turn round one by one from t0 (backs of heads → faces with heart eyes)
+function guestRowTurn(id, n, t, t0, gap = .3) { for (let i = 0; i < n; i++) { const k = clamp((t - t0 - i * gap) / .2); op($(`${id}-g${i}-f`), k); op($(`${id}-g${i}-b`), 1 - k); } }
+// sparkleTrailSVG(id, n): n sparkles `${id}-k<i>` for a slow-motion entry; sparkleTrail moves them round a walker at (x, y)
+function sparkleTrailSVG(id, n = 10) { let s = ''; for (let i = 0; i < n; i++) s += `<g id="${id}-k${i}">${sparkleSVG(18 + (i % 3) * 8, i % 2 ? '#FFFFFF' : C.gold)}</g>`; return s; }
+function sparkleTrail(id, n, t, x, y, r = 260) {
+  for (let i = 0; i < n; i++) { const a = i * 2.4 + t * .9, life = (t * .7 + i / n) % 1;
+    tf($(`${id}-k${i}`), x + Math.cos(a) * r * (.5 + life * .6), y - 200 + Math.sin(a) * r * .9 - life * 120, .5 + Math.sin(life * Math.PI) * .7, t * 40 + i * 30); op($(`${id}-k${i}`), Math.sin(life * Math.PI)); }
+}
+// venueGateBG(id): outside a wedding venue at night: a lit floral gate with "WELCOME" and fairy lights, a dark lawn
+function venueGateBG(id) {
+  let s = `<defs><linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2244"/><stop offset="1" stop-color="#3A3566"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id}-sky)"/>`;
+  for (let i = 0; i < 22; i++) s += `<circle cx="${(i * 197) % W}" cy="${60 + (i * 89) % 380}" r="${i % 3 ? 3 : 5}" fill="#fff" opacity=".8"/>`;
+  s += `<circle cx="880" cy="150" r="60" fill="#FFF6D6"/><circle cx="905" cy="135" r="52" fill="url(#${id}-sky)"/>`;
+  s += `<g transform="translate(540,${FLOOR})"><path d="M-380,0 V-620 Q0,-820 380,-620 V0 H300 V-580 Q0,-740 -300,-580 V0 Z" fill="#FFFDF7" stroke="${OL}" stroke-width="${OW}"/>`;
+  for (let k = 0; k < 20; k++) { const a = Math.PI * (k / 19), x = -340 * Math.cos(a), y = -600 - Math.sin(a) * 140; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="20" fill="${k % 2 ? '#F6C6D3' : '#fff'}" stroke="${OL}" stroke-width="3"/>`; }
+  s += `<rect x="-300" y="-580" width="600" height="580" fill="#F6D58E" opacity=".35"/><text y="-480" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#7A1B2A">WELCOME</text></g>`;
+  s += fairyLightsSVG(380);
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#2C3B2E"/><path d="M340,${FLOOR} L740,${FLOOR} L900,${H} L180,${H} Z" fill="#8E1B22" opacity=".85"/>`;
+  return s;
+}

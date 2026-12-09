@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -36,7 +36,7 @@
 - Neha's "Anokhi Reet dekh" → "Ye app dekh"; the phone header shows "? ? ?"; no watermark mid-reel. A reveal line
   before the CTA: "Aur woh app? Anokhi Reet." Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-09)
 
 Script: [script.txt](script.txt)
 
@@ -80,11 +80,39 @@ Comment LOOK 👇 Bestie ko tag karo jo tumhe le jayegi 😂
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-ex-take1.mp3` (52.5 s, female voice); pauses over 0.35 s cut
+  (`output/female-ex-take1-tight.mp3`, 52.5 s: there were hardly any long pauses).
 
 ## Video
 
-(not yet)
+- `output/2026-12-09-ex-ki-shaadi.mp4` (53.7 s, 1080x1920, no music), video 1 sent 2026-12-09.
+- No watermark until the end card; the app is "ye app" / "? ? ?" until the reveal.
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0–3.7 s | The phone fills the screen with the e-invite "Rohan weds Priya 💍", then drops into Tanvi's hand (lilac hoodie); her eyes narrow into a slow smirk | "EX ki shaadi ka invite… aur main JAA rahi hoon 😏" |
+| 2 | 3.7–7.3 s | Bedroom (pastel yellow, fairy lights, bed): Tanvi, Simran and Neha; Tanvi winks at us | "Bestie ko tag karoge 👀", "@bestie 🏷️" |
+| 3 | 7.3–10.3 s | Simran jumps off the bed, hands up; Tanvi holds her coffee, unbothered | "Tu PAGAL hai? Tu jayegi?! 😱" |
+| 4 | 10.3–13.4 s | Close: Tanvi sips her coffee, then smirks; sparkles | "Haan. Aur sabse SUNDAR dikhungi 💅" |
+| 5 | 13.4–17.7 s | The almari opens: three lehengas, three tags "Rohan ne dekha ✓"; Tanvi rolls her eyes | "Sab purane 🙄" |
+| 6 | 17.7–21.2 s | Card "Naya lehenga · 1 shaadi ke liye? 💸", a big red cross; Tanvi waves both hands | "Bilkul NAHI 🙅‍♀️" |
+| 7 | 21.2–22.9 s | Neha holds up her phone | "Ye app dekh 📲" |
+| 8 | 22.9–29.0 s | The app ("? ? ?"): 📍 City → 🎉 Shaadi light up, lehengas appear, the emerald one is ticked, 📅 Trial → "Booked ✓" | "EMERALD 💚" → "Appointment booked 📅" |
+| 9 | 29.0–32.0 s | Trial room: Tanvi in the emerald lehenga turns slowly by the mirror, then clasps her hands, blushing | "Trial 🪞" → "Bas. Ye wala. 😮‍💨" |
+| 10 | 32.0–35.3 s | Tanvi asks the viewers; comment chips float up | "Kabhi ex ki shaadi attend ki hai? 👇", "Haan 😭", "Kabhi nahi jaungi 🙅‍♀️", "Next month 😏" |
+| 11 | 35.3–38.2 s | White flower arch and chandelier: slow-motion entry with sparkles; the guests turn one by one; Rohan on stage freezes holding the jaimala, Priya smiling | "Entry ✨" → "Sab mud ke dekhne lage 😍" |
+| 12 | 38.2–42.2 s | Rohan's Mummy (pink saree) leans in to whisper to a relative; Tanvi in the background | "Rohan ki Mummy 🤫", "Ye ladki haath se kaise nikal gayi? 😩" |
+| 13 | 42.2–47.0 s | Outside the lit "WELCOME" gate at night: Simran asks, Tanvi winks | "Kitne ka pada? 👀" → "Ex se KAM mehenga 😌" |
+| 14 | 47.0–48.9 s | Reveal: the phone's "? ? ?" flips to Anokhi Reet with a flash | "Woh app? 🤔" → "Anokhi Reet ✨" |
+| 15 | 48.9–53.7 s | Mint end card: logo, Tanvi full-body in emerald waving, comment box types LOOK | "Aisa look chahiye? 💚", "Comment LOOK 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `girlsBedroomBG`, `inviteScreen(a, b)`, `jaimalaSVG`, `flowerVenueBG`,
+  `guestRowSVG` + `guestRowTurn` (guests turn round one by one), `sparkleTrailSVG` + `sparkleTrail` (slow-mo entry),
+  `venueGateBG`.
+- New look options in `animation/engine/lib.js`: `hoodie: true`, mouth `'smirk'`, face `squint: 0..1`.
+- Cast: `TANVI_X` (hoodie / emerald), `SIMRAN_X` (home / wed), `NEHA_X`, `ROHAN_X`, `ROHAN_MOM`, `PRIYA_X`.
 
 ## Feedback rounds
 

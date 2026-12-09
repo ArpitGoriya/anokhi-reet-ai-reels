@@ -693,3 +693,20 @@ const MUMMY_DS = { hairStyle: 'bun', top: '#3E8E5A', topD: '#2E6E45', pallu: '#F
 // Kokila aunty (50s): loud, orange saree, big bindi, a plate in hand. Her son (20s) in a cream kurta.
 const KOKILA = { hairStyle: 'greybun', top: '#E8822E', topD: '#C76A1E', pallu: '#C0262D', border: C.gold, sindoor: true, bindi: 'big', necklace: true, earrings: true, wide: true, skin: '#B07150', skin2: '#9A6143', skirt: { c: '#E8822E', d: '#C76A1E', b: C.red, w: 220 } };
 const KOKILA_SON = { male: true, mustache: true, skin: '#B07150', skin2: '#9A6143', hair: '#1E140F', top: '#F2E2C4', topD: '#D9C39A', buttons: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };
+
+// Ex ki shaadi (2026-12-09): Tanvi (20s) goes to her ex Rohan's wedding, calm and confident. Not TANVI / TANVI_I.
+const TANVI_X_BASE = { hairStyle: 'long', earrings: true, skin: '#D9A47E', skin2: '#C48E68', hair: '#2A1A14' };
+const TANVI_X = {
+  hoodie: dress(TANVI_X_BASE, { top: '#B9A2DB', topD: '#9A82C2', hoodie: true, sleeveTo: 1, bangles: false, pants: { c: '#5A5F6E', d: '#474B57', hem: 20 } }),
+  emerald: dress(TANVI_X_BASE, { top: '#1F7A4D', topD: '#165C39', pallu: '#A6D3B0', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#1F7A4D', d: '#165C39', b: C.gold, w: 225, pattern: 'border', pc: '#F2C14E' } }),
+};
+// Simran: the dramatic bestie (pony, pink tee and jeans; a mauve lehenga at the wedding). Neha: the practical one (bun, mustard kurti).
+const SIMRAN_X = {
+  home: { hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#F49AB8', topD: '#D9779A', pants: { c: '#3E5F8A', d: '#2E4A6E', hem: 20 } },
+  wed: { hairStyle: 'pony', earrings: true, bangles: true, necklace: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#B5739D', topD: '#93587E', pallu: '#F6D3E6', border: C.gold, skirt: { c: '#B5739D', d: '#93587E', b: C.gold, w: 205 } },
+};
+const NEHA_X = { hairStyle: 'bun', glasses: true, earrings: true, skin: '#B07150', skin2: '#9A6143', hair: '#1E140F', top: '#F2C14E', topD: '#D9A52E', pallu: '#FFF6E6', border: C.red, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 20 } };
+// Rohan (the ex, cameo): ivory-gold sherwani and a safa, on stage. His Mummy: pink saree. The dulhan (kept kind and neutral).
+const ROHAN_X = { male: true, hairStyle: 'quiff', skin: '#C68A62', skin2: '#AE7350', hair: '#1E140F', top: '#F2E2C4', topD: '#D9C39A', buttons: true, embroidery: true, sleeveTo: .95, safa: '#E26A3A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 230 } };
+const ROHAN_MOM = { hairStyle: 'greybun', glasses: true, top: '#E26A8A', topD: '#C24E70', pallu: '#F6C6D3', border: C.gold, sindoor: true, necklace: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', skirt: { c: '#E26A8A', d: '#C24E70', b: C.gold, w: 210 } };
+const PRIYA_X = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 210 } };

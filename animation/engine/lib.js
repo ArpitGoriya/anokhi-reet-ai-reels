@@ -60,6 +60,7 @@ function show(el, on) { if (el) el.style.display = on ? '' : 'none'; }
 // Local origin = waist centre. Head centre at (0,-385). Parts get ids `${id}-xxx` to animate.
 const MOUTH = {
   smile: 'M-20,-328 Q0,-312 20,-328',
+  smirk: 'M-18,-324 Q4,-318 24,-334', // a one-sided smile (Ex ki shaadi, 2026-12-09)
   big: 'M-26,-332 Q0,-296 26,-332 Q0,-322 -26,-332 Z',
   grin: 'M-28,-334 Q0,-292 28,-334 Z',
   o: 'M-9,-326 Q0,-340 9,-326 Q12,-314 0,-310 Q-12,-314 -9,-326 Z',
@@ -104,6 +105,10 @@ function person(id, o = {}) {
   if (o.buff && !o.buttons) s += `<path d="M-92,-170 Q-46,-140 -6,-168 M92,-170 Q46,-140 6,-168" fill="none" stroke="${topD}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
   if (o.wide) s += `<path d="M-60,-120 Q0,-60 60,-120 Q70,-40 0,-20 Q-70,-40 -60,-120 Z" fill="${topD}" opacity=".35"/>`;
   if (o.apron) s += `<path d="M-62,-200 L62,-200 L72,0 L-72,0 Z" fill="${o.apron}" stroke="${OL}" stroke-width="${OW}"/>`;
+  // hoodie: an oversized hoodie: hood round the neck, drawstrings, a front pocket; use with sleeveTo: 1 (Ex ki shaadi, 2026-12-09)
+  if (o.hoodie) s += `<path d="M-96,-250 Q-100,-300 -40,-296 L40,-296 Q100,-300 96,-250 Q50,-226 0,-226 Q-50,-226 -96,-250 Z" fill="${topD}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-20,-232 V-160 M20,-232 V-160" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/><circle cx="-20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/><circle cx="20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/>` +
+    `<path d="M-66,-104 L66,-104 L84,-24 L-84,-24 Z" fill="${topD}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-92,-8 H92" stroke="${topD}" stroke-width="14"/>`;
   // brushBelt: a make-up artist's belt with brushes in it, at the waist (Makeup artist, 2026-12-09)
   if (o.brushBelt) s += [[-44, '#E8A0A8', -10], [-22, '#F2C14E', -4], [22, '#B9A2DB', 4], [44, '#C98B62', 10]].map(([bx, c, r]) => `<g transform="translate(${bx},-14) rotate(${r})">${makeupBrushSVG(70, c)}</g>`).join('') + `<rect x="-80" y="-34" width="160" height="34" rx="8" fill="${o.brushBelt}" stroke="${OL}" stroke-width="4"/><rect x="-14" y="-30" width="28" height="26" rx="4" fill="none" stroke="${C.gold}" stroke-width="5"/>`;
   // saree pallu / dupatta across the chest
@@ -336,7 +341,8 @@ function face(id, t, f = {}) {
   // blink every ~3.6 s, 0.16 s long
   const per = 3.6 + (seed % 3) * .4, ph = ((t + seed * 1.3) % per);
   const blink = ph < .16 ? Math.sin(ph / .16 * Math.PI) : 0;
-  const closed = f.closed ? 1 : blink;
+  // squint: 0..1 narrows both eyes (a sly, knowing look) (Ex ki shaadi, 2026-12-09)
+  const closed = f.closed ? 1 : Math.max(blink, (f.squint || 0) * .55);
   // look: [x, y] from -1 to 1 moves the pupils (look at the phone, at another character, up in thought)
   const lx = f.look ? f.look[0] * 10 : 0, ly = f.look ? f.look[1] * 8 : 0;
   tf($(`${id}-eyeL`), lx, ly, 1, 0, -38, -378, 1 - closed * .92);
