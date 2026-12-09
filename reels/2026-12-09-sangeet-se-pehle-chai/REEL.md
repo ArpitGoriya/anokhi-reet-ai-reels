@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -37,7 +37,7 @@
 - The whole story depends on a same-day or next-day appointment and trial. Confirm with the team that this is
   realistic before posting; if not, change "Sangeet kal hai" to "Sangeet 3 din baad hai".
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-09)
 
 Script: [script.txt](script.txt)
 
@@ -80,11 +80,37 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-chai-take1.mp3` (53.0 s, female voice). Pauses over 0.35 s cut down
+  (`output/female-chai-take1-tight.mp3`, 52.1 s). Longer than the brief's ~45 s because of the number of lines.
 
 ## Video
 
-(not yet)
+- `output/2026-12-09-sangeet-se-pehle-chai.mp4` (53.3 s, 1080x1920, no music), video 1 sent 2026-12-09.
+- The sofa scene is drawn waist-up behind the sofa (no sitting pose yet). The dulhan wears an orange lehenga (`BRIDE_O`).
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0–4.4 s | SLOW-MO: a chai cup tumbles towards Kinjal's cream lehenga, a white flash and freeze just before it hits | "Sangeet KAL hai… aur ye? 😱" |
+| 2 | 4.4–7.5 s | (freeze held) | "Aage ka scene shock karega 👀" |
+| 3 | 7.5–11.8 s | Living room: Kinjal twirls in the cream lehenga; Mummy walks in with a chai tray | "Bas aakhri trial ✨" |
+| 4 | 11.8–16.1 s | Mummy trips, the cup flies, SPLASH, the brown stain spreads, both freeze 😱 | "Poora lehenga… BHOORA ☕" |
+| 5 | 16.1–18.2 s | Kinjal (stained) on the phone; call screen "Dry Cleaner" | "Teen din lagenge 🤷‍♂️", calendar "Sangeet: KAL" |
+| 6 | 18.2–21.7 s | Crowded market, lehengas in shop windows, Kinjal sweating 😩 | "Market mein bheed 😩", tags "Budget se bahar 💸" / "Bahut mehenga 😬" |
+| 7 | 21.7–26.8 s | Kinjal crying on the sofa, Bhumi beside her with a phone (watermark on from her line) | "Main ro rahi thi… 😭", "Anokhi Reet dekh. Apne sheher mein hi milega 📲" |
+| 8 | 26.8–32.4 s | Evening: clock "SHAAM 7 PM", the app: City → Sangeet → peach lehenga picked → Booked ✓ | "📍 City ✓" → "🎉 Sangeet ✓" → "🍑 Peach lehenga ✓" → "📅 Appointment ✓" |
+| 9 | 32.4–34.9 s | Trial room: Kinjal twirls in the peach lehenga | "🪞 Trial ✓", "Pehle wale se bhi SUNDAR 😍" |
+| 10 | 34.9–38.5 s | Kinjal asks the viewers; comment chips float up | "Shaadi se pehle aisa disaster hua hai? 👇", "Haan 😭", "Darzi ne dhokha diya 🙄", "Kapda chhota ho gaya 🙈" |
+| 11 | 38.5–43.1 s | Sangeet stage, disco ball, neon "SANGEET NIGHT": Kinjal dances; the dulhan runs up | "🎶 Agle din: sangeet", "Ye kab liya?! Pehle wale se bhi achha hai! 😍" |
+| 12 | 43.1–45.9 s | Mummy laughs, chai cup in hand | "Chai ne toh UPGRADE kara diya 😂" |
+| 13 | 45.9–49.1 s | Kinjal raises a chai cup to the camera, winks | "Thank you, chai! ☕😎" |
+| 14 | 49.1–53.3 s | End card: logo, Kinjal full-body in peach with her chai, comment box types OUTFIT | "Last minute outfit chahiye? ⏰", "Comment OUTFIT 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `teaCupSVG`, `chaiTraySVG`, `chaiSplashSVG` + `splashUpd` (drops and a
+  spreading stain), `callScreenSVG` (phone call screen), `discoBallSVG`, `discoStageBG` + `discoUpd` (sangeet stage
+  with a disco ball and a neon sign).
+- Cast: `KINJAL_C.cream` / `.peach` / `.home`, `BHUMI`.
 
 ## Feedback rounds
 

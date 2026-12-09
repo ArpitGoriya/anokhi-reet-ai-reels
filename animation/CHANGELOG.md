@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-09: chai splash, slow motion, disco stage (Sangeet se pehle chai)
+
+- **New props:** `teaCupSVG(steam)`, `chaiTraySVG(n)`, `chaiSplashSVG(id)` + `splashUpd(id, t, t0)` (drops fly, a brown
+  stain spreads; put it on a skirt), `callScreenSVG(name, sub, emoji)`, `discoBallSVG(id)`, `discoStageBG(id, sign)` +
+  `discoUpd(id, t)` (spinning sparkles, flickering neon sign, swaying beams).
+- **Tip:** slow motion = move an object along its path with a slowed clock, then freeze it short of the hit with a
+  white flash and a light tint. A watermark that starts mid-reel = split the scene in two with the same picture (hard cut).
+- **New cast:** `KINJAL_C` (not the married `KINJAL`), `BHUMI`.
+
 ## 2026-12-09: a bridal getting-ready room (Makeup artist: chauthi baar)
 
 - **New props:** `bridalRoomBG(id, o)` (blush wall, marigold strings, bulb mirror over a make-up table, dupatta rack),

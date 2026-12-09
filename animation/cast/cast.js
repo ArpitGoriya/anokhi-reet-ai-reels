@@ -665,3 +665,14 @@ MANSI.mint = dress(MANSI_BASE, { top: '#A8DCC4', topD: '#86C2A6', pallu: '#E4F4E
 const KOMAL_MUA = { hairStyle: 'bun', top: '#F4B9C8', topD: '#D9919F', apron: '#26262B', brushBelt: '#3A3A42', earrings: true, bangles: false, bindi: false, skin: '#B97A55', skin2: '#A0663F', pants: { c: '#2E2E33', d: '#1F1F24', hem: 150 } };
 // 3 girls in Komal's portfolio, each a different look, all in Mansi's wine lehenga
 const MUA_GIRLS = [['bun', '#E0AE86'], ['long', '#A86B48'], ['braid', '#C98B62']].map(([hs, sk]) => Object.assign({}, MANSI.wine, { hairStyle: hs, skin: sk, skin2: sk, gajra: hs !== 'long', sindoor: true }));
+
+// Kinjal the cousin (Sangeet se pehle chai, 2026-12-09): 20s, unmarried; a cream lehenga (chai-stained in the story),
+// a rented peach lehenga, a simple kurti for the market. Not KINJAL (the young wife).
+const KINJAL_C_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F' };
+const KINJAL_C = {
+  cream: dress(KINJAL_C_BASE, { top: '#F3E6CC', topD: '#DCC9A4', pallu: '#F8EFDD', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#F3E6CC', d: '#DCC9A4', b: C.gold, w: 205, pattern: 'border', pc: '#E8C25E' } }),
+  peach: dress(KINJAL_C_BASE, { top: '#F6A98E', topD: '#E08A6F', pallu: '#F8D8C8', border: C.gold, embroidery: true, necklace: true, gajra: true, skirt: { c: '#F6A98E', d: '#E08A6F', b: C.gold, w: 215, pattern: 'border', pc: '#F7C548' } }),
+  home: dress(KINJAL_C_BASE, { top: '#5FA8A0', topD: '#468A83', bangles: false, pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } }),
+};
+// Bhumi (20s): Kinjal's cousin in a purple kurti, the one who says "Anokhi Reet dekh".
+const BHUMI = { hairStyle: 'pony', top: '#7A4FA0', topD: '#5D3A7E', earrings: true, bangles: false, skin: '#D19A72', skin2: '#BD8460', pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } };

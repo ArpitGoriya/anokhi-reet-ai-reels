@@ -2249,3 +2249,57 @@ function portfolioPhoneSVG(id, photos = [], title = 'Komal Makeup ✨', w = 560)
     `<text id="${id}-n" x="0" y="${fh / 2 + 110}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}"></text>`;
   return phoneSVG(id + '-ph', 0, 0, w, h, inner);
 }
+// ===== Sangeet se pehle chai (2026-12-09) =====
+// teaCupSVG(steam): a white cup and saucer of chai, (0,0) = saucer centre; o.steam adds swaying steam
+function teaCupSVG(steam = true) {
+  return (steam ? `<g class="sway"><path d="M-12,-64 q-12,-16 0,-32 q12,-16 0,-32 M12,-64 q-12,-16 0,-32 q12,-16 0,-32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></g>` : '') +
+    `<ellipse cx="0" cy="6" rx="62" ry="14" fill="#FFFFFF" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M38,-40 q28,0 28,18 q0,18 -30,18" fill="none" stroke="${OL}" stroke-width="12"/><path d="M38,-40 q28,0 28,18 q0,18 -30,18" fill="none" stroke="#FFFFFF" stroke-width="5"/>` +
+    `<path d="M-42,-50 L42,-50 L34,0 Q0,10 -34,0 Z" fill="#FFFFFF" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<ellipse cx="0" cy="-50" rx="42" ry="10" fill="#B9773F" stroke="${OL}" stroke-width="4"/><path d="M-30,-26 H30" stroke="${C.red}" stroke-width="5" opacity=".7"/>`;
+}
+// chaiTraySVG(n): a steel tray with n cups of chai, (0,0) = tray centre (hold it in both hands)
+function chaiTraySVG(n = 3) {
+  let s = `<ellipse cx="0" cy="10" rx="150" ry="22" fill="#C9CED4" stroke="${OL}" stroke-width="4"/><ellipse cx="0" cy="4" rx="134" ry="15" fill="#E3E7EB"/>`;
+  for (let i = 0; i < n; i++) s += `<g transform="translate(${(i - (n - 1) / 2) * 90},0) scale(.62)">${teaCupSVG(false)}</g>`;
+  return s;
+}
+// chaiSplashSVG(id): a chai splash for a cloth: drops `${id}-d0..5` (fly out with splashUpd) and a brown stain
+// `${id}-st` that spreads (scale 0 → 1). Draw it on top of the skirt, centred on the hit point.
+function chaiSplashSVG(id) {
+  const stain = `<path d="M-90,-20 Q-110,-70 -60,-80 Q-30,-120 10,-90 Q60,-110 80,-60 Q120,-40 100,10 Q120,60 70,70 Q40,110 0,80 Q-40,110 -70,70 Q-120,60 -100,20 Q-120,0 -90,-20 Z" fill="#8A5A2B" opacity=".85" stroke="#6B4320" stroke-width="4"/>` +
+    `<path d="M-40,-30 Q-10,-50 30,-30 Q50,0 20,30 Q-20,50 -40,20 Z" fill="#6B4320" opacity=".45"/><circle cx="110" cy="80" r="16" fill="#8A5A2B" opacity=".85"/><circle cx="-120" cy="70" r="12" fill="#8A5A2B" opacity=".85"/><circle cx="60" cy="130" r="18" fill="#8A5A2B" opacity=".85"/>`;
+  let s = `<g id="${id}-st" transform="scale(0)">${stain}</g>`;
+  for (let i = 0; i < 6; i++) s += `<path id="${id}-d${i}" d="M0,-14 Q12,4 0,14 Q-12,4 0,-14 Z" fill="#9A6331" stroke="${OL}" stroke-width="3" opacity="0"/>`;
+  return s;
+}
+// splashUpd(id, t, t0): drops burst out and fall for 0.7 s after t0; the stain spreads over 0.9 s
+function splashUpd(id, t, t0) {
+  const k = t - t0;
+  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .5, d = clamp(k / .7); op($(`${id}-d${i}`), k > 0 && k < .7 ? 1 : 0); tf($(`${id}-d${i}`), Math.cos(a) * 170 * d, Math.sin(a) * 150 * d + 260 * d * d, 1, (i - 2.5) * 20); }
+  const st = $(id + '-st'); if (st) tf(st, 0, 0, E.out(clamp(k / .9)));
+}
+// callScreenSVG(name, sub): a phone-call screen (for phoneSVG 560 x 1000): avatar, name, call timer, red hang-up button
+function callScreenSVG(name = 'Dry Cleaner', sub = 'Calling… 00:12', emoji = '👔') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#2F3B4C"/>` +
+    `<circle cx="0" cy="-230" r="110" fill="#5E7A99" stroke="#fff" stroke-width="6"/><text x="0" y="-195" text-anchor="middle" font-size="110">${emoji}</text>` +
+    `<text x="0" y="-60" text-anchor="middle" font-family="Inter" font-weight="900" font-size="50" fill="#fff">${name}</text>` +
+    `<text x="0" y="0" text-anchor="middle" font-family="Inter" font-weight="700" font-size="32" fill="#C9D6E4">${sub}</text>` +
+    `<circle cx="0" cy="330" r="62" fill="#E5484D" stroke="#fff" stroke-width="5"/><path d="M-34,336 q34,-26 68,0 l-8,14 q-26,-14 -52,0 Z" fill="#fff"/>`;
+}
+// discoBallSVG(id): a mirror disco ball on a string, (0,0) = ball centre; `${id}-sp` holds sparkles (rotate it to spin)
+function discoBallSVG(id, r = 70) {
+  let s = `<path d="M0,${-r - 400} V${-r}" stroke="${OL}" stroke-width="5"/><circle r="${r}" fill="#B9C3CE" stroke="${OL}" stroke-width="${OW}"/>`;
+  for (let i = -3; i <= 3; i++) s += `<path d="M${-Math.sqrt(r * r - (i * r / 4) ** 2)},${i * r / 4} H${Math.sqrt(r * r - (i * r / 4) ** 2)}" stroke="#7F8C99" stroke-width="3"/>`;
+  for (let i = -3; i <= 3; i++) s += `<path d="M${i * r / 4},${-r * .97} Q${i * r / 2.6},0 ${i * r / 4},${r * .97}" fill="none" stroke="#7F8C99" stroke-width="3"/>`;
+  s += `<circle cx="${-r * .35}" cy="${-r * .35}" r="${r * .22}" fill="#fff" opacity=".8"/>`;
+  s += `<g id="${id}-sp">` + [...Array(10)].map((_, i) => { const a = i * Math.PI / 5; return `<circle cx="${Math.cos(a) * r * 2.4}" cy="${Math.sin(a) * r * 2.4}" r="${8 + (i % 3) * 4}" fill="${['#F7C548', '#F49AB8', '#8FD3E8', '#B7F0A0'][i % 4]}" opacity=".85"/>`; }).join('') + `</g>`;
+  return s;
+}
+// discoStageBG(id): sangeetStageBG + a disco ball (`${id}-db`) and a neon "SANGEET NIGHT" sign; animate with discoUpd
+function discoStageBG(id, sign = 'SANGEET NIGHT') {
+  return sangeetStageBG(id) + `<g transform="translate(540,470)">${discoBallSVG(id + '-db')}</g>` +
+    `<g transform="translate(540,250)"><rect x="-260" y="-48" width="520" height="96" rx="48" fill="#1C1030" stroke="#F49AB8" stroke-width="8"/><rect x="-260" y="-48" width="520" height="96" rx="48" fill="none" stroke="#F49AB8" stroke-width="22" opacity=".25"/>` +
+    `<text id="${id}-neon" y="17" text-anchor="middle" font-family="Inter" font-weight="900" font-size="48" fill="#FFE1EE" letter-spacing="4">${sign}</text></g>`;
+}
+function discoUpd(id, t) { stageSway(id, t); tf($(id + '-db-sp'), 0, 0, 1, t * 40); op($(id + '-neon'), .75 + .25 * Math.sin(t * 7)); }
