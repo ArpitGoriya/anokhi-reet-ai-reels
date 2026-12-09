@@ -2177,3 +2177,75 @@ function receptionBG(id) {
   s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#3A2F45"/><path d="M0,${FLOOR + 60} H${W} M0,${FLOOR + 180} H${W}" stroke="#55486A" stroke-width="5"/><rect x="-10" y="${FLOOR - 14}" width="${W + 20}" height="18" fill="#C9A24A" stroke="${OL}" stroke-width="4"/>`;
   return s;
 }
+// ===== Makeup artist: chauthi baar (2026-12-09) =====
+// makeupBrushSVG(len, tip): a makeup brush, handle end at (0,0), bristles pointing up (held in a hand with atHand)
+function makeupBrushSVG(len = 120, tip = '#E8A0A8') {
+  return `<rect x="-7" y="${-len * .62}" width="14" height="${len * .62}" rx="7" fill="#2E2E33" stroke="${OL}" stroke-width="3"/>` +
+    `<rect x="-9" y="${-len * .78}" width="18" height="${len * .18}" rx="3" fill="#D8C08A" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M-10,${-len * .78} Q-16,${-len * .95} 0,${-len} Q16,${-len * .95} 10,${-len * .78} Z" fill="${tip}" stroke="${OL}" stroke-width="3"/>`;
+}
+// vanityMirrorSVG(id, x, y, w, h): a make-up mirror on the wall with round bulbs all round; (x, y) = bottom centre.
+// The glass `${id}-glass` is plain (no reflection: a half reflection looks creepy, Hetvi round 1). `${id}-glow` = bulb glow.
+function vanityMirrorSVG(id, x, y, w = 460, h = 520) {
+  let s = `<g id="${id}" transform="translate(${x},${y})"><rect x="${-w / 2 - 34}" y="${-h - 34}" width="${w + 68}" height="${h + 68}" rx="30" fill="#F4E6D2" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect id="${id}-glass" x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="16" fill="#DCEBF0" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M${-w / 2 + 50},${-h + 90} L${-w / 2 + 130},${-h + 10} M${-w / 2 + 50},${-h + 170} L${-w / 2 + 210},${-h + 10}" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".7"/>`;
+  const bulbs = [];
+  for (let k = 0; k < 5; k++) bulbs.push([-w / 2 + 30 + k * (w - 60) / 4, -h - 17]);
+  for (let k = 0; k < 4; k++) { const yy = -h + 70 + k * (h - 110) / 3; bulbs.push([-w / 2 - 17, yy], [w / 2 + 17, yy]); }
+  s += `<g id="${id}-glow" opacity=".9">` + bulbs.map(([bx, by]) => `<circle cx="${bx}" cy="${by}" r="40" fill="url(#glow)"/>`).join('') + `</g>`;
+  s += bulbs.map(([bx, by]) => `<circle cx="${bx}" cy="${by}" r="17" fill="#FFF6D6" stroke="${OL}" stroke-width="3"/><circle cx="${bx - 5}" cy="${by - 5}" r="5" fill="#fff"/>`).join('');
+  return s + `</g>`;
+}
+// makeupTableSVG(x, y, w): a dressing table (top at y) with a brush cup, two palettes, lipsticks and a perfume bottle
+function makeupTableSVG(x, y, w = 640) {
+  let s = `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="0" width="${w}" height="${FLOOR - y + 10}" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w / 2 - 20}" y="-16" width="${w + 40}" height="28" rx="8" fill="#F4E6D2" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w / 2 + 30}" y="50" width="${w / 2 - 50}" height="80" rx="8" fill="${C.wood}" stroke="${OL}" stroke-width="4"/><rect x="20" y="50" width="${w / 2 - 50}" height="80" rx="8" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>` +
+    `<circle cx="${-w / 4 + 10}" cy="90" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><circle cx="${w / 4 - 10}" cy="90" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+  const cx = -w / 2 + 80;
+  s += [['#E8A0A8', -16, -8], ['#C98B62', 0, 4], ['#F2C14E', 16, 10], ['#B9A2DB', 6, -6]].map(([c, dx, r]) => `<g transform="translate(${cx + dx},-30) rotate(${r})">${makeupBrushSVG(110, c)}</g>`).join('') +
+    `<path d="M${cx - 36},-80 L${cx + 36},-80 L${cx + 28},-16 L${cx - 28},-16 Z" fill="${C.pink}" stroke="${OL}" stroke-width="4"/>`;
+  const pal = (px, cols) => `<rect x="${px - 70}" y="-46" width="140" height="30" rx="8" fill="#2E2E33" stroke="${OL}" stroke-width="4"/>` + cols.map((c, i) => `<circle cx="${px - 48 + i * 32}" cy="-31" r="10" fill="${c}"/>`).join('');
+  s += pal(-60, ['#C77F6A', '#E8A0A8', '#B3202A', '#F2C14E']) + pal(110, ['#8E5A3C', '#D9A52E', '#7A1F3D', '#F4D6C6']);
+  s += [[200, '#B3202A'], [228, '#7A1F3D'], [256, '#D9577A']].map(([lx, c]) => `<rect x="${lx - 9}" y="-52" width="18" height="36" rx="3" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><path d="M${lx - 7},-52 L${lx - 7},-70 L${lx + 7},-78 L${lx + 7},-52 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>`).join('');
+  s += `<rect x="${w / 2 - 70}" y="-84" width="44" height="68" rx="12" fill="#F4B9C8" stroke="${OL}" stroke-width="4" opacity=".9"/><rect x="${w / 2 - 58}" y="-104" width="20" height="22" rx="4" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+  return s + `</g>`;
+}
+// dupattaRackSVG(x, y, cols): a slim stand with dupattas draped over the rail (y = floor)
+function dupattaRackSVG(x, y, cols = ['#E8C25E', '#F4A6C0', '#7A1F3D']) {
+  let s = `<g transform="translate(${x},${y})"><path d="M-110,0 V-560 M110,0 V-560" stroke="${OL}" stroke-width="16"/><path d="M-110,0 V-560 M110,0 V-560" stroke="${C.goldTan}" stroke-width="8"/>` +
+    `<path d="M-130,-560 H130" stroke="${OL}" stroke-width="18" stroke-linecap="round"/><path d="M-130,-560 H130" stroke="${C.goldTan}" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M-150,0 H-70 M70,0 H150" stroke="${OL}" stroke-width="14" stroke-linecap="round"/>`;
+  cols.forEach((c, i) => {
+    const dx = -70 + i * 70, l = 300 + (i % 2) * 70;
+    s += `<path d="M${dx - 34},-560 Q${dx - 44},${-560 + l * .5} ${dx - 30},${-560 + l} L${dx + 30},${-560 + l} Q${dx + 44},${-560 + l * .5} ${dx + 34},-560 Z" fill="${c}" stroke="${OL}" stroke-width="4"/>` +
+      `<path d="M${dx - 30},${-560 + l - 16} H${dx + 30}" stroke="${C.gold}" stroke-width="8"/>` + [...Array(4)].map((_, k) => `<path d="M${dx - 22 + k * 15},${-560 + l} v18" stroke="${C.gold}" stroke-width="4" stroke-linecap="round"/>`).join('');
+  });
+  return s + `</g>`;
+}
+// bridalRoomBG(id, o): a bridal getting-ready room: blush-pink wall, marigold string on top, the bulb mirror (`${id}-m`)
+// over a make-up table (o.mx, default 400), a dupatta rack (o.rx, default 930; o.noRack hides it), warm floor.
+function bridalRoomBG(id, o = {}) {
+  const mx = o.mx || 400;
+  let s = wallSVG(o.wall || '#F7D6DA', o.low || '#EFC0C7').replace('stroke="#E2CBA6"', 'stroke="#E3A9B2"');
+  s += toranSVG(W, 0) + `<g transform="translate(0,64)">${toranSVG(W, 0)}</g>`;
+  s += vanityMirrorSVG(id + '-m', mx, 900, 440, 470) + makeupTableSVG(mx, 990, 620);
+  if (!o.noRack) s += dupattaRackSVG(o.rx || 930, FLOOR + 10);
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="${o.floor || '#C98F7A'}"/><path d="M0,${FLOOR + 90} H${W} M0,${FLOOR + 230} H${W}" stroke="#B37A66" stroke-width="5"/><rect x="-10" y="${FLOOR - 14}" width="${W + 20}" height="18" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`;
+  return s;
+}
+// portfolioPhoneSVG(id, photos, title, w): a phone showing a make-up artist's portfolio; photos (each drawn in a 400x500
+// box centred on 0,0) show one at a time with dslrShow(id, n, i, k) (ids `${id}-p0…`, counter `${id}-n`).
+function portfolioPhoneSVG(id, photos = [], title = 'Komal Makeup ✨', w = 560) {
+  const h = w * 1.78, fw = w - 80, fh = fw * 1.25;
+  const inner = `<rect x="${-w / 2 + 16}" y="${-h / 2 + 70}" width="${w - 32}" height="90" fill="${C.pinkDark}"/>` +
+    `<text x="0" y="${-h / 2 + 128}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#fff">${title}</text>` +
+    `<text x="0" y="${-h / 2 + 210}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="${C.text}">Portfolio 💄</text>` +
+    `<defs><clipPath id="${id}-cl"><rect x="${-fw / 2}" y="${-fh / 2 + 40}" width="${fw}" height="${fh}" rx="18"/></clipPath></defs>` +
+    `<rect x="${-fw / 2}" y="${-fh / 2 + 40}" width="${fw}" height="${fh}" rx="18" fill="#EEE"/><g clip-path="url(#${id}-cl)"><g transform="translate(0,40) scale(${(fw / 400).toFixed(3)})">` +
+    photos.map((ph, i) => `<g id="${id}-p${i}" opacity="0">${ph}</g>`).join('') + `</g></g>` +
+    `<rect x="${-fw / 2}" y="${-fh / 2 + 40}" width="${fw}" height="${fh}" rx="18" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<text id="${id}-n" x="0" y="${fh / 2 + 110}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}"></text>`;
+  return phoneSVG(id + '-ph', 0, 0, w, h, inner);
+}

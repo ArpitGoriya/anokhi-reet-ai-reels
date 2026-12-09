@@ -104,6 +104,8 @@ function person(id, o = {}) {
   if (o.buff && !o.buttons) s += `<path d="M-92,-170 Q-46,-140 -6,-168 M92,-170 Q46,-140 6,-168" fill="none" stroke="${topD}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
   if (o.wide) s += `<path d="M-60,-120 Q0,-60 60,-120 Q70,-40 0,-20 Q-70,-40 -60,-120 Z" fill="${topD}" opacity=".35"/>`;
   if (o.apron) s += `<path d="M-62,-200 L62,-200 L72,0 L-72,0 Z" fill="${o.apron}" stroke="${OL}" stroke-width="${OW}"/>`;
+  // brushBelt: a make-up artist's belt with brushes in it, at the waist (Makeup artist, 2026-12-09)
+  if (o.brushBelt) s += [[-44, '#E8A0A8', -10], [-22, '#F2C14E', -4], [22, '#B9A2DB', 4], [44, '#C98B62', 10]].map(([bx, c, r]) => `<g transform="translate(${bx},-14) rotate(${r})">${makeupBrushSVG(70, c)}</g>`).join('') + `<rect x="-80" y="-34" width="160" height="34" rx="8" fill="${o.brushBelt}" stroke="${OL}" stroke-width="4"/><rect x="-14" y="-30" width="28" height="26" rx="4" fill="none" stroke="${C.gold}" stroke-width="5"/>`;
   // saree pallu / dupatta across the chest
   if (o.pallu) {
     s += `<path d="M-${tw - 4},-214 Q-60,-262 -30,-262 L${tw - 20},-20 L${tw - 60},0 Z" fill="${o.pallu}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;

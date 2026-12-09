@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 - **Sister reel:** [photographer, chauthi baar](../2026-12-08-photographer-chauthi-baar-repost/REEL.md): same art style and story shape, new people and set.
 
 ## Brief
@@ -35,7 +35,7 @@
 
 - The pasted brief stopped at 26–29 s; scenes 7 onward are filled in following the voice-over and the photographer reel.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-09)
 
 Script: [script.txt](script.txt)
 
@@ -56,11 +56,51 @@ Script: [script.txt](script.txt)
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-makeup-take1.mp3` (50.6 s, female voice). Pauses over 0.35 s cut down
+  (`output/female-makeup-take1-tight.mp3`, 49.1 s), so it doesn't feel slow (learned from the 1 kurta reel).
 
 ## Video
 
-(not yet)
+- `output/2026-12-09-makeup-artist-chauthi-baar.mp4` (50.3 s, 1080x1920, no music), video 1 sent 2026-12-09.
+- Mansi stands at the vanity (no sitting pose yet); the mirror glass is plain, no reflection.
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0–8.5 s | Bridal room (blush wall, bulb mirror, makeup table, dupatta rack, marigolds): Komal dabs, freezes, points at Mansi's wine lehenga | "Is lehenge ke saath… CHAUTHI baar?! 💄😳", then "Kyun? End mein twist hai 👀" |
+| 2 | 8.5–13.3 s | Flashback, cream home with the wooden almari: Mansi twirls in the wine lehenga, a camera flash | "⏪ Pichle saal… sangeet 💃", tag "Sangeet ka lehenga 💃", "✨ Ek baar pehna · 1 baar ✓" |
+| 3 | 13.3–14.8 s | Mansi (mint kurti) hangs the lehenga in the almari, doors shut | "Almari mein… 🔒" |
+| 4 | 14.8–19.2 s | Idea bulb, she photographs the lehenga, phone listing card | "Kyun na ise rent par de doon?" · "Photo 📸 → Rent ✓" · "Wine Lehenga · Rent par ✓" |
+| 5 | 19.2–21.5 s | Dark red card | "Asli TWIST! 🔥" |
+| 6 | 21.5–30.8 s | Back in the bridal room: Komal's phone portfolio flips through 3 girls in the wine lehenga | "Look 1/3 · Soft glam" → "2/3 · Bold red lips" → "3/3 · Dewy look", "Teeno ne MERA lehenga pehna! 😳" |
+| 7 | 30.8–33.8 s | Three booking notifications, Mansi 😳 → 😉 | "🔔 Booking ✓ Wine Lehenga · Shaadi 1 / 2 / 3" |
+| 8 | 33.8–36.4 s | Coin jar fills | "Booked ✓" ×3, "Is season: 3 bookings ✓", "Kamaai shuru 💰" |
+| 9 | 36.4–41.9 s | Komal's last dab, brush down, hands folded | "Didi, agle hafte mera portfolio shoot hai… ye lehenga book ho sakta hai? 🙏" |
+| 10 | 41.9–43.9 s | Mansi laughs, phone with the listing | "Makeup artist bhi CUSTOMER 😂" |
+| 11 | 43.9–50.3 s | Blush end card: logo, Mansi and Komal full-body waving, comment box types RENT | "Apne outfits rent par do, aur kamao ✨", "Comment RENT 👇" |
+
+## Caption
+
+```
+Makeup artist boli: "Is lehenge ke saath main CHAUTHI baar makeup kar rahi hoon!" 😳💄
+
+Sangeet ka lehenga 1 baar pehna… phir Anokhi Reet pe rent par de diya ✨
+Is season: 3 shaadiyan, 3 bookings, aur kamaai bhi shuru 💰
+
+Aur ab makeup artist khud book karna chahti hai 😂
+
+Apne outfits rent par dekar kamana hai? Comment RENT 👇
+
+#LehengaOnRent #RentAndEarn #WeddingSeason2026 #AnokhiReet #BridalMakeup
+```
+
+**Pinned comment:** Aapka kaunsa lehenga almari mein bas pada hai? 👇
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `bridalRoomBG`, `vanityMirrorSVG` (bulb mirror), `makeupTableSVG`,
+  `dupattaRackSVG`, `makeupBrushSVG`, `portfolioPhoneSVG` (a phone portfolio that flips photos with `dslrShow`).
+- New look option `brushBelt` in `animation/engine/lib.js` (a make-up artist's belt with brushes).
+- Cast: `MANSI.wine` / `.mint`, `KOMAL_MUA` (the make-up artist), `MUA_GIRLS`.
 
 ## Feedback rounds
 

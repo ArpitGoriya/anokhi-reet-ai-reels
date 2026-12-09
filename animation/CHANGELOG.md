@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-09: a bridal getting-ready room (Makeup artist: chauthi baar)
+
+- **New props:** `bridalRoomBG(id, o)` (blush wall, marigold strings, bulb mirror over a make-up table, dupatta rack),
+  `vanityMirrorSVG(id, x, y, w, h)` (round bulbs, `${id}-glow` to pulse; plain glass, no reflection),
+  `makeupTableSVG`, `dupattaRackSVG`, `makeupBrushSVG(len, tip)`, `portfolioPhoneSVG(id, photos)` (flip with `dslrShow`).
+- **New look option:** `brushBelt: colour` (brushes in a belt at the waist; pairs with `apron`).
+- **New cast:** `MANSI.wine` / `.mint`, Komal the make-up artist (`KOMAL_MUA`), `MUA_GIRLS`.
+- **Next:** a sitting pose (on a stool at the vanity) would make getting-ready scenes feel truer.
+
 ## 2026-12-07: a generic dream-board app (Dream board vs Real life)
 
 - **New props:** `pinCardSVG(c, d, dup, w, h, bg)` (a saved pin with a lookalike lehenga on a dress form),

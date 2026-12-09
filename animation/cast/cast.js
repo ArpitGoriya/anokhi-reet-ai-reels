@@ -657,3 +657,11 @@ const DEV_Y = {
 const ROHIT_D = Object.assign({}, BHAIYA_G, { safa: '#C0262D', skin: '#B97A55', skin2: '#A0663F', top: '#F7E7C6', topD: '#D6B97A' });
 const PIHU = { hairStyle: 'long', earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66', top: '#F28CB1', topD: '#D96E96', pallu: '#FFD3E2', border: C.gold, embroidery: true, skirt: { c: '#F28CB1', d: '#D96E96', b: C.gold, w: 190 } };
 const GIRL_10 = { hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B9784F', top: '#F06A9A', topD: '#D24F80', pants: { c: '#F3E6CF', d: '#DCCBAE', hem: 150 } };
+
+// Mansi again (Makeup artist: chauthi baar, 2026-12-09): her wine sangeet lehenga with a gold border, and a mint kurti at home.
+MANSI.wine = dress(MANSI_BASE, { top: '#7A1F3D', topD: '#5C1730', pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#7A1F3D', d: '#5C1730', b: C.gold, w: 210, pattern: 'border', pc: '#E8C25E' } });
+MANSI.mint = dress(MANSI_BASE, { top: '#A8DCC4', topD: '#86C2A6', pallu: '#E4F4EC', border: '#E8C25E', pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } });
+// Komal the make-up artist (20s): black apron, brush belt, hair in a bun, phone in hand. Not KOMAL (the shopper).
+const KOMAL_MUA = { hairStyle: 'bun', top: '#F4B9C8', topD: '#D9919F', apron: '#26262B', brushBelt: '#3A3A42', earrings: true, bangles: false, bindi: false, skin: '#B97A55', skin2: '#A0663F', pants: { c: '#2E2E33', d: '#1F1F24', hem: 150 } };
+// 3 girls in Komal's portfolio, each a different look, all in Mansi's wine lehenga
+const MUA_GIRLS = [['bun', '#E0AE86'], ['long', '#A86B48'], ['braid', '#C98B62']].map(([hs, sk]) => Object.assign({}, MANSI.wine, { hairStyle: hs, skin: sk, skin2: sk, gajra: hs !== 'long', sindoor: true }));
