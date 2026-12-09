@@ -1,6 +1,6 @@
 // ===== Sangeet se 1 din pehle… lehenge pe CHAI gir gayi ☕😱 (cozy living room, market, disco sangeet stage; female voice) =====
 // Kinjal (KINJAL_C) narrates; Bhumi (BHUMI), Mummy (MUMMY), the dulhan (BRIDE_O). The app is named in Bhumi's line
-// (teammate's script), so the watermark shows from that line on. No prices (brand "Never say").
+// Round 1: the app stays a mystery ("ye app", ? ? ? header) and is revealed as Anokhi Reet at the end. No prices.
 const KC = KINJAL_C, PEACH = { c: '#F6A98E', d: '#E08A6F', dupatta: '#F8D8C8' };
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
 const feet = sc => FLOOR + 40 - 372 * sc;
@@ -109,8 +109,8 @@ addScene('c18', 'c20', {
   upd(t) { sofaUpd('s6', t); }
 });
 addScene('c20', 'c22', {
-  svg: sofaScene('s6b'), html: bub(540, 380, 820, '-1', '', '"<span class="hl">Anokhi Reet</span> dekh. Apne <span class="hl">sheher</span> mein hi milega" 📲', 38),
-  cam: [1.04, 1.07], fy: 900, capY: 1420,
+  svg: sofaScene('s6b'), html: bub(540, 380, 820, '-1', '', '"Ye <span class="hl">app</span> dekh. Apne <span class="hl">sheher</span> mein hi milega" 📲', 38),
+  noWm: true, cam: [1.04, 1.07], fy: 900, capY: 1420,
   upd(t) { sofaUpd('s6b', t); }
 });
 
@@ -119,9 +119,9 @@ const STEPS = [['c22', '📍 <span class="hl">City</span> ✓'], ['c23', '🎉 <
 addScene('c22', 'c26', {
   svg: room('s7', { night: true, noWindow: true, lamp: true, lampX: 200 }) + `<g transform="translate(200,420)"><g data-t="c22" data-k="pop">${countdownClockSVG('s7c', 'SHAAM 7 PM', 95)}</g></g>` +
     stand('s7p', KC.home, 210, feet(.62), .62) +
-    `<g transform="translate(680,860) scale(.86)"><g data-t="c22-0.1" data-k="pop">${phoneSVG('s7ph', 0, 0, 560, 1000, arPickScreen('s7a', { chips: ['📍 City', '🎉 Sangeet', '📅 Slot'], pick: 1 }))}</g></g>`,
+    `<g transform="translate(680,860) scale(.86)"><g data-t="c22-0.1" data-k="pop">${phoneSVG('s7ph', 0, 0, 560, 1000, arPickScreen('s7a', { chips: ['📍 City', '🎉 Sangeet', '📅 Slot'], pick: 1, mystery: true }))}</g></g>`,
   html: STEPS.map(([a, h], i) => pillH(540, 330, a, h, 'gold', i < 3 ? `${STEPS[i + 1][0]}-0.05` : '')).join(''),
-  cam: [1, 1.03], fy: 860, capY: 1390,
+  noWm: true, cam: [1, 1.03], fy: 860, capY: 1390,
   upd(t) {
     chipOnAR('s7a', 0, P(t, T('c22') + .3, .25)); chipOnAR('s7a', 1, P(t, T('c23') + .2, .25)); chipOnAR('s7a', 2, P(t, T('c25'), .25));
     [0, 1, 2, 3].forEach(i => op($(`s7a-r${i}`), P(t, T('c23') + .6 + i * .1, .2)));
@@ -135,7 +135,7 @@ addScene('c22', 'c26', {
 addScene('c26', 'c28', {
   svg: trialRoomBG('s8') + `<circle cx="540" cy="820" r="400" fill="url(#glow)" opacity=".75"/>` + `<g id="s8tw">${stand('s8p', KC.peach, 0, feet(.84), .84)}</g>` + sparks([[300, 560], [780, 540], [540, 470], [260, 900], [820, 880]], 'c26+0.3'),
   html: pillH(540, 330, 'c26', '🪞 <span class="hl">Trial</span> ✓', 'green', 'c27-0.05') + pillH(540, 330, 'c27', 'Pehle wale se bhi <span class="hl">SUNDAR</span> 😍', 'maroon'),
-  cam: [1, 1.05], fy: 820, capY: 1420,
+  noWm: true, cam: [1, 1.05], fy: 820, capY: 1420,
   upd(t) {
     const tw = P(t, T('c26') + .2, 1.0, E.io), sx = Math.cos(tw * Math.PI * 2);
     tf($('s8tw'), 540, 0, Math.abs(sx) < .15 ? .15 * Math.sign(sx || 1) : sx, 0, 0, 0, 1);
@@ -148,7 +148,7 @@ addScene('c28', 'c31', {
   svg: bokehBG('s9') + bust('s9p', KC.peach, 540, FLOOR + 160, 1.25) +
     `<g transform="translate(560,1000)">${commentChipsSVG('s9k', ['Haan 😭', 'Darzi ne dhokha diya 🙄', 'Kapda chhota ho gaya 🙈'])}</g>`,
   html: pillH(540, 340, 'c28', 'Shaadi se pehle aisa <span class="hl">disaster</span> hua hai? 👇', 'gold'),
-  cam: [1, 1.04], fy: 860, capY: 1390,
+  noWm: true, cam: [1, 1.04], fy: 860, capY: 1390,
   upd(t) {
     bokehUpd('s9', t); commentChips('s9k', 3, t, T('c29'), .6, -260, 120);
     life('s9p', t, { pivot: 0, mouth: talkMouth(t, true), brows: 'up', look: [0, 0], tilt: Math.sin(t * 2) * 3, R: t > T('c30') ? [150, -60] : [9, -14], hR: 'point', L: [9, -14], seed: 1 });
@@ -159,7 +159,7 @@ addScene('c28', 'c31', {
 addScene('c31', 'c35', {
   svg: discoStageBG('s10') + `<g id="s10kw">${stand('s10p', KC.peach, 0, feet(.8), .8)}</g>` + `<g id="s10bw">${stand('s10b', BRIDE_O, 0, feet(.8), .8)}</g>` + sparks([[200, 760], [880, 720]], 'c31+0.2'),
   html: pillH(540, 380, 'c31', '🎶 <span class="hl">Agle din:</span> sangeet', 'gold', 'c33-0.05') + bub(560, 400, 860, 'c33', '', '"Ye <span class="hl">kab liya?!</span> Pehle wale se bhi achha hai!" 😍', 38),
-  cam: [1, 1.04], fy: 820, capY: 1390,
+  noWm: true, cam: [1, 1.04], fy: 820, capY: 1390,
   upd(t) {
     discoUpd('s10', t);
     const beat = Math.sin(t * 6), stop = t > T('c33') - .2;
@@ -174,7 +174,7 @@ addScene('c31', 'c35', {
 addScene('c35', 'c37', {
   svg: discoStageBG('s11') + stand('s11p', KC.peach, 280, feet(.78), .78) + stand('s11m', MUMMY, 730, feet(.82), .82) + `<g id="s11cup">${teaCupSVG(true)}</g>`,
   html: bub(560, 400, 820, 'c36', '', '"Chai ne toh <span class="hl">UPGRADE</span> kara diya" 😂', 40),
-  cam: [1, 1.05], fy: 820, capY: 1390,
+  noWm: true, cam: [1, 1.05], fy: 820, capY: 1390,
   upd(t) {
     discoUpd('s11', t);
     const M = life('s11m', t, { mouth: t > T('c36') ? talkMouth(t, true) : 'big', brows: 'up', closed: Math.floor(t * 2.5) % 3 === 0, look: [-.7, 0], tilt: Math.sin(t * 7) * 4, R: [70, -110], hR: 'fist', L: [9, -14], seed: 4 });
@@ -183,33 +183,38 @@ addScene('c35', 'c37', {
   }
 });
 
-// ================= S13 the toast: Kinjal raises a chai cup to the camera — "Thank you, chai ☕😎" =================
-addScene('c37', 'c39', {
-  svg: discoStageBG('s12') + stand('s12p', KC.peach, 540, feet(.95), .95) + `<g id="s12cup">${teaCupSVG(true)}</g>` + sparks([[260, 700], [820, 680], [540, 560]], 'c38'),
-  html: bub(540, 330, 640, 'c38', '', '"<span class="hl">Thank you,</span> chai!" ☕😎', 46),
-  cam: [1, 1.12], fy: 760, capY: 1390,
+// ================= S13 the reveal: "Aur woh app kaun sa tha?…" — the ? ? ? header flips to Anokhi Reet =================
+addScene('c37', 'c39+0.8', {
+  svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s13r', 540, 860, .18, C.gold) + `<circle cx="540" cy="860" r="460" fill="url(#glow)" opacity=".5"/>` +
+    `<g transform="translate(600,860) scale(.82)"><g data-t="c37" data-k="pop">${phoneSVG('s13ph', 0, 0, 560, 1000, arPickScreen('s13a', { chips: ['📍 City', '🎉 Sangeet', '📅 Slot'], pick: 1, mystery: true }))}</g></g>` +
+    stand('s13p', KC.peach, 170, feet(.6), .6) + sparks([[300, 520], [880, 520], [260, 1220], [900, 1200], [600, 420]], 'c38') + flash('s13fl'),
+  html: pillH(540, 340, 'c37', 'Woh <span class="hl">app</span> kaun sa? 🤔', 'gold', 'c38-0.05') +
+    `<div class="title" style="top:340px;font-size:88px" data-t="c38">Anokhi <span class="g">Reet</span> ✨</div>`,
+  noWm: true, cam: [1, 1.06], fy: 860, capY: 1420,
   upd(t) {
-    discoUpd('s12', t);
-    const up = P(t, T('c37') + .4, .6, E.out);
-    const K = life('s12p', t, { mouth: t > T('c38') ? 'grin' : 'smile', brows: 'up', look: [0, 0], wink: t > T('c38') + .4, tilt: 5, R: [lerp(30, 140, up), lerp(-100, -60, up)], hR: 'fist', L: [9, -14], seed: 1 });
-    atHand('s12cup', 's12p', K.hr, 0, -16, 0, .85);
+    tf($('s13r'), 540, 860, 1, t * 8);
+    const rv = t > T('c38');
+    op($('s13a-real'), P(t, T('c38'), .2)); op($('s13a-sel'), 1); op($('s13a-bk'), 1);
+    [0, 1, 2].forEach(i => chipOnAR('s13a', i, 1)); [0, 1, 2, 3].forEach(i => op($(`s13a-r${i}`), 1));
+    const fl = t - T('c38'); op($('s13fl'), fl > 0 && fl < .3 ? (1 - fl / .3) * .8 : 0);
+    life('s13p', t, { mouth: rv ? 'grin' : 'smile', brows: 'up', look: [.8, -.3], wink: rv && t > T('c38') + .5, R: [80, -40], hR: 'point', L: [9, -14], seed: 1 });
   }
 });
 
 // ================= S14 end card: logo, "Last minute outfit chahiye? ⏰", comment box typing OUTFIT; Kinjal waves =================
-addScene('c39', 9999, {
+addScene('c39+0.8', 9999, {
   svg: `<defs><linearGradient id="s14pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1E6"/><stop offset="1" stop-color="#F9C9B4"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#s14pk)"/>` +
     rosettes('s14r', 540, 760, .16, C.red) + `<g transform="translate(540,676)"><g data-t="c40" data-k="pop">${commentBoxSVG('s14cb', 700)}</g></g>` +
-    sparks([[150, 560], [930, 560]], 'c39') + stand('s14p', KC.peach, 540, feet(.56), .56) + `<g id="s14cup">${teaCupSVG(true)}</g>`,
+    sparks([[150, 560], [930, 560]], 'c39+0.8') + stand('s14p', KC.peach, 540, feet(.56), .56) + `<g id="s14cup">${teaCupSVG(true)}</g>`,
   html: `<img id="s14wm" style="position:absolute;left:290px;top:250px;width:500px" src="">` +
-    `<div class="bubble" style="left:540px;top:540px;width:760px;font-size:44px" data-t="c39+0.2">Last minute <span class="hl">outfit</span> chahiye? ⏰</div>` +
+    `<div class="bubble" style="left:540px;top:540px;width:760px;font-size:44px" data-t="c39+0.9">Last minute <span class="hl">outfit</span> chahiye? ⏰</div>` +
     pillH(540, 1275, 'c40+0.3', 'Comment <span class="hl">OUTFIT</span> 👇', 'big'),
   noWm: true, tin: .3, trans: 'rise', cam: [1, 1.03], fy: 760, capY: 1385,
   init() { $('s14wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },
   upd(t) {
     tf($('s14r'), 540, 760, 1, t * 5);
     commentType('s14cb', t, T('c40') + .2, 'OUTFIT', 700, 7);
-    const K = life('s14p', t, { speak: true, brows: 'up', look: [.3, -.3], tilt: 5, R: WAVE(t, T('c39')), hR: 'open', L: [60, -110], hL: 'fist', seed: 1 });
+    const K = life('s14p', t, { speak: true, brows: 'up', look: [.3, -.3], tilt: 5, R: WAVE(t, T('c39') + .8), hR: 'open', L: [60, -110], hL: 'fist', seed: 1 });
     atHand('s14cup', 's14p', K.hl, 0, -10, 0, .5);
   }
 });

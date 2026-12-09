@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** round 1 made (video 2), waiting for feedback
 
 ## Brief
 
@@ -23,7 +23,9 @@
 
 ## Teammate changes (override the brand defaults for this reel only)
 
-- The app is named mid-reel, in Bhumi's line ("Anokhi Reet dekh"): kept, and the Anokhi Reet watermark shows from that line on.
+- Round 1 (teammate): the app name is kept a secret until the end for suspense. Bhumi says "Ye app dekh", the phone shows "? ? ?",
+  and a new line before the CTA reveals it: "Aur woh app kaun sa tha?… Anokhi Reet." No watermark until the end card.
+- Round 1 (teammate): the "Thank you, chai!" toast is removed.
 - Slow-motion hook with a freeze frame before the splash; disco lights on the sangeet stage.
 - Audience-question bubbles at 29–32 s ("Haan 😭", "Darzi ne dhokha diya 🙄", "Kapda chhota ho gaya 🙈").
 
@@ -57,7 +59,7 @@ Script: [script.txt](script.txt)
 | 12 | 40–43 s | Aur maine chai ka cup uthake bola, "Thank you, chai!" | Kinjal raises a chai cup to camera like a toast · "Thank you, chai ☕😎" |
 | 13 | 43–45 s | Aapko bhi last minute outfit chahiye? Comment karo OUTFIT. | End card: logo, Kinjal full-body · "Last minute outfit chahiye? ⏰" · comment box types OUTFIT · "Comment OUTFIT 👇" |
 
-## Caption (as given)
+## Caption (round 1: the app name moved to the end, the toast line removed)
 
 ```
 Sangeet KAL tha… aur aaj lehenge pe CHAI gir gayi ☕😱
@@ -65,11 +67,11 @@ Sangeet KAL tha… aur aaj lehenge pe CHAI gir gayi ☕😱
 Dry cleaner: "3 din lagenge"
 Market mein bheed, budget mein kuch nahi 😩
 
-Shaam ko Anokhi Reet khola, apne sheher mein peach lehenga mila 📲
+Shaam ko ek app khola, apne sheher mein peach lehenga mila 📲
 Trial liya… pehle wale se bhi sundar 😍
 
 Mummy: "Chai ne toh upgrade kara diya!" 😂
-Main: "Thank you, chai ☕😎"
+Aur woh app? Anokhi Reet ✨
 
 Last minute outfit chahiye? Comment OUTFIT 👇
 
@@ -80,10 +82,15 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 
 ## Voice-over
 
+- Take 2 (round 1, in use): `output/female-chai-take2.mp3` (50.1 s) → pauses cut `output/female-chai-take2-tight.mp3` (49.8 s).
+
 - Take 1: `output/female-chai-take1.mp3` (53.0 s, female voice). Pauses over 0.35 s cut down
   (`output/female-chai-take1-tight.mp3`, 52.1 s). Longer than the brief's ~45 s because of the number of lines.
 
 ## Video
+
+- Round 1 (video 2): `output/2026-12-09-sangeet-se-pehle-chai.mp4` (51.0 s). Rows 1–12 below are from video 1 and now run
+  about 1–2 s earlier.
 
 - `output/2026-12-09-sangeet-se-pehle-chai.mp4` (53.3 s, 1080x1920, no music), video 1 sent 2026-12-09.
 - The sofa scene is drawn waist-up behind the sofa (no sitting pose yet). The dulhan wears an orange lehenga (`BRIDE_O`).
@@ -96,14 +103,14 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 | 4 | 11.8–16.1 s | Mummy trips, the cup flies, SPLASH, the brown stain spreads, both freeze 😱 | "Poora lehenga… BHOORA ☕" |
 | 5 | 16.1–18.2 s | Kinjal (stained) on the phone; call screen "Dry Cleaner" | "Teen din lagenge 🤷‍♂️", calendar "Sangeet: KAL" |
 | 6 | 18.2–21.7 s | Crowded market, lehengas in shop windows, Kinjal sweating 😩 | "Market mein bheed 😩", tags "Budget se bahar 💸" / "Bahut mehenga 😬" |
-| 7 | 21.7–26.8 s | Kinjal crying on the sofa, Bhumi beside her with a phone (watermark on from her line) | "Main ro rahi thi… 😭", "Anokhi Reet dekh. Apne sheher mein hi milega 📲" |
-| 8 | 26.8–32.4 s | Evening: clock "SHAAM 7 PM", the app: City → Sangeet → peach lehenga picked → Booked ✓ | "📍 City ✓" → "🎉 Sangeet ✓" → "🍑 Peach lehenga ✓" → "📅 Appointment ✓" |
+| 7 | 21.7–26.8 s | Kinjal crying on the sofa, Bhumi beside her with a phone | "Main ro rahi thi… 😭", "Ye app dekh. Apne sheher mein hi milega 📲" |
+| 8 | 26.8–32.4 s | Evening: clock "SHAAM 7 PM", the app (header "? ? ?"): City → Sangeet → peach lehenga picked → Booked ✓ | "📍 City ✓" → "🎉 Sangeet ✓" → "🍑 Peach lehenga ✓" → "📅 Appointment ✓" |
 | 9 | 32.4–34.9 s | Trial room: Kinjal twirls in the peach lehenga | "🪞 Trial ✓", "Pehle wale se bhi SUNDAR 😍" |
 | 10 | 34.9–38.5 s | Kinjal asks the viewers; comment chips float up | "Shaadi se pehle aisa disaster hua hai? 👇", "Haan 😭", "Darzi ne dhokha diya 🙄", "Kapda chhota ho gaya 🙈" |
 | 11 | 38.5–43.1 s | Sangeet stage, disco ball, neon "SANGEET NIGHT": Kinjal dances; the dulhan runs up | "🎶 Agle din: sangeet", "Ye kab liya?! Pehle wale se bhi achha hai! 😍" |
 | 12 | 43.1–45.9 s | Mummy laughs, chai cup in hand | "Chai ne toh UPGRADE kara diya 😂" |
-| 13 | 45.9–49.1 s | Kinjal raises a chai cup to the camera, winks | "Thank you, chai! ☕😎" |
-| 14 | 49.1–53.3 s | End card: logo, Kinjal full-body in peach with her chai, comment box types OUTFIT | "Last minute outfit chahiye? ⏰", "Comment OUTFIT 👇" |
+| 13 | 44.5–47.4 s | Round 1: the reveal. Maroon card, the phone's "? ? ?" header flips to Anokhi Reet with a flash; Kinjal points and winks | "Woh app kaun sa? 🤔" → "Anokhi Reet ✨" |
+| 14 | 47.4–51.0 s | End card: logo, Kinjal full-body in peach with her chai, comment box types OUTFIT | "Last minute outfit chahiye? ⏰", "Comment OUTFIT 👇" |
 
 ## Added to the library
 
@@ -114,4 +121,9 @@ Last minute outfit chahiye? Comment OUTFIT 👇
 
 ## Feedback rounds
 
-(none yet)
+**Round 1 (2026-12-09)**
+- Teammate: "Remove the thankyou chai one" → the line and the toast scene are gone.
+- Teammate: "tell the app name anokhi reet at the end so there is suspense" → Bhumi now says "Ye app dekh", the app
+  screen shows "? ? ?", no watermark mid-reel, and a new line before the CTA: "Aur woh app kaun sa tha?… Anokhi Reet."
+  with a reveal scene (the header flips to Anokhi Reet). Caption updated to match.
+- Voice recorded again (take 2) for the changed lines; captions re-timed. Video 2 sent.
