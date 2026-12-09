@@ -676,3 +676,20 @@ const KINJAL_C = {
 };
 // Bhumi (20s): Kinjal's cousin in a purple kurti, the one who says "Anokhi Reet dekh".
 const BHUMI = { hairStyle: 'pony', top: '#7A4FA0', topD: '#5D3A7E', earrings: true, bangles: false, skin: '#D19A72', skin2: '#BD8460', pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } };
+
+// Disha (Aunty: papa ki kamaai, 2026-12-09): 20s, rents a new look for each of 5 weddings; calm, a little cheeky.
+// Not BRIDESMAIDS' Disha. Looks: mehendi yellow, sangeet pink, shaadi red, reception navy, sky blue (today).
+const DISHA_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F' };
+const DISHA_LOOKS = [['#F7C548', '#D9A52E', '#E26A8A'], ['#F49AB8', '#D9779A', '#FFD3E2'], ['#C0262D', '#97151B', '#F2C14E'], ['#1F3260', '#15244A', '#E8C25E'], ['#9CCDEB', '#76AFD3', '#E8F4FB']];
+const DISHA_R = {
+  mehendi: dress(DISHA_BASE, { top: '#F7C548', topD: '#D9A52E', pallu: '#E26A8A', border: C.red, embroidery: true, skirt: { c: '#F7C548', d: '#D9A52E', b: C.red, w: 205 } }),
+  sangeet: dress(DISHA_BASE, { top: '#F49AB8', topD: '#D9779A', pallu: '#FFD3E2', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#F49AB8', d: '#D9779A', b: C.gold, w: 210 } }),
+  shaadi: dress(DISHA_BASE, { top: '#C0262D', topD: '#97151B', pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, gajra: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 215, pattern: 'border', pc: '#F2C14E' } }),
+  reception: dress(DISHA_BASE, { top: '#1F3260', topD: '#15244A', pallu: '#E8C25E', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#1F3260', d: '#15244A', b: C.gold, w: 210 } }),
+  sky: dress(DISHA_BASE, { top: '#9CCDEB', topD: '#76AFD3', pallu: '#E8F4FB', border: '#E8C25E', embroidery: true, necklace: true, skirt: { c: '#9CCDEB', d: '#76AFD3', b: '#E8C25E', w: 215, pattern: 'border', pc: '#FFFFFF' } }),
+};
+// Disha's Mummy: green saree (flared lehenga-style look). Not MUMMY.
+const MUMMY_DS = { hairStyle: 'bun', top: '#3E8E5A', topD: '#2E6E45', pallu: '#F2C14E', border: C.gold, sindoor: true, earrings: true, skin: '#B9784F', skin2: '#A0663F', skirt: { c: '#3E8E5A', d: '#2E6E45', b: C.gold, w: 210 } };
+// Kokila aunty (50s): loud, orange saree, big bindi, a plate in hand. Her son (20s) in a cream kurta.
+const KOKILA = { hairStyle: 'greybun', top: '#E8822E', topD: '#C76A1E', pallu: '#C0262D', border: C.gold, sindoor: true, bindi: 'big', necklace: true, earrings: true, wide: true, skin: '#B07150', skin2: '#9A6143', skirt: { c: '#E8822E', d: '#C76A1E', b: C.red, w: 220 } };
+const KOKILA_SON = { male: true, mustache: true, skin: '#B07150', skin2: '#9A6143', hair: '#1E140F', top: '#F2E2C4', topD: '#D9C39A', buttons: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } };

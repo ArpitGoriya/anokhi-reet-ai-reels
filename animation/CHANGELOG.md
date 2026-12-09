@@ -3,6 +3,15 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-09: wedding lunch area, big bindi, My Rentals screen (Aunty: papa ki kamaai)
+
+- **New props:** `lunchAreaBG(id, o)` (marigold canopy, back tables with guests `${id}-g0..3` who turn round with
+  `guestsTurn(id, k)`, a buffet), `marigoldCanopySVG(y)`, `buffetCounterSVG(x, y, w)`, `spoonSVG(len)`,
+  `rentalsScreen(id, looks, labels, {mystery})` (rows `${id}-r0..4`, "Rented ✓").
+- **New look option:** `bindi: 'big'`.
+- **New cast:** `DISHA_R` (mehendi / sangeet / shaadi / reception / sky), `MUMMY_DS`, `KOKILA`, `KOKILA_SON`.
+- **Next:** a sitting-at-table pose would suit lunch scenes.
+
 ## 2026-12-09: chai splash, slow motion, disco stage (Sangeet se pehle chai)
 
 - **New props:** `teaCupSVG(steam)`, `chaiTraySVG(n)`, `chaiSplashSVG(id)` + `splashUpd(id, t, t0)` (drops fly, a brown

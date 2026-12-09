@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -42,7 +42,7 @@
 
 - The pasted brief stopped at 37–42 s; scenes from there on follow the voice-over.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-09)
 
 Script: [script.txt](script.txt)
 
@@ -63,11 +63,53 @@ Script: [script.txt](script.txt)
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-aunty-take1.mp3` (51.4 s, female voice). Pauses over 0.35 s cut down
+  (`output/female-aunty-take1-tight.mp3`, 49.5 s).
 
 ## Video
 
-(not yet)
+- `output/2026-12-09-aunty-papa-ki-kamaai.mp4` (50.7 s, 1080x1920, no music), video 1 sent 2026-12-09.
+- No watermark until the end card; the app is "ek app" / "? ? ?" until the reveal.
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0–7.6 s | Wedding lunch under a marigold canopy (round tables, buffet): Kokila aunty jabs her spoon at Disha, plate in hand; Mummy shrinks | "Aunty ne SABKE saamne bola 😳", bubble "Har shaadi mein NAYA lehenga? Papa ki kamaai uda rahi hai! 🙄" |
+| 2 | 7.6–13.1 s | The guests at the back turn round 👀; Disha stays calm and smiles | "Sab dekhne lage 👀" → "Jawab? End mein twist hai 👀" |
+| 3 | 13.1–23.1 s | Montage: 5 "Shaadi 1–5" cards, then Disha in each look on its own colour | "5 shaadi · 5 looks ✨", "Mehendi 💛" → "Sangeet 💗" → "Shaadi ❤️" → "Reception 💙" → "Aaj 🩵" |
+| 4 | 23.1–25.0 s | Dark red card | "Asli TWIST! 🔥" |
+| 5 | 25.0–27.0 s | Disha turns her phone towards aunty | "📲 Phone dikhaya 😌" |
+| 6 | 27.0–29.4 s | The phone: "? ? ? · My Rentals", 5 rows pop in, each "Rented ✓" | "Paanchon rent pe ✓" |
+| 7 | 29.4–32.7 s | Split card: one red lehenga / five small lehengas | "Aunty ki beti · 1 lehenga, 1 baar 💸" / "Disha · 5 shaadi, 5 looks 😌", "Aunty, Papa ki kamaai bilkul SAFE hai 😌" |
+| 8 | 32.7–34.6 s | Mummy sits up straight, proud; Disha winks | "Mummy: proud 😎" |
+| 9 | 34.6–37.5 s | Disha asks the viewers; comment chips float up | "Aapke rishtedaaron mein aisi aunty hai? 👇", "Har shaadi mein 😭", "2-3 hain 🙈", "Main hi hoon 😂" |
+| 10 | 37.5–44.1 s | Aunty goes quiet, puts the plate down, her son walks in; she asks softly; Disha and Mummy share a look | "Aunty… chup 🤐", "Beta… mere bete ki shaadi hai, uski behen ko bhi bata dena 🙏" |
+| 11 | 44.1–46.4 s | Reveal: the phone's "? ? ?" flips to Anokhi Reet with a flash | "Woh app? 🤔" → "Anokhi Reet ✨" |
+| 12 | 46.4–50.7 s | Sky-blue end card: logo, Disha full-body waving, comment box types OUTFIT | "Har shaadi, naya look ✨", "Comment OUTFIT 👇" |
+
+## Caption
+
+```
+Aunty ne sabke saamne bola: "Har shaadi mein naya lehenga? Papa ki kamaai uda rahi hai!" 🙄
+
+Is season 5 shaadiyan, 5 alag looks 💛💗❤️💙🩵
+Aur paanchon… rent pe 😌
+
+Aunty: "Beta, mere bete ki shaadi hai… uski behen ko bhi bata dena" 😂
+
+Woh app? Anokhi Reet ✨
+Har shaadi mein naya look chahiye? Comment OUTFIT 👇
+
+#ShaadiSeason #LehengaOnRent #DesiAunty #WeddingSeason2026 #AnokhiReet
+```
+
+**Pinned comment:** Aapki family mein "naya lehenga phir se?" kaun bolta hai? 😂👇
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `lunchAreaBG` (+ `guestsTurn`), `marigoldCanopySVG`, `buffetCounterSVG`,
+  `spoonSVG`, `rentalsScreen` (a "My Rentals" list with the "? ? ?" mystery header option).
+- New look option in `animation/engine/lib.js`: `bindi: 'big'` (a large bindi with a gold ring).
+- Cast: `DISHA_R` (5 looks) + `DISHA_LOOKS`, `MUMMY_DS`, `KOKILA`, `KOKILA_SON`.
 
 ## Feedback rounds
 

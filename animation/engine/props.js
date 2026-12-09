@@ -2303,3 +2303,63 @@ function discoStageBG(id, sign = 'SANGEET NIGHT') {
     `<text id="${id}-neon" y="17" text-anchor="middle" font-family="Inter" font-weight="900" font-size="48" fill="#FFE1EE" letter-spacing="4">${sign}</text></g>`;
 }
 function discoUpd(id, t) { stageSway(id, t); tf($(id + '-db-sp'), 0, 0, 1, t * 40); op($(id + '-neon'), .75 + .25 * Math.sin(t * 7)); }
+// ===== Aunty: papa ki kamaai (2026-12-09) =====
+// spoonSVG(): a steel spoon, handle end at (0,0), bowl pointing up (hold it in a fist with atHand, rotate to point)
+function spoonSVG(len = 120) {
+  return `<rect x="-6" y="${-len * .7}" width="12" height="${len * .7}" rx="6" fill="#D8DEE4" stroke="${OL}" stroke-width="3"/>` +
+    `<ellipse cx="0" cy="${-len * .82}" rx="18" ry="26" fill="#D8DEE4" stroke="${OL}" stroke-width="3"/><ellipse cx="-5" cy="${-len * .86}" rx="5" ry="9" fill="#fff" opacity=".8"/>`;
+}
+// buffetCounterSVG(x, y, w): a buffet counter (top at y) with a skirted cloth, steel chafing dishes with lids and steam
+function buffetCounterSVG(x, y, w = 700) {
+  let s = `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="0" width="${w}" height="${FLOOR - y + 10}" fill="#F7E7C6" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${-w / 2},0 ${[...Array(10)].map((_, i) => `Q${-w / 2 + (i + .5) * w / 10},60 ${-w / 2 + (i + 1) * w / 10},0`).join(' ')}" fill="#C0262D" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="${-w / 2 - 14}" y="-14" width="${w + 28}" height="22" rx="8" fill="#FFFDF7" stroke="${OL}" stroke-width="4"/>`;
+  const n = Math.max(2, Math.round(w / 200));
+  for (let i = 0; i < n; i++) {
+    const dx = -w / 2 + (i + .5) * w / n;
+    s += `<g transform="translate(${dx},-14)"><rect x="-70" y="-50" width="140" height="50" rx="8" fill="#C9CED4" stroke="${OL}" stroke-width="4"/><path d="M-66,-50 Q0,-110 66,-50 Z" fill="#E3E7EB" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-84" r="9" fill="#C9CED4" stroke="${OL}" stroke-width="3"/>` +
+      `<g class="sway"><path d="M-20,-104 q-10,-14 0,-28 q10,-14 0,-28 M20,-104 q-10,-14 0,-28 q10,-14 0,-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g></g>`;
+  }
+  return s + `</g>`;
+}
+// marigoldCanopySVG(y): a shamiana / canopy roof of marigold-and-white drapes with hanging marigold strings
+function marigoldCanopySVG(y = 0) {
+  let s = '';
+  for (let i = 0; i < 8; i++) { const x0 = i * W / 8, x1 = (i + 1) * W / 8; s += `<path d="M${x0},${y} Q${(x0 + x1) / 2},${y + 120} ${x1},${y} Z" fill="${i % 2 ? '#FFF6E6' : C.marigold}" stroke="${OL}" stroke-width="4"/>`; }
+  for (let i = 0; i <= 8; i++) { const x = i * W / 8; for (let k = 0; k < 6; k++) s += `<circle cx="${x}" cy="${y + 20 + k * 34}" r="${k === 5 ? 12 : 15}" fill="${k % 2 ? '#E8962E' : C.marigold}" stroke="${OL}" stroke-width="3"/>`; }
+  return s;
+}
+// lunchAreaBG(id, o): a wedding lunch area under a marigold canopy: warm wall, two round tables in the back with
+// guests' heads (o.guests, `${id}-g0..3` to turn), a buffet counter (o.buffetX, default 820; o.noBuffet hides it)
+function lunchAreaBG(id, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#F8E6CC"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#F1D6B4"/>` + marigoldCanopySVG(0) + fairyLightsSVG(250);
+  if (!o.noBuffet) s += buffetCounterSVG(o.buffetX || 820, FLOOR - 240, 520);
+  if (o.guests !== false) {
+    const G = [[150, '#2F7F7A', '#1E140F'], [330, '#F2C14E', '#3A2A22'], [620, '#7A4FA0', '#2A1A14'], [800, '#E8822E', '#5A5550']];
+    G.forEach(([gx, top, hair], i) => {
+      s += `<g transform="translate(${gx},${FLOOR - 250})"><g id="${id}-g${i}"><path d="M-60,110 Q-60,30 0,30 Q60,30 60,110 Z" fill="${top}" stroke="${OL}" stroke-width="4"/>` +
+        `<circle cx="0" cy="-10" r="44" fill="#C98B62" stroke="${OL}" stroke-width="4"/><path d="M-46,-14 Q-40,-62 0,-60 Q40,-62 46,-14 Q30,-40 0,-40 Q-30,-40 -46,-14 Z" fill="${hair}"/>` +
+        `<g id="${id}-g${i}-e" opacity="0"><circle cx="-14" cy="-6" r="5" fill="${OL}"/><circle cx="14" cy="-6" r="5" fill="${OL}"/><ellipse cx="0" cy="16" rx="7" ry="9" fill="#6E2A22"/></g></g></g>`;
+    });
+    s += roundTableSVG(240, FLOOR - 140, 380, '#FFF6E6') + roundTableSVG(710, FLOOR - 140, 380, '#FFF6E6');
+  }
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#C9A27A"/>`;
+  for (let x = 0; x < W + 200; x += 180) s += `<path d="M${x},${FLOOR} L${x - 120},${H}" stroke="#B48C64" stroke-width="5"/>`;
+  return s;
+}
+// guestsTurn(id, k): the back-row guests turn round to look (0 = backs, 1 = faces showing)
+function guestsTurn(id, k) { for (let i = 0; i < 4; i++) op($(`${id}-g${i}-e`), clamp(k * 1.5 - i * .15)); }
+// rentalsScreen(id, looks, o): a "My Rentals" list for phoneSVG(…, 560, 1000): 5 rows (`${id}-r0..`) each with a
+// lehenga thumb, a label and a green "Rented ✓"; o.mystery shows the "? ? ?" header with `${id}-real` hidden.
+function rentalsScreen(id, looks, labels, o = {}) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + (o.mystery ? arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` : arHeader()) +
+    `<text x="-220" y="-330" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">My Rentals 🛍️</text>`;
+  looks.forEach((lk, i) => {
+    const y = -250 + i * 150;
+    s += `<g id="${id}-r${i}" opacity="0" transform="translate(0,${y})"><rect x="-230" y="0" width="460" height="130" rx="20" fill="#fff" stroke="#E6E0D9" stroke-width="3"/>` +
+      `<rect x="-216" y="12" width="106" height="106" rx="12" fill="#FFF2DF"/><g transform="translate(-163,38)">${lehengaHangerSVG('', lk, .24)}</g>` +
+      `<text x="-90" y="58" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${labels[i]}</text>` +
+      `<rect x="-90" y="76" width="160" height="38" rx="19" fill="${C.emerald}"/><text x="-10" y="103" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#fff">Rented ✓</text></g>`;
+  });
+  return s;
+}

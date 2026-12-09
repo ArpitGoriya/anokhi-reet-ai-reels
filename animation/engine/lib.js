@@ -174,7 +174,8 @@ function person(id, o = {}) {
   s += `<ellipse cx="-60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/><ellipse cx="60" cy="-340" rx="16" ry="9" fill="${C.blush}" opacity=".35"/>`;
   s += `<g id="${id}-tear" opacity="0"><path d="M-46,-356 Q-56,-338 -46,-330 Q-36,-338 -46,-356 Z" fill="#9FD3F0" stroke="${OL}" stroke-width="2.5"/><circle cx="-49" cy="-339" r="2.5" fill="#fff"/></g>`;
   s += `<g id="${id}-blush" opacity="0"><ellipse cx="-58" cy="-342" rx="24" ry="13" fill="#E26A5E" opacity=".55"/><ellipse cx="58" cy="-342" rx="24" ry="13" fill="#E26A5E" opacity=".55"/><path d="M-70,-346 l8,-8 M-58,-346 l8,-8 M50,-346 l8,-8 M62,-346 l8,-8" stroke="#C24B44" stroke-width="3"/></g>`;
-  if (o.bindi !== false && !male) s += `<circle cx="0" cy="-418" r="7" fill="${C.red}"/>`;
+  // bindi: 'big' = a large round bindi with a gold ring, for loud aunties (Aunty: papa ki kamaai, 2026-12-09)
+  if (o.bindi !== false && !male) s += o.bindi === 'big' ? `<circle cx="0" cy="-420" r="13" fill="${C.red}" stroke="${C.gold}" stroke-width="3"/>` : `<circle cx="0" cy="-418" r="7" fill="${C.red}"/>`;
   // a pandit's tilak (look option tilak: true): three sandal lines with a red dot (Dulha gayab, 2026-12-02)
   if (o.tilak) s += `<path d="M-30,-452 H30 M-34,-438 H34 M-30,-424 H30" stroke="#F3D9A4" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-438" r="7" fill="${C.red}"/>`;
   if (o.glasses) s += `<g fill="none" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="-378" r="27"/><circle cx="38" cy="-378" r="27"/><path d="M-11,-380 Q0,-388 11,-380"/></g>`;
