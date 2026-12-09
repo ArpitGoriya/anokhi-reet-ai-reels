@@ -2432,3 +2432,15 @@ function venueGateBG(id) {
   s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#2C3B2E"/><path d="M340,${FLOOR} L740,${FLOOR} L900,${H} L180,${H} Z" fill="#8E1B22" opacity=".85"/>`;
   return s;
 }
+// ===== Photographer influencer (2026-12-09) =====
+// blueHomeBG(id, o): a home room with a light blue wall, a window and a wooden floor (the flashback set); o.winX moves the window
+function blueHomeBG(id, o = {}) {
+  return wallSVG('#CFE6F2', '#B9D8E8') + windowSVG(o.winX || 90, 420, 210, 250, { curtain: '#F2C14E', night: false }) +
+    `<g transform="translate(${o.frameX || 470},520)"><rect x="-70" y="-80" width="140" height="160" rx="10" fill="#fff" stroke="${OL}" stroke-width="5"/><circle cy="-10" r="34" fill="#F49AB8"/><path d="M-40,50 Q0,20 40,50" stroke="#7FB77E" stroke-width="10" fill="none"/></g>`;
+}
+// lookPhoto(id, look, label, bg): a 400x300 photo (for dslrBackSVG) of a woman in `look` at a wedding, with a label strip
+function lookPhoto(id, look, label, bg = '#F7D9A8') {
+  return `<rect x="-200" y="-150" width="400" height="300" fill="${bg}"/><g transform="translate(-200,-150) scale(.37)">${toranSVG(W, 0)}</g>` +
+    bust(id, look, 0, 190, .52) + `<rect x="-190" y="96" width="380" height="44" rx="22" fill="#141110" opacity=".75"/>` +
+    `<text y="127" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#fff">${label}</text>`;
+}

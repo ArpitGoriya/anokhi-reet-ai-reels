@@ -109,6 +109,9 @@ function person(id, o = {}) {
   if (o.hoodie) s += `<path d="M-96,-250 Q-100,-300 -40,-296 L40,-296 Q100,-300 96,-250 Q50,-226 0,-226 Q-50,-226 -96,-250 Z" fill="${topD}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<path d="M-20,-232 V-160 M20,-232 V-160" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/><circle cx="-20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/><circle cx="20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/>` +
     `<path d="M-66,-104 L66,-104 L84,-24 L-84,-24 Z" fill="${topD}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-92,-8 H92" stroke="${topD}" stroke-width="14"/>`;
+  // cape: colour, an open floor-length Indo-western cape / long jacket over the outfit, panels at both sides (Photographer influencer, 2026-12-09)
+  if (o.cape) s += [-1, 1].map(k => `<path d="M${k * (tw - 6)},-246 Q${k * (tw + 40)},40 ${k * (tw + 70)},300 L${k * (tw - 10)},320 Q${k * (tw - 30)},40 ${k * 40},-250 Z" fill="${o.cape}" fill-opacity=".88" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M${k * (tw + 66)},296 L${k * (tw - 8)},314" stroke="${C.gold}" stroke-width="8"/>`).join('');
   // brushBelt: a make-up artist's belt with brushes in it, at the waist (Makeup artist, 2026-12-09)
   if (o.brushBelt) s += [[-44, '#E8A0A8', -10], [-22, '#F2C14E', -4], [22, '#B9A2DB', 4], [44, '#C98B62', 10]].map(([bx, c, r]) => `<g transform="translate(${bx},-14) rotate(${r})">${makeupBrushSVG(70, c)}</g>`).join('') + `<rect x="-80" y="-34" width="160" height="34" rx="8" fill="${o.brushBelt}" stroke="${OL}" stroke-width="4"/><rect x="-14" y="-30" width="28" height="26" rx="4" fill="none" stroke="${C.gold}" stroke-width="5"/>`;
   // saree pallu / dupatta across the chest

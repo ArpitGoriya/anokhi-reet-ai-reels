@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -38,7 +38,7 @@
 - "teeno Anokhi Reet se rent pe" → "teeno ek app se rent pe"; Riya's phone shows "? ? ? · Rented ✓ ✓ ✓"; no
   watermark mid-reel. A reveal line before the CTA: "Aur woh app? Anokhi Reet." Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-09)
 
 Script: [script.txt](script.txt)
 
@@ -81,11 +81,34 @@ Har shaadi mein naya look chahiye? Comment OUTFIT 👇
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-pi-take1.mp3` (47.0 s, female voice); pauses over 0.35 s cut (`output/female-pi-take1-tight.mp3`, 46.7 s).
 
 ## Video
 
-(not yet)
+- `output/2026-12-09-photographer-influencer.mp4` (47.9 s, 1080x1920, no music), video 1 sent 2026-12-09.
+- No watermark until the end card; the app is "ek app" / "? ? ?" until the reveal.
+
+| # | Time | Scene | On screen |
+|---|------|-------|-----------|
+| 1 | 0–7.5 s | Marigold arch on a cream-gold wall, maroon carpet: Riya in lilac Indo-western; Mehul (green cap) lowers his camera, squints and points | "Har shaadi mein ALAG designer?! Influencer ho kya? 😳📸" |
+| 2 | 7.5–9.7 s | Riya alone under the arch, smirks and winks | "Sach? End mein twist hai 👀" |
+| 3 | 9.7–12.1 s | Flashback (light blue home, full colour), Riya in a grey t-shirt with her phone; 3 invites pop | "⏪ Is season…", "Shaadi 1/2/3 💌" |
+| 4 | 12.1–15.1 s | The almari opens; tags pop; Riya buries her face 😩 | "Sabne dekha ✓", "Photos mein ✓", "Repeat ❌" |
+| 5 | 15.1–18.7 s | Card with 3 outfits; Riya shakes her head | "3 naye designer outfits? 😱", "Budget: NAHI 🙅‍♀️" |
+| 6 | 18.7–20.6 s | Dark red card | "Asli TWIST! 🔥" |
+| 7 | 20.6–22.1 s | Back at the wedding: Mehul turns his camera towards Riya | "📸 Camera dikhaya" |
+| 8 | 22.1–27.3 s | The camera screen flips 1/3 → 2/3 → 3/3; Riya smirks | "Shaadi 1 · Mint lehenga 💚" → "Shaadi 2 · Red saree ❤️" → "Shaadi 3 · Lilac Indo-western 💜" |
+| 9 | 27.3–31.1 s | Riya's phone "? ? ? · My Rentals", 3 rows "Rented ✓" | "Teeno RENT pe 😎" |
+| 10 | 31.1–35.2 s | Split card: faded outfits "1x" / bright outfits "✓" | "Khareedti toh · 3 outfits, 1-1 baar ❌" / "Rent pe · 3 looks, no repeat ✅" |
+| 11 | 35.2–41.2 s | Mehul leans in, hand at his mouth, whispering; Riya bursts out laughing | "Madam… meri wife ko bhi bata do, woh har shaadi se pehle mujhse ladti hai 😭😂" → "Photographer bhi FAN ho gaya 😂📸" |
+| 12 | 41.2–42.8 s | Reveal: the phone's "? ? ?" flips to Anokhi Reet with a flash | "Woh app? 🤔" → "Anokhi Reet ✨" |
+| 13 | 42.8–47.9 s | Lilac end card: logo, Riya full-body waving, comment box types OUTFIT | "Har shaadi mein naya designer look 👗", "Comment OUTFIT 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `blueHomeBG` (light blue home room), `lookPhoto` (a camera photo of a look).
+- New look option in `animation/engine/lib.js`: `cape: colour` (an open Indo-western cape / long jacket).
+- Cast: `RIYA_I` (home / mint / saree / lilac), `MEHUL_P` (photographer in a green cap).
 
 ## Feedback rounds
 

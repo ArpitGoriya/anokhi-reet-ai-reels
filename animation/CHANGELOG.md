@@ -3,6 +3,13 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-09: Indo-western cape, blue home, camera photo of a look (Photographer influencer)
+
+- **New look option:** `cape: colour` (open floor-length cape / long jacket; drop it for busts with `cape: null`).
+- **New props:** `blueHomeBG(id, {winX, frameX})`, `lookPhoto(id, look, label, bg)` for `dslrBackSVG`.
+- **New cast:** `RIYA_I` (home / mint / saree / lilac), `MEHUL_P`.
+- **Next:** a proper drape for saree looks.
+
 ## 2026-12-09: bedroom, white-flower venue, slow-mo entry, hoodie, smirk (Ex ki shaadi)
 
 - **New props:** `girlsBedroomBG(id, {noBed})`, `inviteScreen(a, b)` (an e-invite for phoneSVG), `jaimalaSVG(w, drop)`,

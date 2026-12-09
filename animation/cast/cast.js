@@ -710,3 +710,14 @@ const NEHA_X = { hairStyle: 'bun', glasses: true, earrings: true, skin: '#B07150
 const ROHAN_X = { male: true, hairStyle: 'quiff', skin: '#C68A62', skin2: '#AE7350', hair: '#1E140F', top: '#F2E2C4', topD: '#D9C39A', buttons: true, embroidery: true, sleeveTo: .95, safa: '#E26A3A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 230 } };
 const ROHAN_MOM = { hairStyle: 'greybun', glasses: true, top: '#E26A8A', topD: '#C24E70', pallu: '#F6C6D3', border: C.gold, sindoor: true, necklace: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', skirt: { c: '#E26A8A', d: '#C24E70', b: C.gold, w: 210 } };
 const PRIYA_X = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 210 } };
+
+// Photographer influencer (2026-12-09): Riya (late 20s), a new rented designer look at each of 3 weddings. Not RIYA.
+const RIYA_I_BASE = { hairStyle: 'long', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const RIYA_I = {
+  home: dress(RIYA_I_BASE, { top: '#9AA0A8', topD: '#7E848C', bangles: false, pants: { c: '#3E4A5E', d: '#2E384A', hem: 20 } }),
+  mint: dress(RIYA_I_BASE, { top: '#A8E0C8', topD: '#84C7AA', pallu: '#E6F6EE', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#A8E0C8', d: '#84C7AA', b: C.gold, w: 215, pattern: 'border', pc: '#FFFFFF' } }),
+  saree: dress(RIYA_I_BASE, { hairStyle: 'bun', gajra: true, top: '#C0262D', topD: '#97151B', pallu: '#C0262D', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 200 } }),
+  lilac: dress(RIYA_I_BASE, { top: '#C7A6E0', topD: '#A684C4', cape: '#E3D2F2', necklace: true, bangles: true, skirt: { c: '#B793D6', d: '#9A76BC', b: '#E8C25E', w: 205, pattern: 'sequin', pc: '#FFFFFF' } }),
+};
+// Mehul the wedding photographer: PHOTOG_CAP's look with a green cap (black shirt, big camera)
+const MEHUL_P = dress(PHOTOG_CAP, { cap: '#2F8F4E' });
