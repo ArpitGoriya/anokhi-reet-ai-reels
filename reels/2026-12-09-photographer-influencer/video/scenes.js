@@ -12,13 +12,13 @@ const tagSVG = (x, y, at, txt, col = C.red) => `<g transform="translate(${x},${y
   `<text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${col}">${txt}</text></g></g>`;
 const LOOKS3 = [{ c: '#A8E0C8', d: '#84C7AA', dupatta: '#E6F6EE' }, { c: '#C0262D', d: '#97151B', dupatta: '#F2C14E' }, { c: '#B793D6', d: '#9A76BC', dupatta: '#E3D2F2' }];
 const SHOTS = ['c17', 'c18', 'c19'];
-const SHOT_TXT = ['Shaadi 1 · <span class="hl">Mint lehenga</span> 💚', 'Shaadi 2 · <span class="hl">Red saree</span> ❤️', 'Shaadi 3 · <span class="hl">Lilac Indo-western</span> 💜'];
+const SHOT_TXT = ['Function 1 · <span class="hl">Mint lehenga</span> 💚', 'Function 2 · <span class="hl">Red saree</span> ❤️', 'Function 3 · <span class="hl">Lilac Indo-western</span> 💜'];
 
 // ================= S1 wedding arch: Mehul lowers his camera, squints, points — "Influencer ho kya? 😳📸" =================
 addScene(0, 'c6', {
   svg: WED('s1') + `<circle cx="330" cy="800" r="340" fill="url(#glow)" opacity=".7"/>` + stand('s1p', RI.lilac, 320, feet(.8), .8) + stand('s1h', MEHUL_P, 790, feet(.8), .8) +
     `<g id="s1cam">${cameraSVG()}</g>` + sparks([[180, 560], [470, 540]], '0.3'),
-  html: `<div class="title" style="top:380px;font-size:60px;-webkit-text-stroke-color:#4a0002" data-t="c3">Har shaadi mein <span class="g">ALAG</span> designer?!<br>Influencer ho kya? 😳📸</div>`,
+  html: `<div class="title" style="top:380px;font-size:60px;-webkit-text-stroke-color:#4a0002" data-t="c3">Har function mein <span class="g">ALAG</span> designer?!<br>Influencer ho kya? 😳📸</div>`,
   noWm: true, cam: [1, 1.05], fy: 820,
   upd(t) {
     const down = P(t, T('c2'), .5, E.io), talk = t > T('c3');
@@ -42,8 +42,8 @@ addScene('c8', 'c10', {
   svg: blueHomeBG('s3') + stand('s3p', RI.home, 300, feet(.84), .84) + `<g id="s3ph">${phoneSVG('s3pp', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#FFF6E6"/>`)}</g>` +
     [0, 1, 2].map(i => `<g transform="translate(${700 + (i - 1) * 40},${560 + i * 210})"><g data-t="c9+${(i * .25).toFixed(2)}" data-k="pop">` +
       `<rect x="-170" y="-80" width="340" height="160" rx="22" fill="#7A1B2A" stroke="${OL}" stroke-width="5"/><rect x="-154" y="-64" width="308" height="128" rx="14" fill="none" stroke="${C.gold}" stroke-width="4"/>` +
-      `<text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff">Shaadi ${i + 1} 💌</text></g></g>`).join('') + flashbackFrameSVG(),
-  html: pillH(540, 330, 'c8', '⏪ <span class="hl">Is season…</span>', 'gold'),
+      `<text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff">Function ${i + 1} 💌</text></g></g>`).join('') + flashbackFrameSVG(),
+  html: pillH(540, 330, 'c8', '⏪ 1 shaadi · <span class="hl">3 functions</span>', 'gold'),
   noWm: true, cam: [1, 1.04], fy: 820,
   upd(t) {
     const P3 = life('s3p', t, { mouth: t > T('c9') + .4 ? 'o' : 'smile', brows: 'up', look: [.6, -.2], R: [60, -110], hR: 'fist', L: [9, -14], seed: 1 });
@@ -124,7 +124,7 @@ addScene('c17', 'c20', {
 // ================= S9 Riya's phone: "? ? ? · My Rentals" — Rented ✓ ✓ ✓ — "Teeno RENT pe 😎" =================
 addScene('c20', 'c22', {
   svg: WED('s9') + `<rect width="${W}" height="${H}" fill="#2A1A14" opacity=".3"/>` +
-    `<g transform="translate(560,820) scale(.9)"><g data-t="c20" data-k="pop">${phoneSVG('s9ph', 0, 0, 560, 1000, rentalsScreen('s9r', LOOKS3, ['Shaadi 1', 'Shaadi 2', 'Shaadi 3'], { mystery: true }))}</g></g>` +
+    `<g transform="translate(560,820) scale(.9)"><g data-t="c20" data-k="pop">${phoneSVG('s9ph', 0, 0, 560, 1000, rentalsScreen('s9r', LOOKS3, ['Function 1', 'Function 2', 'Function 3'], { mystery: true }))}</g></g>` +
     stand('s9p', RI.lilac, 150, feet(.6), .6),
   html: pillH(540, 300, 'c21', 'Teeno <span class="hl">RENT</span> pe 😎', 'green'),
   noWm: true, cam: [1, 1.04], fy: 830, capY: 1420,
@@ -166,7 +166,7 @@ addScene('c25', 'c30', {
 // ================= S12 the reveal: "Aur woh app?" — the ? ? ? header flips to Anokhi Reet =================
 addScene('c30', 'c31+0.8', {
   svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s12r', 540, 860, .18, C.gold) + `<circle cx="540" cy="860" r="460" fill="url(#glow)" opacity=".5"/>` +
-    `<g transform="translate(600,860) scale(.82)"><g data-t="c30" data-k="pop">${phoneSVG('s12ph', 0, 0, 560, 1000, rentalsScreen('s12a', LOOKS3, ['Shaadi 1', 'Shaadi 2', 'Shaadi 3'], { mystery: true }))}</g></g>` +
+    `<g transform="translate(600,860) scale(.82)"><g data-t="c30" data-k="pop">${phoneSVG('s12ph', 0, 0, 560, 1000, rentalsScreen('s12a', LOOKS3, ['Function 1', 'Function 2', 'Function 3'], { mystery: true }))}</g></g>` +
     stand('s12p', RI.lilac, 170, feet(.6), .6) + sparks([[300, 520], [880, 520], [260, 1220], [900, 1200], [600, 420]], 'c31') + flash('s12fl'),
   html: pillH(540, 340, 'c30', 'Woh <span class="hl">app</span>? 🤔', 'gold', 'c31-0.05') +
     `<div class="title" style="top:340px;font-size:88px" data-t="c31">Anokhi <span class="g">Reet</span> ✨</div>`,

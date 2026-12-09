@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-09
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** round 1 done (video 2), waiting for feedback
 
 ## Brief
 
@@ -61,11 +61,11 @@ Script: [script.txt](script.txt)
 ## Caption (amounts dropped, app name moved to the end)
 
 ```
-Photographer bola: "Madam, aap har shaadi mein alag designer lehenga… influencer ho kya?" 😳📸
+Photographer bola: "Madam, aap har function mein alag designer lehenga… influencer ho kya?" 😳📸
 
-💚 Shaadi 1: Mint lehenga
-❤️ Shaadi 2: Red saree
-💜 Shaadi 3: Lilac Indo-western
+💚 Function 1: Mint lehenga
+❤️ Function 2: Red saree
+💜 Function 3: Lilac Indo-western
 
 Teeno ek app se RENT pe 😎 Teen looks, zero repeat.
 
@@ -112,4 +112,11 @@ Har shaadi mein naya look chahiye? Comment OUTFIT 👇
 
 ## Feedback rounds
 
-(none yet)
+### Round 1 (2026-12-09, Dhruvi)
+
+- Asked: "Dont say 3 shadi ke invite aaye use shadi ka invite aaya aur usme mujhe 3 functions attend karne the."
+- Done: voice line now "Mujhe ek shaadi ka invite aaya… aur usme teen functions attend karne the." To match, also:
+  "aap har function mein alag designer lehenga…" (photographer), "Pehle function mein… doosre mein… teesre mein…";
+  on screen "Har function mein ALAG designer?!", "⏪ 1 shaadi · 3 functions", invites "Function 1/2/3 💌", camera
+  "Function 1/2/3", phone rows "Function 1/2/3". Caption lines "Function 1/2/3".
+- New voice take 2 (`output/female-pi-take2-tight.mp3`, 52.1 s); captions retimed. Video 2: 53.3 s.
