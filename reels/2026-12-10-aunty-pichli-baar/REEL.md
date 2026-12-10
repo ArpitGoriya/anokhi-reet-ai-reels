@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-10
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
 - "Maine Anokhi Reet pe ek naya lehenga rent kiya" → "maine ek app pe ek naya lehenga rent kiya"; phone header "? ? ?";
   no logo mid-reel. A reveal line before the CTA: "Aur woh app? Anokhi Reet." Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-10)
 
 Script: [script.txt](script.txt)
 
@@ -71,11 +71,38 @@ Har shaadi mein naya outfit chahiye? Comment OUTFIT
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/female-ap-take1.mp3` (53.0 s, female voice); pauses over 0.35 s cut (`output/female-ap-take1-tight.mp3`,
+  52.0 s). Whisper matched 98 of 167 words; most caption starts snapped by hand to the pauses in the voice.
 
 ## Video
 
-(not yet)
+- `output/2026-12-10-aunty-pichli-baar.mp4` (53.2 s, 1080x1920, no music), video 1 sent 2026-12-10.
+- The "PAKDI GAYI" scoreboard sits in the same top-right spot in every wedding scene: 0 → 1 (Shaadi 2) → 2 (Shaadi 3)
+  → 0 (Shaadi 4), with a pulse each time it changes.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–5.7 s | marigold | Hansa aunty close-up, squinting, finger up, plate in hand · "Har shaadi mein ek AUNTY 🙄", bubble "Ye wala PICHLI baar bhi pehna tha na? 🙄" |
+| 2 | 5.7–9.5 s | marigold | Shreya winks; tags float up "@HansaAunty 😂", "@mummy 🙈", "@bua 😅" · "Aunty ko tag karoge 😂" |
+| 3 | 9.5–12.6 s | Shaadi 1, marigold | Shreya dancing in the blue lehenga · "SHAADI 1 💛 · Blue lehenga", "Sab theek ✅" |
+| 4 | 12.6–19.4 s | Shaadi 2, pink floral | Same blue lehenga; aunty walks straight up and points · "Ye toh Mehta ji ki shaadi mein pehna tha na? 👀"; Shreya 😬 · PAKDI GAYI 1 😩 |
+| 5 | 19.4–24.6 s | Shaadi 3, blue lights | Pink saree, relieved; aunty peeks out from behind a pillar · "Ye toh DIWALI mein pehni thi! 🪔" · PAKDI GAYI 2 😭 |
+| 6 | 24.6–28.5 s | home | Shreya (yellow t-shirt) opens the almari; every outfit gets a tag "Aunty ne dekha ✓"; facepalm · "Sab AUNTY ne dekh liye 🤦‍♀️" |
+| 7 | 28.5–31.2 s | lilac | "Aapke ghar mein aisi aunty hai? 👇", comments "Har function mein 😭", "2-3 hain 🙈", "Main hi hoon 😂"; aunty glaring |
+| 8 | 31.2–34.6 s | phone | App "? ? ?": 🎉 Wedding → the emerald lehenga picked → Rent → "Booked ✓" · "Shaadi 4 ki taiyari 😎" |
+| 9 | 34.6–37.8 s | Shaadi 4, white-gold | Shreya's entry in emerald; aunty puts her plate down, fists ready, 💥 · "Aunty READY 🥊" |
+| 10 | 37.8–41.1 s | Shaadi 4 | Aunty's eyes scan up and down; mouth opens… closes… · "Kuch bol hi nahi paayi 😶" · PAKDI GAYI 0 😎 |
+| 11 | 41.1–45.8 s | Shaadi 4 | "Achha hai… naya liya? 😐" → "Har baar NAYA, aunty 😌" |
+| 12 | 45.8–47.5 s | maroon | Reveal: "? ? ?" turns into Anokhi Reet · "Anokhi Reet ✨" |
+| 13 | 47.5–53.2 s | Shaadi 4 | Shreya waving, aunty thumbs up with her plate, comment box types OUTFIT, logo · "Har shaadi mein NAYA outfit 👗" → "Comment OUTFIT 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `weddingThemeBG(id, theme)` (four wedding looks: marigold, pink, blue,
+  white), `counterBadgeSVG` + `counterSet` (a big scoreboard badge), `pillarSVG` (a pillar to hide behind),
+  `seenTagSVG` (a small hanging tag).
+- New look option in `animation/engine/lib.js`: `glassesChain: colour` (a beaded chain on the glasses).
+- Cast: `SHREYA_H` (blue / pink / emerald / home), `HANSA_A`.
 
 ## Feedback rounds
 

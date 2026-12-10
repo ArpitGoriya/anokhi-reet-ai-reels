@@ -787,3 +787,14 @@ const JIGNESH_W = { male: true, hairStyle: 'short', hair: '#1A120D', skin: '#C08
 const HETAL_W = { hairStyle: 'bun', earrings: true, bindi: true, sindoor: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#E8742E', topD: '#C95E1E', pallu: '#F2C14E', border: C.gold, skirt: { c: '#E8742E', d: '#C95E1E', b: C.gold, w: 205 } };
 const KRUPA_W = { hairStyle: 'long', earrings: true, bangles: true, skin: '#E0AE86', skin2: '#C9946C', hair: '#2A1A14', top: '#F2C230', topD: '#D4A41C', pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } };
 const KRUPA_MOM_W = { hairStyle: 'bun', earrings: true, sindoor: true, bindi: true, bangles: true, wide: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A14', top: '#8E1F3A', topD: '#6E142C', pallu: '#E8A0B0', border: C.gold, skirt: { c: '#8E1F3A', d: '#6E142C', b: C.gold, w: 210 } };
+
+// Aunty pichli baar (2026-12-10): Shreya (narrator, renter; SHREYA_H.blue / .pink / .emerald / .home; not SHREYA) and
+// Hansa aunty (HANSA_A: purple saree, glasses on a gold chain, always holding a plate).
+const SHREYA_H_BASE = { hairStyle: 'long', earrings: true, bangles: true, bindi: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const SHREYA_H = {
+  blue: dress(SHREYA_H_BASE, { top: '#3F6FC4', topD: '#2F559E', pallu: '#9CC0F0', border: C.gold, embroidery: true, necklace: true, skirt: { c: '#3F6FC4', d: '#2F559E', b: C.gold } }),
+  pink: dress(SHREYA_H_BASE, { top: '#F06A9A', topD: '#D04F80', pallu: '#F06A9A', border: C.gold, necklace: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 200 } }),
+  emerald: dress(SHREYA_H_BASE, { top: C.emerald, topD: C.emeraldDark, pallu: '#A6D3B0', border: C.gold, embroidery: true, necklace: true, gajra: true, skirt: { c: C.emerald, d: C.emeraldDark, b: C.gold } }),
+  home: dress(SHREYA_H_BASE, { bindi: false, bangles: false, top: '#F2C230', topD: '#D4A41C', pants: { c: '#4A6A9A', d: '#36527A', hem: 20 } }),
+};
+const HANSA_A = { hairStyle: 'bun', glasses: true, glassesChain: '#D9A52E', wide: true, earrings: true, sindoor: true, bindi: true, bangles: true, necklace: true, skin: '#B97A55', skin2: '#A66A47', hair: '#3A2A22', top: '#7A4FA0', topD: '#5D3A7E', pallu: '#B48AD6', border: C.gold, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold, w: 215 } };

@@ -2775,3 +2775,46 @@ function shopBrowseScreen(id, shop) {
   });
   return s;
 }
+
+// ===== Aunty pichli baar (2026-12-10): four wedding looks, a scoreboard badge, a pillar, "seen" tags =====
+// weddingThemeBG(id, theme): one wedding backdrop per theme so a reel can hop between weddings: 'marigold' (yellow
+// marigold drapes), 'pink' (pink floral arch), 'blue' (navy hall with blue fairy lights), 'white' (white-gold arch and
+// chandelier). Floor at FLOOR. Hanging strings of bulbs `.twinkle` on 'blue'.
+function weddingThemeBG(id, theme = 'marigold') {
+  if (theme === 'marigold') return weddingHallBG(id);
+  if (theme === 'white') return flowerVenueBG(id) + chandelierSVG(220, 150, .55) + chandelierSVG(860, 150, .55);
+  if (theme === 'pink') return archStageBG(id, { wall: '#F9DCE4', low: '#F2C4D2', arch: '#E8A6BC', flowers: ['#F06A9A', '#FFFFFF', '#F7A8C0'], lights: 520, floor: '#E9C3CE', carpet: '#F7D3DE' }) +
+    [120, 960].map(x => `<g transform="translate(${x},0)">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle cx="${(i % 2) * 30 - 15}" cy="${120 + i * 70}" r="30" fill="${i % 3 ? '#F06A9A' : '#FFFFFF'}" stroke="${OL}" stroke-width="3"/>`).join('')}</g>`).join('');
+  // blue lights
+  let s = archStageBG(id, { wall: '#22325E', low: '#1A2648', arch: '#3A4E86', flowers: ['#9CC8F2', '#FFFFFF'], lights: 520, floor: '#2C3B66', carpet: '#3E5A9A' });
+  for (let r = 0; r < 3; r++) {
+    const y0 = 140 + r * 150; s += `<path d="M0,${y0} Q540,${y0 + 110} 1080,${y0}" fill="none" stroke="#0F1830" stroke-width="3"/>`;
+    for (let i = 1; i < 14; i++) { const x = i * 1080 / 14, y = y0 + 110 * 4 * (x / 1080) * (1 - x / 1080) * .5 * 2;
+      s += `<circle class="twinkle" cx="${x}" cy="${y + 10}" r="9" fill="${i % 2 ? '#9CD3FF' : '#FFFFFF'}" style="animation-delay:${((i * .37 + r * .2) % 1.6).toFixed(2)}s"/>`; }
+  }
+  return s;
+}
+// counterBadgeSVG(id, label, w): a big scoreboard badge centred on (0,0) (white card, thick outline, red label on top,
+// a big number `${id}-n` and an emoji `${id}-e`); counterSet(id, n, emoji) changes them. Keep it in the same corner all
+// reel long so viewers track it (e.g. "Pakdi gayi: 1 → 2 → 0").
+function counterBadgeSVG(id, label, w = 330) {
+  return `<g id="${id}"><rect x="${-w / 2}" y="-90" width="${w}" height="180" rx="30" fill="#fff" stroke="${OL}" stroke-width="7"/>` +
+    `<path d="M${-w / 2},-60 Q${-w / 2},-90 ${-w / 2 + 30},-90 L${w / 2 - 30},-90 Q${w / 2},-90 ${w / 2},-60 L${w / 2},-30 L${-w / 2},-30 Z" fill="${C.red}" stroke="${OL}" stroke-width="7"/>` +
+    `<text y="-46" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">${label}</text>` +
+    `<text id="${id}-n" x="-30" y="62" text-anchor="middle" font-family="Inter" font-weight="900" font-size="100" fill="${C.text}">0</text>` +
+    `<text id="${id}-e" x="70" y="52" text-anchor="middle" font-size="72">😎</text></g>`;
+}
+function counterSet(id, n, emoji) { const a = $(`${id}-n`), b = $(`${id}-e`); if (a) a.textContent = n; if (b && emoji) b.textContent = emoji; }
+// pillarSVG(x, col, cap): a tall decorated pillar standing on the floor at x (someone can hide or peek out behind it)
+function pillarSVG(x, col = '#E9E2D6', cap = C.gold) {
+  return `<g transform="translate(${x},0)"><rect x="-70" y="120" width="140" height="${FLOOR - 120}" fill="${col}" stroke="${OL}" stroke-width="${OW}"/>` +
+    [0, 1, 2].map(i => `<path d="M${-34 + i * 34},150 V${FLOOR - 60}" stroke="#00000018" stroke-width="10"/>`).join('') +
+    `<rect x="-96" y="90" width="192" height="44" rx="8" fill="${cap}" stroke="${OL}" stroke-width="${OW}"/><rect x="-96" y="${FLOOR - 50}" width="192" height="50" rx="8" fill="${cap}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-70,300 Q0,360 70,300 M-70,520 Q0,580 70,520" fill="none" stroke="#F06A9A" stroke-width="14" stroke-linecap="round"/></g>`;
+}
+// seenTagSVG(text, col): a small paper tag hanging on a string, (0,0) = the top of the string (put it on a hanger)
+function seenTagSVG(text = 'Aunty ne dekha ✓', col = '#FFF4C8') {
+  const w = text.length * 13 + 40;
+  return `<path d="M0,0 L0,30" stroke="${OL}" stroke-width="3"/><g transform="rotate(-6)"><path d="M${-w / 2},40 L${w / 2 - 14},40 L${w / 2},58 L${w / 2 - 14},76 L${-w / 2},76 Z" fill="${col}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>` +
+    `<text x="-8" y="65" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="${C.red}">${text}</text></g>`;
+}

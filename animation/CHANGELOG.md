@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-10: wedding themes, scoreboard badge, pillar, seen tags, glasses chain (Aunty pichli baar)
+
+- **New props:** `weddingThemeBG(id, theme)`, `counterBadgeSVG(id, label)` + `counterSet(id, n, emoji)`, `pillarSVG(x)`,
+  `seenTagSVG(text)`.
+- **New look option:** `glassesChain: colour`.
+- **New cast:** `SHREYA_H` (blue / pink / emerald / home), `HANSA_A`.
+- **Tip:** a running counter keeps viewers to the end; keep it in one corner, same size, and pulse it when it changes.
+
 ## 2026-12-10: chat bubbles, chats list, battery, shop page with filters (WhatsApp 200 photos)
 
 - **New props:** `waBubblesScreen(id, title, msgs, o)`, `chatListScreen(id, rows)`, `batterySVG(id)` + `batterySet(id, k)`,

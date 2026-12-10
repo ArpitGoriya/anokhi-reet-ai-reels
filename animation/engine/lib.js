@@ -194,6 +194,8 @@ function person(id, o = {}) {
   // a pandit's tilak (look option tilak: true): three sandal lines with a red dot (Dulha gayab, 2026-12-02)
   if (o.tilak) s += `<path d="M-30,-452 H30 M-34,-438 H34 M-30,-424 H30" stroke="#F3D9A4" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-438" r="7" fill="${C.red}"/>`;
   if (o.glasses) s += `<g fill="none" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="-378" r="27"/><circle cx="38" cy="-378" r="27"/><path d="M-11,-380 Q0,-388 11,-380"/></g>`;
+  // a beaded chain from the glasses down round the neck (look option glassesChain: colour), e.g. a sharp-eyed aunty (Aunty pichli baar, 2026-12-10)
+  if (o.glasses && o.glassesChain) s += `<path d="M-64,-372 Q-86,-300 -34,-262 Q0,-250 34,-262 Q86,-300 64,-372" fill="none" stroke="${o.glassesChain}" stroke-width="5" stroke-dasharray="3 7" stroke-linecap="round"/>`;
   s += `<g id="${id}-sweat" opacity="0"><path d="M86,-452 Q100,-428 96,-414 Q88,-402 78,-414 Q74,-428 86,-452 Z" fill="#9BD3EA" stroke="${OL}" stroke-width="3.5"/></g>`;
   // sunglasses (look option shades: true), over the eyes (Viral cousin)
   if (o.shades) s += `<g id="${id}-shades"><path d="M-74,-396 H-6 Q-4,-360 -38,-352 Q-72,-356 -74,-396 Z M6,-396 H74 Q72,-356 38,-352 Q4,-360 6,-396 Z" fill="#1E1A22" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-6,-392 Q0,-398 6,-392 M-74,-394 L-98,-386 M74,-394 L98,-386" fill="none" stroke="${OL}" stroke-width="5"/><path d="M-60,-388 L-44,-372 M20,-388 L36,-372" stroke="#fff" stroke-width="4" opacity=".6"/></g>`;
