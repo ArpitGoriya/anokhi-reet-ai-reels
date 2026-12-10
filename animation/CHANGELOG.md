@@ -3,6 +3,13 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-10: comic boxes, face stickers, group search, trial booths (Pastel lilac squad)
+
+- **New props:** `gridPanelsSVG(id, cells)`, `faceStickerSVG(id, look, r)`, `squadResultsScreen(id, items, o)`,
+  `boothRowSVG(id, n, x0, x1, top, bottom, col)` + `boothOpen(id, n, x0, x1, i, k)`.
+- **New cast:** `SQUAD_L` (five friends, home and lilac looks), `LILACS` + `lilacLook(base, i)` (five lilac shades), `ANANYA_L`.
+- **Tip:** keep speech bubbles to the side of the speaker's head (x about 700 when she stands at 260-300).
+
 ## 2026-12-10: mandap set, photo-in-chat reveal, listing screen (Bridal lehenga, doosri dulhan)
 
 - **New props:** `mandapBG(id, o)`, `photoChatScreen(id, photo, name, msg, o)` + `photoOpen(id, k)`, `listScreen(id, look, title)`.

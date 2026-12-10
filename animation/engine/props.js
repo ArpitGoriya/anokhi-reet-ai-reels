@@ -2543,3 +2543,55 @@ function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
     `<g transform="translate(98,340)"><rect x="-100" y="-32" width="200" height="64" rx="32" fill="${C.emerald}"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">Rent par ✓</text></g></g>`;
   return s;
 }
+
+// ===== Pastel lilac squad (2026-12-10) =====
+// gridPanelsSVG(id, cells): comic-style boxes, each clipped with a thick border. cells: [[x, y, w, h, bg, inner], ...]
+// (inner is drawn in scene coordinates and clipped to its box; `${id}-p<i>` to pop a box)
+function gridPanelsSVG(id, cells) {
+  return cells.map(([x, y, w, h, bg, inner], i) => `<g id="${id}-p${i}"><clipPath id="${id}-cp${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${bg}"/><g clip-path="url(#${id}-cp${i})">${inner}</g>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="${OL}" stroke-width="8"/></g>`).join('');
+}
+// faceStickerSVG(id, look, r): a round sticker with a character's face (a bust clipped to a circle of radius r, white rim)
+function faceStickerSVG(id, look, r = 50) {
+  const sc = r / 120;
+  return `<clipPath id="${id}-fcp"><circle r="${r}"/></clipPath><circle r="${r + 6}" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
+    `<circle r="${r}" fill="#F3E8FA"/><g clip-path="url(#${id}-fcp)">${bust(id, look, 0, 420 * sc, sc)}</g>`;
+}
+// squadResultsScreen(id, items, o): the app's search for a group, for phoneSVG(…, 560, 1000, inner): "? ? ?" header
+// (`${id}-real` hidden real header), two filter chips (`${id}-c0/1`, `-on` to light: o.chips, default 🎨 Lilac /
+// 🎉 Sangeet), and up to five result rows (`${id}-r<i>`, hidden): a lehenga thumbnail, a name, "Rent", a friend's face
+// sticker and a green tick. items: [{ c, d, dupatta, name, face }] (face = a look for faceStickerSVG).
+function squadResultsScreen(id, items, o = {}) {
+  const chips = o.chips || ['🎨 Lilac', '🎉 Sangeet'];
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>`;
+  chips.forEach((c, i) => { const x = -236 + i * 240;
+    s += `<g id="${id}-c${i}"><rect x="${x}" y="-366" width="220" height="60" rx="30" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<rect id="${id}-c${i}-on" x="${x}" y="-366" width="220" height="60" rx="30" fill="#B79BE0" stroke="${OL}" stroke-width="3" opacity="0"/>` +
+      `<text x="${x + 110}" y="-326" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${c}</text></g>`; });
+  items.forEach((it, i) => { const y = -280 + i * 150;
+    s += `<g id="${id}-r${i}" opacity="0"><rect x="-240" y="${y}" width="480" height="136" rx="20" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<rect x="-226" y="${y + 12}" width="96" height="112" rx="12" fill="#F3E8FA"/><g transform="translate(-178,${y + 24})">${lehengaHangerSVG('', it, .19)}</g>` +
+      `<text x="-114" y="${y + 56}" font-family="Inter" font-weight="900" font-size="27" fill="${C.text}">${it.name}</text>` +
+      `<g transform="translate(-60,${y + 96})"><rect x="-54" y="-20" width="108" height="40" rx="20" fill="${C.emerald}"/><text y="9" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff">Rent</text></g>` +
+      (it.face ? `<g transform="translate(130,${y + 68})">${faceStickerSVG(`${id}-f${i}`, it.face, 46)}</g>` : '') +
+      `<circle cx="204" cy="${y + 68}" r="20" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><path d="M194,${y + 68} l7,8 l14,-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`; });
+  return s;
+}
+// boothRowSVG(id, n, x0, x1, top, bottom, col): a row of n trial booths between x0 and x1: a rail on top and two curtain
+// halves per booth (`${id}-b<i>L` / `R`); draw whoever is inside before it. boothOpen(id, i, k) pulls booth i open (0..1).
+function boothRowSVG(id, n, x0, x1, top, bottom, col = '#B79BE0') {
+  const w = (x1 - x0) / n; let s = '';
+  for (let i = 0; i < n; i++) {
+    const a = x0 + i * w, m = a + w / 2, b = a + w;
+    const half = (p, q, sd) => { let h = `<path d="M${p},${top} L${q},${top} L${q},${bottom} L${p},${bottom} Z" fill="${col}" stroke="${OL}" stroke-width="5"/>`;
+      for (let k = 1; k < 3; k++) h += `<path d="M${lerp(p, q, k / 3)},${top} V${bottom}" stroke="#7E5FA8" stroke-width="5" opacity=".45"/>`; return h; };
+    s += `<g id="${id}-b${i}L">${half(a, m)}</g><g id="${id}-b${i}R">${half(m, b)}</g>`;
+  }
+  s += `<rect x="${x0 - 10}" y="${top - 22}" width="${x1 - x0 + 20}" height="26" rx="10" fill="${C.goldTan}" stroke="${OL}" stroke-width="5"/>`;
+  return s;
+}
+function boothOpen(id, n, x0, x1, i, k) {
+  const w = (x1 - x0) / n, a = x0 + i * w, b = a + w; k = E.io(clamp(k));
+  tf($(`${id}-b${i}L`), 0, 0, lerp(1, .15, k), 0, a, 0, 1); tf($(`${id}-b${i}R`), 0, 0, lerp(1, .15, k), 0, b, 0, 1);
+}

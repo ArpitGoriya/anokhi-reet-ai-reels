@@ -745,3 +745,24 @@ const NIDHI_B = {
 };
 const KARAN_B = { male: true, hairStyle: 'quiff', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#8C9096', topD: '#72767C', pants: { c: '#3E4A5E', d: '#2E384A', hem: 20 } };
 const POOJA_B = dress(NIDHI_B.bride, { hairStyle: 'braid', skin: '#D19A72', skin2: '#BD8460' });
+
+// Pastel lilac squad (2026-12-10): Tanya (the planner, narrator), Isha, Mansi, Zoya, Krupa (the bride's friends) and the
+// bride Ananya. Each friend has a home look and a sangeet look in a slightly different lilac shade (same shade family).
+// Not TANVI* / MANSI / KRUPA*.
+const LILACS = [['#C9A6E4', '#A986C8'], ['#B39DE3', '#9480C6'], ['#D9BCEE', '#BB9DD4'], ['#A98CD6', '#8A6EBA'], ['#CFB4E9', '#B096CE']];
+const lilacLook = (base, i, o = {}) => dress(base, Object.assign({ top: LILACS[i][0], topD: LILACS[i][1], pallu: '#F3EAFB', border: '#E8E4F0', embroidery: true, necklace: true, bangles: true,
+  skirt: { c: LILACS[i][0], d: LILACS[i][1], b: '#E8E4F0', w: 205, pattern: 'border', pc: '#FFFFFF' } }, o));
+const TANYA_L_BASE = { hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const ISHA_L_BASE = { hairStyle: 'long', earrings: true, skin: '#E0AE86', skin2: '#C9946C', hair: '#2A1A14' };
+const MANSI_L_BASE = { hairStyle: 'bun', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const ZOYA_L_BASE = { hairStyle: 'long', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#3A2418' };
+const KRUPA_L_BASE = { hairStyle: 'braid', earrings: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' };
+const SQUAD_L = {
+  tanya: { home: dress(TANYA_L_BASE, { top: '#E8B23A', topD: '#C9951E', pants: { c: '#3E5F8A', d: '#2E4A6E', hem: 20 } }), lilac: lilacLook(TANYA_L_BASE, 0) },
+  isha: { home: dress(ISHA_L_BASE, { top: '#2A2A30', topD: '#1C1C22', pants: { c: '#5C6B7A', d: '#46525E', hem: 20 } }), lilac: lilacLook(ISHA_L_BASE, 1) },
+  mansi: { home: dress(MANSI_L_BASE, { top: '#2F8F8A', topD: '#22706C', pants: { c: '#F2EEE6', d: '#D9D3C8', hem: 20 } }), lilac: lilacLook(MANSI_L_BASE, 2) },
+  zoya: { home: dress(ZOYA_L_BASE, { top: '#F2705E', topD: '#D4574A', pants: { c: '#3E4A5E', d: '#2E384A', hem: 20 } }), lilac: lilacLook(ZOYA_L_BASE, 3) },
+  krupa: { home: dress(KRUPA_L_BASE, { top: '#C0262D', topD: '#97151B', pants: { c: '#2A2A30', d: '#1C1C22', hem: 20 } }), lilac: lilacLook(KRUPA_L_BASE, 4) },
+};
+const ANANYA_L = dress({ hairStyle: 'bun', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' },
+  { gajra: true, top: '#8E3A8C', topD: '#6E2A6C', pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#8E3A8C', d: '#6E2A6C', b: C.gold, w: 220, pattern: 'border', pc: '#F2C14E' } });
