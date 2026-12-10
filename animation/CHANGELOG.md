@@ -3,6 +3,12 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-10: chat bubbles, chats list, battery, shop page with filters (WhatsApp 200 photos)
+
+- **New props:** `waBubblesScreen(id, title, msgs, o)`, `chatListScreen(id, rows)`, `batterySVG(id)` + `batterySet(id, k)`,
+  `shopBrowseScreen(id, shop)`.
+- **New cast:** `JIGNESH_W`, `HETAL_W`, `KRUPA_W`, `KRUPA_MOM_W`.
+
 ## 2026-12-10: galli set, customer screenshots, map arrows, shoulder towel (Rickshaw chhatha customer)
 
 - **New props:** `galliBG(id, o)`, `customerShotsScreen(id, shop, items)`, `pinArrowsSVG(id, pts, target)` + `pinArrows(id, n, t, ats)`.

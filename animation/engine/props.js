@@ -2688,3 +2688,90 @@ function qrStandeeSVG(label = 'Book on Anokhi Reet') {
   return `<path d="M-90,0 L-70,-40 L70,-40 L90,0 Z" fill="${C.woodDark}" stroke="${OL}" stroke-width="4"/><rect x="-100" y="-360" width="200" height="320" rx="16" fill="url(#mar)" stroke="${OL}" stroke-width="${OW}"/>` +
     `<rect x="-76" y="-312" width="152" height="152" rx="8" fill="#fff"/>${q}<text y="-112" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#FFF2DF">${label.split(' on ')[0]} on</text><text y="-80" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.gold}">${label.split(' on ')[1] || ''}</text>`;
 }
+
+// ===== WhatsApp 200 photos (2026-12-10): chat with typed bubbles, chat list, battery, a shop page with filters =====
+// waBubblesScreen(id, title, msgs, o): a generic chat (green/white bubbles, no logo) for phoneSVG(…, 560, 1000, inner).
+// msgs = [[text, side, kind]]: side 0 = incoming (white, left), 1 = outgoing (green, right); kind 'photo' = an outfit
+// photo bubble (text = its caption). Each message `${id}-m${i}` starts hidden: pop or op() them in. o.sub: under the title.
+function waBubblesScreen(id, title, msgs, o = {}) {
+  const looks = [[C.lehenga, C.lehengaDark, '#E8C25E'], [C.pink, C.pinkDark, '#F4B9C8'], [C.emerald, C.emeraldDark, '#A6D3B0'], [C.marigold, '#C9821E', '#F4D58A'], [C.teal, C.tealDark, '#9BD3CF']];
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#EFE7DA"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-370 L-264,-370 Z" fill="${C.tealDark}"/>` +
+    `<circle cx="-196" cy="-426" r="30" fill="${C.goldTan}" stroke="#fff" stroke-width="3"/><text x="-196" y="-415" text-anchor="middle" font-size="30">🙂</text>` +
+    `<text x="-150" y="-424" font-family="Inter" font-weight="800" font-size="32" fill="#fff">${title}</text>` +
+    `<text x="-150" y="-390" font-family="Inter" font-weight="600" font-size="22" fill="#CFE8E4">${o.sub || 'online'}</text>`;
+  let y = -340, ph = 0;
+  msgs.forEach(([tx, side, kind], i) => {
+    const photo = kind === 'photo', h = photo ? 170 : 70, w = photo ? 220 : Math.min(470, tx.length * 17 + 56);
+    const x = side ? 244 - w : -244, fill = side ? '#D9F2C9' : '#FFFFFF', st = side ? '#B9D9A6' : '#E2DBD2';
+    let b = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${fill}" stroke="${st}" stroke-width="3"/>`;
+    if (photo) {
+      const [c, d, p] = looks[ph++ % looks.length];
+      b += `<rect x="${x + 10}" y="${y + 10}" width="${w - 20}" height="${h - 50}" rx="10" fill="${C.cream}"/><g transform="translate(${x + w / 2},${y + 66})">${lehengaHangerSVG('', { c, d, dupatta: p }, .3)}</g>` +
+        `<text x="${x + 16}" y="${y + h - 14}" font-family="Inter" font-weight="700" font-size="22" fill="${C.text}">${tx}</text>`;
+    } else b += `<text x="${x + 22}" y="${y + 45}" font-family="Inter" font-weight="700" font-size="28" fill="${C.text}">${tx}</text>`;
+    if (side) b += `<path d="M${x + w - 46},${y + h - 16} l5,5 10,-10 M${x + w - 36},${y + h - 16} l5,5 10,-10" stroke="#3E9BD6" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    s += `<g id="${id}-m${i}" opacity="0">${b}</g>`;
+    y += h + 18;
+  });
+  return s + `<rect x="-250" y="410" width="420" height="60" rx="30" fill="#fff"/><text x="-226" y="449" font-family="Inter" font-weight="600" font-size="24" fill="#A09689">Message</text>` +
+    `<circle cx="214" cy="440" r="32" fill="${C.tealDark}"/><path d="M200,426 L232,440 L200,454 L205,440 Z" fill="#fff"/>`;
+}
+// chatListScreen(id, rows): a chats list (avatars, name, last message, unread badge) for phoneSVG(…, 560, 1000, inner);
+// rows = [[name, msg]], row `${id}-r${i}` hidden.
+function chatListScreen(id, rows, title = 'Chats') {
+  const av = ['#F4A0B8', '#8FD3E8', '#F7C548', '#9BD39A', '#C9A6E4', '#F2A07A', '#A6C8F0'];
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#FFFFFF"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-380 L-264,-380 Z" fill="${C.tealDark}"/>` +
+    `<text x="-230" y="-418" font-family="Inter" font-weight="800" font-size="36" fill="#fff">${title}</text>`;
+  rows.forEach(([n, m], i) => {
+    const y = -340 + i * 118;
+    s += `<g id="${id}-r${i}" opacity="0"><circle cx="-200" cy="${y + 46}" r="40" fill="${av[i % av.length]}" stroke="${OL}" stroke-width="3"/><text x="-200" y="${y + 58}" text-anchor="middle" font-size="36">🙂</text>` +
+      `<text x="-140" y="${y + 36}" font-family="Inter" font-weight="800" font-size="30" fill="${C.text}">${n}</text>` +
+      `<text x="-140" y="${y + 76}" font-family="Inter" font-weight="600" font-size="26" fill="#7A6E62">${m}</text>` +
+      `<circle cx="222" cy="${y + 64}" r="18" fill="#3FBF6A"/><text x="222" y="${y + 72}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#fff">1</text>` +
+      `<path d="M-140,${y + 108} H250" stroke="#EEE8E0" stroke-width="3"/></g>`;
+  });
+  return s;
+}
+// batterySVG(id): a big phone battery icon centred on (0,0), about 340 wide; batterySet(id, k) sets its level 0..1
+// (green, then marigold under half, red under a fifth) and the "%" label.
+function batterySVG(id) {
+  return `<g id="${id}"><rect x="-160" y="-76" width="320" height="152" rx="26" fill="#fff" stroke="${OL}" stroke-width="8"/><rect x="160" y="-30" width="26" height="60" rx="8" fill="${OL}"/>` +
+    `<rect id="${id}-f" x="-146" y="-62" width="292" height="124" rx="16" fill="#3FBF6A"/>` +
+    `<text id="${id}-t" x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="${C.text}">100%</text></g>`;
+}
+function batterySet(id, k) {
+  k = clamp(k); const f = $(`${id}-f`), t = $(`${id}-t`);
+  if (f) { f.setAttribute('width', Math.max(10, 292 * k)); f.setAttribute('fill', k > .5 ? '#3FBF6A' : k > .2 ? C.marigold : '#E0413A'); }
+  if (t) t.textContent = Math.max(1, Math.round(k * 100)) + '%';
+}
+// shopBrowseScreen(id, shop): a customer browsing one shop's outfits in the app, for phoneSVG(…, 560, 1000, inner):
+// "? ? ?" header (`${id}-real` hidden real header to flip in), the shop name, filter chips Colour / Size / Rent
+// (`${id}-c0..2-on` hidden "on" state), a 2x2 grid of outfits with the peach one at top right: `${id}-sel` (hidden
+// highlight + "Size M ✓") and `${id}-h` (hidden heart) to pop when she picks it.
+function shopBrowseScreen(id, shop) {
+  const looks = [[C.lehenga, C.lehengaDark, '#E8C25E'], ['#F4B39A', '#D98F74', '#F7D9C4'], [C.emerald, C.emeraldDark, '#A6D3B0'], ['#7A4FA0', '#5D3A7E', '#C9A6E4']];
+  const names = ['Red Lehenga', 'Peach Lehenga', 'Green Lehenga', 'Purple Lehenga'];
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-390 L-264,-390 Z" fill="url(#mar)"/>` +
+    `<g id="${id}-q"><circle cx="-214" cy="-437" r="22" fill="${C.cream}"/><text x="-214" y="-427" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.red}">?</text><text x="-178" y="-425" font-family="Inter" font-weight="900" font-size="32" fill="${C.cream}" letter-spacing="6">? ? ?</text></g>` +
+    `<g id="${id}-real" opacity="0"><rect x="-264" y="-470" width="528" height="70" fill="${C.red}"/><circle cx="-214" cy="-437" r="22" fill="${C.cream}" stroke="${C.goldTan}" stroke-width="3"/><circle cx="-214" cy="-437" r="11" fill="none" stroke="${C.red}" stroke-width="3"/><text x="-178" y="-425" font-family="Inter" font-weight="800" font-size="32" fill="${C.cream}">Anokhi Reet</text></g>` +
+    `<text x="0" y="-336" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="${C.red}">${shop}</text>`;
+  [['🎨', 'Colour'], ['📏', 'Size'], ['🏷️', 'Rent']].forEach(([e, n], i) => {
+    const x = -246 + i * 168;
+    s += `<rect x="${x}" y="-306" width="156" height="58" rx="29" fill="#fff" stroke="${C.goldTan}" stroke-width="3"/>` +
+      `<g id="${id}-c${i}-on" opacity="0"><rect x="${x}" y="-306" width="156" height="58" rx="29" fill="${C.gold}" stroke="${OL}" stroke-width="3"/></g>` +
+      `<text x="${x + 78}" y="-268" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="${C.text}">${e} ${n}</text>`;
+  });
+  looks.forEach(([c, d, p], i) => {
+    const x = -246 + (i % 2) * 250, y = -226 + Math.floor(i / 2) * 340;
+    s += `<rect x="${x}" y="${y}" width="242" height="320" rx="20" fill="#fff" stroke="#E6DDD2" stroke-width="3"/>` +
+      `<g transform="translate(${x + 121},${y + 112})">${lehengaHangerSVG('', { c, d, dupatta: p }, .55)}</g>` +
+      `<text x="${x + 16}" y="${y + 296}" font-family="Inter" font-weight="800" font-size="24" fill="${C.text}">${names[i]}</text>`;
+    if (i === 1) s += `<g id="${id}-sel" opacity="0"><rect x="${x - 4}" y="${y - 4}" width="250" height="328" rx="22" fill="none" stroke="${C.red}" stroke-width="7"/>` +
+      `<rect x="${x + 70}" y="${y + 228}" width="160" height="40" rx="20" fill="${C.emerald}"/><text x="${x + 150}" y="${y + 256}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#fff">Size M ✓</text></g>` +
+      `<g id="${id}-h" opacity="0" transform="translate(${x + 206},${y + 38})">${heartPath(0, 0, 1.4)}</g>`;
+  });
+  return s;
+}

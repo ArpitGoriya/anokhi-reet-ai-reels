@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-10
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -35,7 +35,7 @@
 - Brief's note: a shop link to share. Our earlier reel "Ek link, poori dukaan" (2026-11-23) used the same shop link, so
   "1 link" stays; if the app has no shareable shop link, change it to "Anokhi Reet pe dekh lo".
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-10)
 
 Script: [script.txt](script.txt)
 
@@ -80,11 +80,37 @@ Rental shop chalate ho? Comment SHOP 👇
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/male-wa-take1.mp3` (49.5 s, male voice); pauses over 0.35 s cut (`output/male-wa-take1-tight.mp3`,
+  47.7 s). Whisper matched 122 of 159 words; 36 caption chunks.
 
 ## Video
 
-(not yet)
+- `output/2026-12-10-whatsapp-200-photos.mp4` (48.9 s, 1080x1920, no music), video 1 sent 2026-12-10.
+- Shop name on screen: "Jignesh Fashion" (the brief gave none).
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–5.3 s | phone | The phone shakes as photos go out, "📸 Photos bheje" counts to 200, then "Sochke batate hain 🙂"; Jigneshbhai 😩 · "200 photos… aur 'SOCHKE batate hain' 😩" |
+| 2 | 5.3–8.4 s | shop | Jigneshbhai, phone in hand, by the mirror · "Rental shop wale, ye aapke liye 👀" |
+| 3 | 8.4–13.5 s | phone | From morning: "Hi bhaiya 🙏", "Photo bhejo 📸", "Aur dikhao", "Red mein hai? ❤️", "Size kya hai?", "Price?", "Back side dikhao 🙄", "Aur koi? 😅" · "Subah se… 📱" |
+| 4 | 13.5–16.5 s | shop | He clicks photos of a peach lehenga (flashes); customers wait tapping their feet, Hetal alone · "Click… bhejo… click 📸" → "Customers khade ⏳ · Hetal akeli 😓" |
+| 5 | 16.5–19.3 s | shop, evening | The battery drains to 1%, he slumps · "Shaam tak…" → "Battery khatam… aur meri bhi 😮‍💨" |
+| 6 | 19.3–23.7 s | phone | Chats list: "Sochke batate hain 🙂" × 6 · "Kitne aaye? 🤔" → "Aaye: 2 😐" |
+| 7 | 23.7–26.5 s | shop | Hetal hands him chai · "Phir Hetal boli… ☕", bubble "Saare outfits ek app pe daal do 📲" |
+| 8 | 26.5–28.9 s | phone | A customer asks for photos; he sends one link card ("? ? ?", Jignesh Fashion) · "Ab bas 1 LINK 🔗" |
+| 9 | 28.9–32.2 s | phone | The customer browses his shop in the app: Colour · Size · Rent chips light up, she taps the peach lehenga ❤️ "Size M ✓" |
+| 10 | 32.2–35.1 s | shop | Krupa and her mother walk in · "Uncle, ye peach wala, size M 😊"; he's already holding it · "Pehle se pata hai ✅" |
+| 11 | 35.1–37.8 s | mint | "Aapka din bhi WhatsApp pe jaata hai? 👇", comments float up: "Roz 😭", "300 photos 🙈", "Bilkul 😩", "Haan yaar 😂" |
+| 12 | 37.8–42.6 s | split | Left "Pehle 😩 · 200 photos · 0 customer" (slumped), right "Ab 😎 · 1 link · Customer dukaan pe" (thumbs up) |
+| 13 | 42.6–44.6 s | maroon | Reveal: the shop page's "? ? ?" turns into Anokhi Reet · "Woh app? 🤔" → "Anokhi Reet ✨" |
+| 14 | 44.6–48.9 s | shop | Jigneshbhai waving, Hetal thumbs up, comment box types SHOP, logo · "Apni shop ONLINE lao 🏪📲" → "Comment SHOP 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `waBubblesScreen` (a chat with typed text and photo bubbles),
+  `chatListScreen` (a chats list), `batterySVG` + `batterySet` (a draining battery), `shopBrowseScreen` (one shop's
+  outfits in the app with Colour / Size / Rent filters and a picked outfit).
+- Cast: `JIGNESH_W`, `HETAL_W`, `KRUPA_W`, `KRUPA_MOM_W`.
 
 ## Feedback rounds
 

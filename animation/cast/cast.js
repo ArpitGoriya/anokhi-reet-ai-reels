@@ -779,3 +779,11 @@ const CUST_RC = [
   { hairStyle: 'long', earrings: true, skin: '#E0AE86', skin2: '#C9946C', hair: '#2A1A14', top: '#5E8C4A', topD: '#476F37', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 20 } },
   { hairStyle: 'greybun', earrings: true, sindoor: true, bangles: true, skin: '#C08460', skin2: '#A86E4E', top: '#2F7F7A', topD: '#22605C', pallu: '#F2C14E', border: C.gold, skirt: { c: '#2F7F7A', d: '#22605C', b: C.gold, w: 200 } },
 ];
+
+// WhatsApp 200 photos (2026-12-10): Jigneshbhai (mid-30s, rental shop owner, blue shirt, phone always in hand; not JIGNESH),
+// his wife Hetal (orange saree, helps at the counter), and the customers who walk in: Krupa (peach-loving girl, yellow
+// kurti) and her mother (maroon saree). Suffix _W so they don't clash with older reels.
+const JIGNESH_W = { male: true, hairStyle: 'short', hair: '#1A120D', skin: '#C08460', skin2: '#A86E4E', top: '#3F7CC4', topD: '#2F62A0', buttons: true, pants: { c: '#3A3A44', d: '#2A2A32', hem: 30 } };
+const HETAL_W = { hairStyle: 'bun', earrings: true, bindi: true, sindoor: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#E8742E', topD: '#C95E1E', pallu: '#F2C14E', border: C.gold, skirt: { c: '#E8742E', d: '#C95E1E', b: C.gold, w: 205 } };
+const KRUPA_W = { hairStyle: 'long', earrings: true, bangles: true, skin: '#E0AE86', skin2: '#C9946C', hair: '#2A1A14', top: '#F2C230', topD: '#D4A41C', pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } };
+const KRUPA_MOM_W = { hairStyle: 'bun', earrings: true, sindoor: true, bindi: true, bangles: true, wide: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A14', top: '#8E1F3A', topD: '#6E142C', pallu: '#E8A0B0', border: C.gold, skirt: { c: '#8E1F3A', d: '#6E142C', b: C.gold, w: 210 } };
