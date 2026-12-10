@@ -2479,3 +2479,67 @@ function coverBagSVG(look, sc = .5) {
   return `<g transform="scale(${sc})">${lehengaHangerSVG('', look, 1)}<path d="M-110,-70 L110,-70 L130,420 L-130,420 Z" fill="#EAF2F6" fill-opacity=".45" stroke="#9FB3BF" stroke-width="5"/>` +
     `<path d="M-60,-40 L-70,380" stroke="#fff" stroke-width="8" opacity=".7"/><path d="M0,-70 V420" stroke="#9FB3BF" stroke-width="3" stroke-dasharray="10 8"/></g>`;
 }
+
+// ===== Bridal lehenga, doosri dulhan (2026-12-10) =====
+// mandapBG(id, o): a wedding mandap: warm wall, a marigold canopy, red-and-white drapes swagged across the top and
+// hanging down both sides (tied with gold), two gold pillars wrapped in marigold strings, and a small havan kund with a
+// flame at o.fireX (default 840; o.noFire hides it; `${id}-fire` to flicker).
+function mandapBG(id, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#F8E3C6"/><circle cx="540" cy="760" r="560" fill="url(#glow)" opacity=".75"/>` +
+    `<rect y="${FLOOR - 40}" width="${W}" height="${H - FLOOR + 40}" fill="#E2BE92"/><path d="M0,${FLOOR - 40} H${W}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M240,${H} L420,${FLOOR - 40} L660,${FLOOR - 40} L840,${H} Z" fill="#C0262D" opacity=".85"/>`;
+  [[0, 1], [W, -1]].forEach(([x, k]) => {
+    s += `<path d="M${x},140 L${x + k * 210},140 Q${x + k * 130},620 ${x + k * 170},${FLOOR - 40} L${x},${FLOOR - 40} Z" fill="#C0262D" stroke="${OL}" stroke-width="5"/>` +
+      `<path d="M${x + k * 210},140 Q${x + k * 270},620 ${x + k * 230},${FLOOR - 40} L${x + k * 170},${FLOOR - 40} Q${x + k * 130},620 ${x + k * 210},140 Z" fill="#FFF8EE" stroke="${OL}" stroke-width="4"/>` +
+      `<ellipse cx="${x + k * 175}" cy="700" rx="60" ry="22" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`;
+  });
+  for (const x of [250, 830]) {
+    s += `<rect x="${x - 24}" y="330" width="48" height="${FLOOR - 370}" rx="10" fill="#D9A441" stroke="${OL}" stroke-width="5"/>`;
+    for (let k = 0; k < 14; k++) s += `<circle cx="${x + (k % 2 ? 14 : -14)}" cy="${360 + k * 58}" r="15" fill="${k % 3 ? C.marigold : '#E8962E'}" stroke="${OL}" stroke-width="3"/>`;
+  }
+  s += `<rect x="200" y="300" width="680" height="44" rx="12" fill="#D9A441" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 4; i++) { const x0 = 226 + i * 157, x1 = x0 + 157; s += `<path d="M${x0},344 Q${(x0 + x1) / 2},430 ${x1},344" fill="none" stroke="${C.marigold}" stroke-width="16" stroke-dasharray="2 14" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 6; i++) { const x0 = i * W / 6, x1 = (i + 1) * W / 6; s += `<path d="M${x0},120 Q${(x0 + x1) / 2},270 ${x1},120 Z" fill="${i % 2 ? '#FFF8EE' : '#C0262D'}" stroke="${OL}" stroke-width="4"/>`; }
+  s += marigoldCanopySVG(0);
+  if (!o.noFire) { const fx = o.fireX || 840;
+    s += `<g transform="translate(${fx},${FLOOR + 70})"><path d="M-70,0 L70,0 L52,-60 L-52,-60 Z" fill="#B5652E" stroke="${OL}" stroke-width="5"/>` +
+      `<g id="${id}-fire"><path d="M-30,-60 Q-34,-120 0,-160 Q6,-120 30,-100 Q40,-80 30,-60 Z" fill="#F29B2E" stroke="${OL}" stroke-width="4"/><path d="M-10,-60 Q-12,-100 4,-120 Q10,-90 14,-60 Z" fill="#FCD45A"/></g></g>`;
+  }
+  return s;
+}
+// photoChatScreen(id, photo, name, msg, o): a chat screen for phoneSVG(…, 560, 1000, inner): a green header with the
+// sender's name, an incoming photo (`photo` is SVG drawn in the full 1080x1920 frame; o.vb picks the part shown, default
+// '190 300 700 838'), then a message bubble (`${id}-mb`) with `msg` lines (`${id}-m0..` to reveal line by line).
+// photoOpen(id, k): the photo opens slowly top-down (k 0..1).
+function photoChatScreen(id, photo, name, msg = [], o = {}) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#EFE6DA"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-374 L-264,-374 Z" fill="#2E7D5B"/>` +
+    `<circle cx="-196" cy="-418" r="30" fill="#F6C6D3" stroke="#fff" stroke-width="3"/><text x="-196" y="-406" text-anchor="middle" font-size="32">👰</text>` +
+    `<text x="-150" y="-406" font-family="Inter" font-weight="900" font-size="34" fill="#fff">${name}</text>`;
+  s += `<rect x="-236" y="-350" width="472" height="560" rx="22" fill="#fff" stroke="#D8CFC4" stroke-width="3"/>` +
+    `<clipPath id="${id}-cp"><rect id="${id}-phm" x="-224" y="-338" width="448" height="536" rx="14"/></clipPath>` +
+    `<rect x="-224" y="-338" width="448" height="536" rx="14" fill="#E9E1D6"/><text x="0" y="-50" text-anchor="middle" font-size="70" opacity=".5">🖼️</text>` +
+    `<g clip-path="url(#${id}-cp)"><svg x="-224" y="-338" width="448" height="536" viewBox="${o.vb || '190 300 700 838'}" preserveAspectRatio="xMidYMid slice">${photo}</svg></g>`;
+  const h = 36 + msg.length * 46;
+  s += `<g id="${id}-mb" opacity="0"><rect x="-236" y="232" width="472" height="${h}" rx="22" fill="#fff" stroke="#D8CFC4" stroke-width="3"/></g>` +
+    msg.map((l, i) => `<text id="${id}-m${i}" opacity="0" x="-212" y="${278 + i * 46}" font-family="Inter" font-weight="800" font-size="31" fill="${C.text}">${l}</text>`).join('');
+  return s;
+}
+function photoOpen(id, k) { const m = $(`${id}-phm`); if (m) m.setAttribute('height', Math.max(.01, 536 * k)); }
+// listScreen(id, look, title): the app's "list your outfit" screen for phoneSVG(…, 560, 1000, inner): "? ? ?" header
+// (`${id}-real` hidden real header to flip in), four steps Photo/Size/Rent/Ready (`${id}-s0..3`, hidden) and a listing
+// card (`${id}-card`, hidden) with the lehenga (`look` as for lehengaHangerSVG), two title lines and "Rent par ✓".
+function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
+  const steps = [['📷', 'Photo'], ['📏', 'Size'], ['🏷️', 'Rent'], ['✅', 'Ready']];
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">List karo ✨</text>`;
+  steps.forEach(([e, l], i) => { const y = -250 + i * 82;
+    s += `<g id="${id}-s${i}" opacity="0"><rect x="-230" y="${y - 32}" width="460" height="64" rx="32" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<text x="-202" y="${y + 12}" font-size="34">${e}</text><text x="-144" y="${y + 12}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${l}</text>` +
+      `<circle cx="192" cy="${y}" r="21" fill="${C.emerald}"/><path d="M181,${y} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
+  s += `<g id="${id}-card" opacity="0"><rect x="-230" y="86" width="460" height="340" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${lehengaHangerSVG('', look, .42)}</g>` +
+    `<text x="-12" y="180" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[0]}</text><text x="-12" y="222" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[1]}</text>` +
+    `<g transform="translate(98,340)"><rect x="-100" y="-32" width="200" height="64" rx="32" fill="${C.emerald}"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">Rent par ✓</text></g></g>`;
+  return s;
+}

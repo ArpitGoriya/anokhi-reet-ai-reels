@@ -733,3 +733,15 @@ const KOMAL_S = {
   pink: dress(KOMAL_S_BASE, { top: '#F49AB8', topD: '#D9779A', pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, gajra: true, bangles: true, skirt: { c: '#F49AB8', d: '#D9779A', b: C.gold, w: 215, pattern: 'border', pc: '#F2C14E' } }),
 };
 const SETH_JI = { male: true, mustache: 'big', wide: true, skin: '#B07150', skin2: '#9A6143', hair: '#6E6A64', top: '#7A1B2A', topD: '#5E1420', buttons: true, sleeveTo: .9, pants: { c: '#F2E2C4', d: '#D9C39A', hem: 200 } };
+
+// Bridal lehenga, doosri dulhan (2026-12-10): Nidhi (late 20s; light blue kurti at home; her maroon bridal lehenga in the
+// flashback), her husband Karan (grey t-shirt, short beard) and Pooja, the bride who rented the lehenga (seen only in
+// her photo, in the same maroon lehenga). Not NIDHI / NIDHI_D / KARAN / POOJA*.
+const NIDHI_B_BASE = { hairStyle: 'long', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const MAROON_BRIDAL = { c: '#8A1C2B', d: '#6A1220', dupatta: '#C0262D' };
+const NIDHI_B = {
+  home: dress(NIDHI_B_BASE, { top: '#A9CFEA', topD: '#86B3D3', bangles: true, pants: { c: '#F2EEE6', d: '#D9D3C8', hem: 20 } }),
+  bride: dress(NIDHI_B_BASE, { hairStyle: 'bun', gajra: true, sindoor: true, top: '#8A1C2B', topD: '#6A1220', pallu: '#C0262D', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#8A1C2B', d: '#6A1220', b: C.gold, w: 220, pattern: 'border', pc: '#E8C25E' } }),
+};
+const KARAN_B = { male: true, hairStyle: 'quiff', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#8C9096', topD: '#72767C', pants: { c: '#3E4A5E', d: '#2E384A', hem: 20 } };
+const POOJA_B = dress(NIDHI_B.bride, { hairStyle: 'braid', skin: '#D19A72', skin2: '#BD8460' });

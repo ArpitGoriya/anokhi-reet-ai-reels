@@ -3,6 +3,12 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-10: mandap set, photo-in-chat reveal, listing screen (Bridal lehenga, doosri dulhan)
+
+- **New props:** `mandapBG(id, o)`, `photoChatScreen(id, photo, name, msg, o)` + `photoOpen(id, k)`, `listScreen(id, look, title)`.
+- **New cast:** `NIDHI_B` (home / bride), `KARAN_B`, `POOJA_B`, `MAROON_BRIDAL`.
+- **Tip:** for an emotional beat, open the photo slowly (about 2.5 s) and show no label: the caption is enough.
+
 ## 2026-12-09: flat sticker style, star eyes, big moustache (Shaadi hacks)
 
 - **New props:** `tapeBorderSVG()` (black-and-white tape top and bottom), `flatBG(col)`, `burstStickerSVG(text, col, fs)`,
