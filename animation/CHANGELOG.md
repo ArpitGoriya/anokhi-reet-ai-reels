@@ -191,6 +191,12 @@ See [GUIDE.md](GUIDE.md) section 8.
   `albumOpen(id, k)` (maroon covers fold to the spine).
 - **New cast:** Diya (`DIYA_B`, not `DIYA`), her Bhabhi (`BHABHI_D`).
 
+## 2026-12-10: market street from above, QR standee (Reel wali shop)
+
+- **New props:** `marketTopBG(id, n)` + `marketTopUpd(id, t, t0, n)` (a market street seen from above with a small
+  "MEENA" shop and a big "SHOWROOM"; the crowd walks past and turns into the showroom), `qrStandeeSVG(label)`.
+- Reused: `instaPostSVG`, `notifSVG`, `appStepsSVG`, `barSVG`/`barSet` (a weekly chart with one spike), `oldBoardSVG`.
+
 ## 2026-12-05: dressed mannequin, mini shop front (Boutique full, booking zero)
 
 - **New props:** `mannequinSVG(c, d, dup, sc)` (a dress form wearing lehenga, blouse, dupatta and necklace: "complete

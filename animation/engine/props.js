@@ -2660,3 +2660,31 @@ function pinArrowsSVG(id, pts, target) {
 function pinArrows(id, n, t, ats) {
   for (let i = 0; i < n; i++) { const k = P(t, ats[i], .25, E.out); const p = $(`${id}-p${i}`); op(p, k); op($(`${id}-a${i}`), P(t, ats[i] + .25, .3)); }
 }
+// ===== Reel wali shop (2026-12-10): top-down market street, QR standee =====
+// marketTopBG(id): a market street seen from above: shop roofs on both sides (one small "MEENA" shop, one big
+// "SHOWROOM"), a road in the middle; crowd dots `${id}-p<i>` (move them with marketTopUpd)
+function marketTopBG(id, n = 14) {
+  let s = `<rect width="${W}" height="${H}" fill="#CFC6B8"/><rect x="330" y="0" width="420" height="${H}" fill="#9C928A"/>`;
+  for (let y = 0; y < H; y += 120) s += `<rect x="532" y="${y + 30}" width="16" height="60" fill="#F4EFE3" opacity=".7"/>`;
+  const roofs = [[40, 120, 260, 300, '#E8A36B', ''], [40, 470, 260, 260, '#E7D2A8', 'MEENA'], [40, 780, 260, 280, '#D9B98A', ''], [40, 1110, 260, 300, '#E8A36B', ''],
+    [780, 120, 260, 260, '#D9B98A', ''], [780, 430, 260, 560, '#3E6FB5', 'SHOWROOM'], [780, 1040, 260, 300, '#E7D2A8', '']];
+  roofs.forEach(([x, y, w, h, c, l]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="${OL}" stroke-width="${OW}"/><path d="M${x + 20},${y + 20} L${x + w - 20},${y + h - 20} M${x + w - 20},${y + 20} L${x + 20},${y + h - 20}" stroke="${OL}" stroke-width="3" opacity=".25"/>`;
+    if (l) s += `<rect x="${x + 20}" y="${y + h / 2 - 32}" width="${w - 40}" height="64" rx="10" fill="#fff" stroke="${OL}" stroke-width="4"/><text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${l.length > 6 ? 32 : 38}" fill="${C.red}">${l}</text>`; });
+  const cols = [C.pink, C.teal, C.marigold, '#7A4FA0', C.emerald, C.red, C.gold];
+  for (let i = 0; i < n; i++) s += `<g id="${id}-p${i}"><circle r="30" fill="${cols[i % cols.length]}" stroke="${OL}" stroke-width="3"/><circle r="15" fill="#2A1A14"/></g>`;
+  return s;
+}
+// marketTopUpd(id, t, t0, n): the crowd walks down the road, passes the small shop and turns into the big showroom
+function marketTopUpd(id, t, t0, n = 14) {
+  for (let i = 0; i < n; i++) {
+    const k = clamp((t - t0 - i * .22) / 2.2), x0 = 420 + (i % 3) * 70, y = lerp(-60, 720, E.io(Math.min(k, .7) / .7)), turn = clamp((k - .7) / .3);
+    tf($(`${id}-p${i}`), lerp(x0, 820, E.io(turn)), y + (i % 4) * 20, 1); op($(`${id}-p${i}`), k > 0 && turn < 1 ? 1 : 0);
+  }
+}
+// qrStandeeSVG(label): a small tabletop QR standee (maroon frame, QR squares, label below), centred on its base
+function qrStandeeSVG(label = 'Book on Anokhi Reet') {
+  let q = '';
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if ((r * 7 + c * 3 + r * c) % 3 === 0 || (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2)) q += `<rect x="${-63 + c * 18}" y="${-300 + r * 18}" width="16" height="16" fill="#141110"/>`;
+  return `<path d="M-90,0 L-70,-40 L70,-40 L90,0 Z" fill="${C.woodDark}" stroke="${OL}" stroke-width="4"/><rect x="-100" y="-360" width="200" height="320" rx="16" fill="url(#mar)" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-76" y="-312" width="152" height="152" rx="8" fill="#fff"/>${q}<text y="-112" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#FFF2DF">${label.split(' on ')[0]} on</text><text y="-80" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.gold}">${label.split(' on ')[1] || ''}</text>`;
+}

@@ -3,7 +3,7 @@
 - **Date started:** 2026-12-10
 - **Made by:** teammate (script, from `Anokhireet Reel Script - Reel Wali Shop.pdf`; reference: a DukaanDidi café reel
   sent on WhatsApp) + Claude
-- **Status:** script approved; voice take 1 waiting for a listen
+- **Status:** video 1 (high quality) rendered (2026-12-10); sent to the teammate
 
 ## Brief
 
@@ -64,12 +64,13 @@ Voice script: [`script.txt`](script.txt) (Devanagari, female voice).
 
 ## Voice-over
 
-- Take 1: `output/female-reel-wali-shop-take1.mp3` (82.5 s) — approved: pending
+- Take 1: `output/female-reel-wali-shop-take1.mp3` (82.5 s) — approved: yes (2026-12-10)
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
 
 1. (round 0) PDF converted; own wording for lines that echoed the reference; no @handles; promise line dropped; female voice.
+2. Video 1: 15 scenes, `--hq` → `output/2026-12-10-reel-wali-shop-HQ.mp4` (86 s; end card held ~4 s).
 
 ## Caption
 
@@ -83,8 +84,9 @@ Apni shop Anokhi Reet pe list karein. Comment karo "COLLAB" 👇
 
 ## Added to the library (at least two per reel)
 
-- (planned) Weekly bar chart with a spike; generic social post card with a COLLAB badge; notification toasts; booking
-  tracking stepper; "As seen on" board + QR standee; top-down market street.
+- Props: `marketTopBG` + `marketTopUpd` (a market street from above; the crowd walks past the small shop into the
+  big showroom), `qrStandeeSVG(label)` (tabletop QR standee).
+- Reused other reels' `instaPostSVG`, `notifSVG`, `appStepsSVG`, `barSVG`/`barSet`, `oldBoardSVG`, `fairyLightsSVG`.
 
 ## Suggested default (for the owner)
 
@@ -92,4 +94,6 @@ Apni shop Anokhi Reet pe list karein. Comment karo "COLLAB" 👇
 
 ## Lessons
 
--
+- Whisper lost 35-45 s ("look rent karte hain…"); a second whisper run heard it clearly, and c22-c30 were set
+  from those words and the voice's pauses (helper in the reel notes: re-time a few chunks by hand).
+- The library already had a social post, notification banners, an app-steps checklist and bars: grep before drawing.
