@@ -784,3 +784,9 @@ See [GUIDE.md](GUIDE.md) section 8.
   optional hanging tag ("Masi ki 💛").
 - props: `sareeRackSVG(id, sarees, w)`: a wooden stand with sarees draped over the rail (`${id}-s<i>`; hide one per booking).
 - cast: `BHAVNA_M`, `JALPA_M`, `MASI_M`, `SAREES_M`.
+
+## 2026-12-10: Aath shagun lifafe
+
+- props: `shagunEnvelopeSVG(id, sc)` + `envelopeFill(id, k)`: a white shagun envelope that fills with plain notes and
+  coins (no amounts on them) and pops a green tick when full.
+- cast: `KOMAL_L` (sea-green kurti, open hair).

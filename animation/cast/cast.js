@@ -864,3 +864,7 @@ const SAREES_M = [
   { c: '#F2C14E', d: '#D9A52E', b: C.red, name: 'Leheriya', from: 'Mama ki 💛' },
   { c: '#6E1530', d: '#4E0E22', b: C.gold, name: 'Velvet', from: 'Fuva ki 🤎' },
 ];
+
+// Aath shagun lifafe (2026-12-10): Komal (KOMAL_L, sea-green kurti, open hair; older KOMAL, KOMAL_MUA, KOMAL_S look
+// different) whose rented-out outfits pay for her shagun envelopes.
+const KOMAL_L = { hairStyle: 'long', earrings: true, bangles: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#2E9E8F', topD: '#227A6E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };

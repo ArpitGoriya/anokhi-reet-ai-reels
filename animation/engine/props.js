@@ -2952,3 +2952,22 @@ function sareeRackSVG(id, sarees, w = 760) {
       `<path d="M-30,300 H30" stroke="${sr.b}" stroke-width="18"/><path d="M-10,10 Q-14,160 -8,290" stroke="${sr.d}" stroke-width="6" fill="none"/></g>`; });
   return s + `</g>`;
 }
+
+// ===== Aath shagun lifafe (2026-12-10) =====
+// shagunEnvelopeSVG(id, sc): a white shagun envelope with a red-gold band and a small "शगुन" label, centred on (0,0),
+// about 200x130 at sc 1. It starts empty; envelopeFill(id, k) (0..1) raises plain green notes and gold coins out of
+// the top (`${id}-in`) and pops a green tick (`${id}-ok`) when full. No amounts on the notes (brand).
+function shagunEnvelopeSVG(id, sc = 1) {
+  const note = (x, r, c) => `<g transform="translate(${x},0) rotate(${r})"><rect x="-34" y="-62" width="68" height="110" rx="6" fill="${c}" stroke="${OL}" stroke-width="3"/><rect x="-24" y="-50" width="48" height="86" rx="4" fill="none" stroke="#3E8E4A" stroke-width="2.5"/><circle cy="-8" r="12" fill="#E6F2D8" stroke="#3E8E4A" stroke-width="2.5"/></g>`;
+  return `<g transform="scale(${sc})"><defs><clipPath id="${id}-cp"><rect x="-110" y="-200" width="220" height="200"/></clipPath></defs>` +
+    `<g clip-path="url(#${id}-cp)"><g id="${id}-in" transform="translate(0,70)">${note(-40, -12, '#9FD08F')}${note(0, 3, '#B6DDA3')}${note(40, 14, '#9FD08F')}` +
+    `${coinSVG(-62, -10, 18)}${coinSVG(66, -18, 18)}${coinSVG(-8, -44, 16)}</g></g>` +
+    `<rect x="-100" y="-62" width="200" height="124" rx="10" fill="#FFFDF7" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M-100,-56 L0,8 L100,-56" fill="none" stroke="#E2D9C6" stroke-width="4"/><rect x="-100" y="24" width="200" height="18" fill="${C.red}"/><path d="M-100,24 H100 M-100,42 H100" stroke="${C.gold}" stroke-width="4"/>` +
+    `<text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.red}">शगुन</text>` +
+    `<g id="${id}-ok" opacity="0"><circle cx="86" cy="-54" r="22" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><path d="M75,-54 l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g>`;
+}
+function envelopeFill(id, k) {
+  k = clamp(k); const el = $(id + '-in'); if (el) el.setAttribute('transform', `translate(0,${(70 - E.back(k) * 115).toFixed(1)})`);
+  const ok = $(id + '-ok'); if (ok) { op(ok, k >= 1 ? 1 : 0); }
+}
