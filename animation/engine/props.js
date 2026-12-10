@@ -2595,3 +2595,68 @@ function boothOpen(id, n, x0, x1, i, k) {
   const w = (x1 - x0) / n, a = x0 + i * w, b = a + w; k = E.io(clamp(k));
   tf($(`${id}-b${i}L`), 0, 0, lerp(1, .15, k), 0, a, 0, 1); tf($(`${id}-b${i}R`), 0, 0, lerp(1, .15, k), 0, b, 0, 1);
 }
+
+// ===== Rickshaw chhatha customer (2026-12-10) =====
+// galliBG(id, o): a narrow galli: a strip of sky between two old buildings, wires across, a small rental shop on the left
+// (board o.name, default 'SHREE RAM DRESSES'; striped awning; open shutter with lehengas hanging at the door) and a pink
+// house with a window and a balcony on the right; a paved lane. o.dim: an evening-dim veil (for flashbacks).
+function galliBG(id, o = {}) {
+  const name = o.name || 'SHREE RAM DRESSES';
+  let s = `<rect width="${W}" height="${H}" fill="#CFE6EE"/>` +
+    `<path d="M0,0 H600 V${FLOOR} H0 Z" fill="#E8C39A" stroke="${OL}" stroke-width="${OW}"/><path d="M600,0 H${W} V${FLOOR} H600 Z" fill="#E3A9AE" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M0,250 Q300,320 600,240 M600,200 Q840,290 ${W},210" fill="none" stroke="#2A2420" stroke-width="4"/>`;
+  // shop front
+  s += `<rect x="50" y="500" width="520" height="${FLOOR - 500}" fill="#B98A5A" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="70" y="520" width="480" height="110" rx="12" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<text x="310" y="592" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#FFE9A8">${name}</text>` +
+    [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${60 + i * 62.5},640 h62.5 l-8,60 h-46.5 z" fill="${i % 2 ? '#FFF6E6' : C.marigold}" stroke="${OL}" stroke-width="4"/>`).join('') +
+    `<rect x="110" y="700" width="400" height="${FLOOR - 700}" fill="#4E3A2A" stroke="${OL}" stroke-width="5"/><rect x="104" y="700" width="412" height="26" fill="#8C8680" stroke="${OL}" stroke-width="4"/>` +
+    [[200, '#C0262D', '#97151B'], [320, '#F49AB8', '#D9779A'], [430, '#2F8F8A', '#22706C']].map(([x, c, d]) => `<g transform="translate(${x},760)">${lehengaHangerSVG('', { c, d, dupatta: '#F3D58A' }, .34)}</g>`).join('') +
+    [[82, '#F2C14E', '#C9951E'], [538, '#7A4FA0', '#5D3A7E']].map(([x, c, d]) => `<g transform="translate(${x},740)">${lehengaHangerSVG('', { c, d, dupatta: '#FFF0F5' }, .3)}</g>`).join('');
+  // upper floors and the house opposite
+  s += `<rect x="150" y="150" width="140" height="190" fill="#9FC7D9" stroke="${OL}" stroke-width="5"/><rect x="360" y="150" width="140" height="190" fill="#9FC7D9" stroke="${OL}" stroke-width="5"/>` +
+    `<rect x="700" y="160" width="160" height="200" fill="#9FC7D9" stroke="${OL}" stroke-width="5"/><path d="M680,370 H900 V430 H680 Z" fill="none" stroke="${OL}" stroke-width="5"/>` +
+    [0, 1, 2, 3, 4, 5].map(i => `<path d="M${690 + i * 40},372 V428" stroke="${OL}" stroke-width="4"/>`).join('') +
+    `<rect x="700" y="620" width="240" height="${FLOOR - 620}" rx="8" fill="#6E4A32" stroke="${OL}" stroke-width="${OW}"/><circle cx="910" cy="${FLOOR - 270}" r="9" fill="${C.gold}"/>` +
+    `<rect x="980" y="520" width="80" height="120" fill="#9FC7D9" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#B8AFA4"/><path d="M0,${FLOOR} H${W}" stroke="${OL}" stroke-width="5"/>` +
+    [0, 1, 2, 3, 4].map(i => `<path d="M${i * 240 - 40},${FLOOR + 120 + (i % 2) * 140} h160" stroke="#9E958A" stroke-width="6"/>`).join('');
+  if (o.dim) s += `<rect width="${W}" height="${H}" fill="#2A1E3A" opacity=".28"/>`;
+  return s;
+}
+// customerShotsScreen(id, shop, items): a chat-style phone screen for phoneSVG(…, 560, 1000, inner): header "Customers 📱"
+// and up to four incoming screenshots (`${id}-m<i>`, hidden): a tiny shop card (`shop` name, "? ? ?" app bar, a lehenga),
+// the line "Is app pe ye dukaan dekhi 📲" and a pin with the area (items: area names).
+function customerShotsScreen(id, shop, items) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#EFE7DA"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-374 L-264,-374 Z" fill="${C.tealDark}"/>` +
+    `<text x="-220" y="-414" font-family="Inter" font-weight="900" font-size="34" fill="#fff">Customers 📱</text>`;
+  items.forEach((area, i) => { const y = -350 + i * 202;
+    s += `<g id="${id}-m${i}" opacity="0"><rect x="-246" y="${y}" width="470" height="188" rx="20" fill="#fff" stroke="#E6E0D9" stroke-width="3"/>` +
+      `<rect x="-232" y="${y + 14}" width="150" height="160" rx="12" fill="${C.cream}" stroke="${OL}" stroke-width="3"/><rect x="-232" y="${y + 14}" width="150" height="30" rx="10" fill="url(#mar)"/>` +
+      `<text x="-157" y="${y + 36}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="18" fill="#fff">? ? ?</text>` +
+      `<g transform="translate(-157,${y + 54})">${lehengaHangerSVG('', { c: [C.red, C.pink, C.teal, C.marigold][i % 4], d: [C.lehengaDark, C.pinkDark, C.tealDark, '#C9821E'][i % 4], dupatta: '#F3D58A' }, .17)}</g>` +
+      `<text x="-157" y="${y + 166}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="15" fill="${C.text}">${shop}</text>` +
+      `<text x="-66" y="${y + 60}" font-family="Inter" font-weight="800" font-size="25" fill="${C.text}">Is app pe ye</text><text x="-66" y="${y + 94}" font-family="Inter" font-weight="800" font-size="25" fill="${C.text}">dukaan dekhi 📲</text>` +
+      `<g transform="translate(-66,${y + 140})"><rect x="0" y="-24" width="${area.length * 15 + 66}" height="46" rx="23" fill="#FDECEC" stroke="${C.red}" stroke-width="3"/><text x="14" y="9" font-family="Inter" font-weight="900" font-size="23" fill="${C.red}">📍 ${area}</text></g></g>`; });
+  return s;
+}
+// pinArrowsSVG(id, pts, target): for a cityMapSVG (same centre): map pins with area names (`${id}-p<i>`, hidden) and a
+// dashed arrow from each pin to the target (`${id}-a<i>`, hidden), and the target (`${id}-t`): a small glowing shop dot.
+// pts: [[x, y, name], ...]; target: [x, y]. pinArrows(id, n, t, at) pops pins and arrows one by one (at: start times).
+function pinArrowsSVG(id, pts, target) {
+  const [tx, ty] = target;
+  let s = `<g id="${id}-t"><circle cx="${tx}" cy="${ty}" r="90" fill="url(#glow)"/><g transform="translate(${tx},${ty + 20}) scale(.32)">${miniShopSVG(C.red, 'SHOP')}</g></g>`;
+  pts.forEach(([x, y, n], i) => {
+    const mx = (x + tx) / 2 + (y - ty) * .25, my = (y + ty) / 2 - (x - tx) * .25, ang = Math.atan2(ty - my, tx - mx), ex = tx - Math.cos(ang) * 70, ey = ty - Math.sin(ang) * 70;
+    const h1 = [ex - Math.cos(ang - .5) * 30, ey - Math.sin(ang - .5) * 30], h2 = [ex - Math.cos(ang + .5) * 30, ey - Math.sin(ang + .5) * 30];
+    s += `<g id="${id}-a${i}" opacity="0"><path d="M${x},${y - 30} Q${mx.toFixed(0)},${my.toFixed(0)} ${ex.toFixed(0)},${ey.toFixed(0)}" fill="none" stroke="${C.red}" stroke-width="9" stroke-dasharray="20 14" stroke-linecap="round"/>` +
+      `<path d="M${h1[0].toFixed(0)},${h1[1].toFixed(0)} L${ex.toFixed(0)},${ey.toFixed(0)} L${h2[0].toFixed(0)},${h2[1].toFixed(0)}" fill="none" stroke="${C.red}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+      `<g id="${id}-p${i}" opacity="0" transform="translate(${x},${y})">${mapPinSVG(C.red, 30)}<g transform="translate(0,26)"><rect x="${-n.length * 9 - 16}" y="-6" width="${n.length * 18 + 32}" height="44" rx="22" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<text y="25" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${n}</text></g></g>`;
+  });
+  return s;
+}
+function pinArrows(id, n, t, ats) {
+  for (let i = 0; i < n; i++) { const k = P(t, ats[i], .25, E.out); const p = $(`${id}-p${i}`); op(p, k); op($(`${id}-a${i}`), P(t, ats[i] + .25, .3)); }
+}

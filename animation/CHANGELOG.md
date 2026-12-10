@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-10: galli set, customer screenshots, map arrows, shoulder towel (Rickshaw chhatha customer)
+
+- **New props:** `galliBG(id, o)`, `customerShotsScreen(id, shop, items)`, `pinArrowsSVG(id, pts, target)` + `pinArrows(id, n, t, ats)`.
+- **New look option:** `shoulderTowel: colour`.
+- **New cast:** `RAMESHBHAI_G`, `BHIKHA_R` (cap / nocap), `CUST_RC`.
+- **Tip:** to move a character in `upd`, wrap its `stand()` in its own `<g id>` and move the wrapper; check for
+  name clashes with older globals (`SHOP_LEH` already exists).
+
 ## 2026-12-10: comic boxes, face stickers, group search, trial booths (Pastel lilac squad)
 
 - **New props:** `gridPanelsSVG(id, cells)`, `faceStickerSVG(id, look, r)`, `squadResultsScreen(id, items, o)`,

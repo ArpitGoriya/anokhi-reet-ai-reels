@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-10
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -34,7 +34,7 @@
   dekhi" → "Is app pe ye dukaan dekhi"; phone header "? ? ?"; no logo mid-reel. A reveal line before the CTA: "Aur woh
   app? Anokhi Reet." Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-10)
 
 Script: [script.txt](script.txt)
 
@@ -78,11 +78,39 @@ Rental shop chalate ho? Comment SHOP 👇
 
 ## Voice-over
 
-(not yet)
+- Take 1: `output/male-rk2-take1.mp3` (44.3 s, male voice); pauses over 0.35 s cut (`output/male-rk2-take1-tight.mp3`,
+  41.8 s). Whisper matched 119 of 150 words; a few caption starts snapped by hand to the pauses in the voice.
 
 ## Video
 
-(not yet)
+- `output/2026-12-10-rickshaw-chhatha-customer.mp4` (43.0 s, 1080x1920, no music), video 1 sent 2026-12-10.
+- Flashback scenes in full colour, a little dimmer, with the flashback frame.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–5.1 s | galli | The auto pulls up at "Shree Ram Dresses", a girl steps out, Bhikhabhai points at Rameshbhai · "Rickshaw wala bola… CHHATHA customer?! 🛺", bubble "Bhai, aaj CHHATHA customer! 😳" |
+| 2 | 5.1–7.7 s | galli | Rameshbhai close-up, scratching his head · "Kyun? End mein twist hai 👀" |
+| 3 | 7.7–9.6 s | galli, dim | Flashback: the same galli, empty; camera pushes in · "⏪ Pehle…" → "Galli mein dukaan 😔" |
+| 4 | 9.6–11.6 s | main road | Big shops and crowds walking past · "Main road pe BHEED 🛍️" |
+| 5 | 11.6–14.7 s | shop, dim | Rameshbhai alone at the counter, chin on his hand, the clock ticking · "Koi aata hi nahi tha 😩" → "Bas jaan-pehchaan wale 🙏" |
+| 6 | 14.7–17.1 s | cream | "📅 OFF DAYS · 0 customer" card, a fly buzzing, Rameshbhai yawning · "Din bhar khaali 🥱" |
+| 7 | 17.1–19.4 s | shop | His phone, app "? ? ?": Photo → Size → Rent → Ready, card "Shree Ram Dresses · Rent par ✓" · "Outfits list kar diye 📲" |
+| 8 | 19.4–21.3 s | maroon | "Asli TWIST! 🔥" |
+| 9 | 21.3–25.1 s | galli | Today: Bhikhabhai by his auto holds out his phone · "Bhikhabhai ka phone 📱" |
+| 10 | 25.1–27.3 s | cream | His phone: four customers' screenshots, each "Is app pe ye dukaan dekhi 📲" with a pin: Kalawad Road, Race Course, Mavdi, Raiya Road · "\"Wahan le chalo\" 📲" |
+| 11 | 27.3–31.1 s | Rajkot map | Pins pop one by one with dashed arrows to his small galli shop, which glows · "📍 Kalawad Road…" → "📍 Race Course…" → "📍 Mavdi…" → "POORE sheher se customer 🗺️" |
+| 12 | 31.1–35.7 s | galli | Bhikhabhai takes off his cap, hands folded, shy · "Aur jaate jaate… 🛺", bubble "Bhai… meri behen ki shaadi hai, discount milega? 🙏😂" |
+| 13 | 35.7–37.3 s | galli | Rameshbhai laughing, a hand on Bhikhabhai's shoulder · "Rickshaw wala bhi CUSTOMER 😂🛺" |
+| 14 | 37.3–39.2 s | maroon | Reveal: the phone's "? ? ?" turns into Anokhi Reet · "Woh app? 🤔" → "Anokhi Reet ✨" |
+| 15 | 39.2–43.0 s | galli | Rameshbhai waving at his shop, a customer, Bhikhabhai thumbs up; comment box types SHOP; logo · "Aap bhi rental shop chalate ho? 🏪" → "Comment SHOP 👇" |
+
+## Added to the library
+
+- New props in `animation/engine/props.js`: `galliBG` (a narrow galli with a small rental shop, o.name and o.dim),
+  `customerShotsScreen` (customers' screenshots with area pins), `pinArrowsSVG` + `pinArrows` (map pins with dashed
+  arrows to one shop).
+- New look option in `animation/engine/lib.js`: `shoulderTowel: colour` (a towel over one shoulder).
+- Cast: `RAMESHBHAI_G`, `BHIKHA_R` (cap / nocap), `CUST_RC`.
 
 ## Feedback rounds
 

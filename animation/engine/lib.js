@@ -123,6 +123,10 @@ function person(id, o = {}) {
   // a tailor's measuring tape round the neck (look option tape: true) (Kal pakka)
   if (o.tape) s += `<path d="M-44,-262 Q-60,-200 -52,-110" fill="none" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><path d="M-44,-262 Q-60,-200 -52,-110" fill="none" stroke="#F2D23A" stroke-width="14" stroke-linecap="round" stroke-dasharray="3 9"/><path d="M-44,-262 Q-60,-200 -52,-110" fill="none" stroke="#F2D23A" stroke-width="12" stroke-linecap="round" opacity=".7"/>` +
     `<path d="M44,-262 Q66,-190 56,-80" fill="none" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><path d="M44,-262 Q66,-190 56,-80" fill="none" stroke="#F2D23A" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M44,-262 Q66,-190 56,-80" fill="none" stroke="#3B2418" stroke-width="12" stroke-dasharray="2 12" opacity=".6"/>`;
+  // a gamchha / towel over one shoulder (look option shoulderTowel: colour), e.g. a rickshaw driver (Rickshaw chhatha customer, 2026-12-10)
+  if (o.shoulderTowel) { const d = `M20,-268 Q${tw - 10},-284 ${tw + 8},-226 Q${tw + 14},-150 ${tw - 4},-70`;
+    s += `<path d="${d}" fill="none" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${o.shoulderTowel}" stroke-width="26" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="#C0262D" stroke-width="26" stroke-dasharray="6 18" opacity=".7"/>`; }
   // a coat's lapels (look option lapels: colour), e.g. a detective's trench coat (Shaadi scam)
   if (o.lapels) s += `<path d="M-60,-262 L-8,-150 L-40,-120 L-92,-230 Z M60,-262 L8,-150 L40,-120 L92,-230 Z" fill="${o.lapels}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-${tw - 18},-96 H${tw - 18}" stroke="${o.lapels}" stroke-width="22"/>`;
   // a sherwani / bandhgala front: gold buttons down the middle (look option buttons: true)
