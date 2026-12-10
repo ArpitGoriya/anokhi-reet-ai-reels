@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-10
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -39,7 +39,7 @@
 - "Anokhi Reet pe list kar diya" → "ek app pe"; "Priya ne sabko Anokhi Reet pe" → "usi app pe"; phone header
   "? ? ?"; no logo mid-reel. A reveal line before the CTA: "Aur woh app? Anokhi Reet." Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-10)
 
 Script: [script.txt](script.txt)
 
@@ -80,6 +80,49 @@ Apne outfits rent par dekar kamana hai? Comment karo RENT 👇
 ```
 
 **Pinned comment:** Tag karo us couple ko jinki almari mein shaadi ke kapde band pade hain 😂👇
+
+## Voice
+
+- Male voice (Sadachbia, speed 1.15 unchanged), take 1 → `output/male-sb-take1.mp3` (67.5 s); pauses tightened to
+  0.35 s → `output/male-sb-take1-tight.mp3` (61.6 s). The voice reads this script slowly, so the reel runs longer
+  than the brief's ~50 s.
+- Captions: 40 chunks; the automatic timing matched 141 of 191 words, so most starts were snapped by hand to the pauses.
+
+## Video
+
+- `output/2026-12-10-biwi-boli-sherwani-bech-do.mp4` (62.8 s, 1080x1920, no music), video 1 sent 2026-12-10.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–5.4 s | split | Left: Priya points at the cream sherwani, cross ❌ · right: Priya with four shopping bags, arms up 😍 · "Biwi boli BECH DO… ab wahi shopping karwa rahi hai! 😂" |
+| 2 | 5.4–8.2 s | home | Aman winks · "End mein aur mazedaar twist hai 👀" |
+| 3 | 8.2–10.8 s | flashback, marigold | Aman the groom in the cream sherwani and maroon safa · "⏪ Shaadi ke din…", "Shaadi ki sherwani 💕" |
+| 4 | 10.8–13.0 s | flashback, home | The almari doors close on the sherwani, a 🔒 · "Ek din pehni… 👔", "1 baar ✓ · Almari mein BAND 🔒" |
+| 5 | 13.0–17.0 s | bedroom | Priya, arms crossed, then pointing · "Aadhi jagah kha rahi hai! 😤" → "BECH DO ise! 😤"; Aman facepalms |
+| 6 | 17.0–23.1 s | shop "Kapda Bazaar" | Shopkeeper behind the counter holds up a tiny coin 🪙 · "Purani hai… bas ITNA doonga 😏" → Aman's jaw drops, he shakes, a red flash · "Bas ITNA?! 💔", a broken heart |
+| 7 | 23.1–26.2 s | street | Aman walks out sad; a bulb 💡 lights up over his head · "Phir maine socha… 🤔" → "Bechunga nahi… RENT pe dunga! 💡" |
+| 8 | 26.2–28.1 s | phone | "? ? ?" app: Photo · Size · Rent · Ready tick in, then the card "Cream Sherwani · Rent par ✓" · "Ek app pe list kar diya 📲" |
+| 9 | 28.1–31.6 s | three panels | Three grooms in the same cream sherwani at three weddings, each with "🔔 Booking ✓" · "Booking 1… 2… 3 🔔" |
+| 10 | 31.6–34.6 s | home | 💰 bags pop, the sherwani flies back into the almari · "Har booking = kamaai 💰" → "Sherwani abhi bhi MERI 😎" |
+| 11 | 34.6–39.0 s | sofa | Priya peeks at Aman's phone, shopping bags pop around her · "Achha… toh is paise se meri shopping hogi 😏"; Aman 😬 |
+| 12 | 39.0–41.0 s | maroon | "Asli TWIST! 🔥" with a TWIST! sticker |
+| 13 | 41.0–44.5 s | bedroom | Almari opens: only the sherwani and empty swinging hangers · Aman's jaw drops · "Priya ke 5 lehenge… GAYAB! 😳" |
+| 14 | 44.5–47.0 s | sofa | Priya smirks, eyebrows wiggling; her phone lists 5 lehengas "Rent par ✓" · "Priya ne usi app pe list kar diye 📲" → "Competition shuru! 😎" |
+| 15 | 47.0–51.2 s | home | VS scoreboard: AMAN "3 bookings" vs PRIYA "5… 6… 7 bookings 📈"; Aman facepalms, Priya thumbs up · "Ghar mein COMPETITION 🏆", "Kiski almari zyada kamaati hai? 👀" |
+| 16 | 51.2–54.0 s | home | Mummy walks in dragging her old steel trunk; it opens · "Mera trunk bhi khol do 😅"; Aman shocked, Priya laughing |
+| 17 | 54.0–55.8 s | maroon | **Reveal:** two phones (sherwani card, pink lehenga card) flip "? ? ?" → Anokhi Reet · "Anokhi Reet ✨" |
+| 18 | 55.8–62.8 s | pink | Aman, Mummy and Priya full body (waving, thumbs up), comment box types RENT, logo · "Bechne ki jagah RENT par do, aur kamao ✨" → "Comment RENT 👇" |
+
+## Library additions (animation/)
+
+- props: `versusBoardSVG(id, left, right, w)` + `versusSet(id, side, text)` (a blue-vs-pink "VS" scoreboard),
+  `shopBagSVG(col, label, sc)` (coloured shopping bags).
+- props: `listScreen` draws a sherwani card with `look.sherwani: true`; `rentalsScreen` takes `o.tag` (e.g. "Rent par ✓").
+- cast: `AMAN_S.home / .groom`, `PRIYA_S`, `MUMMY_SH`, `SETH_SB`, `GROOMS_SB` (3 grooms, same sherwani).
+
+## Feedback
+
+(waiting)
 
 ## Teammate changes
 

@@ -2350,7 +2350,7 @@ function lunchAreaBG(id, o = {}) {
 // guestsTurn(id, k): the back-row guests turn round to look (0 = backs, 1 = faces showing)
 function guestsTurn(id, k) { for (let i = 0; i < 4; i++) op($(`${id}-g${i}-e`), clamp(k * 1.5 - i * .15)); }
 // rentalsScreen(id, looks, o): a "My Rentals" list for phoneSVG(…, 560, 1000): 5 rows (`${id}-r0..`) each with a
-// lehenga thumb, a label and a green "Rented ✓"; o.mystery shows the "? ? ?" header with `${id}-real` hidden.
+// lehenga thumb, a label and a green "Rented ✓" (o.tag changes it); o.mystery shows the "? ? ?" header with `${id}-real` hidden.
 function rentalsScreen(id, looks, labels, o = {}) {
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + (o.mystery ? arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` : arHeader()) +
     `<text x="-220" y="-330" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">My Rentals 🛍️</text>`;
@@ -2359,7 +2359,7 @@ function rentalsScreen(id, looks, labels, o = {}) {
     s += `<g id="${id}-r${i}" opacity="0" transform="translate(0,${y})"><rect x="-230" y="0" width="460" height="130" rx="20" fill="#fff" stroke="#E6E0D9" stroke-width="3"/>` +
       `<rect x="-216" y="12" width="106" height="106" rx="12" fill="#FFF2DF"/><g transform="translate(-163,38)">${lehengaHangerSVG('', lk, .24)}</g>` +
       `<text x="-90" y="58" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${labels[i]}</text>` +
-      `<rect x="-90" y="76" width="160" height="38" rx="19" fill="${C.emerald}"/><text x="-10" y="103" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#fff">Rented ✓</text></g>`;
+      `<rect x="-90" y="76" width="160" height="38" rx="19" fill="${C.emerald}"/><text x="-10" y="103" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#fff">${o.tag || 'Rented ✓'}</text></g>`;
   });
   return s;
 }
@@ -2528,7 +2528,7 @@ function photoChatScreen(id, photo, name, msg = [], o = {}) {
 function photoOpen(id, k) { const m = $(`${id}-phm`); if (m) m.setAttribute('height', Math.max(.01, 536 * k)); }
 // listScreen(id, look, title): the app's "list your outfit" screen for phoneSVG(…, 560, 1000, inner): "? ? ?" header
 // (`${id}-real` hidden real header to flip in), four steps Photo/Size/Rent/Ready (`${id}-s0..3`, hidden) and a listing
-// card (`${id}-card`, hidden) with the lehenga (`look` as for lehengaHangerSVG), two title lines and "Rent par ✓".
+// card (`${id}-card`, hidden) with the lehenga (`look` as for lehengaHangerSVG), two title lines and "Rent par ✓"; look.sherwani: true draws a sherwani (look.c / look.d) instead.
 function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
   const steps = [['📷', 'Photo'], ['📏', 'Size'], ['🏷️', 'Rent'], ['✅', 'Ready']];
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
@@ -2538,7 +2538,7 @@ function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
       `<text x="-202" y="${y + 12}" font-size="34">${e}</text><text x="-144" y="${y + 12}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${l}</text>` +
       `<circle cx="192" cy="${y}" r="21" fill="${C.emerald}"/><path d="M181,${y} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
   s += `<g id="${id}-card" opacity="0"><rect x="-230" y="86" width="460" height="340" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
-    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${lehengaHangerSVG('', look, .42)}</g>` +
+    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4) : lehengaHangerSVG('', look, .42)}</g>` +
     `<text x="-12" y="180" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[0]}</text><text x="-12" y="222" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[1]}</text>` +
     `<g transform="translate(98,340)"><rect x="-100" y="-32" width="200" height="64" rx="32" fill="${C.emerald}"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">Rent par ✓</text></g></g>`;
   return s;
@@ -2817,4 +2817,25 @@ function seenTagSVG(text = 'Aunty ne dekha ✓', col = '#FFF4C8') {
   const w = text.length * 13 + 40;
   return `<path d="M0,0 L0,30" stroke="${OL}" stroke-width="3"/><g transform="rotate(-6)"><path d="M${-w / 2},40 L${w / 2 - 14},40 L${w / 2},58 L${w / 2 - 14},76 L${-w / 2},76 Z" fill="${col}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>` +
     `<text x="-8" y="65" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="${C.red}">${text}</text></g>`;
+}
+
+// ===== Biwi boli sherwani bech do (2026-12-10) =====
+// versusBoardSVG(id, left, right, w): a "VS" scoreboard centred on (0,0): two score panels (names `left`/`right`,
+// values in `${id}-l` / `${id}-r` text, colours blue / pink) and a gold VS badge; versusSet(id, side, text) writes a
+// value (side 'l' or 'r'). For couple and family "competition" moments.
+function versusBoardSVG(id, left, right, w = 900) {
+  const pw = w / 2 - 50, ph = 230;
+  const panel = (x, name, col, colD, side) => `<g transform="translate(${x},0)"><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" rx="28" fill="${col}" stroke="${OL}" stroke-width="6"/>` +
+    `<rect x="${-pw / 2 + 14}" y="${-ph / 2 + 14}" width="${pw - 28}" height="70" rx="18" fill="${colD}"/>` +
+    `<text y="${-ph / 2 + 64}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff" letter-spacing="2">${name}</text>` +
+    `<text id="${id}-${side}" y="${ph / 2 - 36}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="#fff" stroke="${OL}" stroke-width="10" paint-order="stroke"></text></g>`;
+  return `<g id="${id}">` + panel(-w / 4 - 8, left, '#3F7CC4', '#2F62A0', 'l') + panel(w / 4 + 8, right, '#D9577A', '#B33F60', 'r') +
+    `<g><circle r="62" fill="${C.gold}" stroke="${OL}" stroke-width="6"/><text y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="${C.red}">VS</text></g></g>`;
+}
+function versusSet(id, side, text) { const el = $(`${id}-${side}`); if (el && el.textContent !== text) el.textContent = text; }
+// shopBagSVG(col, label, sc): a coloured shopping bag with rope handles, base on (0,0); label = a short word or emoji
+function shopBagSVG(col = C.pink, label = '🛍️', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-40,-150 Q-40,-205 0,-205 Q40,-205 40,-150" fill="none" stroke="${OL}" stroke-width="12"/><path d="M-40,-150 Q-40,-205 0,-205 Q40,-205 40,-150" fill="none" stroke="#fff" stroke-width="5"/>` +
+    `<path d="M-80,-160 L80,-160 L92,0 L-92,0 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-80,-160 L-60,-130 L60,-130 L80,-160" fill="none" stroke="${OL}" stroke-width="3" opacity=".4"/>` +
+    `<text y="-52" text-anchor="middle" font-size="58">${label}</text></g>`;
 }

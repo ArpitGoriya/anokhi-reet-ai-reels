@@ -798,3 +798,22 @@ const SHREYA_H = {
   home: dress(SHREYA_H_BASE, { bindi: false, bangles: false, top: '#F2C230', topD: '#D4A41C', pants: { c: '#4A6A9A', d: '#36527A', hem: 20 } }),
 };
 const HANSA_A = { hairStyle: 'bun', glasses: true, glassesChain: '#D9A52E', wide: true, earrings: true, sindoor: true, bindi: true, bangles: true, necklace: true, skin: '#B97A55', skin2: '#A66A47', hair: '#3A2A22', top: '#7A4FA0', topD: '#5D3A7E', pallu: '#B48AD6', border: C.gold, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold, w: 215 } };
+
+// Biwi boli sherwani bech do (2026-12-10): Aman (AMAN_S; .home blue t-shirt, specs; .groom his cream wedding sherwani
+// and a maroon safa), Priya his wife (PRIYA_S, mustard kurti, ponytail), Mummy (MUMMY_SH, green saree), the shopkeeper
+// (SETH_SB) and three grooms who rent Aman's sherwani (GROOMS_SB: same cream sherwani, different safas). Older AMAN,
+// PRIYA and MUMMY look different.
+const AMAN_S_BASE = { male: true, hairStyle: 'short', glasses: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' };
+const SHERWANI_SB = { top: '#F2E3C0', topD: '#D6B97A', buttons: true, embroidery: true, sleeveTo: .95, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 220 } };
+const AMAN_S = {
+  home: dress(AMAN_S_BASE, { top: '#3F7CC4', topD: '#2F62A0', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+  groom: dress(AMAN_S_BASE, Object.assign({ safa: '#9A1B2A' }, SHERWANI_SB)),
+};
+const PRIYA_S = { hairStyle: 'pony', earrings: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#D9A52E', topD: '#B8862F', pants: { c: '#FFF2DF', d: '#EAD9BF', hem: 150 } };
+const MUMMY_SH = { hairStyle: 'greybun', sindoor: true, bangles: true, earrings: true, glasses: true, skin: '#B97A55', skin2: '#A0663F', top: '#3E8E5A', topD: '#2D6B43', pallu: '#F2C14E', border: C.gold, skirt: { c: '#3E8E5A', d: '#2D6B43', b: C.gold, w: 205, saree: true }, drape: { c: '#3E8E5A', b: C.gold } };
+const SETH_SB = { male: true, mustache: true, wide: true, hairStyle: 'short', hair: '#4A3A30', skin: '#B07150', skin2: '#9A6143', top: '#E8DCC8', topD: '#CDBEA4' };
+const GROOMS_SB = [
+  Object.assign({ male: true, hairStyle: 'short', skin: '#B97A55', skin2: '#A0663F', safa: '#E3A83A' }, SHERWANI_SB),
+  Object.assign({ male: true, hairStyle: 'short', skin: '#D19A72', skin2: '#BD8460', safa: '#C0262D', mustache: true }, SHERWANI_SB),
+  Object.assign({ male: true, hairStyle: 'short', skin: '#A86E4E', skin2: '#8E5A3E', safa: '#D9577A' }, SHERWANI_SB),
+];

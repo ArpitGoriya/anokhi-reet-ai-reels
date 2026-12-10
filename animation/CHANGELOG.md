@@ -754,3 +754,10 @@ See [GUIDE.md](GUIDE.md) section 8.
   chandelier, fairy lights).
 - cast: `YASH_R.home / haldi / indo / sherwani / jodhpuri`, `HARSH_Y`, `DEV_Y` (.home / .party), `ROHIT_D`, `PIHU`, `GIRL_10`.
 - reel pattern: four quick venue shots as four short scenes made in one `SHOTS.forEach`, with a fast 0.12 s fade.
+
+## 2026-12-10: Biwi boli sherwani bech do
+
+- props: `versusBoardSVG(id, left, right, w)` + `versusSet(id, side, text)`: a blue-vs-pink "VS" scoreboard for couple
+  or family competitions; `shopBagSVG(col, label, sc)`: coloured shopping bags with an emoji.
+- props: `listScreen(id, look, title)` draws a sherwani with `look.sherwani: true`; `rentalsScreen(..., o)` takes `o.tag`.
+- cast: `AMAN_S.home / .groom`, `PRIYA_S`, `MUMMY_SH`, `SETH_SB`, `GROOMS_SB`.
