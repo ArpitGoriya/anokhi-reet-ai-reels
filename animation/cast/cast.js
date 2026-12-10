@@ -844,3 +844,23 @@ const KINJAL_M = {
   home: dress(KINJAL_M_BASE, { hairStyle: 'long', top: '#FFFDF7', topD: '#E8E2D6', pants: { c: '#F2C14E', d: '#D9A52E', hem: 150 } }),
 };
 const SONAL_M = { hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14', top: '#E8822E', topD: '#C96A1E', pants: { c: '#FFF2DF', d: '#EAD9BF', hem: 150 } };
+
+// Mameru 11 sarees (2026-12-10): Bhavna (BHAVNA_M, new bahu, peach kurta, sindoor), Jalpa bhabhi (JALPA_M, maroon
+// salwar suit), Masi in a thought bubble (MASI_M, grey bun, mustard saree). SAREES_M = the 11 mameru sarees' colours
+// ({ c, d, b, name, from }); the first three are the ones Bhavna keeps.
+const BHAVNA_M = { hairStyle: 'long', earrings: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#F6B49A', topD: '#E0957A', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+const JALPA_M = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14', top: '#8E1F3A', topD: '#6E1530', pallu: '#E8B4C0', pants: { c: '#8E1F3A', d: '#6E1530', hem: 150 } };
+const MASI_M = { hairStyle: 'greybun', glasses: true, bindi: true, skin: '#B97A55', skin2: '#A66A47', top: '#D9A52E', topD: '#B8862F', pallu: '#E8C25E', border: C.red, wide: true, skirt: { c: '#D9A52E', d: '#B8862F', b: C.red, w: 215 } };
+const SAREES_M = [
+  { c: '#F2C4CE', d: '#D9A0AE', b: C.gold, name: 'Pastel silk', from: 'Kaki ki 💙' },
+  { c: '#4F86C6', d: '#3A6AA3', b: C.gold, name: 'Blue Patola', from: 'Bhabhi ki 💜' },
+  { c: '#F6E7C8', d: '#DCC9A2', b: C.red, name: 'Cream cotton', from: 'Didi ki 🧡' },
+  { c: '#A3262A', d: '#7E1B1F', b: C.gold, name: 'Banarasi', from: 'Masi ki 💛' },
+  { c: '#E5408A', d: '#C02A6E', b: C.marigold, name: 'Bandhani', from: 'Mami ki ❤️' },
+  { c: '#1F8A5B', d: '#166A45', b: C.gold, name: 'Silk', from: 'Foi ki 💚' },
+  { c: '#7A4FA0', d: '#5D3A7E', b: C.gold, name: 'Designer', from: 'Nani ki 💗' },
+  { c: '#E8822E', d: '#C96A1E', b: '#7E1B1F', name: 'Gharchola', from: 'Dadi ki 🤍' },
+  { c: '#2F7F7A', d: '#226360', b: C.gold, name: 'Kanjivaram', from: 'Kaka ki 💚' },
+  { c: '#F2C14E', d: '#D9A52E', b: C.red, name: 'Leheriya', from: 'Mama ki 💛' },
+  { c: '#6E1530', d: '#4E0E22', b: C.gold, name: 'Velvet', from: 'Fuva ki 🤎' },
+];

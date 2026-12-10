@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-10
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
   becomes the reveal "Aur woh app? Anokhi Reet." Caption changed to match.
 - Small fix: Jalpa calls Bhavna "tu" all through ("Saree bhi **teri** rahegi"), not a mix of "tujhe" and "tumhari".
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-10)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,40 @@ Apne outfits rent pe dena hai? Comment RENT 👇
 ```
 
 **Pinned comment:** Aapke mameru mein kitni sarees aayi thi? Aur kitni pehni? 😂👇
+
+## Voice
+
+- Female voice (Vindemiatrix, speed 1.15 unchanged), take 1 → `output/female-mr-take1.mp3`; pauses tightened to 0.35 s
+  → `output/female-mr-take1-tight.mp3` (46.1 s).
+- Captions: 29 chunks; the automatic timing matched 115 of 148 words; starts snapped by hand to the pauses.
+
+## Video
+
+- `output/2026-12-10-mameru-11-sarees.mp4` (47.3 s, 1080x1920, no music), video 1 sent 2026-12-10.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–5.1 s | yellow room | The steel trunk opens: 11 sarees still in shop packing; Bhavna points, then shy · "Mameru ki 11 sarees… 0 baar pehni 😳" · "11 sarees · 2 saal · 0 baar 😅" |
+| 2 | 5.1–11.7 s | yellow room | Eight packed sarees pop up with tags "Masi ki 💛", "Mami ki ❤️", "Foi ki 💚", "Kaki ki 💙"… · "Har rishtedaar ki ek 🎁" → "Silk · Banarasi · Bandhani ✨" |
+| 3 | 11.7–18.6 s | yellow room | Bhavna holds the Banarasi; "Mere style ki nahi 🙈", then her arms droop 💦 "Bahut HEAVY 😩"; a thought cloud with Masi frowning, "Meri saree kisi ko de di? 😤" · "De bhi nahi sakti 😬" |
+| 4 | 18.6–24.2 s | room with bed | Jalpa bhabhi with a bulb 💡 · "Bhavna… mere paas ek IDEA hai 💡" → "Kitni SACH mein pehnni hain? 🤔" |
+| 5 | 24.2–27.9 s | yellow room | Three packed sarees set aside with a ❤️ "Bas yeh 3 rakho ❤️"; eight on a saree stand · "8 ka kya? 🤔" |
+| 6 | 27.9–33.0 s | room with bed | Jalpa talks, Bhavna gives a thumbs up · "Kisi aur ki shaadi mein kyun na jaayein? 💃" → "Saree TERI rahegi…" → "kisi ko bura bhi nahi lagega 😌" |
+| 7 | 33.0–36.3 s | phone | The "? ? ?" app: Photo · Size · Rent · Ready tick in, card "Banarasi Saree · Rent par ✓" |
+| 8 | 36.3–41.2 s | yellow room | "1 mahina baad… 📅"; three "Booking 🔔 · … Booked ✓" banners pop and those sarees leave the stand · "1 → 2 → 3 bookings ✓" |
+| 9 | 41.2–43.1 s | wedding | Three guests in the Banarasi, Bandhani and Silk, sparkles · "Doosri shaadiyon mein chamak rahi hain ✨" |
+| 10 | 43.1–44.8 s | maroon | **Reveal:** "? ? ?" turns into Anokhi Reet · "Anokhi Reet ✨" |
+| 11 | 44.8–47.3 s | yellow room | Bhavna (waving) and Jalpa (thumbs up), full body; comment box types RENT; logo · "Apne outfits rent pe do ✨" → "Comment RENT 👇" |
+
+## Library additions (animation/)
+
+- props: `packedSareeSVG(sr, tag, sc, o)` (a folded saree in clear shop packing with a hanging tag), `sareeRackSVG(id,
+  sarees, w)` (a wooden stand with draped sarees, each with its own id).
+- cast: `BHAVNA_M`, `JALPA_M`, `MASI_M`, `SAREES_M` (11 saree colours with names and "from" tags).
+
+## Feedback
+
+(waiting)
 
 ## Teammate changes
 

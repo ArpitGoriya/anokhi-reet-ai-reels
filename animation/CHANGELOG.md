@@ -777,3 +777,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `mehendiHandSVG(skin, sc, o)`: an open palm with a mehendi design (o.ink, o.plain, o.bangles);
   `mehendiHandPhoto(look, bg, skin, ink, hx, hr)`: a 400x300 photo of a mehendi hand in front of a lehenga border.
 - cast: `KINJAL_M.green / .home`, `SONAL_M`, `GREEN_LEH_M`.
+
+## 2026-12-10: Mameru 11 sarees
+
+- props: `packedSareeSVG(sr, tag, sc, o)`: a folded saree still in clear shop packing (shine, shop sticker), with an
+  optional hanging tag ("Masi ki 💛").
+- props: `sareeRackSVG(id, sarees, w)`: a wooden stand with sarees draped over the rail (`${id}-s<i>`; hide one per booking).
+- cast: `BHAVNA_M`, `JALPA_M`, `MASI_M`, `SAREES_M`.

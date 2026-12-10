@@ -2925,3 +2925,30 @@ function mehendiHandPhoto(look, bg = '#F7D9A8', skin = C.skin, ink, hx = -70, hr
   return `<rect x="-200" y="-150" width="400" height="300" fill="${bg}"/>` + skirtSVG({ c: look.c, d: look.d, b: look.b, w: 230 }, 40, -330, 1.05) +
     `<g transform="translate(${hx},170) rotate(${hr})">${mehendiHandSVG(skin, .95, { ink, bangles: true })}</g>`;
 }
+
+// ===== Mameru 11 sarees (2026-12-10) =====
+// packedSareeSVG(sr, tag, sc): a folded saree still in its clear shop packing (plastic shine, a gold shop sticker), centred
+// on (0,0), about 220x150 at sc 1; sr = { c, d, b } (body, shade, border); tag = text on a small hanging tag below the
+// right corner (o.tagId gives the tag its own id to show/hide)
+function packedSareeSVG(sr, tag = '', sc = 1, o = {}) {
+  let s = `<g transform="scale(${sc})"><rect x="-110" y="-70" width="220" height="140" rx="10" fill="${sr.c}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-110,-14 H110 M-110,30 H110" stroke="${sr.d}" stroke-width="6"/><rect x="-110" y="40" width="220" height="22" fill="${sr.b}"/>` +
+    `<path d="M-110,46 H110" stroke="${sr.d}" stroke-width="3" stroke-dasharray="6 6"/>` +
+    `<path d="M-80,-50 q20,-14 40,0 q20,14 40,0 q20,-14 40,0 q20,14 40,0" fill="none" stroke="${sr.b}" stroke-width="4" opacity=".8"/>` +
+    `<rect x="-118" y="-78" width="236" height="156" rx="14" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".9" stroke-width="4"/>` +
+    `<path d="M-96,-62 L-40,-62 L-96,-10 Z" fill="#fff" opacity=".45"/><circle cx="76" cy="-42" r="20" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><text x="76" y="-35" text-anchor="middle" font-size="20">✨</text>`;
+  if (tag) s += `<g${o.tagId ? ` id="${o.tagId}"` : ''}><path d="M96,70 L112,104" stroke="${OL}" stroke-width="3"/><g transform="translate(118,128) rotate(8)"><rect x="-74" y="-26" width="148" height="52" rx="10" fill="#FFF8EC" stroke="${OL}" stroke-width="3"/>` +
+    `<circle cx="-60" cy="0" r="6" fill="${OL}"/><text x="6" y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${tag}</text></g></g>`;
+  return s + `</g>`;
+}
+// sareeRackSVG(id, sarees, w): a wooden stand with sarees draped over the rail (each `${id}-s<i>`, hang = c/d/b), base at (0,0),
+// about 520 tall; use it for "the ones to rent" and hide one each time it's booked
+function sareeRackSVG(id, sarees, w = 760) {
+  const n = sarees.length, step = (w - 80) / Math.max(1, n - 1);
+  let s = `<g id="${id}"><path d="M${-w / 2 + 20},0 V-520 M${w / 2 - 20},0 V-520" stroke="${C.woodDark}" stroke-width="18" stroke-linecap="round"/><path d="M${-w / 2 + 20},-520 H${w / 2 - 20}" stroke="${C.wood}" stroke-width="16" stroke-linecap="round"/>` +
+    `<path d="M${-w / 2 - 20},0 H${-w / 2 + 60} M${w / 2 - 60},0 H${w / 2 + 20}" stroke="${C.woodDark}" stroke-width="16" stroke-linecap="round"/>`;
+  sarees.forEach((sr, i) => { const x = -w / 2 + 40 + i * step;
+    s += `<g id="${id}-s${i}" transform="translate(${x},-520)"><path d="M-34,0 Q-40,180 -30,320 L30,320 Q40,180 34,0 Z" fill="${sr.c}" stroke="${OL}" stroke-width="4"/>` +
+      `<path d="M-30,300 H30" stroke="${sr.b}" stroke-width="18"/><path d="M-10,10 Q-14,160 -8,290" stroke="${sr.d}" stroke-width="6" fill="none"/></g>`; });
+  return s + `</g>`;
+}
