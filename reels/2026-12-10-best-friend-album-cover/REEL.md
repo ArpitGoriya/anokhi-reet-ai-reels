@@ -111,8 +111,10 @@ Aisa look chahiye? Comment LOOK 👇 Apni best friend ko tag karo
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-10):** "at 16 seconds it says lilac lehenga but the screen shows cream colour lehenga".
+  Done: the app screen (S6 and the reveal) now shows a lilac lehenga in the picked card (`arPickScreen` `looks`).
+  Video 2: `output/2026-12-10-best-friend-album-cover-v2.mp4`.
 
 ## Teammate changes
 
-(none yet)
+- The picked app card always matches the lehenga she rents (lilac).

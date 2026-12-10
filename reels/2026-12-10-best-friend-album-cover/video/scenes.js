@@ -13,6 +13,7 @@ const TAG = (x, y, at, html, fs = 40) => `<div class="pill" style="left:${x}px;t
 const popIn = (id, t, at, s0 = 1) => { const k = P(t, at, .35, E.back); op($(id), t > at ? 1 : 0); tf($(id), 0, 0, lerp(.3, s0, k)); };
 const GOLD_LEH = { c: '#E3B341', d: '#B8862F', b: '#9A1B2A', dupatta: '#F2D27A' };
 const LILAC_LEH = { c: '#B793D6', d: '#9A76BC', b: '#E8C25E', dupatta: '#E3D2F2' };
+const PICK_LOOKS = [{ c: C.pink, d: C.pinkDark, dupatta: '#F4B9C8' }, LILAC_LEH, { c: C.emerald, d: C.emeraldDark, dupatta: '#A6D3B0' }, { c: C.lehenga, d: C.lehengaDark, dupatta: '#E8C25E' }];
 const PHOTOS = id => [lookPhoto(`${id}a`, SN.gold, 'Sneha ✨', '#F3D9F0'), lookPhoto(`${id}b`, AN.lilac, 'Anjali 💜', '#E9DDF6'), lookPhoto(`${id}c`, DULHAN_BF, 'Dulhan 💕', '#F7D9A8')];
 const POSE_SN = t => ({ mouth: 'smile', brows: 'up', look: [.3, 0], tilt: 4 + Math.sin(t * 2) * 2, R: [100, -60], hR: 'open', L: CLASP, hL: 'open', seed: 2 });
 const POSE_AN = t => ({ mouth: 'smile', brows: 'up', look: [-.3, 0], tilt: -4 + Math.sin(t * 2 + 1) * 2, L: [100, -60], hL: 'open', R: CLASP, hR: 'open', seed: 1 });
@@ -80,7 +81,7 @@ addScene('c9', 'c11', {
 
 // ================= S6 the app ("? ? ?"): 🎉 Sangeet → lilac lehenga → Booked ✓ — "Rent ✓ 💜" =================
 addScene('c11', 'c13', {
-  svg: `<rect width="${W}" height="${H}" fill="#EEE2F8"/>` + rosettes('s6r', 540, 900, .14, '#C9A6E4') + `<g transform="translate(540,900) scale(.86)">${phoneSVG('s6ph', 0, 0, 560, 1000, arPickScreen('s6a', { mystery: true, chips: ['🎉 Sangeet', 'Lehenga', 'Size'], pick: 1 }))}</g>`,
+  svg: `<rect width="${W}" height="${H}" fill="#EEE2F8"/>` + rosettes('s6r', 540, 900, .14, '#C9A6E4') + `<g transform="translate(540,900) scale(.86)">${phoneSVG('s6ph', 0, 0, 560, 1000, arPickScreen('s6a', { mystery: true, chips: ['🎉 Sangeet', 'Lehenga', 'Size'], pick: 1, looks: PICK_LOOKS }))}</g>`,
   html: LBL('c11', 'Ek <span class="hl">app</span> pe… 📲', 'c12-0.05') + LBL('c12', '<span class="hl">Lilac</span> lehenga · Rent ✓ 💜'),
   noWm: true, cam: [1, 1.05], fy: 900, capY: 1420,
   upd(t) {
@@ -167,7 +168,7 @@ addScene('c24', 'c26', {
 // ================= S12 the reveal: "Aur woh app?" — "? ? ?" turns into Anokhi Reet =================
 addScene('c26', 'c27', {
   svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s12r', 540, 900, .18, C.gold) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".45"/>` +
-    `<g transform="translate(540,920) scale(.8)">${phoneSVG('s12ph', 0, 0, 560, 1000, arPickScreen('s12a', { mystery: true, chips: ['🎉 Sangeet', 'Lehenga', 'Size'], pick: 1 }))}</g>` + sparks([[220, 600], [880, 580], [220, 1230], [880, 1250]], 'c26+0.9') + flash('s12fl'),
+    `<g transform="translate(540,920) scale(.8)">${phoneSVG('s12ph', 0, 0, 560, 1000, arPickScreen('s12a', { mystery: true, chips: ['🎉 Sangeet', 'Lehenga', 'Size'], pick: 1, looks: PICK_LOOKS }))}</g>` + sparks([[220, 600], [880, 580], [220, 1230], [880, 1250]], 'c26+0.9') + flash('s12fl'),
   html: LBL('c26', 'Woh <span class="hl">app</span>? 🤔', 'c26+0.9') + `<div class="title" style="top:320px;font-size:88px" data-t="c26+0.9">Anokhi <span class="g">Reet</span> ✨</div>`,
   noWm: true, cam: [1, 1.05], fy: 900, capY: 1420,
   init() { chipOnAR('s12a', 0, 1); [0, 1, 2, 3].forEach(i => op($(`s12a-r${i}`), 1)); op($('s12a-sel'), 1); op($('s12a-bk'), 1); },
