@@ -3,7 +3,7 @@
 - **Date started:** 2026-12-10
 - **Made by:** teammate (script, from `Anokhireet Reel Script - Reel Wali Shop.pdf`; reference: a DukaanDidi café reel
   sent on WhatsApp) + Claude
-- **Status:** script waiting for approval
+- **Status:** script approved; voice take 1 waiting for a listen
 
 ## Brief
 
@@ -40,7 +40,7 @@ Everything here is applied in every round and never silently reverted.
 - **Story numbers kept** (180 → 4,500 followers, 5 → 40 inquiries, ₹800 → ₹1,300): Meena's made-up story. (PDF)
 - **Brand name** "Anokhi Reet". (round 0)
 
-## Script and storyboard (approved: no)
+## Script and storyboard (approved: yes)
 
 Voice script: [`script.txt`](script.txt) (Devanagari, female voice).
 
@@ -64,7 +64,7 @@ Voice script: [`script.txt`](script.txt) (Devanagari, female voice).
 
 ## Voice-over
 
-- File: — approved: no
+- Take 1: `output/female-reel-wali-shop-take1.mp3` (82.5 s) — approved: pending
 - Captions timed with `tools/caption_timing.py` (redo after every new take)
 
 ## Feedback rounds
