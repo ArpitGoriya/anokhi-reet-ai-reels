@@ -2889,3 +2889,39 @@ function boutiqueBG(id, sign = 'Designer Boutique') {
   s += `<rect y="${FLOOR + 40}" width="${W}" height="${H - FLOOR - 40}" fill="#E9DCD3"/><path d="M0,${FLOOR + 40} H${W}" stroke="#CDBEB2" stroke-width="6"/>`;
   return s;
 }
+
+// ===== Mehendi wali teesri baar (2026-12-10) =====
+// mehendiDrapesBG(id): a mehendi function under yellow-orange fabric drapes: draped swags across the top, long side
+// curtains, marigold strings, a mustard floor with scattered floor cushions (mehendiCushionSVG)
+function mehendiDrapesBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#FCE3A6"/><rect y="${FLOOR - 280}" width="${W}" height="280" fill="#F7D488"/><circle cx="540" cy="720" r="480" fill="#fff" opacity=".25"/>`;
+  [[0, '#F2A33A'], [1, '#F7C548']].forEach(([k, c]) => { s += [...Array(4)].map((_, i) => { const x = i * 270 - k * 135;
+    return `<path d="M${x},${60 + k * 30} Q${x + 135},${260 + k * 40} ${x + 270},${60 + k * 30} L${x + 270},${20 + k * 30} L${x},${20 + k * 30} Z" fill="${c}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`; }).join(''); });
+  [0, W].forEach((x, i) => { const sx = i ? -1 : 1; s += `<path d="M${x},0 L${x + sx * 170},0 Q${x + sx * 90},500 ${x + sx * 150},${FLOOR - 40} L${x},${FLOOR - 40} Z" fill="#E8822E" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M${x + sx * 60},20 Q${x + sx * 30},500 ${x + sx * 70},${FLOOR - 50}" stroke="#C96A1E" stroke-width="6" fill="none"/>`; });
+  s += [...Array(8)].map((_, i) => `<path d="M${200 + i * 97},0 V${330 + (i % 3) * 70}" stroke="${i % 2 ? C.marigold : '#E8962E'}" stroke-width="20" stroke-dasharray="18 6" stroke-linecap="round"/>`).join('');
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#E0B04A"/><path d="M0,${FLOOR} H${W}" stroke="#B8862F" stroke-width="6"/>`;
+  [[120, FLOOR + 70, C.pink], [960, FLOOR + 70, '#2F7F7A']].forEach(([x, y, c]) => { s += `<g transform="translate(${x},${y})">${mehendiCushionSVG(c)}</g>`; });
+  return s;
+}
+// mehendiHandSVG(skin, sc, o): an open palm facing us with a mehendi design (o.ink colour; o.plain: no design), wrist at
+// (0,0), fingers up, about 260 tall at sc 1; o.bangles adds two bangles at the wrist
+function mehendiHandSVG(skin = C.skin, sc = 1, o = {}) {
+  const ink = o.ink || '#8A3A1A';
+  let s = `<g transform="scale(${sc})">` + [[-58, -150, 26, 92, -10], [-22, -178, 28, 110, -3], [16, -172, 28, 104, 3], [50, -146, 24, 84, 10]].map(([x, y, w, h, r]) =>
+    `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${w / 2}" fill="${skin}" stroke="${OL}" stroke-width="4" transform="rotate(${r} ${x} ${y + h / 2})"/>`).join('') +
+    `<path d="M-74,-104 Q-112,-150 -118,-120 Q-112,-76 -70,-40 Z" fill="${skin}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M-74,-110 Q-80,-20 -42,0 L42,0 Q78,-20 70,-110 Z" fill="${skin}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  if (!o.plain) s += `<g fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"><circle cx="0" cy="-60" r="24"/><circle cx="0" cy="-60" r="12"/><circle cx="0" cy="-60" r="3" fill="${ink}"/>` +
+    [...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<path d="M${(Math.cos(a) * 26).toFixed(1)},${(-60 + Math.sin(a) * 26).toFixed(1)} Q${(Math.cos(a + .3) * 40).toFixed(1)},${(-60 + Math.sin(a + .3) * 40).toFixed(1)} ${(Math.cos(a) * 46).toFixed(1)},${(-60 + Math.sin(a) * 46).toFixed(1)}"/>`; }).join('') +
+    `<path d="M-50,-14 Q0,4 50,-14" stroke-dasharray="2 7"/><path d="M-44,-24 Q0,-8 44,-24"/>` +
+    [[-58, -150], [-22, -178], [16, -172], [50, -146]].map(([x, y]) => `<path d="M${x - 8},${y - 30} h16 M${x - 8},${y - 14} h16"/><circle cx="${x}" cy="${y + 12}" r="6"/>`).join('') + `</g>`;
+  if (o.bangles) s += [6, 22].map(y => `<rect x="-52" y="${y}" width="104" height="14" rx="7" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`).join('');
+  return s + `</g>`;
+}
+// mehendiHandPhoto(look, bg, skin, ink, hx, hr): a 400x300 photo (hand at x = hx, tilted hr degrees) (for phoneGalleryScreen / dslr screens): a lehenga skirt
+// (look = { c, d, b }) filling the back with its border band visible, and a mehendi hand in front
+function mehendiHandPhoto(look, bg = '#F7D9A8', skin = C.skin, ink, hx = -70, hr = -12) {
+  return `<rect x="-200" y="-150" width="400" height="300" fill="${bg}"/>` + skirtSVG({ c: look.c, d: look.d, b: look.b, w: 230 }, 40, -330, 1.05) +
+    `<g transform="translate(${hx},170) rotate(${hr})">${mehendiHandSVG(skin, .95, { ink, bangles: true })}</g>`;
+}

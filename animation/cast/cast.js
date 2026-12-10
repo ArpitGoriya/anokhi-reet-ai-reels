@@ -833,3 +833,14 @@ const SNEHA_B = {
 };
 const BOUTIQUE_DIDI = { hairStyle: 'bun', glasses: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14', top: '#2A2A34', topD: '#1C1C24', tape: true };
 const DULHAN_BF = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F', top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 210 } };
+
+// Mehendi wali teesri baar (2026-12-10): Kinjal (KINJAL_M; .green her parrot green lehenga with a pink border, braid with
+// gajra / .home white kurti) lends her mehendi lehenga; Sonal the mehendi artist (SONAL_M, orange kurti, bun, a cone).
+// Older KINJAL and KINJAL_C look different. GREEN_LEH_M = the lehenga's colours for props.
+const GREEN_LEH_M = { c: '#5DBB3F', d: '#46962C', b: '#E5408A', dupatta: '#F49AB8' };
+const KINJAL_M_BASE = { earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' };
+const KINJAL_M = {
+  green: dress(KINJAL_M_BASE, { hairStyle: 'braid', top: '#E5408A', topD: '#C02A6E', pallu: '#F49AB8', border: C.gold, embroidery: true, necklace: true, skirt: { c: GREEN_LEH_M.c, d: GREEN_LEH_M.d, b: GREEN_LEH_M.b, w: 210, pattern: 'border', pc: GREEN_LEH_M.b } }),
+  home: dress(KINJAL_M_BASE, { hairStyle: 'long', top: '#FFFDF7', topD: '#E8E2D6', pants: { c: '#F2C14E', d: '#D9A52E', hem: 150 } }),
+};
+const SONAL_M = { hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14', top: '#E8822E', topD: '#C96A1E', pants: { c: '#FFF2DF', d: '#EAD9BF', hem: 150 } };
