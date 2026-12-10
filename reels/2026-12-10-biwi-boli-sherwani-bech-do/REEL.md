@@ -15,7 +15,7 @@
 - **For:** People with wedding outfits sitting in the almari (lenders). Key message: renting out beats selling.
 - **Voice:** **male** (Aman narrates; Priya's and Mummy's lines in the same voice).
 - **Characters:** Aman (owner, blue t-shirt, specs; cream sherwani in the flashback), Priya (his wife; brief: mustard kurti,
-  ponytail; changed in round 1 to a plum anarkali, hair open), Mummy (cameo, green saree), a shopkeeper, 3 grooms (cameos). New cast names `AMAN_S`, `PRIYA_S`,
+  ponytail; changed in round 1 to a mint green kurti, hair open), Mummy (cameo, green saree), a shopkeeper, 3 grooms (cameos). New cast names `AMAN_S`, `PRIYA_S`,
   `MUMMY_SH` (older `AMAN`, `PRIYA`, `MUMMY` look different).
 - **Sets:** cream home (bedroom with almari, living room sofa), a clothes shop counter, weddings with marigold decor,
   shopping bags.
@@ -122,12 +122,12 @@ Apne outfits rent par dekar kamana hai? Comment karo RENT 👇
 
 ## Feedback
 
-- **Round 1 (Dhruvi, 2026-12-10):** "Change the outfit style and colour of Priya and also keep her hair open"; "at the
-  end the star emoji is covering the mother face". Done: Priya now wears a plum anarkali (long flared skirt) with a gold
-  dupatta, hair open; end card: the middle sparkle removed, Aman waves with his outer hand, Priya with hers, Mummy
+- **Round 1 (Dhruvi, 2026-12-10):** "Change the outfit style and colour of Priya to a mint green kurti and also keep her hair open"; "at the
+  end the star emoji is covering the mother face". Done: Priya now wears a mint green kurti, hair open;
+  end card: the middle sparkle removed, Aman waves with his outer hand, Priya with hers, Mummy
   folds her hands, so nothing covers Mummy's face. Video 2: `output/2026-12-10-biwi-boli-sherwani-bech-do-v2.mp4`.
 
 ## Teammate changes
 
-- Priya: plum anarkali with a gold dupatta, hair open (not the brief's mustard kurti and ponytail).
+- Priya: mint green kurti, hair open (not the brief's mustard kurti and ponytail).
 - End card: nothing in front of Mummy's face.
