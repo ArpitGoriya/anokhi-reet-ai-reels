@@ -250,17 +250,17 @@ addScene('c36', 'c37', {
 // ================= S18 pink end card: Aman, Priya and Mummy (full body); comment box types RENT; logo =================
 addScene('c37', 9999, {
   svg: `<rect width="${W}" height="${H}" fill="#FBE3EC"/>` + rosettes('s18r', 540, 900, .16, '#F2A0BD') + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".5"/>` +
-    stand('s18a', AM.home, 250, feet(.74), .74) + stand('s18m', MU, 540, feet(.74), .74) + stand('s18p', PR, 830, feet(.74), .74) +
-    sparks([[160, 760], [540, 690], [920, 760]], 'c37+0.2') + `<g transform="translate(540,450)"><g data-t="c38" data-k="pop">${commentBoxSVG('s18cb', 700)}</g></g>`,
+    stand('s18a', AM.home, 230, feet(.74), .74) + stand('s18m', MU, 540, feet(.74), .74) + stand('s18p', PR, 850, feet(.74), .74) +
+    sparks([[130, 640], [950, 640]], 'c37+0.2') + `<g transform="translate(540,450)"><g data-t="c38" data-k="pop">${commentBoxSVG('s18cb', 700)}</g></g>`,
   html: LBL('c37', 'Bechne ki jagah <span class="hl">RENT</span> par do, aur kamao ✨', 'c39-0.05', 300, 40) + LBL('c39', 'Comment <span class="hl">RENT</span> 👇', '', 300) +
     `<img id="s18wm" style="position:absolute;left:440px;top:1660px;width:200px" src="">`,
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1350,
   init() { $('s18wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },
   upd(t) {
     tf($('s18r'), 540, 900, 1, t * 6);
-    life('s18a', t, { mouth: 'grin', brows: 'up', look: [0, 0], R: WAVE(t, T('c37')), hR: 'open', L: [9, -14], seed: 1 });
-    life('s18m', t, { mouth: 'smile', brows: 'up', look: [0, 0], R: [150, -40], hR: 'thumb', L: CLASP, hL: 'open', seed: 6 });
-    life('s18p', t, { mouth: 'grin', brows: 'up', look: [0, 0], wink: t > T('c40'), L: WAVE(t, T('c37') + .3), hL: 'open', R: [9, -14], seed: 2 });
+    life('s18a', t, { mouth: 'grin', brows: 'up', look: [0, 0], L: WAVE(t, T('c37')), hL: 'open', R: [9, -14], seed: 1 });
+    life('s18m', t, { mouth: 'smile', brows: 'up', look: [0, 0], R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 6 });
+    life('s18p', t, { mouth: 'grin', brows: 'up', look: [0, 0], wink: t > T('c40'), R: WAVE(t, T('c37') + .3), hR: 'open', L: [9, -14], seed: 2 });
     commentType('s18cb', t, T('c40') - .1, 'RENT', 700, 7);
   }
 });
