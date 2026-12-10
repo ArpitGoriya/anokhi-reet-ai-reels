@@ -1,7 +1,7 @@
 // ===== Rickshaw wala bola: "Bhai, aaj CHHATHA customer aapki dukaan pe chhod raha hoon!" 🛺 (male voice) =====
-// Rameshbhai (RAMESHBHAI_G) narrates; Bhikhabhai the rickshaw driver (BHIKHA_R); customers (CUST_RC). His galli shop
+// Rameshbhai (RAMESHBHAI_G) narrates; Sanjaybhai the rickshaw driver (SANJAY_R); customers (CUST_RC). His galli shop
 // "Shree Ram Dresses" in Rajkot. The app is "ek app" / "? ? ?" until the reveal. No number claims (brand).
-const RB = RAMESHBHAI_G, BK = BHIKHA_R;
+const RB = RAMESHBHAI_G, BK = SANJAY_R;
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
 const feet = sc => FLOOR + 40 - 372 * sc;
 const flash = (id, col = '#fff') => `<rect id="${id}" width="${W}" height="${H}" fill="${col}" opacity="0"/>`;
@@ -11,15 +11,15 @@ const BUB = (x, y, at, html, fs = 40, out = '') => `<div class="pill" style="lef
 const SHOP_LEH_R = { c: C.red, d: C.lehengaDark, dupatta: '#F3D58A' };
 const AREAS_R = [['Kalawad Road', -250, -330], ['Race Course', 120, -420], ['Mavdi', -260, 300], ['Raiya Road', 280, 60]];
 
-// ================= S1 the galli: the auto pulls up, a girl gets out, Bhikhabhai points — "Bhai, aaj CHHATHA customer! 😳" =================
+// ================= S1 the galli: the auto pulls up, a girl gets out, Sanjaybhai points — "Bhai, aaj CHHATHA customer! 😳" =================
 addScene(0, 'c5', {
   svg: galliBG('s1') + stand('s1r', RB, 190, feet(.8), .8) + `<g id="s1gw">${stand('s1g', CUST_RC[0], 0, 0, .72)}</g>` + `<g id="s1bw">${stand('s1b', BK.cap, 0, 0, .78)}</g>` + `<g id="s1au">${autoSVG()}</g>`,
   html: `<div class="title" style="top:390px;font-size:62px" data-t="-1">Rickshaw wala bola…<br><span class="g">CHHATHA</span> customer?! 🛺</div>` +
-    BUB(720, 800, 'c3', 'Bhai, aaj <b>CHHATHA</b> customer! 😳', 34),
+    BUB(640, 515, 'c3', 'Bhai, aaj <b>CHHATHA</b> customer! 😳', 34),
   noWm: true, cam: [1, 1.04], fy: 860, capY: 1420,
   upd(t) {
-    const a = P(t, 0, 1.3, E.out); tf($('s1au'), lerp(1300, 790, a), FLOOR + 130, .95); tf($('s1bw'), lerp(1440, 900, a), feet(.78), 1);
-    const g = P(t, 1.4, 1.0, E.out); tf($('s1gw'), lerp(720, 540, g), feet(.72), 1); op($('s1gw'), g > 0 ? 1 : 0);
+    const a = P(t, 0, 1.3, E.out); tf($('s1au'), lerp(1450, 790, a), FLOOR + 210, 1.5); tf($('s1bw'), lerp(1440, 900, a), feet(.78), 1);
+    const g = P(t, 1.4, 1.0, E.out); tf($('s1gw'), lerp(620, 470, g), feet(.72), 1); op($('s1gw'), g > 0 ? 1 : 0);
     life('s1g', t, { mouth: 'smile', brows: 'up', look: [-.8, 0], L: [9, -14], R: [9, -14], seed: 1 });
     life('s1b', t, { mouth: t > T('c3') ? talkMouth(t, true) : 'grin', brows: 'up', look: [-.8, 0], L: t > T('c2') ? [150, -60] : [9, -14], hL: 'point', R: [9, -14], seed: 2 });
     life('s1r', t, { mouth: t > T('c3') ? 'o' : 'smile', brows: 'up', look: [.8, 0], L: [9, -14], R: CLASP, hR: 'open', seed: 3 });
@@ -97,10 +97,10 @@ addScene('c13', 'c14', {
   upd(t) { tf($('s8r'), 540, 900, 1, t * 20); const f = t - T('c13'); op($('s8fl'), f > 0 && f < .3 ? (1 - f / .3) * .6 : 0); }
 });
 
-// ================= S9 back to today: Bhikhabhai holds out his phone — "Bhikhabhai ka phone 📱" =================
+// ================= S9 back to today: Sanjaybhai holds out his phone — "Sanjaybhai ka phone 📱" =================
 addScene('c14', 'c16', {
-  svg: galliBG('s9') + `<g transform="translate(790,${FLOOR + 130}) scale(.95)">${autoSVG()}</g>` + stand('s9b', BK.cap, 380, feet(.86), .86) + `<g id="s9ph"><g transform="scale(.36)">${phoneSVG('s9pp', 0, 0, 560, 1000, customerShotsScreen('s9c', 'Shree Ram Dresses', ['Kalawad Road', 'Race Course', 'Mavdi', 'Raiya Road']))}</g></g>`,
-  html: LBL('c14', '<span class="hl">Bhikhabhai</span> ka phone 📱'),
+  svg: galliBG('s9') + `<g transform="translate(800,${FLOOR + 200}) scale(1.45)">${autoSVG()}</g>` + stand('s9b', BK.cap, 380, feet(.86), .86) + `<g id="s9ph"><g transform="scale(.36)">${phoneSVG('s9pp', 0, 0, 560, 1000, customerShotsScreen('s9c', 'Shree Ram Dresses', ['Kalawad Road', 'Race Course', 'Mavdi', 'Raiya Road']))}</g></g>`,
+  html: LBL('c14', '<span class="hl">Sanjaybhai</span> ka phone 📱'),
   noWm: true, cam: [1, 1.05], fy: 820, capY: 1420,
   init() { for (let i = 0; i < 4; i++) op($(`s9c-m${i}`), 1); },
   upd(t) {
@@ -128,7 +128,7 @@ addScene('c18', 'c22', {
   }
 });
 
-// ================= S12 Bhikhabhai takes off his cap, hands folded, shy — "Bhai… meri behen ki shaadi hai, discount milega? 🙏😂" =================
+// ================= S12 Sanjaybhai takes off his cap, hands folded, shy — "Bhai… meri behen ki shaadi hai, discount milega? 🙏😂" =================
 addScene('c22', 'c25', {
   svg: galliBG('s12') + stand('s12r', RB, 230, feet(.8), .8) + stand('s12a', BK.cap, 700, feet(.86), .86) + stand('s12b', BK.nocap, 700, feet(.86), .86),
   html: LBL('c22', 'Aur jaate jaate… 🛺') + BUB(640, 440, 'c23', 'Bhai… meri behen ki shaadi hai,<br><b>discount milega?</b> 🙏😂', 34),
@@ -141,7 +141,7 @@ addScene('c22', 'c25', {
   }
 });
 
-// ================= S13 Rameshbhai laughs, a hand on Bhikhabhai's shoulder — "Rickshaw wala bhi CUSTOMER 😂🛺" =================
+// ================= S13 Rameshbhai laughs, a hand on Sanjaybhai's shoulder — "Rickshaw wala bhi CUSTOMER 😂🛺" =================
 addScene('c25', 'c26', {
   svg: galliBG('s13') + stand('s13b', BK.nocap, 660, feet(.86), .86) + stand('s13r', RB, 400, feet(.84), .84) + sparks([[300, 520], [800, 500]], 'c25'),
   html: LBL('c25', 'Rickshaw wala bhi <span class="hl">CUSTOMER</span> 😂🛺'),
@@ -165,7 +165,7 @@ addScene('c26', 'c28', {
   }
 });
 
-// ================= S15 end card: his shop, Rameshbhai waving at the door, Bhikhabhai thumbs up; comment box SHOP; logo =================
+// ================= S15 end card: his shop, Rameshbhai waving at the door, Sanjaybhai thumbs up; comment box SHOP; logo =================
 addScene('c28', 9999, {
   svg: galliBG('s15') + `<circle cx="310" cy="900" r="420" fill="url(#glow)" opacity=".6"/>` + stand('s15r', RB, 310, feet(.8), .8) + stand('s15b', BK.cap, 790, feet(.8), .8) + stand('s15g', CUST_RC[1], 560, feet(.7), .7) +
     sparks([[200, 760], [520, 700], [900, 760]], 'c28+0.2') + `<g transform="translate(540,470)"><g data-t="c29" data-k="pop">${commentBoxSVG('s15cb', 700)}</g></g>`,

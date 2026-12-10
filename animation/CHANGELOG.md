@@ -7,7 +7,7 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - **New props:** `galliBG(id, o)`, `customerShotsScreen(id, shop, items)`, `pinArrowsSVG(id, pts, target)` + `pinArrows(id, n, t, ats)`.
 - **New look option:** `shoulderTowel: colour`.
-- **New cast:** `RAMESHBHAI_G`, `BHIKHA_R` (cap / nocap), `CUST_RC`.
+- **New cast:** `RAMESHBHAI_G`, `SANJAY_R` (cap / nocap), `CUST_RC`.
 - **Tip:** to move a character in `upd`, wrap its `stand()` in its own `<g id>` and move the wrapper; check for
   name clashes with older globals (`SHOP_LEH` already exists).
 

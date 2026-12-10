@@ -768,12 +768,12 @@ const ANANYA_L = dress({ hairStyle: 'bun', earrings: true, skin: '#D19A72', skin
   { gajra: true, top: '#8E3A8C', topD: '#6E2A6C', pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, bangles: true, skirt: { c: '#8E3A8C', d: '#6E2A6C', b: C.gold, w: 220, pattern: 'border', pc: '#F2C14E' } });
 
 // Rickshaw chhatha customer (2026-12-10): Rameshbhai (50s, owner of the small galli rental shop "Shree Ram Dresses":
-// cream shirt, grey hair, measuring tape round his neck; not RAMESH / RAMESH_SHOP), Bhikhabhai the rickshaw driver (khaki
-// uniform and cap, a towel over his shoulder; BHIKHA_R.cap / .nocap), and the customers who come in (CUST_RC: two girls and
+// cream shirt, grey hair, measuring tape round his neck; not RAMESH / RAMESH_SHOP), Sanjaybhai the rickshaw driver (khaki
+// uniform and cap, a towel over his shoulder; SANJAY_R.cap / .nocap), and the customers who come in (CUST_RC: two girls and
 // a mother).
 const RAMESHBHAI_G = { male: true, mustache: true, wide: true, tape: true, hairStyle: 'short', hair: '#8A847E', skin: '#B07856', skin2: '#98653F', top: '#F2EADF', topD: '#D8CDBE', buttons: true, sleeveTo: .95, pants: { c: '#B9B2A8', d: '#9E978D', hem: 150 } };
-const BHIKHA_BASE = { male: true, mustache: true, hair: '#1E140F', skin: '#9A6143', skin2: '#845234', top: '#B9A57A', topD: '#9C8A5E', buttons: true, shoulderTowel: '#FFFFFF', pants: { c: '#B9A57A', d: '#9C8A5E', hem: 30 } };
-const BHIKHA_R = { cap: dress(BHIKHA_BASE, { cap: '#9C8A5E' }), nocap: BHIKHA_BASE };
+const SANJAY_BASE = { male: true, mustache: true, hair: '#1E140F', skin: '#9A6143', skin2: '#845234', top: '#B9A57A', topD: '#9C8A5E', buttons: true, shoulderTowel: '#FFFFFF', pants: { c: '#B9A57A', d: '#9C8A5E', hem: 30 } };
+const SANJAY_R = { cap: dress(SANJAY_BASE, { cap: '#9C8A5E' }), nocap: SANJAY_BASE };
 const CUST_RC = [
   { hairStyle: 'pony', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F', top: '#F06A9A', topD: '#D04F80', pants: { c: '#F2EADF', d: '#DCD2C4', hem: 150 } },
   { hairStyle: 'long', earrings: true, skin: '#E0AE86', skin2: '#C9946C', hair: '#2A1A14', top: '#5E8C4A', topD: '#476F37', pants: { c: '#3E5C8A', d: '#2E4A72', hem: 20 } },
