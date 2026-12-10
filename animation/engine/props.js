@@ -2839,3 +2839,53 @@ function shopBagSVG(col = C.pink, label = '🛍️', sc = 1) {
     `<path d="M-80,-160 L80,-160 L92,0 L-92,0 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-80,-160 L-60,-130 L60,-130 L80,-160" fill="none" stroke="${OL}" stroke-width="3" opacity=".4"/>` +
     `<text y="-52" text-anchor="middle" font-size="58">${label}</text></g>`;
 }
+
+// ===== Best friend, album cover (2026-12-10) =====
+// laptopFrontSVG(id, inner, sc): an open laptop facing us, base on (0,0); the screen (760 x 480, centred on (0,-290))
+// shows `inner` (drawn around 0,0 and clipped to the screen)
+function laptopFrontSVG(id, inner = '', sc = 1) {
+  return `<g transform="scale(${sc})"><clipPath id="${id}-cp"><rect x="-380" y="-530" width="760" height="480" rx="8"/></clipPath>` +
+    `<rect x="-410" y="-560" width="820" height="540" rx="26" fill="#2A2A30" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<g clip-path="url(#${id}-cp)"><rect x="-380" y="-530" width="760" height="480" fill="#F4F1EC"/><g transform="translate(0,-290)">${inner}</g></g>` +
+    `<path d="M-480,-20 H480 L520,22 Q520,34 506,34 H-506 Q-520,34 -520,22 Z" fill="#BFC4CC" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><rect x="-70" y="-14" width="140" height="12" rx="6" fill="#9AA0A8"/></g>`;
+}
+// albumLayoutScreen(id, photos): a photo-album editor for laptopFrontSVG: a big empty "COVER PHOTO" slot on the left
+// (`${id}-slot`; the chosen photo goes in `${id}-cov`, hidden, with `${id}-tick`) and photo thumbs on the right
+// (`${id}-p<i>`, photos[i] = SVG drawn in a 400x300 frame like lookPhoto); a mouse cursor `${id}-cur` (move with tf)
+function albumLayoutScreen(id, photos = [], cover = 0) {
+  const ph = (inner, i) => `<clipPath id="${id}-c${i}"><rect x="-200" y="-150" width="400" height="300" rx="10"/></clipPath><g clip-path="url(#${id}-c${i})">${inner}</g>`;
+  let s = `<rect x="-380" y="-240" width="760" height="44" fill="#3A3A44"/><circle cx="-352" cy="-218" r="8" fill="#F26B5B"/><circle cx="-326" cy="-218" r="8" fill="#F2C14E"/><circle cx="-300" cy="-218" r="8" fill="#5BC27A"/>` +
+    `<text x="0" y="-210" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#fff">Shaadi Album · Layout</text>`;
+  s += `<g transform="translate(-130,20)"><g id="${id}-slot"><rect x="-210" y="-160" width="420" height="320" rx="14" fill="#fff" stroke="#B8B2A8" stroke-width="5" stroke-dasharray="16 12"/>` +
+    `<text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#A8A29A">COVER PHOTO</text></g>` +
+    `<g id="${id}-cov" opacity="0"><g transform="scale(1.02)">${ph(photos[cover] || '', 'cv')}</g><rect x="-206" y="-155" width="412" height="310" rx="12" fill="none" stroke="${C.gold}" stroke-width="10"/></g>` +
+    `<g id="${id}-tick" opacity="0" transform="translate(0,-196)"><rect x="-150" y="-26" width="300" height="52" rx="26" fill="${C.emerald}"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">COVER PHOTO ✓</text></g></g>`;
+  photos.forEach((p, i) => { s += `<g transform="translate(${215},${-95 + i * 160})"><g id="${id}-p${i}"><g transform="scale(.5)">${ph(p, i)}<rect x="-200" y="-150" width="400" height="300" rx="10" fill="none" stroke="${OL}" stroke-width="6"/></g></g></g>`; });
+  s += `<g id="${id}-cur"><path d="M0,0 L0,46 L12,34 L22,56 L32,52 L22,30 L38,30 Z" fill="#fff" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/></g>`;
+  return s;
+}
+// countdownRingSVG(id, r): a round countdown ("3 · 2 · 1"): a ring that empties (`${id}-ring`) and a big number
+// (`${id}-n`); countdownRing(id, t, t0, n) runs it from n down over n seconds starting at t0
+function countdownRingSVG(id, r = 110) {
+  const c = 2 * Math.PI * r;
+  return `<g id="${id}"><circle r="${r + 18}" fill="#fff" stroke="${OL}" stroke-width="6"/><circle r="${r}" fill="none" stroke="#EDE3D6" stroke-width="22"/>` +
+    `<circle id="${id}-ring" r="${r}" fill="none" stroke="${C.red}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="0" transform="rotate(-90)"/>` +
+    `<text id="${id}-n" y="${r * .36}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${r}" fill="${C.text}">3</text></g>`;
+}
+function countdownRing(id, t, t0, n = 3, r = 110) {
+  const k = clamp((t - t0) / n), c = 2 * Math.PI * r, ring = $(id + '-ring'), num = $(id + '-n');
+  if (ring) ring.setAttribute('stroke-dashoffset', (c * k).toFixed(1));
+  if (num) { const v = String(Math.max(1, n - Math.floor((t - t0)))); if (num.textContent !== v) num.textContent = v; }
+}
+// boutiqueBG(id, sign): a designer boutique: blush wall, the shop name in gold script, glass shelves with folded
+// clothes, two dressed mannequins in spotlights, a white marble counter line and a light floor
+function boutiqueBG(id, sign = 'Designer Boutique') {
+  let s = `<rect width="${W}" height="${H}" fill="#F7E4E4"/><rect y="${FLOOR - 260}" width="${W}" height="260" fill="#F0D6D6"/>` +
+    `<text x="540" y="420" text-anchor="middle" font-family="Arya, serif" font-size="70" fill="#B8862F" font-style="italic">${sign}</text><path d="M330,446 H750" stroke="#D6B97A" stroke-width="4"/>`;
+  [[150, 420], [930, 420]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y + 260}" r="230" fill="url(#glow)" opacity=".8"/>`; });
+  s += `<g transform="translate(150,${FLOOR + 30})">${mannequinSVG('#1F7A4D', '#165C39', '#E8C25E', .82)}</g><g transform="translate(930,${FLOOR + 30})">${mannequinSVG('#C0262D', '#97151B', '#F2A08F', .82)}</g>`;
+  [560, 700].forEach(y => { s += `<rect x="330" y="${y}" width="420" height="14" rx="4" fill="#DDEFF7" stroke="#9FB6C2" stroke-width="3" opacity=".9"/>`;
+    [['#7A4FA0', 360], ['#F2A33A', 450], ['#2F7F7A', 540], ['#D9577A', 630]].forEach(([c, x], i) => { s += `<rect x="${x + (y > 600 ? 20 : 0)}" y="${y - 34}" width="70" height="34" rx="6" fill="${c}" stroke="${OL}" stroke-width="3"/>`; }); });
+  s += `<rect y="${FLOOR + 40}" width="${W}" height="${H - FLOOR - 40}" fill="#E9DCD3"/><path d="M0,${FLOOR + 40} H${W}" stroke="#CDBEB2" stroke-width="6"/>`;
+  return s;
+}

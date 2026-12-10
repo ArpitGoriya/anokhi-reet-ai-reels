@@ -761,3 +761,11 @@ See [GUIDE.md](GUIDE.md) section 8.
   or family competitions; `shopBagSVG(col, label, sc)`: coloured shopping bags with an emoji.
 - props: `listScreen(id, look, title)` draws a sherwani with `look.sherwani: true`; `rentalsScreen(..., o)` takes `o.tag`.
 - cast: `AMAN_S.home / .groom`, `PRIYA_S`, `MUMMY_SH`, `SETH_SB`, `GROOMS_SB`.
+
+## 2026-12-10: Best friend, album cover
+
+- props: `laptopFrontSVG(id, inner, sc)` + `albumLayoutScreen(id, photos, cover)`: a laptop facing us with a photo-album
+  editor (empty COVER PHOTO slot, thumbs, cursor `-cur`, chosen photo `-cov`, tick `-tick`).
+- props: `countdownRingSVG(id, r)` + `countdownRing(id, t, t0, n)`: a 3-2-1 ring for a silent "comment now" beat.
+- props: `boutiqueBG(id, sign)`: a designer boutique (gold script sign, glass shelves, two mannequins).
+- cast: `ANJALI_B.home / .lilac`, `SNEHA_B.home / .gold`, `BOUTIQUE_DIDI`, `DULHAN_BF`.

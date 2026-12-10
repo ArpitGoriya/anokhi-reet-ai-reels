@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-10
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -35,7 +35,7 @@
 - "Anokhi Reet pe ek lilac lehenga rent kiya" → "ek app pe"; phone header "? ? ?"; no logo mid-reel. A reveal line
   before the CTA: "Aur woh app? Anokhi Reet." Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-10)
 
 Script: [script.txt](script.txt)
 
@@ -74,6 +74,44 @@ Aisa look chahiye? Comment LOOK 👇 Apni best friend ko tag karo
 ```
 
 **Pinned comment:** LEFT ya RIGHT? Honest answer do 😂👇
+
+## Voice
+
+- Female voice (Vindemiatrix, speed 1.15 unchanged), take 1 → `output/female-bf-take1.mp3` (41.2 s); pauses tightened
+  → `output/female-bf-take1-tight.mp3`; a 2 s silence spliced in at 24.0 s (after "left ya right!") →
+  `output/female-bf-take1-pause.mp3` (43.0 s), used for the video.
+- Captions: 28 chunks; the automatic timing matched 93 of 131 words, so most starts were snapped by hand to the pauses.
+
+## Video
+
+- `output/2026-12-10-best-friend-album-cover.mp4` (44.2 s, 1080x1920, no music), video 1 sent 2026-12-10.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–4.0 s | split | Sneha in the gold lehenga, "Khareeda 💸" · Anjali in the lilac lehenga, "Rent pe 😌" · both posing · "Kaun BETTER lagi? 👇" |
+| 2 | 4.0–7.2 s | home | Both friends (home kurtis); Anjali points at us and winks · "Photos mein kaun better? 🤔" → "End tak dekho, phir batao 👀" |
+| 3 | 7.2–10.6 s | cream | A sangeet invite pops, the friends hug, shopping bags · "Cousin ki Sangeet 💃" → "Shopping shuru 🛍️" |
+| 4 | 10.6–13.8 s | boutique | "Designer Boutique": Sneha at the counter, the owner holds up the gold lehenga, a long bill (no numbers) rolls out · "Seedha boutique 👜" → "BAHUT mehenga 💸🧾" |
+| 5 | 13.8–15.3 s | home | Anjali opens her wallet, a moth flies out · "Mera budget? 👛" → "Bilkul ALAG 😅" |
+| 6 | 15.3–18.3 s | phone | "? ? ?" app: 🎉 Sangeet → lilac lehenga picked → "Booked ✓" · "Ek app pe… 📲" → "Lilac lehenga · Rent ✓ 💜" |
+| 7 | 18.3–20.5 s | sangeet stage | "SANGEET NIGHT": both walk in together, equally lovely; guests 😍 · "Saath ENTRY 💃💃" |
+| 8 | 20.5–26.5 s | split, stage | Freeze · "Aap batao: LEFT ya RIGHT? 👇", "⬅️ LEFT · RIGHT ➡️" · a 3-2-1 countdown ring in the 2 s pause |
+| 9 | 26.5–32.2 s | Mehul's laptop | Album layout, empty "COVER PHOTO"; the cursor hovers between Sneha's and Anjali's photos, clicks Anjali's, it flies into the cover · "Album FINAL 📸" → "COVER PHOTO kiski? 🤔" → "MERI! ✨💜" |
+| 10 | 32.2–36.0 s | laptop | Sneha shocked behind Mehul · "Itna mehenga… aur album mein TU?! 😭" · Anjali laughs and hugs her |
+| 11 | 36.0–38.7 s | lilac | Both friends smiling · "Mehenga ≠ Better" → "SAHI = Better 😎" |
+| 12 | 38.7–40.7 s | maroon | **Reveal:** "? ? ?" turns into Anokhi Reet · "Anokhi Reet ✨" |
+| 13 | 40.7–44.2 s | lilac | Sneha and Anjali (full body), arms round each other, waving; comment box types LOOK; logo · "Aisa look chahiye? 💜" → "Comment LOOK 👇" |
+
+## Library additions (animation/)
+
+- props: `laptopFrontSVG(id, inner, sc)` (a laptop facing us with any screen) + `albumLayoutScreen(id, photos, cover)`
+  (an album editor: empty COVER PHOTO slot, photo thumbs, a mouse cursor), `countdownRingSVG(id, r)` +
+  `countdownRing(id, t, t0, n)` (a 3-2-1 ring for "comment now" pauses), `boutiqueBG(id, sign)`.
+- cast: `ANJALI_B.home / .lilac`, `SNEHA_B.home / .gold`, `BOUTIQUE_DIDI`, `DULHAN_BF`.
+
+## Feedback
+
+(waiting)
 
 ## Teammate changes
 

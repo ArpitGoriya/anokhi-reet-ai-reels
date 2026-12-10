@@ -817,3 +817,19 @@ const GROOMS_SB = [
   Object.assign({ male: true, hairStyle: 'short', skin: '#D19A72', skin2: '#BD8460', safa: '#C0262D', mustache: true }, SHERWANI_SB),
   Object.assign({ male: true, hairStyle: 'short', skin: '#A86E4E', skin2: '#8E5A3E', safa: '#D9577A' }, SHERWANI_SB),
 ];
+
+// Best friend, album cover (2026-12-10): Anjali (ANJALI_B; .home peach kurti / .lilac a rented lilac lehenga with
+// sequins) and her best friend Sneha (SNEHA_B; .home pink kurti / .gold a bought heavy gold lehenga), drawn equally
+// lovely. A boutique owner (BOUTIQUE_DIDI) and the dulhan cousin (DULHAN_BF). Older ANJALI and SNEHA look different.
+const ANJALI_B_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' };
+const ANJALI_B = {
+  home: dress(ANJALI_B_BASE, { top: '#F6B38E', topD: '#DB9470', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  lilac: dress(ANJALI_B_BASE, { top: '#C7A6E0', topD: '#A684C4', pallu: '#E3D2F2', border: '#E8C25E', embroidery: true, necklace: true, skirt: { c: '#B793D6', d: '#9A76BC', b: '#E8C25E', w: 210, pattern: 'sequin', pc: '#FFFFFF' } }),
+};
+const SNEHA_B_BASE = { hairStyle: 'bun', gajra: true, earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#2A1A14' };
+const SNEHA_B = {
+  home: dress(SNEHA_B_BASE, { top: '#E26A8A', topD: '#B94D6D', pants: { c: '#FFF2DF', d: '#EAD9BF', hem: 150 } }),
+  gold: dress(SNEHA_B_BASE, { top: '#E3B341', topD: '#B8862F', pallu: '#F2D27A', border: '#9A1B2A', embroidery: true, necklace: true, skirt: { c: '#E3B341', d: '#B8862F', b: '#9A1B2A', w: 215, pattern: 'border', pc: '#9A1B2A' } }),
+};
+const BOUTIQUE_DIDI = { hairStyle: 'bun', glasses: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A14', top: '#2A2A34', topD: '#1C1C24', tape: true };
+const DULHAN_BF = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, bangles: true, skin: '#C98B62', skin2: '#B9784F', top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 210 } };
