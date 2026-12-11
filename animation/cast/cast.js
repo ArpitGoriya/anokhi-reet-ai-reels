@@ -919,3 +919,15 @@ const KRUPA_G_LEH = [
   { c: '#E8962E', d: '#C97A1F', b: '#1F8FA3', dupatta: '#F06A9A' }, { c: '#9E1D30', d: '#7A1424', b: C.gold, dupatta: '#F2A08F' },
   { c: '#7B6AC6', d: '#5E4FA6', b: '#E6E6F2', dupatta: '#C9BEF0' },
 ];
+
+// Udhaar lehenga (2026-12-11): Aesha (AESHA_U, mint kurti) whose navy-gold lehenga (NAVY_LEH_U) everyone borrows;
+// cousin Riddhi (RIDDHI_U; .home pink top / .leh in the navy lehenga); the padosan aunty (PADOSAN_U, purple saree).
+const NAVY_LEH_U = { c: '#22407A', d: '#172E5A', b: C.gold, dupatta: '#E9C46A' };
+const AESHA_U = dress({ earrings: true, bangles: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' },
+  { hairStyle: 'long', top: '#9ED9C4', topD: '#7FC2AA', pallu: '#D6F1E6', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const RIDDHI_U_BASE = { earrings: true, bindi: true, skin: '#D9A47E', skin2: '#C28C66', hair: '#2A1A14' };
+const RIDDHI_U = {
+  home: dress(RIDDHI_U_BASE, { hairStyle: 'pony', top: '#F49AB8', topD: '#E07A9C', pants: { c: '#4A6FA5', d: '#3A5A88', hem: 150 } }),
+  leh: dress(RIDDHI_U_BASE, { hairStyle: 'bun', gajra: true, necklace: true, bangles: true, top: NAVY_LEH_U.d, topD: '#0F2042', pallu: NAVY_LEH_U.dupatta, border: C.gold, embroidery: true, skirt: { c: NAVY_LEH_U.c, d: NAVY_LEH_U.d, b: C.gold, w: 215, pattern: 'sequin', pc: '#F7D774' } }),
+};
+const PADOSAN_U = { hairStyle: 'bun', bindi: true, earrings: true, bangles: true, skin: '#B97E58', skin2: '#9F6A47', hair: '#3A2A22', top: '#7B3FA0', topD: '#5E2C80', pallu: '#7B3FA0', border: C.gold, drape: { c: '#7B3FA0', b: C.gold }, skirt: { c: '#7B3FA0', d: '#5E2C80', b: C.gold, w: 160, saree: true } };

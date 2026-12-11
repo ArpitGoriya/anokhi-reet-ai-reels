@@ -3062,3 +3062,39 @@ function rentStackScreen(id, looks, labels) {
   });
   return s;
 }
+
+// ===== Udhaar lehenga (2026-12-11) =====
+// lehengaFlawSVG(kind, sc): damage drawn over a lehengaHangerSVG (same origin and scale sc): 'stain' (a brown blot on the
+// skirt), 'latkan' (the dupatta's tassels with one missing: a dashed gap and a red ✕), 'stitch' (an open side seam with
+// loose threads). Put it right after the hanger, inside an id to pop it in.
+function lehengaFlawSVG(kind, sc = 1) {
+  let s = '';
+  if (kind === 'stain') s = `<path d="M-70,150 q20,-30 50,-14 q34,-6 36,22 q22,18 -2,36 q-10,30 -44,16 q-34,10 -44,-16 q-22,-18 4,-44 Z" fill="#7A4A26" opacity=".85" stroke="#5A3418" stroke-width="3"/><circle cx="30" cy="210" r="10" fill="#7A4A26" opacity=".8"/>`;
+  if (kind === 'latkan') {
+    [[84, 262], [106, 268]].forEach(([x, y]) => { s += `<path d="M${x},${y - 14} V${y + 18}" stroke="${OL}" stroke-width="3"/><circle cx="${x}" cy="${y + 30}" r="12" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`; });
+    s += `<circle cx="128" cy="300" r="14" fill="none" stroke="#D9363E" stroke-width="4" stroke-dasharray="6 5"/><path d="M118,290 l20,20 M138,290 l-20,20" stroke="#D9363E" stroke-width="6" stroke-linecap="round"/>`;
+  }
+  if (kind === 'stitch') s = `<path d="M118,60 L104,110 L124,140 L100,190 L122,230" fill="#FFF8EC" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M104,110 q30,10 40,40 M100,190 q-24,20 -16,50 M124,140 q24,4 34,24" fill="none" stroke="${C.gold}" stroke-width="3"/>`;
+  return `<g transform="scale(${sc})">${s}</g>`;
+}
+// reachArmSVG(skin, sleeve): a grabby arm pointing along +x from (0,0) (sleeve first, then the forearm and an open hand
+// at about x 300); rotate / move it into the frame from an edge, and wiggle it
+function reachArmSVG(skin = '#C98B62', sleeve = '#F49AB8') {
+  return `<path d="M-40,-34 H120 Q140,0 120,34 H-40 Z" fill="${sleeve}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M118,-22 H250 Q262,0 250,22 H118 Z" fill="${skin}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M246,-26 Q268,-40 290,-36 L330,-52 Q340,-46 334,-38 L302,-22 L344,-26 Q352,-18 344,-12 L304,-6 L342,4 Q348,12 340,16 L300,10 L330,24 Q334,34 324,34 L290,24 Q262,30 246,22 Z" fill="${skin}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
+}
+// bookingRowsScreen(id, look, title, rows): a phone screen (for phoneSVG 560x1000): "? ? ?" header (`${id}-real` = the
+// real header), the outfit card on top, then rows `${id}-r0..` (text + green ✓) to pop one by one, e.g. Booked / Deposit / Rent
+function bookingRowsScreen(id, look, title, rows) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<rect x="-230" y="-350" width="460" height="300" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-212" y="-332" width="170" height="264" rx="16" fill="#E6ECF7"/>` +
+    `<g transform="translate(-127,-300)">${lehengaHangerSVG('', look, .38)}</g>` +
+    `<text x="-20" y="-240" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${title[0]}</text><text x="-20" y="-196" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${title[1]}</text>`;
+  rows.forEach((r, i) => { const y = 30 + i * 110;
+    s += `<g id="${id}-r${i}" opacity="0"><rect x="-230" y="${y - 40}" width="460" height="80" rx="40" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<text x="-190" y="${y + 12}" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${r}</text>` +
+      `<circle cx="180" cy="${y}" r="26" fill="${C.emerald}"/><path d="M167,${y} l9,10 l18,-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`; });
+  return s;
+}

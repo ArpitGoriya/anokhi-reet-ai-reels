@@ -810,3 +810,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `marigoldBorderBG(id, col, col2)`: a bright flat colour framed all round by marigolds and leaves (fast cuts).
 - props: `rentStackScreen(id, looks, labels)`: a phone screen with up to 7 small rental cards, each "Rent ✓".
 - cast: `KRUPA_G` with seven function looks (Sagai, Mameru, Mandvo, Pithi, Garba, Lagan, Reception), `KRUPA_G_LEH`.
+
+## 2026-12-11: Udhaar lehenga
+
+- props: `lehengaFlawSVG(kind, sc)`: a stain, a missing latkan or open stitching drawn over a hanger lehenga.
+- props: `reachArmSVG(skin, sleeve)`: a grabby arm reaching in from the edge of the frame.
+- props: `bookingRowsScreen(id, look, title, rows)`: a phone booking screen whose rows tick one by one (no amounts).
+- cast: `AESHA_U`, `RIDDHI_U`, `PADOSAN_U`, `NAVY_LEH_U`.

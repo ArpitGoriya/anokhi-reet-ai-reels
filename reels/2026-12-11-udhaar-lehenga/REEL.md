@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -36,7 +36,7 @@
 - The listing form has a "security deposit" field (step 2 in our "list 6 steps" reel), so "Deposit ✓" on Riddhi's
   booking stays. The screen shows no amount.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -70,6 +70,43 @@ Comment RENT 👇 Us udhaar wale ko tag karo 😂
 ```
 
 **Pinned comment:** Aapke kapde sabse zyada kaun udhaar leta hai? Tag karo 😂👇
+
+## Voice
+
+- Female voice (Vindemiatrix, speed 1.15 unchanged), take 1 → `output/female-ud-take1.mp3`; pauses tightened to 0.35 s
+  → `output/female-ud-take1-tight.mp3` (38.8 s). The ending was checked: it fades to silence (no glitch).
+- Captions: 26 chunks; the automatic timing matched 95 of 129 words; starts snapped by hand to the pauses.
+
+## Video
+
+- `output/2026-12-11-udhaar-lehenga.mp4` (40.0 s, 1080x1920, no music), video 1 sent 2026-12-11.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–5.2 s | home | Four arms reach in from the sides for the navy-gold lehenga · "Ek din ke liye de de 🙏" ×3 · "Har shaadi mein UDHAAR 😩" |
+| 2 | 5.2–7.8 s | home | Riddhi hands it back; a brown stain pops on the skirt · "Cousin 🟤" · "Daag ke saath 😩"; Aesha worried |
+| 3 | 7.8–10.5 s | home | The padosan aunty hands it back; a latkan is missing (red ✕) · "Padosan ki beti ❌" · "Latkan GAYAB 😭"; Aesha sad |
+| 4 | 10.5–12.7 s | home | A college friend hands it back; the side seam is open · "College friend 🧵" · "Silai KHULI 😡"; Aesha shocked |
+| 5 | 12.7–14.9 s | home | Aesha's forced smile, a sweat drop, 😬 · "Mana bhi nahi kar sakti…" → "GHAR ki baat hai 😬" |
+| 6 | 14.9–17.2 s | phone | "? ? ?" app: Photo · Size · Rent · Ready, card "Blue Lehenga · Rent par ✓" · "Ek app pe list kiya 📲" |
+| 7 | 17.2–22.2 s | split call | Riddhi (pink) and Aesha (mint) on the phone 📱 · "📞 Riddhi calling…" · "Di, wo blue lehenga de na… 🥺" / "App pe book kar le 😌" |
+| 8 | 22.2–25.0 s | phone | Riddhi's booking: Booked ✓ · Deposit ✓ · Rent ✓ (no amounts) |
+| 9 | 25.0–28.2 s | home | The lehenga comes back folded in a neat pack, sparkles; Aesha 😳 → 😎 thumbs up · "Ekdum SAAF ✨ · Tay karke" |
+| 10 | 28.2–31.0 s | mint | "Aapse kaun udhaar maangta hai? Tag karo 👇" · comments "Cousin 😂", "Best friend 🙄", "Bhabhi 🙈", "Poora khandaan 🤣" |
+| 11 | 31.0–33.0 s | maroon | **Reveal:** "? ? ?" turns into Anokhi Reet · "Anokhi Reet ✨" |
+| 12 | 33.0–35.7 s | home | Aesha relaxed (full body) · "Udhaar band ❌", "Kamaai shuru ✅", "Tension kam 😎" stack up |
+| 13 | 35.7–40.0 s | home | Aesha (waving) and Riddhi in the blue lehenga (thumbs up), full body; comment box types RENT; logo |
+
+## Library additions (animation/)
+
+- props: `lehengaFlawSVG(kind, sc)` (stain / missing latkan / open stitching over a hanger lehenga), `reachArmSVG(skin,
+  sleeve)` (a grabby arm coming in from the edge), `bookingRowsScreen(id, look, title, rows)` (a phone booking screen
+  with rows that tick, e.g. Booked / Deposit / Rent).
+- cast: `AESHA_U`, `RIDDHI_U.home / .leh`, `PADOSAN_U`, `NAVY_LEH_U`.
+
+## Feedback
+
+(waiting)
 
 ## Teammate changes
 
