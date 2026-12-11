@@ -24,7 +24,7 @@ addScene(0, 'c3', {
     splitPanel(1, 's1R', blueRoom('s1b', { noBed: true }) + stand('s1t', TA.home, 500, feet(.82), .82) + `<g id="s1cl">${cheapLehengaSVG('s1c')}</g>`) +
     splitLineSVG('s1ln'),
   html: `<div class="title" style="top:400px;font-size:66px" data-t="-1">Online lehenga…<br>aur <span class="g">YE</span> aaya 😭</div>` +
-    BUB(270, 610, '-1', 'Website pe 😍', 36) + BUB(810, 610, '-1', 'Ghar pe aaya 😭', 36),
+    BUB(270, 1270, '-1', 'Website pe 😍', 36) + BUB(760, 1270, '-1', 'Ghar pe aaya 😭', 36),
   noWm: true, cam: [1, 1.04], fy: 900, capY: 1380,
   upd(t) {
     const K = life('s1t', t, { mouth: 'sad', brows: 'worry', closed: t > 1.2, look: [-.5, .2], tilt: 6, R: [100, -60], hR: 'fist', L: [40, -178], hL: 'open', seed: 1 });

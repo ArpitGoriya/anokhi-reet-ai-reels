@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** round 1 done (video 2), waiting for feedback
+- **Status:** round 2 done (video 3), waiting for feedback
 
 ## Brief
 
@@ -125,7 +125,14 @@ Trial ke baad rent pe lehenga chahiye? Comment LEHENGA 👇
 #OnlineShoppingFail #ExpectationVsReality #LehengaOnRent #WeddingSeason2026 #AnokhiReet
 ```
 
+### Round 2 (2026-12-11, Dhruvi)
+
+- "In the 1st scene the speech bubbles are covering the face."
+- Done: "Website pe 😍" and "Ghar pe aaya 😭" moved below the pictures (under the website window and at Tanvi's feet),
+  so both faces are clear. Video 3: `output/2026-12-11-online-lehenga-aur-jo-aaya-v3.mp4` (51.4 s).
+
 ## Teammate changes
 
 - Prachi suggests renting instead of ordering a new one (10 days to arrive): trial first, decide after the trial;
   Tanvi says she took it on rent. Keep this every round. (Dhruvi, 2026-12-11)
+- Labels and speech bubbles never cover a face. (Dhruvi, 2026-12-11)
