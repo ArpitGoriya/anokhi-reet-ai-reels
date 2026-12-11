@@ -3170,3 +3170,35 @@ function ringPhone(id, t, t0, dur = 1.5) {
   op(el, on ? 1 : 0); tf($(`${id}-b`), 0, 0, lerp(.3, 1, k), ringing ? Math.sin(t * 40) * 9 : 0);
   op($(`${id}-w`), ringing ? .4 + .6 * Math.abs(Math.sin(t * 8)) : 0);
 }
+
+// ===== Saas ki 40 sarees (2026-12-11) =====
+// jhoolaSVG(id, w, len): a wooden swing (jhoola) hanging on two chains from the top; seat centre at (0,0), chains go up
+// len px. Draw a person's bust between `${id}-back` (call first) and the seat front: jhoolaSVG returns both parts as
+// { back, front } (back opens the `${id}` group, front closes it, so a bust drawn between swings with it).
+// jhoolaSway(id, t, a) rocks it a px side to side.
+function jhoolaSVG(id, w = 520, len = 900) {
+  const ch = x => `<path d="M${x},${-len} V-10" stroke="#5A4A3A" stroke-width="10" stroke-dasharray="22 8" stroke-linecap="round"/>`;
+  return { back: `<g id="${id}">` + ch(-w / 2 + 30) + ch(w / 2 - 30) + `<rect x="${-w / 2}" y="-150" width="${w}" height="130" rx="18" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/>` +
+      [-.3, 0, .3].map(k => `<path d="M${w * k},-140 V-30" stroke="${C.woodDark}" stroke-width="8"/>`).join(''),
+    front: `<rect x="${-w / 2 - 14}" y="-24" width="${w + 28}" height="44" rx="12" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/>` +
+      `<path d="M${-w / 2 + 10},20 q30,40 60,0 q30,40 60,0" fill="none" stroke="${C.gold}" stroke-width="6"/></g>` };
+}
+function jhoolaSway(id, t, a = 18) { tf($(id), Math.sin(t * 1.6) * a, 0, 1); }
+// foldedSilkSVG(c, b, sc): a folded silk saree (cloth colour c, zari border b), centred on (0,0), 200 x 90 at sc 1
+function foldedSilkSVG(c, b, sc = 1) {
+  return `<g transform="scale(${sc})"><rect x="-100" y="-45" width="200" height="90" rx="10" fill="${c}" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="-100" y="20" width="200" height="16" fill="${b}"/><path d="M-100,-12 H100" stroke="#ffffff55" stroke-width="5"/>` +
+    [-60, -20, 20, 60].map(x => `<circle cx="${x}" cy="-28" r="5" fill="${b}"/>`).join('') + `</g>`;
+}
+// sareeRowsScreen(id, rows, badge): an app screen for phoneSVG(…, 560, 1000, inner): "? ? ?" header (`${id}-real`
+// hidden real header to flip in) and one row per saree (`${id}-r<i>`, hidden) with a folded silk, its title and a
+// green badge (`${id}-b<i>`, hidden) saying badge ("Rent par ✓", "Booked ✓"). rows = [[cloth, border, title], …]
+function sareeRowsScreen(id, rows, badge = 'Booked ✓') {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">Meri sarees 🥻</text>`;
+  rows.forEach(([c, b, title], i) => { const y = -210 + i * 170;
+    s += `<g id="${id}-r${i}" opacity="0"><rect x="-236" y="${y - 70}" width="472" height="140" rx="22" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<g transform="translate(-150,${y})">${foldedSilkSVG(c, b, .6)}</g><text x="-50" y="${y - 12}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${title}</text>` +
+      `<g id="${id}-b${i}" opacity="0"><rect x="-50" y="${y + 6}" width="200" height="48" rx="24" fill="${C.emerald}"/><text x="50" y="${y + 40}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#fff">${badge}</text></g></g>`; });
+  return s;
+}

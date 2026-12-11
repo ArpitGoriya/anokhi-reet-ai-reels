@@ -965,3 +965,10 @@ const HETVI_R = {
 };
 const MUMMY_R = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18', top: '#2E8B57', topD: '#22704A', pallu: '#F2C14E', border: C.gold, skirt: { c: '#2E8B57', d: '#22704A', b: C.gold, w: 205, saree: true }, drape: { c: '#2E8B57', b: C.gold } };
 const AUNTIES_R = [['#D9577A', '#B8405F'], ['#7B3FA0', '#5E2C80'], ['#E8962E', '#C57A1E']].map(([c, d], i) => ({ hairStyle: i === 1 ? 'greybun' : 'bun', sindoor: true, bangles: true, earrings: true, glasses: i === 2, skin: ['#C08460', '#B07150', '#D19A72'][i], skin2: ['#A86E4E', '#9A6143', '#BD8460'][i], hair: '#2A1E18', top: c, topD: d, pallu: c, border: C.gold, skirt: { c, d, b: C.gold, w: 200, saree: true }, drape: { c, b: C.gold } }));
+
+// Saas ki 40 sarees (2026-12-11): bahu Disha (DISHA_K, peach kurti) and saas Kokilaben (KOKILA_K, cream silk saree,
+// specs, grey bun; KOKILA_KB = the same without the long drape, for busts). SILKS_K = silk saree colours [cloth, border].
+const SILKS_K = [['#C0262D', '#E8C25E'], ['#1F7A4D', '#E8C25E'], ['#7A2E8E', '#F2C14E'], ['#E8962E', '#C0262D'], ['#2F62A0', '#E8C25E'], ['#D9577A', '#F2C14E']];
+const DISHA_K = { hairStyle: 'long', sindoor: true, mangalsutra: true, earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', top: '#F6B79A', topD: '#E09A7C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+const KOKILA_K = { hairStyle: 'greybun', glasses: true, sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', top: '#F2E6C9', topD: '#D8C79E', pallu: '#F2E6C9', border: C.gold, skirt: { c: '#F2E6C9', d: '#D8C79E', b: C.gold, w: 210, saree: true }, drape: { c: '#F2E6C9', b: C.gold } };
+const KOKILA_KB = Object.assign({}, KOKILA_K, { drape: null });

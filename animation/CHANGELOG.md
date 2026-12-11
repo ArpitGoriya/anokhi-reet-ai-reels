@@ -835,3 +835,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `ringPhoneSVG(id, sc)` / `ringPhone(id, t, t0, dur)`: a ringing mobile that pops in, shakes with ring arcs.
 - cast: `HETVI_R`, `MUMMY_R`, `AUNTIES_R`, `YELLOW_LEH_R`.
+
+## 2026-12-11: Saas ki 40 sarees
+
+- props: `jhoolaSVG` / `jhoolaSway` (wooden swing that carries a bust), `foldedSilkSVG` (folded silk saree),
+  `sareeRowsScreen` (app screen of saree rows with Rent par / Booked badges).
+- cast: `DISHA_K`, `KOKILA_K`, `KOKILA_KB`, `SILKS_K`.
