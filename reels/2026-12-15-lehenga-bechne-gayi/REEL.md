@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11 (to post Tue 15 Dec, 9:30 AM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -16,7 +16,7 @@
 - **Voice:** **female** (Avni narrates).
 - **Characters:** Avni (same as the watchman reel, `AVNI_W`: mustard top at home; a new deep-red gota lehenga look),
   shopkeeper Pravinbhai (checked shirt, paan, calculator), friend Krupa (lavender kurti). New cast `AVNI_W.red`,
-  `PRAVIN_P`, `KRUPA_P`, `RED_GOTA_P`.
+  `PRAVIN_P`, `KRUPA_LB`, `RED_GOTA_P`.
 - **Props:** a cramped second-hand clothes shop, a calculator, a carry bag, month pages with booking ticks, a big split
   comparison card.
 - **Sets:** second-hand shop, cream home with an almari and sofa.
@@ -39,7 +39,7 @@
 - "Anokhi Reet pe list kar diya" → "ek app pe list kar diya"; the phone shows "? ? ?"; the reveal "Aur woh app? Anokhi
   Reet." comes before the CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -78,6 +78,38 @@ Apne outfits rent par dekar kamana hai? Comment RENT 👇
 ```
 
 **Pinned comment:** Aapne kabhi purane kapde beche hain? Kitne mile the? 😅👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-lb-take1-tight.mp3`
+  (pauses 0.35 s, 53.3 s). Clean ending (checked).
+- Captions: 27, timed with faster-whisper (134 of 164 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-15-lehenga-bechne-gayi.mp4`, 54.5 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.6 s | second-hand shop | "PURANE KAPDE · KHAREED-BECH" shop; Pravinbhai (checked shirt) taps his calculator, a tiny 🪙 pops; the red lehenga on the counter; Avni's jaw drops 😳 · "Shauk wala lehenga… sirf ITNA?! 😳" |
+| 2 | 4.6–8.3 s | peach | Avni winks · "Result 6 mahine baad dekho 👀" 📅 |
+| 3 | 8.3–10.3 s | pink wedding | Flashback: Avni at her sagai in the red gota lehenga, ring 💍 · "⏪ Meri sagai 💍" |
+| 4 | 10.3–12.2 s | home | "1 baar ✓ … phir ALMARI 🔒", the doors close |
+| 5 | 12.2–15.0 s | home | Avni drops the lehenga into a bag · "Bech deti hoon… kuch toh aayega 🤷‍♀️" |
+| 6 | 15.0–23.3 s | shop | Pravinbhai flips the lehenga · "Purana hai… bas itna 😏" → Avni "EK hi baar pehna hai! 😤" → "Madam, purana toh purana 🤷‍♂️" (shrug) |
+| 7 | 23.3–24.9 s | shop | Avni walks out with the bag · "Nahi bechna 🙅‍♀️" |
+| 8 | 24.9–29.5 s | home, sofa | Krupa (lavender kurti): "Bech kyun rahi hai? 🤨" → "RENT pe de… lehenga bhi TERA rahega 😌"; Avni gets the idea |
+| 9 | 29.5–31.6 s | phone | "? ? ?" app: Photo → Size → Rent → Ready → "Red Lehenga · Rent par" · "Ek app pe list ✓ 📲" |
+| 10 | 31.6–37.1 s | cream | Month pages MAHINA 1 → 3 → 6 tear away with booking ticks; BOOKINGS counter 2 → 5 → 11 🔥 |
+| 11 | 37.1–41.3 s | peach | "Kapde purane mein beche hain? Kitne mile? 👇" · comments "Bahut kam 😭", "Aadhe se bhi kam 🙈", "Kuch nahi 😩", "Kabhi nahi bechunga 😤" |
+| 12 | 41.3–48.0 s | cream | Comparison card: BECHA "Ek baar ke paise · Lehenga GAYA ❌" VS RENT "11 bookings · har baar kamaai · Lehenga MERA ✅" · 😎 |
+| 13 | 48.0–49.9 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 49.9–54.5 s | peach | Avni in the red lehenga and Krupa (full body), comment box types RENT, logo · "Bechne se pehle socho… RENT pe do ✨" → "Comment RENT 👇" |
+
+## Library additions
+
+- props: `secondHandShopBG(id)` (a cramped second-hand clothes shop), `shopCounterFrontSVG(y)` (a worn counter drawn
+  over people), `compareCardSVG(id, left, right)` (a big BECHA-vs-RENT style two-column card with ❌ / ✅).
+- engine: look option `checks: colour` draws a checked shirt.
+- cast: `AVNI_W.red` + `RED_GOTA_P`, `PRAVIN_P` (checked shirt), `KRUPA_LB` (lavender kurti).
 
 ## Teammate changes
 

@@ -864,3 +864,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `partyGateBG` (party plot gate at night), `gateRegisterSVG` / `gateRegisterMark` (entry register with
   highlighted rows).
 - cast: `AVNI_W`, `MOHAN_W`.
+
+## 2026-12-11: Lehenga bechne gayi
+
+- props: `secondHandShopBG`, `shopCounterFrontSVG`, `compareCardSVG` (two-column ❌ vs ✅ card).
+- engine: `checks` look option (checked shirt).
+- cast: `AVNI_W.red`, `RED_GOTA_P`, `PRAVIN_P`, `KRUPA_LB`.

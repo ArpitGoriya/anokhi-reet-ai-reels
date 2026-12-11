@@ -103,6 +103,9 @@ function person(id, o = {}) {
   const wb = o.buff ? 52 : 14;
   s += `<path d="M${-tw},-205 Q${-tw - 6},-250 -60,-262 L60,-262 Q${tw + 6},-250 ${tw},-205 L${tw - wb},0 L${-tw + wb},0 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   if (o.buff && !o.buttons) s += `<path d="M-92,-170 Q-46,-140 -6,-168 M92,-170 Q46,-140 6,-168" fill="none" stroke="${topD}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
+  // checks: colour, a checked shirt: a grid of thin lines over the torso (Lehenga bechne gayi, 2026-12-11)
+  if (o.checks) s += [...Array(7)].map((_, i) => `<path d="M${-tw + 14 + i * (2 * tw - 28) / 6},-250 L${-tw + wb + 8 + i * (2 * tw - 2 * wb - 16) / 6},-4" stroke="${o.checks}" stroke-width="7" opacity=".55"/>`).join('') +
+    [...Array(6)].map((_, i) => { const y = -236 + i * 42, w = tw - (wb - 14) * (y + 236) / 236 - 10; return `<path d="M${-w},${y} H${w}" stroke="${o.checks}" stroke-width="7" opacity=".55"/>`; }).join('');
   if (o.wide) s += `<path d="M-60,-120 Q0,-60 60,-120 Q70,-40 0,-20 Q-70,-40 -60,-120 Z" fill="${topD}" opacity=".35"/>`;
   if (o.apron) s += `<path d="M-62,-200 L62,-200 L72,0 L-72,0 Z" fill="${o.apron}" stroke="${OL}" stroke-width="${OW}"/>`;
   // hoodie: an oversized hoodie: hood round the neck, drawstrings, a front pocket; use with sleeveTo: 1 (Ex ki shaadi, 2026-12-09)

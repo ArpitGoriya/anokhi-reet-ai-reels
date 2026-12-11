@@ -1015,3 +1015,11 @@ const AVNI_W = {
   leh: dress(AVNI_W_BASE, { hairStyle: 'braid', top: WINE_LEH_E.c, topD: WINE_LEH_E.d, cape: WINE_LEH_E.dupatta, necklace: true, embroidery: true, skirt: { c: WINE_LEH_E.c, d: WINE_LEH_E.d, b: WINE_LEH_E.b, w: 210, pattern: 'border', pc: '#F2C14E' } }),
 };
 const MOHAN_W = { male: true, mustache: true, wide: true, cap: '#6E5A36', skin: '#A86B48', skin2: '#93593A', hair: '#3A2A22', top: '#B8A06C', topD: '#9A8452', buttons: true, sleeveTo: .55, pants: { c: '#8C7A52', d: '#74643F', hem: 40 } };
+
+// Lehenga bechne gayi (2026-12-11): Avni again (AVNI_W, + .red = her deep-red sagai lehenga with gold gota, RED_GOTA_P),
+// second-hand shopkeeper Pravinbhai (PRAVIN_P, checked shirt, a paan-red mouth corner via props) and her friend Krupa
+// (KRUPA_LB, lavender kurti; not the earlier Krupas).
+const RED_GOTA_P = { c: '#B3122B', d: '#8C0D20', b: '#E8C25E', dupatta: '#E8C25E' };
+AVNI_W.red = dress(AVNI_W_BASE, { hairStyle: 'braid', top: RED_GOTA_P.c, topD: RED_GOTA_P.d, cape: '#F2C14E', necklace: true, embroidery: true, skirt: { c: RED_GOTA_P.c, d: RED_GOTA_P.d, b: RED_GOTA_P.b, w: 210, pattern: 'border', pc: '#F2C14E' } });
+const PRAVIN_P = { male: true, mustache: true, wide: true, hairStyle: 'short', hair: '#2A1E18', skin: '#A86B48', skin2: '#93593A', top: '#4F7FB5', topD: '#3C6694', checks: '#E8EEF6', buttons: true, sleeveTo: .55, pants: { c: '#5B5046', d: '#463D35', hem: 40 } };
+const KRUPA_LB = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A14', top: '#B79AE0', topD: '#9A7DC6', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };

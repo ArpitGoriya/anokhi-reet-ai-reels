@@ -165,3 +165,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Nirali** (`NIRALI_E`: .home blue kurti, .leh wine-red lehenga; `WINE_LEH_E` for the lehenga) (Lehenge ki EMI, 2026-12-11).
 - Mummy **Hansaben** (`HANSA_B`: .home pink saree, .blue royal blue silk), Papa **Rameshbhai** (`RAMESH_B`, white kurta), bride **Nisha** (`NISHA_B`, yellow suit), the **samdhan** (`SAMDHAN_B`, green saree); `SAREES_B` = 7 function sarees (Mummy ki 7 sarees, 2026-12-11).
 - **Avni** (`AVNI_W`: .home mustard top, .leh wine lehenga) and watchman **Mohanbhai** (`MOHAN_W`, khaki uniform and cap) (Watchman teesri baar, 2026-12-11).
+- Avni's red sagai lehenga (`AVNI_W.red`, `RED_GOTA_P`), shopkeeper **Pravinbhai** (`PRAVIN_P`, checked shirt) and friend **Krupa** (`KRUPA_LB`, lavender kurti) (Lehenga bechne gayi, 2026-12-11).

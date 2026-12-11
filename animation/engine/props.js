@@ -3293,3 +3293,34 @@ function gateRegisterMark(id, i, t, t0) {
   op($(`${id}-r${i}`), t > t0 ? 1 : 0);
   const h = $(`${id}-h${i}`); if (h) h.setAttribute('transform', `translate(-340,0) scale(${clamp((t - t0 - .2) / .4)},1) translate(340,0)`);
 }
+
+// ===== Lehenga bechne gayi (2026-12-11) =====
+// secondHandShopBG(id): a cramped second-hand clothes shop: a peeling green wall, a crooked "PURANE KAPDE · KHAREED-BECH"
+// board, shelves stuffed with folded clothes, a hanging rail of faded kurtas, a tube light, a wooden counter top at
+// y FLOOR-140 across the bottom (draw people before it is NOT needed: the counter is drawn by shopCounterFrontSVG)
+function secondHandShopBG(id) {
+  const fade = ['#B9A68C', '#9FAFB8', '#C4A3A3', '#A8B79A', '#BFB08A', '#A9A0C2'];
+  let s = `<rect width="${W}" height="${H}" fill="#9DB59A"/>` + [[120, 520], [860, 760], [300, 980]].map(([x, y]) => `<path d="M${x},${y} q30,-20 60,0 q20,30 -10,40 q-40,10 -50,-40" fill="#C9D6C4"/>`).join('') +
+    `<g transform="translate(540,250) rotate(-3)"><rect x="-330" y="-60" width="660" height="120" rx="10" fill="#F2E6C9" stroke="${OL}" stroke-width="${OW}"/><text y="-6" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${C.red}">PURANE KAPDE</text><text y="40" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="${C.text}">KHAREED · BECH</text></g>` +
+    `<rect x="760" y="360" width="260" height="20" rx="10" fill="#FFFDF2" stroke="${OL}" stroke-width="4"/>`;
+  [440, 600, 760].forEach((y, r) => { s += `<rect x="40" y="${y}" width="360" height="16" fill="${C.woodDark}" stroke="${OL}" stroke-width="3"/>` +
+    [...Array(5)].map((_, i) => `<rect x="${50 + i * 70}" y="${y - 52 - (i % 2) * 8}" width="64" height="${52 + (i % 2) * 8}" rx="6" fill="${fade[(i + r) % 6]}" stroke="${OL}" stroke-width="3"/>`).join(''); });
+  s += `<rect x="640" y="470" width="400" height="12" rx="6" fill="#8C959E" stroke="${OL}" stroke-width="3"/>` +
+    [...Array(5)].map((_, i) => `<g transform="translate(${680 + i * 80},482)"><path d="M0,-10 v10" stroke="${OL}" stroke-width="4"/><path d="M-34,0 L34,0 L40,190 L-40,190 Z" fill="${fade[(i + 2) % 6]}" stroke="${OL}" stroke-width="4"/></g>`).join('');
+  return s + floorSVG('#8A7A64');
+}
+// shopCounterFrontSVG(y): a worn wooden shop counter, top edge at y, full width (draw it over people's legs)
+function shopCounterFrontSVG(y = FLOOR - 140) {
+  return `<rect x="-20" y="${y}" width="${W + 40}" height="${H - y}" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><rect x="-20" y="${y}" width="${W + 40}" height="34" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
+    [180, 540, 900].map(x => `<rect x="${x - 120}" y="${y + 70}" width="240" height="150" rx="10" fill="none" stroke="${C.woodDark}" stroke-width="6"/>`).join('');
+}
+// compareCardSVG(id, left, right): a big two-column comparison card, centred on (0,0), 900 x 620. left / right =
+// [title, [line, …], mark] (mark '❌' gives a grey-red column, '✅' a green one). Columns `${id}-L` / `${id}-R` (hidden).
+function compareCardSVG(id, left, right) {
+  const col = ([title, lines, mark], x, good) => `<g id="${id}-${x < 0 ? 'L' : 'R'}" opacity="0"><rect x="${x - 215}" y="-300" width="430" height="600" rx="30" fill="${good ? '#E3F4E8' : '#F6E3E1'}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${x - 215}" y="-300" width="430" height="110" rx="30" fill="${good ? C.emerald : '#B04A4A'}" stroke="${OL}" stroke-width="${OW}"/><text x="${x}" y="-228" text-anchor="middle" font-family="Inter" font-weight="900" font-size="50" fill="#fff">${title}</text>` +
+    lines.map((l, i) => `<text x="${x}" y="${-110 + i * 90}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="38" fill="${C.text}">${l}</text>`).join('') +
+    `<text x="${x}" y="240" text-anchor="middle" font-size="90">${mark}</text></g>`;
+  return `<g id="${id}">` + col(left, -230, left[2] === '✅') + col(right, 230, right[2] === '✅') +
+    `<circle r="56" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}"/><text y="18" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${C.text}">VS</text></g>`;
+}
