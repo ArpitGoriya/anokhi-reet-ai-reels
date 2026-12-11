@@ -3156,3 +3156,17 @@ function monthPages(id, n, t, times, tickGap = .3) {
     for (let k = 0; k < 6; k++) { const tk = $(`${id}-p${i}-t${k}`); if (tk) { const a = P(t, times[i] + .3 + k * tickGap, .25, E.back); op(tk, a > 0 ? 1 : 0); tf(tk, 0, 0, lerp(.3, 1, a)); } }
   }
 }
+
+// ===== Ek shaadi teen rishte (2026-12-11) =====
+// ringPhoneSVG(id, sc): a ringing mobile (dark phone, green call screen with a 📞) with ring arcs either side, centred on
+// (0,0); ringPhone(id, t, t0, dur) pops it in at t0 and shakes it with pulsing arcs while it rings (dur seconds).
+function ringPhoneSVG(id, sc = 1) {
+  return `<g id="${id}" opacity="0"><g transform="scale(${sc})"><g id="${id}-b"><rect x="-46" y="-80" width="92" height="160" rx="16" fill="#2A2A2A" stroke="${OL}" stroke-width="5"/>` +
+    `<rect x="-36" y="-66" width="72" height="124" rx="8" fill="#5BC48A"/><text y="16" text-anchor="middle" font-size="46">📞</text></g>` +
+    `<g id="${id}-w" fill="none" stroke="${C.red}" stroke-width="7" stroke-linecap="round"><path d="M-70,-30 Q-86,0 -70,30 M-90,-48 Q-114,0 -90,48 M70,-30 Q86,0 70,30 M90,-48 Q114,0 90,48"/></g></g></g>`;
+}
+function ringPhone(id, t, t0, dur = 1.5) {
+  const el = $(id); if (!el) return; const k = P(t, t0, .3, E.back), on = t > t0, ringing = on && t < t0 + dur;
+  op(el, on ? 1 : 0); tf($(`${id}-b`), 0, 0, lerp(.3, 1, k), ringing ? Math.sin(t * 40) * 9 : 0);
+  op($(`${id}-w`), ringing ? .4 + .6 * Math.abs(Math.sin(t * 8)) : 0);
+}

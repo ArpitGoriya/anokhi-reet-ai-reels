@@ -830,3 +830,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `monthPagesSVG(id, pages)` / `monthPages(id, n, t, times)`: month calendar pages that tear away to the next
   month, each with booking ticks that pop in one by one.
 - cast: `NIKHIL_S` (white vest, light pyjama), `POOJA_S` (yellow kurti, open hair), `IVORY_SH_K` (ivory-gold sherwani).
+
+## 2026-12-11: Ek shaadi teen rishte
+
+- props: `ringPhoneSVG(id, sc)` / `ringPhone(id, t, t0, dur)`: a ringing mobile that pops in, shakes with ring arcs.
+- cast: `HETVI_R`, `MUMMY_R`, `AUNTIES_R`, `YELLOW_LEH_R`.

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
 - "Anokhi Reet pe ek peela lehenga rent kiya" → "ek app pe…"; the phone shows "? ? ?"; the reveal "Aur woh app? Anokhi
   Reet." comes before the CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -66,6 +66,36 @@ Aisa lehenga chahiye? Comment LEHENGA 👇
 ```
 
 **Pinned comment:** Mummy ko tag karo 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.8-flash-tts (3.1 was out of free quota), take 1 → `output/female-tr-take1-tight.mp3`
+  (pauses 0.35 s). It had a burst of noise after "LEHENGA", so it was cut at 40.57 s with a short fade →
+  `output/female-tr-take1-clean.mp3` (checked silent).
+- Captions: 22, timed with faster-whisper, then most starts snapped to the voice's pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-11-ek-shaadi-teen-rishte.mp4`, 42.1 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–3.7 s | living room | Mummy, arms up, three ringing phones pop in · RISHTE scoreboard 1 → 2 → 3 · "1 shaadi… 3 RISHTE 😳" |
+| 2 | 3.7–6.4 s | home | Hetvi (grey t-shirt) grins and winks · "Mummy ka sawaal sunke hans padoge 😂" |
+| 3 | 6.4–8.1 s | home | Hetvi worried, 💸 floats away · "Budget nahi tha 😅" |
+| 4 | 8.1–10.8 s | phone | "? ? ?" app: 🎉 Shaadi → yellow lehenga picked → Booked ✓ · "Ek app pe… 📲" → "Peela lehenga · Rent ✓ 💛" |
+| 5 | 10.8–12.6 s | wedding (marigold) | Hetvi walks in in the yellow mirror-work lehenga; three aunties turn, 👀 👀 😍 · "Sab DEKHTE reh gaye 👀" |
+| 6 | 12.6–20.8 s | living room | Next morning, Mummy with chai; the phone rings · "Wo PEELE lehenge wali aapki beti hai? 😍" → "Hamare BETE ke liye… 🤵" · two more phones ring · RISHTE 1 → 2 → 3 |
+| 7 | 20.8–24.0 s | living room | Mummy dances · "Mummy itni KHUSH 😍" → "Jaise AWARD jeet liya 🏆", a trophy pops |
+| 8 | 24.0–26.8 s | yellow | "Kisi shaadi ke baad aisa hua hai? 👇" · comments "Haan 😂", "Mummy ki friends ne poocha 🙈", "Abhi tak nahi 😭", "Mujhe bhi chahiye 😍" |
+| 9 | 26.8–32.1 s | living room | Mummy: "Ye lehenga KITNE ka tha? 🤔" · Hetvi: "Mummy… RENT pe tha 😌" |
+| 10 | 32.1–36.3 s | living room | Mummy thinks (🤔 ⏱️), then points up · "Agli shaadi mein bhi RENT karna! ☝️" → "Mujhe 4th RISHTA chahiye 😂" · scoreboard "4? 🙏" |
+| 11 | 36.3–38.0 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 38.0–42.1 s | yellow | Hetvi in yellow waving, Mummy thumbs up (full body), comment box types LEHENGA, logo · "Aisa lehenga chahiye? 💛" → "Comment LEHENGA 👇" |
+
+## Library additions
+
+- props: `ringPhoneSVG(id, sc)` / `ringPhone(id, t, t0, dur)`: a ringing mobile that pops in, shakes and shows ring arcs.
+- cast: `HETVI_R` (.home grey t-shirt / .leh yellow mirror-work lehenga), `MUMMY_R` (green saree), `AUNTIES_R` (three
+  wedding aunties), `YELLOW_LEH_R`.
 
 ## Teammate changes
 

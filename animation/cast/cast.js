@@ -954,3 +954,14 @@ const BARAAT_SQUAD = [['Rohit', '#3D7CC9', '#C98B62', {}, 1], ['Harsh', '#E8962E
 const IVORY_SH_K = { c: '#F7EFDC', d: '#D6B97A' };
 const NIKHIL_S = { male: true, hairStyle: 'short', skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D', top: '#FBFBF6', topD: '#DEDED4', pants: { c: '#BFD3E6', d: '#9FB7CF', hem: 30 } };
 const POOJA_S = { hairStyle: 'long', earrings: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#F2C94C', topD: '#D9AE2E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+
+// Ek shaadi teen rishte (2026-12-11): Hetvi (HETVI_R.home grey t-shirt / .leh yellow mirror-work lehenga), her Mummy
+// (MUMMY_R, green saree) and three wedding aunties (AUNTIES_R). YELLOW_LEH_R = the lehenga for app cards.
+const YELLOW_LEH_R = { c: '#F5C531', d: '#D9A61C', dupatta: '#FCE7A0' };
+const HETVI_BASE = { hairStyle: 'long', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const HETVI_R = {
+  home: dress(HETVI_BASE, { top: '#9AA0A6', topD: '#7F858B', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+  leh: dress(HETVI_BASE, { top: '#F5C531', topD: '#D9A61C', cape: '#FCE7A0', necklace: true, bangles: true, skirt: { c: '#F5C531', d: '#D9A61C', b: '#C0262D', w: 205, pattern: 'sequin', pc: '#FFFFFF' } }),
+};
+const MUMMY_R = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18', top: '#2E8B57', topD: '#22704A', pallu: '#F2C14E', border: C.gold, skirt: { c: '#2E8B57', d: '#22704A', b: C.gold, w: 205, saree: true }, drape: { c: '#2E8B57', b: C.gold } };
+const AUNTIES_R = [['#D9577A', '#B8405F'], ['#7B3FA0', '#5E2C80'], ['#E8962E', '#C57A1E']].map(([c, d], i) => ({ hairStyle: i === 1 ? 'greybun' : 'bun', sindoor: true, bangles: true, earrings: true, glasses: i === 2, skin: ['#C08460', '#B07150', '#D19A72'][i], skin2: ['#A86E4E', '#9A6143', '#BD8460'][i], hair: '#2A1E18', top: c, topD: d, pallu: c, border: C.gold, skirt: { c, d, b: C.gold, w: 200, saree: true }, drape: { c, b: C.gold } }));
