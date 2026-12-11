@@ -73,8 +73,9 @@ addScene('c7', 'c9', {
 // ================= S5 Prachi by the bed — "Agli baar pehle PEHEN ke dekh! 🪞" → "Apne sheher ki dukaan pe TRIAL 📲" =================
 addScene('c9', 'c13', {
   svg: blueRoom('s5') + stand('s5p', PR, 330, feet(.84), .84) + stand('s5t', TA.home, 790, feet(.84), .84),
-  html: BUB(400, 380, 'c10', 'Agli baar pehle <b>PEHEN</b> ke dekh! 🪞', 38, 'c11-0.05') + BUB(540, 380, 'c11', 'Ek app hai…<br>apne sheher ki dukaan pe <b>TRIAL</b> 📲', 34),
-  noWm: true, cam: [1, 1.04], fy: 880, capY: 1420,
+  html: BUB(540, 380, 'c10', 'Naya mangwayegi? Woh bhi <b>10 din</b> 📦⏳', 36, 'c11-0.05') + BUB(540, 380, 'c11', 'Isse achha… <b>RENT</b> pe dekh le! 📲', 38, 'c12-0.05') +
+    BUB(540, 380, 'c12', 'Pehle <b>TRIAL</b>… pasand aaye tabhi <b>FINAL</b> ✅', 34),
+  noWm: true, cam: [1, 1.04], fy: 880, capY: 1320,
   upd(t) {
     const tip = t > T('c11');
     life('s5p', t, { mouth: t > T('c10') ? talkMouth(t, true) : 'smile', brows: 'up', look: [.8, 0], tilt: -4, R: tip ? IDEA : [100, -40], hR: tip ? 'point' : 'open', L: CLASP, hL: 'open', seed: 4 });
@@ -97,7 +98,7 @@ addScene('c13', 'c16', {
 // ================= S7 trial at a shop in her city: Tanvi in the rose lehenga twirls at the mirror — "Jo dekha… WAHI mila ✅" =================
 addScene('c16', 'c17', {
   svg: rentalShopBG('s7') + `<g transform="translate(330,${FLOOR + 30})">${standMirrorSVG('s7m')}</g>` + stand('s7t', TA.leh, 740, feet(.84), .84) + sparks([[600, 620], [920, 640], [960, 1060]], 'c16+0.4'),
-  html: LBL('c16', 'Jo dekha… <span class="hl">WAHI</span> mila ✅'),
+  html: LBL('c16', 'Jo dekha… <span class="hl">WAHI</span> mila ✅', 'c16+1.4') + LBL('c16+1.4', '<span class="hl">Rent</span> pe le liya ✓ 🛍️'),
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1420,
   init() { $('s7m-ref').innerHTML = `<g transform="translate(0,-560)">${lehengaHangerSVG('', ROSE_LEH_O, .62)}</g>`; },
   upd(t) {
@@ -163,7 +164,7 @@ addScene('c23', 'c24', {
 addScene('c24', 9999, {
   svg: weddingBG({ wall: '#FBE3EC', low: '#F6CFDC' }) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".5"/>` + stand('s12t', TA.leh, 390, feet(.78), .78) + stand('s12p', PR, 710, feet(.78), .78) +
     sparks([[160, 720], [930, 720]], 'c24+0.2') + `<g transform="translate(540,450)"><g data-t="c24+0.5" data-k="pop">${commentBoxSVG('s12cb', 700)}</g></g>`,
-  html: LBL('c24', 'Pehle <span class="hl">trial</span>, phir lehenga 🪞', 'c25-0.05', 300) + LBL('c25', 'Comment <span class="hl">LEHENGA</span> 👇', '', 300) +
+  html: LBL('c24', 'Pehle <span class="hl">trial</span>, phir <span class="hl">rent</span> 🪞', 'c25-0.05', 300) + LBL('c25', 'Comment <span class="hl">LEHENGA</span> 👇', '', 300) +
     `<img id="s12wm" style="position:absolute;left:440px;top:1660px;width:200px" src="">`,
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1350,
   init() { $('s12wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },

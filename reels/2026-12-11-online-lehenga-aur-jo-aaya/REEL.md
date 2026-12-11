@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** round 1 done (video 2), waiting for feedback
 
 ## Brief
 
@@ -99,8 +99,33 @@ Pehle trial, phir lehenga? Comment LEHENGA 👇
 
 ## Feedback
 
-(waiting)
+### Round 1 (2026-12-11, Dhruvi)
+
+- "It's not said that she took the lehenga on rent. Around 15 seconds Prachi should say a new lehenga would take 10 days
+  to arrive, so better look on rent: the trial happens too, and only after the trial you decide."
+- Done: Prachi's lines are now "Ab naya mangwayegi? Woh bhi das din baad aayega." / "Isse achha… ek app pe rent pe dekh
+  le." / "Apne sheher ki dukaan pe trial hoga, pasand aaye tabhi final." Tanvi: "Jo dekha… wahi mila, aur rent pe le
+  liya." CTA: "Aapko bhi trial ke baad rent pe lehenga chahiye?" On screen: Prachi's three bubbles, "Rent pe le liya ✓
+  🛍️" at the trial mirror, end card "Pehle trial, phir rent 🪞".
+- New voice take 2 → `output/female-ol-take2-tight.mp3` (50.2 s); captions re-timed. Video 2:
+  `output/2026-12-11-online-lehenga-aur-jo-aaya-v2.mp4` (51.4 s).
+- New caption:
+
+```
+Online lehenga order kiya… aur jo aaya 😭
+Website pe heavy, ghar pe plastic jaisa 🙈
+Return mein 10 din, shaadi 5 din mein 😩
+
+Cousin boli: naya mat mangwa, rent pe dekh le 💡
+Apne sheher ki dukaan pe trial liya… jo dekha wahi mila, aur rent pe le liya 😎
+
+Woh app? Anokhi Reet ✨
+Trial ke baad rent pe lehenga chahiye? Comment LEHENGA 👇
+
+#OnlineShoppingFail #ExpectationVsReality #LehengaOnRent #WeddingSeason2026 #AnokhiReet
+```
 
 ## Teammate changes
 
-(none yet)
+- Prachi suggests renting instead of ordering a new one (10 days to arrive): trial first, decide after the trial;
+  Tanvi says she took it on rent. Keep this every round. (Dhruvi, 2026-12-11)
