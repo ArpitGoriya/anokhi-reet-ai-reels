@@ -931,3 +931,20 @@ const RIDDHI_U = {
   leh: dress(RIDDHI_U_BASE, { hairStyle: 'bun', gajra: true, necklace: true, bangles: true, top: NAVY_LEH_U.d, topD: '#0F2042', pallu: NAVY_LEH_U.dupatta, border: C.gold, embroidery: true, skirt: { c: NAVY_LEH_U.c, d: NAVY_LEH_U.d, b: C.gold, w: 215, pattern: 'sequin', pc: '#F7D774' } }),
 };
 const PADOSAN_U = { hairStyle: 'bun', bindi: true, earrings: true, bangles: true, skin: '#B97E58', skin2: '#9F6A47', hair: '#3A2A22', top: '#7B3FA0', topD: '#5E2C80', pallu: '#7B3FA0', border: C.gold, drape: { c: '#7B3FA0', b: C.gold }, skirt: { c: '#7B3FA0', d: '#5E2C80', b: C.gold, w: 160, saree: true } };
+
+// Baraat matching sherwani (2026-12-11): groom Aman (AMAN_B; .home cream kurta / .groom cream-gold sherwani + safa; not
+// the Aman from the sherwani reel) and his squad Yash, Harsh, Dev, Kunal (tall), Parth (BARAAT_SQUAD: name, .home casual
+// tee, .peach the matching peach sherwani, .sc a height factor for stand()). PEACH_SH_B = the sherwani colours.
+const PEACH_SH_B = { c: '#F4B79A', d: '#DE957A' };
+const AMAN_B = {
+  home: { male: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', top: '#F2E7D0', topD: '#D9CBAE', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } },
+  groom: { male: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F', safa: '#C0262D', top: '#F2E2C4', topD: '#C9A24A', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 260 } },
+};
+const BARAAT_SQUAD = [['Yash', '#3D7CC9', '#C98B62', {}, 1], ['Harsh', '#E8962E', '#D9A07A', { wide: true }, .96], ['Dev', '#2E8B57', '#A86B48', { glasses: true }, .98],
+  ['Kunal', '#6C5BB8', '#B07150', { mustache: true }, 1.12], ['Parth', '#D94F4F', '#C08460', {}, .92]]
+  .map(([name, tee, skin, extra, sc]) => {
+    const base = Object.assign({ male: true, skin, skin2: skin, hair: '#1E140F' }, extra);
+    return { name, sc,
+      home: Object.assign({}, base, { top: tee, topD: tee, pants: { c: '#3A4A66', d: '#2C3950', hem: 120 } }),
+      peach: Object.assign({}, base, { top: PEACH_SH_B.c, topD: PEACH_SH_B.d, buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } }) };
+  });

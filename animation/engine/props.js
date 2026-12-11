@@ -3098,3 +3098,44 @@ function bookingRowsScreen(id, look, title, rows) {
       `<circle cx="180" cy="${y}" r="26" fill="${C.emerald}"/><path d="M167,${y} l9,10 l18,-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`; });
   return s;
 }
+
+// ===== Baraat matching sherwani (2026-12-11) =====
+// baraatRoadBG(id): a baraat road at night: deep blue sky, zig-zag strings of bulbs (class twinkle), lit building
+// silhouettes, a marigold gate on the right, a road with a red carpet strip; floor at FLOOR
+function baraatRoadBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#1C2347"/><circle cx="540" cy="700" r="560" fill="#2E3A6E" opacity=".7"/>`;
+  [[0, 520, 200, '#2A3260'], [180, 420, 240, '#323B6E'], [400, 560, 180, '#2A3260'], [560, 460, 260, '#323B6E'], [800, 520, 280, '#2A3260']].forEach(([x, y, w, c]) => {
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${FLOOR - y}" fill="${c}"/>`;
+    for (let r = y + 40; r < FLOOR - 60; r += 90) for (let q = x + 30; q < x + w - 30; q += 70) s += `<rect x="${q}" y="${r}" width="30" height="40" rx="4" fill="${(q + r) % 3 ? '#F7D774' : '#3E4880'}" opacity=".85"/>`;
+  });
+  for (let k = 0; k < 3; k++) { const y0 = 180 + k * 120;
+    s += `<path d="M0,${y0} Q270,${y0 + 70} 540,${y0} Q810,${y0 + 70} 1080,${y0}" fill="none" stroke="#0E1330" stroke-width="3"/>`;
+    for (let i = 0; i <= 20; i++) { const x = i * 54, y = y0 + 70 * 4 * ((x % 540) / 540) * (1 - (x % 540) / 540) * .5;
+      s += `<circle class="twinkle" cx="${x}" cy="${(y + 8).toFixed(1)}" r="9" fill="${['#F7C548', '#F49AB8', '#FFFFFF', '#8FD3E8'][(i + k) % 4]}" style="animation-delay:${((i * .29 + k * .4) % 1.6).toFixed(2)}s"/>`; } }
+  s += `<rect y="${FLOOR - 20}" width="${W}" height="${H - FLOOR + 20}" fill="#4A4A55"/><rect y="${FLOOR - 20}" width="${W}" height="14" fill="#6A6A75"/>` +
+    `<path d="M300,${FLOOR - 6} L780,${FLOOR - 6} L980,${H} L100,${H} Z" fill="#B3202A"/><path d="M300,${FLOOR - 6} L780,${FLOOR - 6}" stroke="${C.gold}" stroke-width="8"/>`;
+  return `<g id="${id}">${s}</g>`;
+}
+// dholSVG(): a dhol drum on a strap, centred on (0,0), about 200 wide (put it at a drummer's waist; bob it on the beat)
+function dholSVG() {
+  return `<path d="M-60,-120 Q0,-40 60,-120" fill="none" stroke="#C0262D" stroke-width="10"/>` +
+    `<rect x="-100" y="-60" width="200" height="120" rx="20" fill="#C0262D" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-100,-60 L-40,60 L20,-60 L80,60" fill="none" stroke="${C.gold}" stroke-width="6"/>` +
+    `<ellipse cx="-100" cy="0" rx="22" ry="60" fill="#F3E6CC" stroke="${OL}" stroke-width="5"/><ellipse cx="100" cy="0" rx="22" ry="60" fill="#F3E6CC" stroke="${OL}" stroke-width="5"/>`;
+}
+// sherwaniSizeScreen(id, c, sizes): a phone screen (for phoneSVG 560x1000) with the "? ? ?" header (`${id}-real` = the
+// real header), filter chips "👔 Men" / "🎨 Peach" (`${id}-f0/1`, show them in turn) and one sherwani card per size
+// (`${id}-k0..`, each a peach sherwani on a hanger with its size and a green ✓); a "Same shade ✓" banner `${id}-same`
+function sherwaniSizeScreen(id, c, sizes = ['S', 'M', 'L', 'XL', 'XXL']) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>`;
+  [['👔 Men', -110], ['🎨 Peach', 110]].forEach(([t, x], i) => { s += `<g id="${id}-f${i}" opacity="0"><rect x="${x - 95}" y="-366" width="190" height="60" rx="30" fill="${C.red}"/><text x="${x}" y="-325" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">${t}</text></g>`; });
+  sizes.forEach((z, k) => {
+    const x = k === 4 ? 0 : -122 + (k % 2) * 244, y = -205 + (k / 2 | 0) * 200;
+    s += `<g transform="translate(${x},${y})"><g id="${id}-k${k}" opacity="0"><rect x="-112" y="-88" width="224" height="180" rx="18" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<g transform="translate(-50,-20)">${sherwaniHangerSVG('', c.c, c.d, .3)}</g>` +
+      `<text x="48" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="${C.text}">${z}</text>` +
+      `<circle cx="80" cy="-58" r="18" fill="${C.emerald}"/><path d="M71,-58 l6,7 l12,-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g>`;
+  });
+  s += `<g id="${id}-same" opacity="0"><rect x="-200" y="330" width="400" height="76" rx="38" fill="${C.emerald}"/><text y="380" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">Same shade ✓</text></g>`;
+  return s;
+}

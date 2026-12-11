@@ -817,3 +817,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `reachArmSVG(skin, sleeve)`: a grabby arm reaching in from the edge of the frame.
 - props: `bookingRowsScreen(id, look, title, rows)`: a phone booking screen whose rows tick one by one (no amounts).
 - cast: `AESHA_U`, `RIDDHI_U`, `PADOSAN_U`, `NAVY_LEH_U`.
+
+## 2026-12-11: Baraat matching sherwani
+
+- props: `baraatRoadBG(id)`: a baraat road at night (bulb strings, lit buildings, red carpet).
+- props: `dholSVG()`: a dhol drum on a strap.
+- props: `sherwaniSizeScreen(id, c, sizes)`: a phone screen with Men / colour chips and a sherwani card per size.
+- cast: `AMAN_B`, `BARAAT_SQUAD` (five friends with home and peach-sherwani looks and a height factor), `PEACH_SH_B`.
