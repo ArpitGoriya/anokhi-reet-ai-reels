@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** round 1 done (video 2), waiting for feedback
 
 ## Brief
 
@@ -88,7 +88,13 @@ Outfits chahiye? Comment OUTFIT 👇
 
 ## Feedback
 
-(waiting)
+### Round 1 (2026-12-11, Dhruvi)
+
+- "Change the voice, and in the last 2 seconds the voice seems to be breaking."
+- Cause: take 1 had a loud burst of noise at the very end, after "OUTFIT".
+- Done: a fresh take of the same approved female voice (take 2 → `output/female-gs-take2-tight.mp3`, 39.0 s), which
+  ends cleanly and fades to silence; captions re-timed. Video 2: `output/2026-12-11-gujarati-shaadi-saat-outfits-v2.mp4`
+  (40.2 s).
 
 ## Teammate changes
 
