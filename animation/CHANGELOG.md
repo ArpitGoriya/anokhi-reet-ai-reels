@@ -797,3 +797,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `cheapLehengaSVG(id)` + `cheapLehengaFlop(id, k)`: a thin, too-shiny online lehenga on a hanger that goes limp.
 - props: `websiteCardSVG(id, w, h, inner)`: a browser window (no real site name) with a "Designer ✨" ribbon.
 - cast: `TANVI_O.home / .leh`, `PRACHI_O`, `MODEL_O`.
+
+## 2026-12-11: Tag abhi tak laga
+
+- props: `taggedLehengaSVG(id, look, sc, text)` + `tagSwing(id, t)`: a lehenga on a hanger with a swinging shop tag
+  ("NEW" and a barcode, never a price).
+- props: `garmentBagSVG(c)`: a zipped garment bag on a hanger with the lehenga hem peeking out.
+- cast: `SHRUTI_T`, `DIDI_T`, `RENTER_T`.

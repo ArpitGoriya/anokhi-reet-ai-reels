@@ -3012,3 +3012,26 @@ function websiteCardSVG(id, w, h, inner) {
     `<defs><clipPath id="${id}-cp"><rect x="${-w / 2 + 6}" y="${-h / 2 + 72}" width="${w - 12}" height="${h - 78}" rx="16"/></clipPath></defs><g clip-path="url(#${id}-cp)">${inner}</g>` +
     `<g id="${id}-tag" opacity="0"><g transform="translate(${w / 2 - 110},${-h / 2 + 120}) rotate(8)"><rect x="-96" y="-28" width="192" height="56" rx="12" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">Designer ✨</text></g></g></g>`;
 }
+
+// ===== Tag abhi tak laga (2026-12-11) =====
+// taggedLehengaSVG(id, look, sc, text): a lehenga on a hanger (look as for lehengaHangerSVG), hook at (0,0), with a shop
+// tag on a string from the waist (`${id}-tag`, pivot at its string top; swing it with tagSwing(id, t)); the tag shows
+// text (default "NEW", never a price) and a little barcode
+function taggedLehengaSVG(id, look, sc = 1, text = 'NEW') {
+  return `<g id="${id}" transform="scale(${sc})">${lehengaHangerSVG('', look)}` +
+    `<g id="${id}-tag"><path d="M60,40 Q90,70 96,110" fill="none" stroke="${OL}" stroke-width="3"/>` +
+    `<g transform="translate(96,150) rotate(-8)"><rect x="-46" y="-42" width="92" height="120" rx="10" fill="#FFF8EC" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-26" r="7" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+    `<text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.red}">${text}</text>` +
+    [...Array(9)].map((_, i) => `<rect x="${-30 + i * 7}" y="34" width="${i % 3 ? 3 : 5}" height="26" fill="${OL}"/>`).join('') + `</g></g></g>`;
+}
+function tagSwing(id, t, amp = 10) { const el = $(id + '-tag'); if (el) el.setAttribute('transform', `rotate(${(Math.sin(t * 3.2) * amp).toFixed(2)} 60 40)`); }
+// garmentBagSVG(c): a zipped garment bag on a hanger (hook at (0,0)), about 470 tall, with just a lehenga hem (c = { c, b })
+// peeking out at the bottom and a small "NEW 🏷️" tag on the zip
+function garmentBagSVG(c = { c: '#F6B49A', b: C.gold }) {
+  return `<path d="M0,0 v24 M-60,52 L0,24 L60,52" fill="none" stroke="#7A6E66" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="M${-30},${440} Q0,476 30,440 L40,470 Q0,500 -40,470 Z" fill="${c.c}" stroke="${OL}" stroke-width="4"/><path d="M-36,466 Q0,492 36,466" stroke="${c.b}" stroke-width="7" fill="none"/>` +
+    `<path d="M-70,50 L70,50 L110,440 Q0,470 -110,440 Z" fill="#5E6A78" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M0,56 V450" stroke="#3E4854" stroke-width="5" stroke-dasharray="7 5"/><rect x="-8" y="96" width="16" height="30" rx="5" fill="#C9CED4" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M-60,90 L-90,400" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".25"/>` +
+    `<g transform="translate(26,150) rotate(10)"><rect x="-30" y="-16" width="60" height="32" rx="6" fill="#FFF8EC" stroke="${OL}" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="${C.red}">NEW</text></g>`;
+}

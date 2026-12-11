@@ -882,3 +882,20 @@ const TANVI_O = {
 };
 const PRACHI_O = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#F2C14E', topD: '#D9A52E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
 const MODEL_O = { hairStyle: 'bun', gajra: true, earrings: true, necklace: true, bangles: true, bindi: true, skin: '#D9A47E', skin2: '#C28C66', hair: '#1E140F', top: SITE_LEH_O.d, topD: '#4E0E22', pallu: SITE_LEH_O.dupatta, border: C.gold, embroidery: true, skirt: { c: SITE_LEH_O.c, d: SITE_LEH_O.d, b: C.gold, w: 240, pattern: 'border', pc: C.gold } };
+
+// Tag abhi tak laga (2026-12-11): Shruti (SHRUTI_T; .home lavender suit / .sangeet her teal sangeet lehenga), Didi the
+// bride at the sangeet (DIDI_T), the first renter (RENTER_T; .home pink kurti / .peach in the backup lehenga).
+// PEACH_LEH_T = the never-worn backup lehenga (peach-gold); TEAL_LEH_T = the one she wore.
+const PEACH_LEH_T = { c: '#F6B49A', d: '#E0957A', b: C.gold, dupatta: '#FBE0C8' };
+const TEAL_LEH_T = { c: '#2F9E9A', d: '#237A77', b: C.gold, dupatta: '#A8DCD8' };
+const SHRUTI_T_BASE = { earrings: true, bangles: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' };
+const SHRUTI_T = {
+  home: dress(SHRUTI_T_BASE, { hairStyle: 'long', top: '#B9A3E3', topD: '#9C85CC', pallu: '#DCCFF3', embroidery: true, pants: { c: '#B9A3E3', d: '#9C85CC', hem: 150 } }),
+  sangeet: dress(SHRUTI_T_BASE, { hairStyle: 'braid', gajra: true, necklace: true, top: TEAL_LEH_T.d, topD: '#1A5E5B', pallu: TEAL_LEH_T.dupatta, border: C.gold, embroidery: true, skirt: { c: TEAL_LEH_T.c, d: TEAL_LEH_T.d, b: C.gold, w: 215, pattern: 'border', pc: C.gold } }),
+};
+const DIDI_T = { hairStyle: 'bun', gajra: true, sindoor: true, necklace: true, earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#C0262D', topD: '#97151B', pallu: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 225, pattern: 'border', pc: C.gold } };
+const RENTER_T_BASE = { earrings: true, bindi: true, skin: '#D9A47E', skin2: '#C28C66', hair: '#2A1A14' };
+const RENTER_T = {
+  home: dress(RENTER_T_BASE, { hairStyle: 'bun', top: '#F49AB8', topD: '#E07A9C', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  peach: dress(RENTER_T_BASE, { hairStyle: 'bun', gajra: true, necklace: true, bangles: true, top: PEACH_LEH_T.d, topD: '#C47A5F', pallu: PEACH_LEH_T.dupatta, border: C.gold, embroidery: true, skirt: { c: PEACH_LEH_T.c, d: PEACH_LEH_T.d, b: C.gold, w: 215, pattern: 'border', pc: C.gold } }),
+};

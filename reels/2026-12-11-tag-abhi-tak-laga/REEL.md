@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11 (planned post: Fri 11 Dec, 3:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -35,7 +35,7 @@
 - "New with tags" as a condition in the listing form: the brief says it was in the app's conditions list. Please
   confirm; if it isn't, I'll change it to "Bilkul naya ✓".
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-11, brief pasted again to make it)
 
 Script: [script.txt](script.txt)
 
@@ -70,6 +70,41 @@ Apne outfits rent par dekar kamana hai? Comment RENT 👇
 ```
 
 **Pinned comment:** Aapki almari mein kitne outfits pe abhi bhi tag laga hai? 😂👇
+
+## Voice
+
+- Female voice (Vindemiatrix, speed 1.15 unchanged), take 1 → `output/female-tg-take1.mp3`; pauses tightened to 0.35 s
+  → `output/female-tg-take1-tight.mp3` (43.8 s).
+- Captions: 26 chunks; the automatic timing matched 104 of 135 words; starts snapped by hand to the pauses.
+
+## Video
+
+- `output/2026-12-11-tag-abhi-tak-laga.mp4` (45.0 s, 1080x1920, no music), video 1 sent 2026-12-11.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–4.3 s | almari | The almari opens on the peach-gold lehenga; its "NEW" tag swings · "Tag ABHI TAK laga hai 😅🏷️" |
+| 2 | 4.3–7.6 s | home | Shruti (lavender suit) laughs and winks · "Kahaani sunke hans padoge 😂" |
+| 3 | 7.6–14.6 s | flashback, shop | "⏪ Didi ki sangeet"; Shruti lifts two lehengas · "Pehenne ke liye ✓" (teal) / "JUST IN CASE 🤷‍♀️" (peach, tag on) → "Agar pasand nahi aaya toh? 🤔" |
+| 4 | 14.6–15.8 s | flashback, sangeet stage | Shruti in the teal lehenga dances with Didi (bride) · "Pehla pasand aa gaya ✓💃" |
+| 5 | 15.8–18.1 s | flashback, home | The second lehenga still zipped in its garment bag, 💤 · "Doosra? Kabhi bahar nahi nikla 😂" |
+| 6 | 18.1–23.0 s | almari | The peach lehenga with its tag · "Bade shauk se liya… tag ke saath 🏷️" → "Return: EXPIRED ❌" |
+| 7 | 23.0–26.6 s | phone | "? ? ?" app: Photo · Size · Rent · Ready, card "Peach Gold Lehenga · Rent par ✓" · "Ek app pe list kiya 📲" → "Condition: New with tags ✓ 🏷️" |
+| 8 | 26.6–31.5 s | home | "Booking 🔔 · Peach Gold Lehenga · Booked ✓"; the renter holds it up, amazed · "Didi, ye toh BILKUL naya hai! 😍" |
+| 9 | 31.5–34.2 s | home | Shruti laughing 😂 · "Haan… maine bhi nahi pehna tha 😂" → "Tag wala lehenga… ab KAAM pe 😎" |
+| 10 | 34.2–38.0 s | lavender | "Aapki almari mein 'just in case' outfit hai? 👇" · comments "2-3 hain 🙈", "Tag wale bhi 😂", "Haan 😭", "Poori almari 🤣" |
+| 11 | 38.0–40.3 s | maroon | **Reveal:** "? ? ?" turns into Anokhi Reet · "Anokhi Reet ✨" |
+| 12 | 40.3–45.0 s | home | Shruti (waving) and the renter in the peach lehenga (thumbs up), full body; comment box types RENT; logo |
+
+## Library additions (animation/)
+
+- props: `taggedLehengaSVG(id, look, sc, text)` + `tagSwing(id, t)` (a lehenga with a swinging shop tag, "NEW", no
+  price), `garmentBagSVG(c)` (a zipped garment bag with the hem peeking out).
+- cast: `SHRUTI_T.home / .sangeet`, `DIDI_T`, `RENTER_T.home / .peach`, `PEACH_LEH_T`, `TEAL_LEH_T`.
+
+## Feedback
+
+(waiting)
 
 ## Teammate changes
 
