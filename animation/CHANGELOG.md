@@ -804,3 +804,9 @@ See [GUIDE.md](GUIDE.md) section 8.
   ("NEW" and a barcode, never a price).
 - props: `garmentBagSVG(c)`: a zipped garment bag on a hanger with the lehenga hem peeking out.
 - cast: `SHRUTI_T`, `DIDI_T`, `RENTER_T`.
+
+## 2026-12-11: Gujarati shaadi 7 outfits
+
+- props: `marigoldBorderBG(id, col, col2)`: a bright flat colour framed all round by marigolds and leaves (fast cuts).
+- props: `rentStackScreen(id, looks, labels)`: a phone screen with up to 7 small rental cards, each "Rent ✓".
+- cast: `KRUPA_G` with seven function looks (Sagai, Mameru, Mandvo, Pithi, Garba, Lagan, Reception), `KRUPA_G_LEH`.

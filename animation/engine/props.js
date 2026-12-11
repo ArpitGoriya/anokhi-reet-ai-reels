@@ -3035,3 +3035,30 @@ function garmentBagSVG(c = { c: '#F6B49A', b: C.gold }) {
     `<path d="M-60,90 L-90,400" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".25"/>` +
     `<g transform="translate(26,150) rotate(10)"><rect x="-30" y="-16" width="60" height="32" rx="6" fill="#FFF8EC" stroke="${OL}" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="${C.red}">NEW</text></g>`;
 }
+
+// ===== Gujarati shaadi 7 outfits (2026-12-11) =====
+// marigoldBorderBG(id, col, col2): a bright flat colour (col, with a soft lighter centre col2) framed all round by a
+// marigold-and-leaf border (orange/yellow flowers, small green leaves), for fast "one function per beat" cuts
+function marigoldBorderBG(id, col = '#F7C548', col2 = '#FFE38A') {
+  let s = `<rect width="${W}" height="${H}" fill="${col}"/><circle cx="540" cy="900" r="620" fill="${col2}" opacity=".55"/>`;
+  const fl = (x, y, i) => `<g transform="translate(${x},${y})"><circle r="26" fill="${i % 3 ? '#F28C1E' : '#F7B500'}" stroke="${OL}" stroke-width="3"/><circle r="12" fill="${i % 3 ? '#D96A0C' : '#E89A00'}"/></g>` +
+    (i % 2 ? `<path d="M${x + 20},${y + 18} q22,4 30,22 q-24,0 -30,-22 Z" fill="#4E9A3A" stroke="${OL}" stroke-width="2.5"/>` : '');
+  let i = 0;
+  for (let x = 30; x <= W; x += 56) { s += fl(x, 28, i++) + fl(x, H - 28, i++); }
+  for (let y = 84; y < H - 56; y += 56) { s += fl(28, y, i++) + fl(W - 28, y, i++); }
+  return `<g id="${id}">${s}</g>`;
+}
+// rentStackScreen(id, looks, labels): a phone screen (for phoneSVG 560x1000) with the "? ? ?" header and a 2-column
+// stack of small rental cards `${id}-k0..n-1` (each a hanger look, a label and a green "Rent ✓"); pop them in one by one
+// (op / tf) and show `${id}-real` at the reveal
+function rentStackScreen(id, looks, labels) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>`;
+  looks.forEach((lk, k) => {
+    const x = k === 6 ? 0 : -122 + (k % 2) * 244, y = -250 + (k / 2 | 0) * 186;
+    s += `<g transform="translate(${x},${y})"><g id="${id}-k${k}" opacity="0"><rect x="-112" y="-82" width="224" height="170" rx="18" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<rect x="-100" y="-70" width="84" height="146" rx="12" fill="#F7E3D3"/><g transform="translate(-58,-38)">${lehengaHangerSVG('', lk, .24)}</g>` +
+      `<text x="-6" y="-24" font-family="Inter" font-weight="900" font-size="24" fill="${C.text}">${labels[k]}</text>` +
+      `<g transform="translate(50,44)"><rect x="-52" y="-22" width="104" height="44" rx="22" fill="${C.emerald}"/><text y="8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="21" fill="#fff">Rent ✓</text></g></g></g>`;
+  });
+  return s;
+}

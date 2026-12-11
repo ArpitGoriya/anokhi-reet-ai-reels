@@ -899,3 +899,23 @@ const RENTER_T = {
   home: dress(RENTER_T_BASE, { hairStyle: 'bun', top: '#F49AB8', topD: '#E07A9C', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
   peach: dress(RENTER_T_BASE, { hairStyle: 'bun', gajra: true, necklace: true, bangles: true, top: PEACH_LEH_T.d, topD: '#C47A5F', pallu: PEACH_LEH_T.dupatta, border: C.gold, embroidery: true, skirt: { c: PEACH_LEH_T.c, d: PEACH_LEH_T.d, b: C.gold, w: 215, pattern: 'border', pc: C.gold } }),
 };
+
+// Gujarati shaadi 7 outfits (2026-12-11): Krupa (KRUPA_G; .home cream kurti, then one look per function). Not the Krupa
+// from the WhatsApp reel. KRUPA_G_LEH = the hanger version of each look (for phone cards), same order as GS_FUNCS.
+const KRUPA_G_BASE = { earrings: true, bangles: true, bindi: true, skin: '#C48A63', skin2: '#AA7553', hair: '#22150F' };
+const KRUPA_G = {
+  home: dress(KRUPA_G_BASE, { hairStyle: 'long', top: '#F3E6CC', topD: '#DCCBA8', pallu: '#F3E6CC', embroidery: true, pants: { c: '#F3E6CC', d: '#DCCBA8', hem: 150 } }),
+  sagai: dress(KRUPA_G_BASE, { hairStyle: 'long', necklace: true, top: '#E0588E', topD: '#BE3F72', pallu: '#F7B8CF', border: C.gold, embroidery: true, skirt: { c: '#F06A9A', d: '#D04F80', b: C.gold, w: 215, pattern: 'sequin', pc: '#FFE7A3' } }),
+  mameru: dress(KRUPA_G_BASE, { hairStyle: 'bun', gajra: true, necklace: true, top: '#C0262D', topD: '#97151B', pallu: '#C0262D', border: C.gold, drape: { c: '#C0262D', b: C.gold }, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 160, saree: true, pattern: 'polka', pc: '#FFF2D0' } }),
+  mandvo: dress(KRUPA_G_BASE, { hairStyle: 'braid', gajra: true, necklace: true, top: '#2E8B57', topD: '#226B43', pallu: '#F7C548', border: C.gold, embroidery: true, skirt: { c: '#36A065', d: '#2E8B57', b: C.gold, w: 215, pattern: 'leheriya', pc: '#F7C548' } }),
+  pithi: dress(KRUPA_G_BASE, { hairStyle: 'bun', gajra: true, top: '#F7C548', topD: '#E0A92E', pallu: '#FFE38A', border: '#E8962E', embroidery: true, skirt: { c: '#F7C548', d: '#E0A92E', b: '#E8962E', w: 205, pattern: 'border', pc: '#E8962E' } }),
+  garba: dress(KRUPA_G_BASE, { hairStyle: 'braid', necklace: true, top: '#1F8FA3', topD: '#166E7E', pallu: '#F06A9A', border: '#F7C548', embroidery: true, skirt: { c: '#E8962E', d: '#C97A1F', b: '#1F8FA3', w: 230, pattern: 'polka', pc: '#F06A9A' } }),
+  lagan: dress(KRUPA_G_BASE, { hairStyle: 'bun', gajra: true, necklace: true, top: '#8E1B2C', topD: '#6B1220', pallu: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#9E1D30', d: '#7A1424', b: C.gold, w: 225, pattern: 'border', pc: C.gold } }),
+  reception: dress(KRUPA_G_BASE, { hairStyle: 'long', necklace: true, top: '#6C5BB8', topD: '#54459A', pallu: '#C9BEF0', border: '#E6E6F2', embroidery: true, skirt: { c: '#7B6AC6', d: '#5E4FA6', b: '#E6E6F2', w: 225, pattern: 'sequin', pc: '#FFFFFF' } }),
+};
+const KRUPA_G_LEH = [
+  { c: '#F06A9A', d: '#D04F80', b: C.gold, dupatta: '#F7B8CF' }, { c: '#C0262D', d: '#97151B', b: C.gold, dupatta: '#C0262D' },
+  { c: '#36A065', d: '#2E8B57', b: C.gold, dupatta: '#F7C548' }, { c: '#F7C548', d: '#E0A92E', b: '#E8962E', dupatta: '#FFE38A' },
+  { c: '#E8962E', d: '#C97A1F', b: '#1F8FA3', dupatta: '#F06A9A' }, { c: '#9E1D30', d: '#7A1424', b: C.gold, dupatta: '#F2A08F' },
+  { c: '#7B6AC6', d: '#5E4FA6', b: '#E6E6F2', dupatta: '#C9BEF0' },
+];

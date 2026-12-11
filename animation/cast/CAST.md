@@ -155,3 +155,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Komal** (`KOMAL_L`, sea-green kurti, open hair; not KOMAL, KOMAL_MUA or KOMAL_S), whose rented-out outfits pay for her shagun envelopes. (Aath shagun lifafe, 2026-12-10)
 - **Tanvi** (`TANVI_O.home` white t-shirt and jeans / `.leh` rose pink trial lehenga), cousin **Prachi** (`PRACHI_O`, yellow kurti, braid) and the website model (`MODEL_O`, heavy maroon-gold lehenga). Older TANVI, TANVI_I, TANVI_X and PRACHI look different. (Online lehenga aur jo aaya, 2026-12-11)
 - **Shruti** (`SHRUTI_T.home` lavender suit / `.sangeet` teal lehenga), **Didi** the bride (`DIDI_T`, red lehenga) and the first renter (`RENTER_T.home` pink kurti / `.peach` in the peach-gold backup lehenga). (Tag abhi tak laga, 2026-12-11)
+- **Krupa (Gujarati shaadi)** (`KRUPA_G.home` cream kurti, plus `.sagai` `.mameru` `.mandvo` `.pithi` `.garba` `.lagan` `.reception`); not the Krupa from the WhatsApp reel. (Gujarati shaadi 7 outfits, 2026-12-11)
