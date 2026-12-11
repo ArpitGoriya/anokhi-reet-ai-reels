@@ -162,3 +162,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Hetvi** (`HETVI_R.home` grey t-shirt / `.leh` yellow mirror-work lehenga), her **Mummy** (`MUMMY_R`, green saree) and three wedding **aunties** (`AUNTIES_R`) (Ek shaadi teen rishte, 2026-12-11).
 - Bahu **Disha** (`DISHA_K`, peach kurti) and saas **Kokilaben** (`KOKILA_K`, cream silk saree, specs, grey bun; `KOKILA_KB` for busts); silk colours `SILKS_K` (Saas ki 40 sarees, 2026-12-11).
 - **Rohan** (`ROHAN_F`: .home white vest, .tight maroon kurta, .navy navy Indo-western; quiff, beard) and roommate **Kunal** (`KUNAL_F`, grey hoodie, glasses) (Buffet kurta fit nahi, 2026-12-11).
+- **Nirali** (`NIRALI_E`: .home blue kurti, .leh wine-red lehenga; `WINE_LEH_E` for the lehenga) (Lehenge ki EMI, 2026-12-11).

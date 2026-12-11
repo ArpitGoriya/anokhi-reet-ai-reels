@@ -984,3 +984,12 @@ const ROHAN_F = {
   navy: Object.assign({}, ROHAN_F_BASE, { top: '#F2E7D0', topD: '#D9CBAE', buttons: true, sleeveTo: .95, cape: NAVY_IW_F.c, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } }),
 };
 const KUNAL_F = { male: true, hairStyle: 'short', glasses: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', hoodie: true, sleeveTo: 1, top: '#8C96A3', topD: '#6F7884', pants: { c: '#2F3A4E', d: '#232C3D', hem: 30 } };
+
+// Lehenge ki EMI (2026-12-11): Nirali (NIRALI_E.home blue kurti / .leh her wine-red lehenga). WINE_LEH_E = the lehenga
+// (lehengaHangerSVG / listScreen look).
+const WINE_LEH_E = { c: '#7B1E3A', d: '#5E142B', b: '#E8C25E', dupatta: '#D88FA6' };
+const NIRALI_E_BASE = { earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const NIRALI_E = {
+  home: dress(NIRALI_E_BASE, { hairStyle: 'long', top: '#4F86C6', topD: '#3A6CA8', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  leh: dress(NIRALI_E_BASE, { hairStyle: 'braid', top: WINE_LEH_E.c, topD: WINE_LEH_E.d, cape: WINE_LEH_E.dupatta, necklace: true, skirt: { c: WINE_LEH_E.c, d: WINE_LEH_E.d, b: WINE_LEH_E.b, w: 210, pattern: 'sequin', pc: '#F2C14E' } }),
+};

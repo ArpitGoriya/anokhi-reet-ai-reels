@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -33,7 +33,7 @@
 - "Anokhi Reet pe list kar diya" → "ek app pe rent pe list kar diya"; the phone shows "? ? ?"; the reveal "Aur woh app?
   Anokhi Reet." comes before the CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -68,6 +68,36 @@ Apne outfits rent par dekar kamana hai? Comment RENT 👇
 ```
 
 **Pinned comment:** Aapne kabhi shaadi ke kapde EMI pe liye hain? 😅👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-em-take1-tight.mp3`
+  (pauses 0.35 s, 41.9 s). Clean ending (checked).
+- Captions: 24, timed with faster-whisper (119 of 128 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-11-lehenge-ki-emi.mp4`, 43.1 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.4 s | home, almari | The almari opens on the wine-red lehenga; message "EMI ✓ · 4/12" pops; Nirali (blue kurti) sighs 😩 · "EMI chal rahi hai… lehenga ALMARI mein 😩" |
+| 2 | 4.4–8.4 s | pink | Flashback: Nirali points at the new lehenga on its hanger · "⏪ Sangeet ke liye… 💃" → "12 mahine EMI 🗓️" |
+| 3 | 8.4–10.2 s | sangeet stage | Nirali dances in the lehenga, camera flashes 📸 · "1 raat ✓" |
+| 4 | 10.2–11.7 s | home | The almari doors close 🔒 · "Phir… ALMARI mein 🔒" |
+| 5 | 11.7–16.8 s | home | Messages stack: "EMI ✓ · 5/12", "6/12", "7/12"; dust and a cobweb settle on the almari · "Har mahine… EMI 📩" → "Aapki EMI kat gayi" |
+| 6 | 16.8–20.1 s | home | Almari opens; Nirali talks to the lehenga · "Tu KAB kaam aayega? 😩" |
+| 7 | 20.1–22.9 s | phone | "? ? ?" app: Photo → Size → Rent → Ready ✓ → "Wine Lehenga · Rent par" · "Ek app pe… 📲" → "Rent par list ✓" |
+| 8 | 22.9–27.8 s | cream | MAHINA 1 calendar, 2 booking ticks · "EMI ✓ · 8/12" then "Booking 🔔 · Wine Lehenga · Booked ✓"; Nirali 😮 → 😄 · "EMI 📩 + Booking 🔔" |
+| 9 | 27.8–30.1 s | cream | MAHINA 2 (3 ticks) tears away to MAHINA 3 (2 ticks) · "Har mahine: EMI 📩 + Booking 🔔" |
+| 10 | 30.1–33.3 s | blue | "Kapde EMI pe liye hain? 👇" · comments "Haan 🙈", "Phone bhi 😂", "Kabhi nahi 😅", "Fridge bhi 🤣" |
+| 11 | 33.3–36.4 s | home, sofa | Nirali relaxed on the sofa; the lehenga sways and winks 😉 · "EMI bhi LEHENGE ki… kamaai bhi LEHENGE ki 😎" |
+| 12 | 36.4–38.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 38.5–43.1 s | pink | Nirali in the wine-red lehenga (full body) waving, comment box types RENT, logo · "Comment RENT 👇" |
+
+## Library additions
+
+- props: `smsCardSVG(id, title, text, kind, w)` (a generic phone message, 'emi' envelope or 'booking' bell, no bank
+  name), `dustSVG(id, w)` (dust puffs and a cobweb for "left unused" moments).
+- cast: `NIRALI_E` (.home blue kurti, .leh wine-red lehenga), `WINE_LEH_E`.
 
 ## Teammate changes
 

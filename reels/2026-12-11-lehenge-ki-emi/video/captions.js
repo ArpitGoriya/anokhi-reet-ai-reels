@@ -1,0 +1,57 @@
+// Caption chunks: [id, Roman Hinglish caption (*gold* words), number of script.txt words it covers]
+const CHUNKS = [
+  ['c1', 'Lehenge ki *EMI* abhi bhi chal rahi hai…', 8],
+  ['c2', 'aur lehenga *almari* mein.', 4],
+  ['c3', '*Sangeet* ke liye bade shauk se lehenga liya tha.', 9],
+  ['c4', '*Barah mahine* ki EMI pe.', 5],
+  ['c5', '*Ek raat* pehna… photos aayi…', 5],
+  ['c6', 'aur *almari* mein.', 3],
+  ['c7', 'Par EMI? *Har mahine* aati rahi.', 6],
+  ['c8', 'Har mahine message…', 3],
+  ['c9', '"Aapki *EMI kat gayi.*"', 4],
+  ['c10', 'Aur main almari khol ke lehenga dekhti…', 7],
+  ['c11', '"Tu *kab* kaam aayega?"', 4],
+  ['c12', 'Phir maine use ek *app* pe', 6],
+  ['c13', '*rent* pe list kar diya.', 5],
+  ['c14', 'Pehle mahine… *do bookings.*', 4],
+  ['c15', 'Is baar *EMI* ka message aaya…', 6],
+  ['c16', 'aur saath mein *booking* ka bhi!', 6],
+  ['c17', '*Doosre* mahine bhi. *Teesre* mahine bhi.', 6],
+  ['c18', 'Aapne bhi kabhi kapde *EMI* pe liye hain?', 8],
+  ['c19', '*Comment* mein batao!', 3],
+  ['c20', 'Ab *EMI* bhi lehenge ki hai…', 6],
+  ['c21', 'aur *kamaai* bhi lehenge ki.', 5],
+  ['c22', 'Aur woh app? *Anokhi Reet.*', 5],
+  ['c23', 'Apne outfits rent par dekar *kamana* hai?', 7],
+  ['c24', 'Comment karo *RENT.*', 3],
+];
+
+// Chunk start times (s): tools/caption_timing.py (faster-whisper, 119 of 128 words matched), voice female-em-take1-tight.mp3.
+const STARTS = [0.00, 2.51, 4.35, 6.62, 8.43, 10.19, 11.72, 13.95, 15.19, 16.76, 18.86, 20.08, 21.24, 22.86, 24.71, 26.21, 27.80, 30.06, 32.17, 33.31, 34.89, 36.39, 38.48, 40.50];
+// When each script word of a chunk is spoken (drives the word-by-word highlight).
+const WORDS = [
+  [0.0, 0.52, 0.68, 1.08, 1.54, 1.66, 1.84, 2.06],
+  [2.51, 2.87, 3.66, 4.07],
+  [4.35, 4.94, 5.08, 5.22, 5.52, 5.88, 6.02, 6.28, 6.44],
+  [6.62, 7.2, 7.58, 7.72, 8.1],
+  [8.43, 8.48, 8.8, 8.92, 9.43],
+  [10.19, 10.85, 11.27],
+  [11.72, 12.05, 12.49, 13.13, 13.45, 13.65],
+  [13.95, 14.0, 14.05],
+  [15.19, 15.74, 16.14, 16.46],
+  [16.76, 17.12, 17.48, 17.84, 18.06, 18.16, 18.54],
+  [18.86, 18.91, 19.16, 19.38],
+  [20.08, 20.17, 20.42, 20.65, 20.83, 21.09],
+  [21.24, 21.58, 21.68, 21.9, 22.04],
+  [22.86, 22.91, 23.56, 23.9],
+  [24.71, 25.18, 25.37, 25.7, 25.85, 26.06],
+  [26.21, 26.49, 26.75, 26.87, 27.31, 27.49],
+  [27.8, 28.57, 28.85, 29.3, 29.62, 29.91],
+  [30.06, 30.11, 30.48, 30.69, 31.0, 31.38, 31.54, 31.7],
+  [32.17, 32.22, 32.6],
+  [33.31, 33.7, 34.13, 34.27, 34.6, 34.74],
+  [34.89, 35.29, 35.71, 35.83, 36.13],
+  [36.39, 36.44, 36.49, 36.98, 37.8],
+  [38.48, 39.09, 39.48, 39.7, 39.85, 40.05, 40.35],
+  [40.5, 40.8, 41.08]];
+const VOICE_END = 41.6, DURATION = 43.06;

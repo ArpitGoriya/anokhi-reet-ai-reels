@@ -847,3 +847,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `buffetCounterSVG` (wedding buffet counter), `kurtaButtonSVG` / `buttonFly` (a popping, flying button);
   `sherwaniSizeScreen` gained `o.filters` / `o.banner`.
 - cast: `ROHAN_F`, `KUNAL_F`, `NAVY_IW_F`.
+
+## 2026-12-11: Lehenge ki EMI
+
+- props: `smsCardSVG` (generic EMI / booking message banner), `dustSVG` (dust and cobweb).
+- cast: `NIRALI_E`, `WINE_LEH_E`.

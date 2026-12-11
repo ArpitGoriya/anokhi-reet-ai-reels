@@ -3223,3 +3223,19 @@ function buttonFly(id, t, t0, from, to) {
   const x = lerp(from[0], to[0], k), y = lerp(from[1], to[1], k) - Math.sin(k * Math.PI) * 260 - (k === 1 ? Math.abs(Math.sin((t - t0 - .7) * 9)) * 40 * Math.max(0, 1 - (t - t0 - .7) * 2) : 0);
   tf($(id), x, y, 1, (t - t0) * 900);
 }
+
+// ===== Lehenge ki EMI (2026-12-11) =====
+// smsCardSVG(id, title, text, kind, w): a generic phone message banner (no bank name, no logo), centred on (0,0).
+// kind 'emi' = grey envelope icon 📩, 'booking' = green bell 🔔. Hidden (`${id}`, opacity 0): pop it in with data-k or op.
+function smsCardSVG(id, title, text, kind = 'emi', w = 600) {
+  const ic = kind === 'booking' ? `<circle cx="${-w / 2 + 60}" cy="0" r="36" fill="${C.emerald}" stroke="${OL}" stroke-width="3"/><text x="${-w / 2 + 60}" y="14" text-anchor="middle" font-size="38">🔔</text>`
+    : `<circle cx="${-w / 2 + 60}" cy="0" r="36" fill="#8C96A3" stroke="${OL}" stroke-width="3"/><rect x="${-w / 2 + 38}" y="-15" width="44" height="30" rx="4" fill="#fff"/><path d="M${-w / 2 + 38},-15 l22,17 l22,-17" fill="none" stroke="#8C96A3" stroke-width="4"/>`;
+  return `<g id="${id}" opacity="0"><rect x="${-w / 2}" y="-60" width="${w}" height="120" rx="28" fill="#fff" stroke="${OL}" stroke-width="4"/>` + ic +
+    `<text x="${-w / 2 + 116}" y="-12" font-family="Inter" font-weight="700" font-size="26" fill="#655C57">${title}</text>` +
+    `<text x="${-w / 2 + 116}" y="30" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${text}</text></g>`;
+}
+// dustSVG(id, w): a few grey dust puffs and a cobweb corner over something w wide (centred on (0,0)); hidden, fade in
+function dustSVG(id, w = 400) {
+  return `<g id="${id}" opacity="0">` + [[-.35, -.1], [0, .1], [.3, -.15], [-.1, .3], [.38, .25]].map(([a, b], i) => `<g transform="translate(${a * w},${b * w})"><circle r="${22 + i * 3}" fill="#BDB5AA" opacity=".55"/><circle cx="18" cy="-8" r="${16 + i * 2}" fill="#BDB5AA" opacity=".5"/></g>`).join('') +
+    `<path d="M${w / 2},${-w / 2} q-60,10 -80,70 M${w / 2},${-w / 2} q-30,40 -40,90 M${w / 2 - 60},${-w / 2 + 40} q20,-10 40,10" fill="none" stroke="#9C948A" stroke-width="3"/></g>`;
+}
