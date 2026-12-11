@@ -1006,3 +1006,12 @@ const RAMESH_B = { male: true, mustache: true, glasses: true, hairStyle: 'short'
 const NISHA_B = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', top: '#F5C531', topD: '#D9A61C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
 const SAMDHAN_B = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, glasses: true, skin: '#C08460', skin2: '#A86E4E', hair: '#3A2A22', top: '#2E8B57', topD: '#22704A', pallu: '#2E8B57', border: C.gold, skirt: { c: '#2E8B57', d: '#22704A', b: C.gold, w: 205, saree: true }, drape: { c: '#2E8B57', b: C.gold } };
 const SAREES_B = [['#36A065', C.gold], ['#7B3FA0', '#F2C14E'], ['#F5C531', '#C0262D'], ['#C0262D', C.gold], ['#2648A6', C.gold], ['#E8962E', '#7B1E3A'], ['#F06A9A', C.gold]].map(([c, b]) => ({ saree: true, c, b }));
+
+// Watchman teesri baar (2026-12-11): Avni (AVNI_W.home mustard top / .leh wine lehenga with zari, the same lehenga as
+// WINE_LEH_E) and the party plot watchman Mohanbhai (MOHAN_W, khaki uniform and cap, moustache).
+const AVNI_W_BASE = { earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const AVNI_W = {
+  home: dress(AVNI_W_BASE, { hairStyle: 'long', top: '#E3A82B', topD: '#C68E1C', pants: { c: '#3E4A5E', d: '#2E3848', hem: 40 } }),
+  leh: dress(AVNI_W_BASE, { hairStyle: 'braid', top: WINE_LEH_E.c, topD: WINE_LEH_E.d, cape: WINE_LEH_E.dupatta, necklace: true, embroidery: true, skirt: { c: WINE_LEH_E.c, d: WINE_LEH_E.d, b: WINE_LEH_E.b, w: 210, pattern: 'border', pc: '#F2C14E' } }),
+};
+const MOHAN_W = { male: true, mustache: true, wide: true, cap: '#6E5A36', skin: '#A86B48', skin2: '#93593A', hair: '#3A2A22', top: '#B8A06C', topD: '#9A8452', buttons: true, sleeveTo: .55, pants: { c: '#8C7A52', d: '#74643F', hem: 40 } };

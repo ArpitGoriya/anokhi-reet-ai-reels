@@ -3260,3 +3260,36 @@ function bpSet(id, n) {
   l.textContent = ok ? 'NORMAL ✅' : mid ? 'BP 📈' : 'BP 🚨';
 }
 function bpShake(id, t, k) { tf($(id), Math.sin(t * 40) * 6 * k, 0, 1, Math.sin(t * 33) * 3 * k); }
+
+// ===== Watchman teesri baar (2026-12-11) =====
+// partyGateBG(id): night at a party plot gate: dark blue sky, a tall flower arch (marigold and rose strings, fairy bulbs
+// with class twinkle, a "SWAGAT 🙏" board), the open gate leaf on each side, a red carpet going in; floor at FLOOR
+function partyGateBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#1E2A4A"/><circle cx="900" cy="260" r="60" fill="#F6E7B8" opacity=".9"/>` +
+    `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#5A5048"/><path d="M420,${FLOOR} L660,${FLOOR} L780,${H} L300,${H} Z" fill="${C.red}" opacity=".9"/>`;
+  s += [130, 950].map(x => `<rect x="${x - 50}" y="380" width="100" height="${FLOOR - 380}" fill="#E8C25E" stroke="${OL}" stroke-width="${OW}"/>` +
+    [...Array(9)].map((_, i) => `<circle cx="${x}" cy="${410 + i * 82}" r="26" fill="${i % 2 ? '#E5408A' : '#F2A03D'}" stroke="${OL}" stroke-width="3"/>`).join('')).join('');
+  s += `<path d="M80,420 Q540,120 1000,420" fill="none" stroke="#E8C25E" stroke-width="70" stroke-linecap="round"/><path d="M80,420 Q540,120 1000,420" fill="none" stroke="${OL}" stroke-width="4" stroke-dasharray="0" opacity=".6"/>` +
+    [...Array(13)].map((_, i) => { const k = i / 12, x = 80 + k * 920, y = 420 - Math.sin(k * Math.PI) * 300 * .97; return `<circle cx="${x}" cy="${y}" r="24" fill="${i % 2 ? '#E5408A' : '#F2A03D'}" stroke="${OL}" stroke-width="3"/>`; }).join('') +
+    [...Array(14)].map((_, i) => { const k = (i + .5) / 14, x = 80 + k * 920, y = 470 - Math.sin(k * Math.PI) * 290; return `<circle class="twinkle" cx="${x}" cy="${y}" r="9" fill="#FFE38A"/>`; }).join('') +
+    `<rect x="380" y="150" width="320" height="90" rx="18" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/><text x="540" y="210" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#FFE38A">SWAGAT 🙏</text>`;
+  s += [[-1, 0], [1, W]].map(([k, x]) => `<g transform="translate(${x},${FLOOR})">` + [...Array(5)].map((_, i) => `<path d="M${-k * (10 + i * 34)},0 V-360" stroke="#4A4A52" stroke-width="10"/>`).join('') + `<path d="M${-k * 10},-340 H${-k * 160} M${-k * 10},-40 H${-k * 160}" stroke="#4A4A52" stroke-width="12"/></g>`).join('');
+  return s;
+}
+// gateRegisterSVG(id, rows): the watchman's open register, centred on (0,0), 760 x 540: a "GATE ENTRY" heading and one
+// handwritten row per entry rows = [[day, text], …] (`${id}-r<i>`, hidden) with a yellow highlighter `${id}-h<i>` (hidden).
+// gateRegisterMark(id, i, t, t0) pops row i in at t0 and sweeps its highlighter across over 0.4 s
+function gateRegisterSVG(id, rows) {
+  let s = `<g id="${id}"><path d="M-380,-270 Q-190,-300 0,-262 Q190,-300 380,-270 L380,270 Q190,240 0,278 Q-190,240 -380,270 Z" fill="#FFFDF7" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M0,-262 V278" stroke="${OL}" stroke-width="4" opacity=".5"/><text x="0" y="-200" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${C.red}" letter-spacing="3">GATE ENTRY 📒</text>` +
+    [...Array(5)].map((_, i) => `<path d="M-340,${-130 + i * 90} H340" stroke="#C9D6EA" stroke-width="3"/>`).join('');
+  rows.forEach(([day, text], i) => { const y = -150 + i * 90;
+    s += `<g id="${id}-r${i}" opacity="0"><rect id="${id}-h${i}" x="-340" y="${y - 30}" width="680" height="56" rx="10" fill="#FFE45C" opacity=".75" transform="scale(0,1)"/>` +
+      `<text x="-320" y="${y + 10}" font-family="Comic Sans MS, Inter" font-weight="700" font-size="38" fill="#2E4A7A">${day}</text>` +
+      `<text x="-140" y="${y + 10}" font-family="Comic Sans MS, Inter" font-weight="700" font-size="38" fill="#2E4A7A">${text}</text></g>`; });
+  return s + `</g>`;
+}
+function gateRegisterMark(id, i, t, t0) {
+  op($(`${id}-r${i}`), t > t0 ? 1 : 0);
+  const h = $(`${id}-h${i}`); if (h) h.setAttribute('transform', `translate(-340,0) scale(${clamp((t - t0 - .2) / .4)},1) translate(340,0)`);
+}

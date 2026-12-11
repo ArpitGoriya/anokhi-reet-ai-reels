@@ -858,3 +858,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `bpMachineSVG` / `bpSet` / `bpShake` (BP monitor with colour-coded reading); `rentStackScreen` saree cards
   (`saree: true`).
 - cast: `HANSA_B`, `RAMESH_B`, `NISHA_B`, `SAMDHAN_B`, `SAREES_B`.
+
+## 2026-12-11: Watchman teesri baar
+
+- props: `partyGateBG` (party plot gate at night), `gateRegisterSVG` / `gateRegisterMark` (entry register with
+  highlighted rows).
+- cast: `AVNI_W`, `MOHAN_W`.
