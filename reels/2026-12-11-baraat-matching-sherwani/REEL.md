@@ -7,13 +7,13 @@
 ## Brief
 
 - **About:** Groom Aman orders on the group: "everyone in matching peach sherwanis, no excuses." Panic: Harsh has no
-  budget, Dev has no time, Kunal never finds his size. Yash opens an app, picks Men → peach, and finds a peach-shade
+  budget, Dev has no time, Kunal never finds his size. Rohit opens an app, picks Men → peach, and finds a peach-shade
   sherwani for everyone; they book one trial together. At the baraat all five walk in matching, and the groom jokes
   "you look more handsome than me!" Reveal: the app is Anokhi Reet.
 - **For:** Men: the groom's squad (renters). A tag-your-squad reel.
 - **One message:** Matching squad outfits, with one group trial, on rent. Comment "SQUAD".
 - **Voice:** **male** (a narrator telling the squad's story).
-- **Characters:** groom Aman (cream kurta; on the ghodi in a cream-gold sherwani), friends Yash, Harsh, Dev, Kunal (tall),
+- **Characters:** groom Aman (cream kurta; on the ghodi in a cream-gold sherwani), friends Rohit, Harsh, Dev, Kunal (tall),
   Parth, with different heights and builds. New cast names `AMAN_B` (not the Aman from the sherwani reel), `YASH_B`,
   `HARSH_B`, `DEV_B`, `KUNAL_B`, `PARTH_B`.
 - **Look:** peach/blush sherwanis; sets: a boys' hangout room, then a baraat road with lights.
@@ -31,7 +31,7 @@
 
 ## App name only at the end (Dhruvi's standing wish)
 
-- "Yash ne Anokhi Reet khola" → "Yash ne ek app khola"; the phone shows "? ? ?"; the reveal line "Aur woh app? Anokhi
+- "Rohit ne Anokhi Reet khola" → "Rohit ne ek app khola"; the phone shows "? ? ?"; the reveal line "Aur woh app? Anokhi
   Reet." comes before the CTA. Caption changed to match.
 
 ## Script and storyboard (approved: yes, 2026-12-11)
@@ -44,7 +44,7 @@ Script: [script.txt](script.txt)
 | 2 | 4–6 s | Aur group mein hadkamp. | 5 boxes, all five friends shocked · "Group mein HADKAMP 🚨" |
 | 3 | 6–14 s | Harsh bola, "Mera budget nahi hai bhai." Dev bola, "Shopping ka time hi nahi hai." Kunal bola, "Mera size kahin milta hi nahi." | Harsh with an empty wallet · "Budget nahi bhai 😩" → Dev at a laptop · "Time nahi hai 😓" → tall Kunal, sleeves too short · "Mera size kahin nahi milta 🙈" |
 | 4 | 14–17 s | Paanch sherwani khareedo? Woh bhi ek din ke liye? | Calculator: "5 sherwani × 1 din = 😱" |
-| 5 | 17–20 s | Tab Yash ne ek app khola. | Yash opens his phone ("? ? ?") · "Plan B 😎" |
+| 5 | 17–20 s | Tab Rohit ne ek app khola. | Rohit opens his phone ("? ? ?") · "Plan B 😎" |
 | 6 | 20–26 s | Men mein gaya, colour select kiya… aur sabke liye peach shade ki sherwani mil gayi. | App: 👔 Men → 🎨 Peach → 5 sherwani cards "S · M · L · XL · XXL" · "Same shade ✓" |
 | 7 | 26–29 s | Sabne ek saath appointment book kiya… ek hi din trial. | "📅 Group trial ✓" · 5 trial curtains open together, all in peach 😎 |
 | 8 | 29–32 s | Aapke squad mein sabse zyada natak kaun karta hai? Comment mein batao! | "Squad mein sabse zyada natak kaun? 👇" · comments "Main 😂", "Woh jo budget nahi bolta 🙄", "Dulha 🤵" |
@@ -83,12 +83,12 @@ Comment SQUAD 👇 Apne squad ko tag karo
 | # | Time | Set | On screen |
 |---|------|-----|-----------|
 | 1 | 0–5.9 s | phone | Group "Aman ki Baraat 🐎": Aman's messages "Baraat mein sab MATCHING peach sherwani mein! 😤", "No excuses. 🚫", then typing… · "Dulhe ka ORDER aaya 😩" |
-| 2 | 5.9–7.4 s | 5 boxes | Yash, Harsh, Dev, Kunal, Parth all shocked · "Group mein HADKAMP 🚨" |
+| 2 | 5.9–7.4 s | 5 boxes | Rohit, Harsh, Dev, Kunal, Parth all shocked · "Group mein HADKAMP 🚨" |
 | 3 | 7.4–9.1 s | room | Harsh and an empty wallet (a moth flies out) · "Budget nahi bhai 😩" |
 | 4 | 9.1–10.8 s | room | Dev with his laptop, ⏰ · "Time nahi hai 😓" |
 | 5 | 10.8–12.6 s | room | Tall Kunal in a sherwani that's too small (short sleeves) · "Mera size kahin nahi milta 🙈" |
 | 6 | 12.6–15.2 s | room | Calculator "5 × 1 din" → "= 😱" · "5 sherwani khareedo? 🤔" → "Woh bhi 1 din ke liye? 😱" |
-| 7 | 15.2–17.1 s | room | Yash smirks with his phone ("? ? ?") · "Plan B 😎" |
+| 7 | 15.2–17.1 s | room | Rohit smirks with his phone ("? ? ?") · "Plan B 😎" |
 | 8 | 17.1–21.8 s | phone | "? ? ?" app: 👔 Men → 🎨 Peach chips, then a peach sherwani card per size S · M · L · XL · XXL ✓, "Same shade ✓" |
 | 9 | 21.8–24.7 s | trial booths | "📅 Group trial ✓" → five booths open together, all five in peach, thumbs up · "Ek hi din · sab PEACH 😎" |
 | 10 | 24.7–27.9 s | peach | "Squad mein sabse zyada natak kaun? 👇" · comments "Main 😂", "Woh jo budget nahi bolta 🙄", "Dulha 🤵", "Kunal 🙈" |
@@ -101,7 +101,7 @@ Comment SQUAD 👇 Apne squad ko tag karo
 
 - props: `baraatRoadBG(id)` (a baraat road at night with bulb strings and a red carpet), `dholSVG()` (a dhol drum),
   `sherwaniSizeScreen(id, c, sizes)` (a phone screen with Men / colour chips and one sherwani card per size, "Same shade ✓").
-- cast: `AMAN_B.home / .groom`, `BARAAT_SQUAD` (Yash, Harsh, Dev, Kunal, Parth; .home / .peach / .sc), `PEACH_SH_B`.
+- cast: `AMAN_B.home / .groom`, `BARAAT_SQUAD` (Rohit, Harsh, Dev, Kunal, Parth; .home / .peach / .sc), `PEACH_SH_B`.
 
 ## Feedback
 

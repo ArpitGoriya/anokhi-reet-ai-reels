@@ -1,6 +1,6 @@
 // ===== Dulhe ne bola: "Baraat mein sab MATCHING sherwani!" 😩 (male voice, MEN) =====
-// Groom Aman (AMAN_B) orders matching peach sherwanis; his squad (BARAAT_SQUAD: Yash, Harsh, Dev, Kunal, Parth) panics,
-// Yash finds a peach shade for everyone on "ek app" ("? ? ?" until the reveal), one group trial, a matching baraat entry.
+// Groom Aman (AMAN_B) orders matching peach sherwanis; his squad (BARAAT_SQUAD: Rohit, Harsh, Dev, Kunal, Parth) panics,
+// Rohit finds a peach shade for everyone on "ek app" ("? ? ?" until the reveal), one group trial, a matching baraat entry.
 // No amounts (brand); "Same shade ✓" (stock note). New: baraatRoadBG, dholSVG, sherwaniSizeScreen.
 const SQ = BARAAT_SQUAD, [YA, HA, DE, KU, PA] = SQ;
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
@@ -17,7 +17,7 @@ const room = id => homeBG(id, { noShelf: true, noClock: true });
 // ================= S1 the group chat: the groom's order — "Dulhe ka ORDER aaya 😩" =================
 addScene(0, 'c4', {
   svg: `<rect width="${W}" height="${H}" fill="#F7E1C6"/>` + rosettes('s1r', 540, 900, .14, '#EBC8A2') +
-    `<g transform="translate(540,930) scale(.86)">${phoneSVG('s1ph', 0, 0, 560, 1000, groupChatScreen('Aman ki Baraat 🐎', 'Aman, Yash, Harsh, Dev, Kunal, Parth', [
+    `<g transform="translate(540,930) scale(.86)">${phoneSVG('s1ph', 0, 0, 560, 1000, groupChatScreen('Aman ki Baraat 🐎', 'Aman, Rohit, Harsh, Dev, Kunal, Parth', [
       { who: 'Aman 🤵', col: '#C0262D', lines: ['Baraat mein sab', 'MATCHING peach', 'sherwani mein! 😤'], at: 'c1+0.2' },
       { who: 'Aman 🤵', col: '#C0262D', lines: ['No excuses. 🚫'], at: 'c3' },
       { typing: true, at: 'c3+0.5' }]))}</g>`,
@@ -82,7 +82,7 @@ addScene('c8', 'c10', {
   upd(t) { const s = $('s6c-scr'); if (s) s.textContent = t > T('c9') + .3 ? '= 😱' : '5 × 1 din'; popIn('s6e', t, T('c9') + .3); }
 });
 
-// ================= S7 Yash opens his phone ("? ? ?") — "Plan B 😎" =================
+// ================= S7 Rohit opens his phone ("? ? ?") — "Plan B 😎" =================
 addScene('c10', 'c11', {
   svg: room('s7') + bust('s7y', YA.home, 420, FLOOR + 200, 1.05) +
     `<g id="s7p"><g transform="scale(.3)">${phoneSVG('s7ph', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader())}</g></g>` + EMO('s7e', 800, 700, '😎', 90),
