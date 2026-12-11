@@ -972,3 +972,15 @@ const SILKS_K = [['#C0262D', '#E8C25E'], ['#1F7A4D', '#E8C25E'], ['#7A2E8E', '#F
 const DISHA_K = { hairStyle: 'long', sindoor: true, mangalsutra: true, earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', top: '#F6B79A', topD: '#E09A7C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
 const KOKILA_K = { hairStyle: 'greybun', glasses: true, sindoor: true, bangles: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', top: '#F2E6C9', topD: '#D8C79E', pallu: '#F2E6C9', border: C.gold, skirt: { c: '#F2E6C9', d: '#D8C79E', b: C.gold, w: 210, saree: true }, drape: { c: '#F2E6C9', b: C.gold } };
 const KOKILA_KB = Object.assign({}, KOKILA_K, { drape: null });
+
+// Buffet kurta fit nahi (2026-12-11): Rohan (ROHAN_F.home white vest + track pants / .tight last month's maroon kurta,
+// a little snug (wide) / .navy the rented navy Indo-western with a long open jacket) and his roommate Kunal (KUNAL_F,
+// grey hoodie; not the baraat Kunal). NAVY_IW_F = the Indo-western colours for app cards.
+const NAVY_IW_F = { c: '#2B3D66', d: '#1C2A4A' };
+const ROHAN_F_BASE = { male: true, hairStyle: 'quiff', beard: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' };
+const ROHAN_F = {
+  home: Object.assign({}, ROHAN_F_BASE, { wide: true, top: '#FBFBF6', topD: '#DEDED4', pants: { c: '#4A5568', d: '#38404F', hem: 30 } }),
+  tight: Object.assign({}, ROHAN_F_BASE, { wide: true, top: '#8E1F2F', topD: '#6E1624', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } }),
+  navy: Object.assign({}, ROHAN_F_BASE, { top: '#F2E7D0', topD: '#D9CBAE', buttons: true, sleeveTo: .95, cape: NAVY_IW_F.c, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } }),
+};
+const KUNAL_F = { male: true, hairStyle: 'short', glasses: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', hoodie: true, sleeveTo: 1, top: '#8C96A3', topD: '#6F7884', pants: { c: '#2F3A4E', d: '#232C3D', hem: 30 } };

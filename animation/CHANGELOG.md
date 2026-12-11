@@ -841,3 +841,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `jhoolaSVG` / `jhoolaSway` (wooden swing that carries a bust), `foldedSilkSVG` (folded silk saree),
   `sareeRowsScreen` (app screen of saree rows with Rent par / Booked badges).
 - cast: `DISHA_K`, `KOKILA_K`, `KOKILA_KB`, `SILKS_K`.
+
+## 2026-12-11: Buffet kurta fit nahi
+
+- props: `buffetCounterSVG` (wedding buffet counter), `kurtaButtonSVG` / `buttonFly` (a popping, flying button);
+  `sherwaniSizeScreen` gained `o.filters` / `o.banner`.
+- cast: `ROHAN_F`, `KUNAL_F`, `NAVY_IW_F`.

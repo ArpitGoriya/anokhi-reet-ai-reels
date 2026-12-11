@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -31,7 +31,7 @@
 - "Anokhi Reet dekh" → "Ek app hai…"; the phone shows "? ? ?"; the reveal "Aur woh app? Anokhi Reet." comes before the
   CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -67,6 +67,37 @@ Comment LOOK 👇 Us dost ko tag karo jo har shaadi mein buffet pe sabse pehle p
 ```
 
 **Pinned comment:** Bhai log, is shaadi season mein kitni shaadiyon ka buffet khaya? 😂👇
+
+## Voice
+
+- Male (Sadachbia) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/male-bk-take1-tight.mp3`
+  (pauses 0.35 s, 46.1 s). Clean ending (checked).
+- Captions: 28, timed with faster-whisper, most starts snapped to the voice's pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-11-buffet-kurta-fit-nahi.mp4`, 47.3 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–2.7 s | cream | Six wedding circles pop in, each with a full plate · SHAADI counter 1 → 6 🍽️ · Rohan (vest) grins, thumbs up · "6 shaadi ka BUFFET… 🍛" |
+| 2 | 2.7–4.9 s | boys' room, mirror | Rohan in the snug maroon kurta at the mirror; a button pops off and flies 😭 · "Ab kurta FIT nahi 😭" |
+| 3 | 4.9–6.4 s | boys' room | Calendar "SHAADI NO. 7" with a big red 3 · "Shaadi no. 7: 3 din 📅" |
+| 4 | 6.4–13.0 s | boys' room, mirror | Kurta on, tugging the buttons · "Button: NAHI 😭" → eyes shut, cheeks puffed "Saans andar… 😤 phir bhi NAHI" → another button flies off, Rohan laughs |
+| 5 | 13.0–17.2 s | room, bed | Kunal (hoodie) on the bed with invite cards, laughing and pointing · "Bhai, gulab jamun aur paneer ne dhokha de diya 😂" 🍡🧀 · Rohan laughs along |
+| 6 | 17.2–21.8 s | room | Red tags stack: "Darzi: time nahi ❌", "Naya: 3 din? ❌", "Budget: nahi ❌" · Rohan facepalms 🤦‍♂️ |
+| 7 | 21.8–25.0 s | room, bed | Kunal holds up his phone ("???") · "Ek app hai… 📲" → "Apne SIZE mein rent pe dekh le 📏" · Rohan 💡 |
+| 8 | 25.0–30.9 s | phone → mirror | "? ? ?" app: 👔 Men → 📏 Size: L → navy cards S–XXL → "Navy Indo-western ✓" · then Rohan at the mirror in the navy Indo-western, thumbs up · "📅 Trial… PERFECT fit ✅" |
+| 9 | 30.9–35.1 s | blue | "Bhai log, is season kya fit nahi hua? 👇" · comments "Shirt 😭", "Jeans 🙈", "Sab kuch 😂", "Blazer bhi 🤣" |
+| 10 | 35.1–38.6 s | wedding (marigold) | Rohan walks in in navy; two friends: "Bhai, kuch ALAG kiya?" → "Bade SMART lag rahe ho! 😍" |
+| 11 | 38.6–40.8 s | wedding, buffet | "Haan… SIZE 😂" (wink), then he walks straight to the BUFFET counter with a plate 🍛 |
+| 12 | 40.8–43.0 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 43.0–47.3 s | blue | Rohan in navy with a full plate and Kunal waving (full body), comment box types LOOK, logo · "Apne size mein perfect look 👔" → "Comment LOOK 👇" |
+
+## Library additions
+
+- props: `buffetCounterSVG(x, y, w)` (wedding buffet counter with chafing dishes and a BUFFET sign), `kurtaButtonSVG(id)` +
+  `buttonFly(id, t, t0, from, to)` (a button that pops off and spins across the room), `sherwaniSizeScreen(…, o)` now
+  takes `o.filters` (chip labels) and `o.banner` (banner text) so it works for any colour or outfit.
+- cast: `ROHAN_F` (.home vest, .tight maroon kurta, .navy Indo-western), `KUNAL_F` (hoodie), `NAVY_IW_F`.
 
 ## Teammate changes
 

@@ -3126,9 +3126,9 @@ function dholSVG() {
 // sherwaniSizeScreen(id, c, sizes): a phone screen (for phoneSVG 560x1000) with the "? ? ?" header (`${id}-real` = the
 // real header), filter chips "👔 Men" / "🎨 Peach" (`${id}-f0/1`, show them in turn) and one sherwani card per size
 // (`${id}-k0..`, each a peach sherwani on a hanger with its size and a green ✓); a "Same shade ✓" banner `${id}-same`
-function sherwaniSizeScreen(id, c, sizes = ['S', 'M', 'L', 'XL', 'XXL']) {
+function sherwaniSizeScreen(id, c, sizes = ['S', 'M', 'L', 'XL', 'XXL'], o = {}) { // o.filters = [two chip labels], o.banner = banner text
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>`;
-  [['👔 Men', -110], ['🎨 Peach', 110]].forEach(([t, x], i) => { s += `<g id="${id}-f${i}" opacity="0"><rect x="${x - 95}" y="-366" width="190" height="60" rx="30" fill="${C.red}"/><text x="${x}" y="-325" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">${t}</text></g>`; });
+  (o.filters || ['👔 Men', '🎨 Peach']).map((t, i) => [t, i ? 110 : -110]).forEach(([t, x], i) => { s += `<g id="${id}-f${i}" opacity="0"><rect x="${x - 95}" y="-366" width="190" height="60" rx="30" fill="${C.red}"/><text x="${x}" y="-325" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">${t}</text></g>`; });
   sizes.forEach((z, k) => {
     const x = k === 4 ? 0 : -122 + (k % 2) * 244, y = -205 + (k / 2 | 0) * 200;
     s += `<g transform="translate(${x},${y})"><g id="${id}-k${k}" opacity="0"><rect x="-112" y="-88" width="224" height="180" rx="18" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
@@ -3136,7 +3136,7 @@ function sherwaniSizeScreen(id, c, sizes = ['S', 'M', 'L', 'XL', 'XXL']) {
       `<text x="48" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="${C.text}">${z}</text>` +
       `<circle cx="80" cy="-58" r="18" fill="${C.emerald}"/><path d="M71,-58 l6,7 l12,-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g>`;
   });
-  s += `<g id="${id}-same" opacity="0"><rect x="-200" y="330" width="400" height="76" rx="38" fill="${C.emerald}"/><text y="380" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">Same shade ✓</text></g>`;
+  s += `<g id="${id}-same" opacity="0"><rect x="-200" y="330" width="400" height="76" rx="38" fill="${C.emerald}"/><text y="380" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">${o.banner || 'Same shade ✓'}</text></g>`;
   return s;
 }
 
@@ -3201,4 +3201,25 @@ function sareeRowsScreen(id, rows, badge = 'Booked ✓') {
       `<g transform="translate(-150,${y})">${foldedSilkSVG(c, b, .6)}</g><text x="-50" y="${y - 12}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${title}</text>` +
       `<g id="${id}-b${i}" opacity="0"><rect x="-50" y="${y + 6}" width="200" height="48" rx="24" fill="${C.emerald}"/><text x="50" y="${y + 40}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#fff">${badge}</text></g></g>`; });
   return s;
+}
+
+// ===== Buffet kurta fit nahi (2026-12-11) =====
+// buffetCounterSVG(x, y, w): a wedding buffet counter (white cloth with a marigold swag, 4 steel chafing dishes with
+// steam and food colours, a "BUFFET 🍛" sign), table top at y, centred on x
+function buffetCounterSVG(x, y, w = 900) {
+  const food = ['#E8A33D', '#C0262D', '#F2E6C9', '#2E8B57'];
+  let s = `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="0" width="${w}" height="260" rx="10" fill="#FFFDF7" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${-w / 2},20 ` + [...Array(6)].map((_, i) => `Q${-w / 2 + w / 12 + i * w / 6},90 ${-w / 2 + (i + 1) * w / 6},20`).join(' ') + `" fill="none" stroke="#F2A03D" stroke-width="16" stroke-linecap="round"/>`;
+  food.forEach((f, i) => { const cx = -w / 2 + w / 8 + i * w / 4;
+    s += `<ellipse cx="${cx}" cy="-6" rx="${w / 10}" ry="18" fill="#B9C2CB" stroke="${OL}" stroke-width="4"/><path d="M${cx - w / 10},-6 Q${cx},${-60} ${cx + w / 10},-6" fill="${f}" stroke="${OL}" stroke-width="4"/>` +
+      [-20, 10].map(dx => `<path class="steam" d="M${cx + dx},-70 q-12,-24 0,-48 q12,-24 0,-48" fill="none" stroke="#ffffffcc" stroke-width="8" stroke-linecap="round"/>`).join(''); });
+  return s + `<rect x="-130" y="-250" width="260" height="80" rx="16" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/><text y="-196" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#fff">BUFFET 🍛</text></g>`;
+}
+// kurtaButtonSVG(id): one kurta button (gold, 4 holes), centred on (0,0); fly it with buttonFly(id, t, t0, from, to)
+// (it spins along an arc from from=[x,y] to to=[x,y] in 0.7 s, then bounces once on the floor)
+function kurtaButtonSVG(id) { return `<g id="${id}" opacity="0"><circle r="20" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>` + [[-6, -6], [6, -6], [-6, 6], [6, 6]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3.5" fill="${OL}"/>`).join('') + `</g>`; }
+function buttonFly(id, t, t0, from, to) {
+  const k = clamp((t - t0) / .7); op($(id), t > t0 ? 1 : 0);
+  const x = lerp(from[0], to[0], k), y = lerp(from[1], to[1], k) - Math.sin(k * Math.PI) * 260 - (k === 1 ? Math.abs(Math.sin((t - t0 - .7) * 9)) * 40 * Math.max(0, 1 - (t - t0 - .7) * 2) : 0);
+  tf($(id), x, y, 1, (t - t0) * 900);
 }
