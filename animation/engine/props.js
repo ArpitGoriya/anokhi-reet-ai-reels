@@ -3050,13 +3050,13 @@ function marigoldBorderBG(id, col = '#F7C548', col2 = '#FFE38A') {
 }
 // rentStackScreen(id, looks, labels): a phone screen (for phoneSVG 560x1000) with the "? ? ?" header and a 2-column
 // stack of small rental cards `${id}-k0..n-1` (each a hanger look, a label and a green "Rent ✓"); pop them in one by one
-// (op / tf) and show `${id}-real` at the reveal
+// (op / tf) and show `${id}-real` at the reveal. A look with saree: true shows a folded saree (look.c / look.b) instead.
 function rentStackScreen(id, looks, labels) {
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>`;
   looks.forEach((lk, k) => {
     const x = k === 6 ? 0 : -122 + (k % 2) * 244, y = -250 + (k / 2 | 0) * 186;
     s += `<g transform="translate(${x},${y})"><g id="${id}-k${k}" opacity="0"><rect x="-112" y="-82" width="224" height="170" rx="18" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
-      `<rect x="-100" y="-70" width="84" height="146" rx="12" fill="#F7E3D3"/><g transform="translate(-58,-38)">${lehengaHangerSVG('', lk, .24)}</g>` +
+      `<rect x="-100" y="-70" width="84" height="146" rx="12" fill="#F7E3D3"/>` + (lk.saree ? `<g transform="translate(-58,4)">${foldedSilkSVG(lk.c, lk.b || C.gold, .36)}</g>` : `<g transform="translate(-58,-38)">${lehengaHangerSVG('', lk, .24)}</g>`) +
       `<text x="-6" y="-24" font-family="Inter" font-weight="900" font-size="24" fill="${C.text}">${labels[k]}</text>` +
       `<g transform="translate(50,44)"><rect x="-52" y="-22" width="104" height="44" rx="22" fill="${C.emerald}"/><text y="8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="21" fill="#fff">Rent ✓</text></g></g></g>`;
   });
@@ -3239,3 +3239,24 @@ function dustSVG(id, w = 400) {
   return `<g id="${id}" opacity="0">` + [[-.35, -.1], [0, .1], [.3, -.15], [-.1, .3], [.38, .25]].map(([a, b], i) => `<g transform="translate(${a * w},${b * w})"><circle r="${22 + i * 3}" fill="#BDB5AA" opacity=".55"/><circle cx="18" cy="-8" r="${16 + i * 2}" fill="#BDB5AA" opacity=".5"/></g>`).join('') +
     `<path d="M${w / 2},${-w / 2} q-60,10 -80,70 M${w / 2},${-w / 2} q-30,40 -40,90 M${w / 2 - 60},${-w / 2 + 40} q20,-10 40,10" fill="none" stroke="#9C948A" stroke-width="3"/></g>`;
 }
+
+// ===== Mummy ki 7 sarees, Papa ka BP (2026-12-11) =====
+// bpMachineSVG(id): a home BP monitor (white box, grey cuff tube going off to the left), centred on (0,0), 300 x 220;
+// the reading `${id}-n` and its label `${id}-l`; bpSet(id, n) shows n and turns the screen green (≤ 125, "NORMAL"),
+// amber (≤ 150) or red with a 🚨 (above); bpShake(id, t, k) jiggles it by k (0…1).
+function bpMachineSVG(id) {
+  return `<g id="${id}"><path d="M-150,40 Q-260,60 -300,160" fill="none" stroke="#6F7884" stroke-width="12" stroke-linecap="round"/>` +
+    `<rect x="-150" y="-110" width="300" height="220" rx="28" fill="#FBFBF6" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect id="${id}-scr" x="-120" y="-84" width="240" height="120" rx="14" fill="#CFEBD6" stroke="${OL}" stroke-width="4"/>` +
+    `<text id="${id}-n" x="0" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="76" fill="${C.text}">120</text>` +
+    `<text id="${id}-l" x="0" y="80" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">BP</text>` +
+    `<circle cx="100" cy="72" r="16" fill="${C.red}" stroke="${OL}" stroke-width="3"/></g>`;
+}
+function bpSet(id, n) {
+  const a = $(`${id}-n`), l = $(`${id}-l`), r = $(`${id}-scr`); if (!a) return;
+  a.textContent = Math.round(n);
+  const ok = n <= 125, mid = n <= 150;
+  r.setAttribute('fill', ok ? '#CFEBD6' : mid ? '#FBE3A6' : '#F6B3B0');
+  l.textContent = ok ? 'NORMAL ✅' : mid ? 'BP 📈' : 'BP 🚨';
+}
+function bpShake(id, t, k) { tf($(id), Math.sin(t * 40) * 6 * k, 0, 1, Math.sin(t * 33) * 3 * k); }

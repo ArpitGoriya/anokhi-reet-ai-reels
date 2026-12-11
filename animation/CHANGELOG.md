@@ -852,3 +852,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `smsCardSVG` (generic EMI / booking message banner), `dustSVG` (dust and cobweb).
 - cast: `NIRALI_E`, `WINE_LEH_E`.
+
+## 2026-12-11: Mummy ki 7 sarees, Papa ka BP
+
+- props: `bpMachineSVG` / `bpSet` / `bpShake` (BP monitor with colour-coded reading); `rentStackScreen` saree cards
+  (`saree: true`).
+- cast: `HANSA_B`, `RAMESH_B`, `NISHA_B`, `SAMDHAN_B`, `SAREES_B`.

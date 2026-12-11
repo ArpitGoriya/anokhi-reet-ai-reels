@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -30,7 +30,7 @@
 - "Nisha ne chupke se Anokhi Reet khola" → "Maine chupke se ek app khola"; the phone shows "? ? ?"; the reveal "Aur woh
   app? Anokhi Reet." comes before the CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -66,6 +66,34 @@ Mummy ke liye sarees chahiye? Comment SAREE 👇
 ```
 
 **Pinned comment:** Ye reel apne Papa ko bhejo 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-bp-take1-tight.mp3`
+  (pauses 0.35 s, 47.7 s). Clean ending (checked).
+- Captions: 25; faster-whisper matched poorly (48 of 128 words), so all starts were set by hand from the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-11-mummy-7-sarees-papa-bp.mp4`, 48.9 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.0 s | living room | Papa on the sofa with a BP monitor climbing 130 → 150; Mummy (pink saree) counting on her fingers · "7 functions · 7 SAREES · Papa ka BP 📈😂" |
+| 2 | 6.0–7.6 s | pink | Mummy, dreamy · "Samdhi log DEKHENGE! 💅" |
+| 3 | 7.6–19.2 s | living room | Mummy counts; saree cards pop: "Mehendi 💚" → BP 140 · "Sangeet 💜" → 150 · "Haldi 💛" → 160 · "Shaadi ❤️" → 175 🚨 (the monitor shakes, turns red); Papa sweats 💦 |
+| 4 | 19.2–24.1 s | cream | "7 nayi sarees =" "Budget 📈 + BP 📈" · Papa clutches his chest (comic) 😵 |
+| 5 | 24.1–28.3 s | home → phone | Nisha (yellow suit) tiptoes off with her phone 🤫 · then the "? ? ?" app: 7 saree cards (Mehendi … Garba) pop in, each "Rent ✓" |
+| 6 | 28.3–30.7 s | living room | The BP falls 175 → 120, screen turns green "NORMAL ✅"; Papa relaxes, thumbs up 😮‍💨 |
+| 7 | 30.7–34.5 s | pink | "Kis function mein sabse zyada shopping? 👇" · comments "Shaadi 😭", "Sangeet 💃", "Har ek 🙈", "Reception 👑" |
+| 8 | 34.5–38.8 s | wedding (white-gold) | Mummy in royal blue silk; the samdhan (green saree): "Aapki sarees toh ek se badhkar ek! 😍" · Mummy smug 💅 |
+| 9 | 38.8–42.7 s | wedding | Papa beside her with a small monitor reading "120 NORMAL" · "Aur mera BP bhi NORMAL 😂" (wink) |
+| 10 | 42.7–44.9 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 44.9–48.9 s | pink | Papa, Mummy (royal blue) and Nisha (full body), comment box types SAREE, logo · "Mummy ke liye har function ki saree 🥻" → "Comment SAREE 👇" |
+
+## Library additions
+
+- props: `bpMachineSVG(id)` / `bpSet(id, n)` / `bpShake(id, t, k)` (a home BP monitor whose screen turns green, amber or
+  red with the reading); `rentStackScreen` now draws a folded saree for a look with `saree: true`.
+- cast: `HANSA_B` (.home pink saree, .blue royal blue silk), `RAMESH_B`, `NISHA_B`, `SAMDHAN_B`, `SAREES_B`.
 
 ## Teammate changes
 

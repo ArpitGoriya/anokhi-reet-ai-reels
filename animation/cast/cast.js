@@ -993,3 +993,16 @@ const NIRALI_E = {
   home: dress(NIRALI_E_BASE, { hairStyle: 'long', top: '#4F86C6', topD: '#3A6CA8', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
   leh: dress(NIRALI_E_BASE, { hairStyle: 'braid', top: WINE_LEH_E.c, topD: WINE_LEH_E.d, cape: WINE_LEH_E.dupatta, necklace: true, skirt: { c: WINE_LEH_E.c, d: WINE_LEH_E.d, b: WINE_LEH_E.b, w: 210, pattern: 'sequin', pc: '#F2C14E' } }),
 };
+
+// Mummy ki 7 sarees, Papa ka BP (2026-12-11): Mummy Hansaben (HANSA_B.home pink saree / .blue royal blue silk at the
+// wedding), Papa Rameshbhai (RAMESH_B, white kurta, glasses, moustache), the bride Nisha (NISHA_B, yellow suit), the
+// samdhan (SAMDHAN_B, green saree). SAREES_B = the seven function sarees for app cards (saree: true).
+const HANSA_B_BASE = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, wide: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18' };
+const HANSA_B = {
+  home: dress(HANSA_B_BASE, { top: '#E5408A', topD: '#C02A6E', pallu: '#F49AB8', border: C.gold, skirt: { c: '#E5408A', d: '#C02A6E', b: C.gold, w: 210, saree: true }, drape: { c: '#E5408A', b: C.gold } }),
+  blue: dress(HANSA_B_BASE, { top: '#2648A6', topD: '#1B3680', pallu: '#2648A6', border: C.gold, skirt: { c: '#2648A6', d: '#1B3680', b: C.gold, w: 210, saree: true, pattern: 'sequin', pc: '#F2C14E' }, drape: { c: '#2648A6', b: C.gold } }),
+};
+const RAMESH_B = { male: true, mustache: true, glasses: true, hairStyle: 'short', hair: '#8F8A84', skin: '#B07150', skin2: '#9A6143', top: '#FBF7EF', topD: '#E6DFD2', pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 40 } };
+const NISHA_B = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', top: '#F5C531', topD: '#D9A61C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+const SAMDHAN_B = { hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, glasses: true, skin: '#C08460', skin2: '#A86E4E', hair: '#3A2A22', top: '#2E8B57', topD: '#22704A', pallu: '#2E8B57', border: C.gold, skirt: { c: '#2E8B57', d: '#22704A', b: C.gold, w: 205, saree: true }, drape: { c: '#2E8B57', b: C.gold } };
+const SAREES_B = [['#36A065', C.gold], ['#7B3FA0', '#F2C14E'], ['#F5C531', '#C0262D'], ['#C0262D', C.gold], ['#2648A6', C.gold], ['#E8962E', '#7B1E3A'], ['#F06A9A', C.gold]].map(([c, b]) => ({ saree: true, c, b }));
