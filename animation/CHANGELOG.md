@@ -790,3 +790,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `shagunEnvelopeSVG(id, sc)` + `envelopeFill(id, k)`: a white shagun envelope that fills with plain notes and
   coins (no amounts on them) and pops a green tick when full.
 - cast: `KOMAL_L` (sea-green kurti, open hair).
+
+## 2026-12-11: Online lehenga aur jo aaya
+
+- props: `deliveryBoxSVG(id, w)` + `boxOpen(id, k)`: a cardboard delivery box whose top flaps fold open.
+- props: `cheapLehengaSVG(id)` + `cheapLehengaFlop(id, k)`: a thin, too-shiny online lehenga on a hanger that goes limp.
+- props: `websiteCardSVG(id, w, h, inner)`: a browser window (no real site name) with a "Designer ✨" ribbon.
+- cast: `TANVI_O.home / .leh`, `PRACHI_O`, `MODEL_O`.

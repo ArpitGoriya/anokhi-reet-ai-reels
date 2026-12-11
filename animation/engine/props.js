@@ -2971,3 +2971,44 @@ function envelopeFill(id, k) {
   k = clamp(k); const el = $(id + '-in'); if (el) el.setAttribute('transform', `translate(0,${(70 - E.back(k) * 115).toFixed(1)})`);
   const ok = $(id + '-ok'); if (ok) { op(ok, k >= 1 ? 1 : 0); }
 }
+
+// ===== Online lehenga aur jo aaya (2026-12-11) =====
+// deliveryBoxSVG(id, w): an open cardboard delivery box, base on (0,0), w wide; the two top flaps `${id}-fl` / `${id}-fr`
+// fold open with boxOpen(id, k) (0 shut .. 1 open); a shipping label and tape on the front
+function deliveryBoxSVG(id, w = 380) {
+  const h = w * .62, x0 = -w / 2;
+  return `<g id="${id}"><rect x="${x0}" y="${-h}" width="${w}" height="${h}" rx="6" fill="#C9955A" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${x0},${-h + 18} H${-x0}" stroke="#B07D45" stroke-width="5"/><rect x="${-24}" y="${-h}" width="48" height="${h}" fill="#E3C08E" opacity=".75"/>` +
+    `<g transform="translate(${x0 + w * .28},${-h * .45})"><rect x="-60" y="-34" width="120" height="68" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><path d="M-46,-16 h70 M-46,0 h92 M-46,16 h56" stroke="#9A8F86" stroke-width="5"/></g>` +
+    `<g id="${id}-fl"><path d="M${x0},${-h} L${x0 + w / 2},${-h} L${x0 + w / 2 - 20},${-h - 70} L${x0 - 20},${-h - 70} Z" fill="#B88448" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/></g>` +
+    `<g id="${id}-fr"><path d="M${-x0},${-h} L0,${-h} L20,${-h - 70} L${-x0 + 20},${-h - 70} Z" fill="#B88448" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/></g></g>`;
+}
+function boxOpen(id, k) {
+  const h = 380 * .62; k = clamp(k);
+  const fl = $(id + '-fl'), fr = $(id + '-fr');
+  if (fl) fl.setAttribute('transform', `translate(0,${(-k * 10).toFixed(1)}) rotate(${(-k * 150).toFixed(1)} ${-190} ${-h})`);
+  if (fr) fr.setAttribute('transform', `translate(0,${(-k * 10).toFixed(1)}) rotate(${(k * 150).toFixed(1)} ${190} ${-h})`);
+}
+// cheapLehengaSVG(id, k): the "ghar pe aaya" online lehenga: a thin, flat, too-shiny skirt and blouse on a hanger, hook
+// at (0,0), about 380 tall; k (0..1) collapses it (the skirt goes limp and flat, `${id}-sk`); plastic shine streaks
+function cheapLehengaSVG(id, c = '#F06AA0', d = '#D04C82') {
+  return `<g id="${id}"><path d="M0,0 v18 M-50,40 L0,18 L50,40" fill="none" stroke="#7A6E66" stroke-width="5" stroke-linecap="round"/>` +
+    `<rect x="-48" y="40" width="96" height="70" rx="10" fill="${d}" stroke="${OL}" stroke-width="4"/>` +
+    `<g id="${id}-sk"><path d="M-46,110 L46,110 L70,380 L-70,380 Z" fill="${c}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M-30,130 L-44,360 M0,130 V370 M30,130 L44,360" stroke="#FFFFFF" stroke-width="6" opacity=".55"/><path d="M-66,362 H66" stroke="#F7E26B" stroke-width="10" opacity=".9"/>` +
+    `<path d="M-40,160 l10,-14 l10,14 l-10,14 z M20,240 l8,-12 l8,12 l-8,12 z M-14,300 l8,-12 l8,12 l-8,12 z" fill="#FFFFFF" opacity=".9"/></g></g>`;
+}
+function cheapLehengaFlop(id, k) {
+  const sk = $(id + '-sk'); if (!sk) return; k = clamp(k);
+  sk.setAttribute('transform', `translate(0,110) scale(${(1 - k * .35).toFixed(3)},${(1 - k * .55).toFixed(3)}) skewX(${(k * 8).toFixed(1)}) translate(0,-110)`);
+}
+// websiteCardSVG(id, w, h, inner): a browser window (dots, an address bar with no real site name) centred on (0,0); draw
+// `inner` around (0,0) in the page area; `${id}-tag` is a "Designer ✨" ribbon to pop in
+function websiteCardSVG(id, w, h, inner) {
+  return `<g id="${id}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="22" fill="#fff" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${-w / 2},${-h / 2 + 22} Q${-w / 2},${-h / 2} ${-w / 2 + 22},${-h / 2} H${w / 2 - 22} Q${w / 2},${-h / 2} ${w / 2},${-h / 2 + 22} V${-h / 2 + 70} H${-w / 2} Z" fill="#EDE7E1" stroke="${OL}" stroke-width="4"/>` +
+    [0, 1, 2].map(i => `<circle cx="${-w / 2 + 34 + i * 30}" cy="${-h / 2 + 35}" r="9" fill="${['#F26B5B', '#F7C548', '#5BC27A'][i]}"/>`).join('') +
+    `<rect x="${-w / 2 + 130}" y="${-h / 2 + 18}" width="${w - 160}" height="34" rx="17" fill="#fff" stroke="#D6CEC6" stroke-width="3"/><text x="${-w / 2 + 150}" y="${-h / 2 + 42}" font-family="Inter" font-weight="700" font-size="20" fill="#9A8F86">www.lehenga-shop…</text>` +
+    `<defs><clipPath id="${id}-cp"><rect x="${-w / 2 + 6}" y="${-h / 2 + 72}" width="${w - 12}" height="${h - 78}" rx="16"/></clipPath></defs><g clip-path="url(#${id}-cp)">${inner}</g>` +
+    `<g id="${id}-tag" opacity="0"><g transform="translate(${w / 2 - 110},${-h / 2 + 120}) rotate(8)"><rect x="-96" y="-28" width="192" height="56" rx="12" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">Designer ✨</text></g></g></g>`;
+}

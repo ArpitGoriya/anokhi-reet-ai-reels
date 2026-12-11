@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -31,7 +31,7 @@
 - "Anokhi Reet dekh…" → "Ek app hai… apne sheher ki dukaan pe trial le sakti hai"; the phone shows "? ? ?"; the reveal
   line "Aur woh app? Anokhi Reet." comes before the CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: yes, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,42 @@ Pehle trial, phir lehenga? Comment LEHENGA 👇
 ```
 
 **Pinned comment:** Aapka sabse bada online shopping disaster kya tha? 😂👇
+
+## Voice
+
+- Female voice (Vindemiatrix, speed 1.15 unchanged), take 1 → `output/female-ol-take1.mp3`; pauses tightened to 0.35 s
+  → `output/female-ol-take1-tight.mp3` (43.3 s).
+- Captions: 25 chunks; the automatic timing matched 73 of 120 words; starts snapped by hand to the pauses.
+
+## Video
+
+- `output/2026-12-11-online-lehenga-aur-jo-aaya.mp4` (44.5 s, 1080x1920, no music), video 1 sent 2026-12-11.
+
+| # | Time | Set | On screen |
+|---|------|-----|-----------|
+| 1 | 0–3.9 s | split | Left: a website window with a model in a heavy maroon-gold lehenga, "Website pe 😍" · right: Tanvi (white t-shirt) holding a thin shiny lehenga that flops, crying, "Ghar pe aaya 😭" · "Online lehenga… aur YE aaya 😭" |
+| 2 | 3.9–7.3 s | pink | The website up close, "Designer ✨" ribbon · "Website pe? 😍" → "Heavy · Flowy · Designer 😍" |
+| 3 | 7.3–11.0 s | blue bedroom | The delivery box opens; Tanvi lifts the lehenga and it goes limp · "Ghar pe aaya? 📦" · "Patla 😩", "Chamakdaar 🙈", "Plastic jaisa 😭" |
+| 4 | 11.0–13.7 s | blue bedroom | "Shaadi: 5 din 📅" / "Return: 10 din ❌"; Tanvi panics 😱 |
+| 5 | 13.7–19.8 s | blue bedroom | Prachi (yellow kurti) by the bed · "Agli baar pehle PEHEN ke dekh! 🪞" → "Ek app hai… apne sheher ki dukaan pe TRIAL 📲" |
+| 6 | 19.8–24.4 s | phone | The "? ? ?" app: 📍 City, 🎉 Shaadi, the rose lehenga picked, 📅 Trial, "Booked ✓" |
+| 7 | 24.4–26.7 s | shop | Tanvi in the rose lehenga twirls by a stand mirror (the same lehenga in the reflection) · "Jo dekha… WAHI mila ✅" |
+| 8 | 26.7–29.9 s | blue | "Online order mein aisa hua hai? 👇" · comments "Haan 😭", "Size galat 🙈", "Rang alag 😩", "Bilkul mere saath 😂" |
+| 9 | 29.9–32.7 s | pink wedding | Tanvi glowing between two guests · "Ye lehenga kahan se liya? 😍" |
+| 10 | 32.7–38.2 s | split | Left "Online 😭 · Expectation ≠ Reality" (website + the floppy lehenga) · right "Trial 😎 · Reality = Expectation" (Tanvi, thumbs up) |
+| 11 | 38.2–40.2 s | maroon | **Reveal:** "? ? ?" turns into Anokhi Reet · "Anokhi Reet ✨" |
+| 12 | 40.2–44.5 s | pink wedding | Tanvi (waving) and Prachi (thumbs up), full body; comment box types LEHENGA; logo · "Pehle trial, phir lehenga 🪞" → "Comment LEHENGA 👇" |
+
+## Library additions (animation/)
+
+- props: `deliveryBoxSVG(id, w)` + `boxOpen(id, k)` (a cardboard box whose flaps open), `cheapLehengaSVG(id)` +
+  `cheapLehengaFlop(id, k)` (a thin, shiny online lehenga that goes limp), `websiteCardSVG(id, w, h, inner)` (a browser
+  window with no real site name, "Designer ✨" ribbon).
+- cast: `TANVI_O.home / .leh`, `PRACHI_O`, `MODEL_O`, `ROSE_LEH_O`, `SITE_LEH_O`.
+
+## Feedback
+
+(waiting)
 
 ## Teammate changes
 

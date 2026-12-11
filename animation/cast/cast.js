@@ -868,3 +868,17 @@ const SAREES_M = [
 // Aath shagun lifafe (2026-12-10): Komal (KOMAL_L, sea-green kurti, open hair; older KOMAL, KOMAL_MUA, KOMAL_S look
 // different) whose rented-out outfits pay for her shagun envelopes.
 const KOMAL_L = { hairStyle: 'long', earrings: true, bangles: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#2E9E8F', topD: '#227A6E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+
+// Online lehenga aur jo aaya (2026-12-11): Tanvi (TANVI_O; .home white t-shirt and jeans, open hair / .leh her trial
+// lehenga, rose pink with gold) and cousin Prachi (PRACHI_O, yellow kurti, braid); MODEL_O = the website model in a
+// heavy maroon-gold designer lehenga. Older TANVI, TANVI_I, TANVI_X and PRACHI look different. ROSE_LEH_O / SITE_LEH_O
+// are the lehengas' colours for props.
+const ROSE_LEH_O = { c: '#E86A92', d: '#C94F78', b: C.gold, dupatta: '#F8C6D6' };
+const SITE_LEH_O = { c: '#8E1F3A', d: '#6E1530', b: C.gold, dupatta: '#E8C25E' };
+const TANVI_O_BASE = { earrings: true, skin: '#D19A72', skin2: '#BA845C', hair: '#2A1A14' };
+const TANVI_O = {
+  home: dress(TANVI_O_BASE, { hairStyle: 'long', top: '#FFFFFF', topD: '#E6E2DA', pants: { c: '#4F86C6', d: '#3A6AA3' } }),
+  leh: dress(TANVI_O_BASE, { hairStyle: 'long', bangles: true, necklace: true, bindi: true, top: ROSE_LEH_O.d, topD: '#A83E63', pallu: ROSE_LEH_O.dupatta, border: C.gold, embroidery: true, skirt: { c: ROSE_LEH_O.c, d: ROSE_LEH_O.d, b: C.gold, w: 220, pattern: 'border', pc: C.gold } }),
+};
+const PRACHI_O = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#F2C14E', topD: '#D9A52E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+const MODEL_O = { hairStyle: 'bun', gajra: true, earrings: true, necklace: true, bangles: true, bindi: true, skin: '#D9A47E', skin2: '#C28C66', hair: '#1E140F', top: SITE_LEH_O.d, topD: '#4E0E22', pallu: SITE_LEH_O.dupatta, border: C.gold, embroidery: true, skirt: { c: SITE_LEH_O.c, d: SITE_LEH_O.d, b: C.gold, w: 240, pattern: 'border', pc: C.gold } };
