@@ -3139,3 +3139,20 @@ function sherwaniSizeScreen(id, c, sizes = ['S', 'M', 'L', 'XL', 'XXL']) {
   s += `<g id="${id}-same" opacity="0"><rect x="-200" y="330" width="400" height="76" rx="38" fill="${C.emerald}"/><text y="380" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">Same shade ✓</text></g>`;
   return s;
 }
+
+// ===== Sherwani ab kab pehnunga (2026-12-11) =====
+// monthPagesSVG(id, pages): a stack of month calendar pages (each a bookingCalendarSVG, 600 x 600, centred on (0,0));
+// pages = [['MAHINA 1', 2], ['MAHINA 2', 3]] = page title and how many dates get a booking tick. Pages `${id}-p0..`,
+// ticks `${id}-p<i>-t<k>`. monthPages(id, n, t, times, tickGap) flips to page i at times[i] (the old page tears up and
+// away) and pops its ticks in one by one.
+function monthPagesSVG(id, pages) {
+  return pages.map(([title, n], i) => `<g id="${id}-p${i}" opacity="${i ? 0 : 1}">${bookingCalendarSVG(`${id}-p${i}`, title, n, [3, 9, 14, 20, 26, 29])}</g>`).reverse().join('');
+}
+function monthPages(id, n, t, times, tickGap = .3) {
+  for (let i = 0; i < n; i++) {
+    const el = $(`${id}-p${i}`); if (!el) continue;
+    const on = t >= times[i], next = i + 1 < n ? P(t, times[i + 1], .35, E.in) : 0;
+    op(el, on ? 1 - next : 0); tf(el, 0, -next * 500, 1, -next * 25);
+    for (let k = 0; k < 6; k++) { const tk = $(`${id}-p${i}-t${k}`); if (tk) { const a = P(t, times[i] + .3 + k * tickGap, .25, E.back); op(tk, a > 0 ? 1 : 0); tf(tk, 0, 0, lerp(.3, 1, a)); } }
+  }
+}

@@ -948,3 +948,9 @@ const BARAAT_SQUAD = [['Rohit', '#3D7CC9', '#C98B62', {}, 1], ['Harsh', '#E8962E
       home: Object.assign({}, base, { top: tee, topD: tee, pants: { c: '#3A4A66', d: '#2C3950', hem: 120 } }),
       peach: Object.assign({}, base, { top: PEACH_SH_B.c, topD: PEACH_SH_B.d, buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } }) };
   });
+
+// Sherwani ab kab pehnunga (2026-12-11): husband Nikhil (NIKHIL_S: white vest + light pyjama at home), wife Pooja
+// (POOJA_S: yellow kurti, open hair, sindoor, mangalsutra). IVORY_SH_K = his ivory-gold wedding sherwani colours.
+const IVORY_SH_K = { c: '#F7EFDC', d: '#D6B97A' };
+const NIKHIL_S = { male: true, hairStyle: 'short', skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D', top: '#FBFBF6', topD: '#DEDED4', pants: { c: '#BFD3E6', d: '#9FB7CF', hem: 30 } };
+const POOJA_S = { hairStyle: 'long', earrings: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F', top: '#F2C94C', topD: '#D9AE2E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };

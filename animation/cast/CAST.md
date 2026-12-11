@@ -158,3 +158,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Krupa (Gujarati shaadi)** (`KRUPA_G.home` cream kurti, plus `.sagai` `.mameru` `.mandvo` `.pithi` `.garba` `.lagan` `.reception`); not the Krupa from the WhatsApp reel. (Gujarati shaadi 7 outfits, 2026-12-11)
 - **Aesha** (`AESHA_U`, mint kurti), cousin **Riddhi** (`RIDDHI_U.home` pink top / `.leh` navy-gold lehenga) and the **padosan aunty** (`PADOSAN_U`, purple saree). (Udhaar lehenga, 2026-12-11)
 - **Aman (groom)** (`AMAN_B.home` cream kurta / `.groom` cream-gold sherwani + safa; not the Aman from the sherwani reel) and his squad **Rohit, Harsh, Dev, Kunal (tall), Parth** (`BARAAT_SQUAD`, each with `.home` tee and `.peach` sherwani). (Baraat matching sherwani, 2026-12-11)
+- **Nikhil** (`NIKHIL_S`, white vest and light pyjama) and his wife **Pooja** (`POOJA_S`, yellow kurti, open hair); his ivory-gold wedding sherwani `IVORY_SH_K` (Sherwani ab kab pehnunga, 2026-12-11).

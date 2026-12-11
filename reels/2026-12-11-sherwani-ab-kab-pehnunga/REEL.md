@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -30,7 +30,7 @@
 - "Anokhi Reet pe daal do" → "Ek app pe daal do"; phones show "? ? ?"; the reveal "Aur woh app? Anokhi Reet." comes
   before Pooja's punchline. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-11)
 
 Script: [script.txt](script.txt)
 
@@ -63,6 +63,33 @@ Apne outfits rent par dekar kamana hai? Comment RENT 👇
 ```
 
 **Pinned comment:** Husband ko tag karo jiski sherwani almari mein so rahi hai 😂👇
+
+## Voice
+
+- Female (Vindemiatrix), take 1 → `output/female-sk-take1-tight.mp3` (pauses 0.35 s). It had a burst of noise in its
+  last 0.2 s, so it was cut at 37.74 s with a short fade → `output/female-sk-take1-clean.mp3` (checked silent).
+- Captions: 23, timed with faster-whisper, then most starts snapped to the voice's pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-11-sherwani-ab-kab-pehnunga.mp4`, 39.2 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.8 s | bedroom, mirror | Nikhil holds the sherwani up to the mirror (its reflection inside), sad · "Shaadi ki sherwani… ab KAB? 🤵" → "Itni mehengi… ek din… ab KAB pehnunga? 🥲" |
+| 2 | 6.8–11.1 s | bedroom | Pooja smirks "Doosri shaadi ka plan hai kya? 😏" · Nikhil panics, shakes, arms up · "NAHI NAHI! 😱" |
+| 3 | 11.1–15.2 s | almari | "Baat toh SAHI thi 🤔" · tags "Bahut mehengi 💸", "1 din ✓" · doors close on the sherwani 🔒 |
+| 4 | 15.2–17.0 s | home | Pooja, finger up · "Ek app pe daal do 📲" |
+| 5 | 17.0–20.0 s | phone | "? ? ?" app: Photo · Size · Rent · Ready tick, then "Ivory Sherwani · Rent par ✓" · "Photo · Size 40 · Rent" → "List kar di ✓" |
+| 6 | 20.0–23.3 s | calendar | MAHINA 1 with 2 ticks, tears away to MAHINA 2 with 3 ticks · "2 bookings 🔔🔔" → "3 bookings 🔔🔔🔔" |
+| 7 | 23.3–26.0 s | 3 mandaps | Three grooms in the same sherwani · "Har mahine koi na koi DULHA 🤵" → "Ek hi sherwani 😎" · "5 bookings ✓" |
+| 8 | 26.0–28.9 s | yellow | "Husband ki sherwani abhi kahan hai? 👇" · comments "Almari mein 😂", "Plastic mein 🙈", "Pata nahi 🤷‍♀️", "Mummy ke paas 😅" · Nikhil sheepish |
+| 9 | 28.9–31.7 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 10 | 31.7–34.7 s | bedroom | Pooja teases "Tumhari sherwani har mahine shaadi karti hai…" → "…TUM nahi 😂" · Nikhil laughing |
+| 11 | 34.7–39.2 s | yellow | Nikhil waving, Pooja thumbs up (full body), comment box types RENT, logo · "Apne outfits RENT par do, aur kamao ✨" → "Comment RENT 👇" |
+
+## Library additions
+
+- props: `monthPagesSVG` / `monthPages` (month calendar pages that flip away, booking ticks pop in one by one).
+- cast: `NIKHIL_S` (white vest, light pyjama), `POOJA_S` (yellow kurti, open hair), `IVORY_SH_K` (ivory-gold sherwani).
 
 ## Teammate changes
 

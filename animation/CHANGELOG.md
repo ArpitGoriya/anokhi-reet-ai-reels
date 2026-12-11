@@ -824,3 +824,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `dholSVG()`: a dhol drum on a strap.
 - props: `sherwaniSizeScreen(id, c, sizes)`: a phone screen with Men / colour chips and a sherwani card per size.
 - cast: `AMAN_B`, `BARAAT_SQUAD` (five friends with home and peach-sherwani looks and a height factor), `PEACH_SH_B`.
+
+## 2026-12-11: Sherwani ab kab pehnunga
+
+- props: `monthPagesSVG(id, pages)` / `monthPages(id, n, t, times)`: month calendar pages that tear away to the next
+  month, each with booking ticks that pop in one by one.
+- cast: `NIKHIL_S` (white vest, light pyjama), `POOJA_S` (yellow kurti, open hair), `IVORY_SH_K` (ivory-gold sherwani).
