@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-11
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** round 1 done (video 2), waiting for feedback
 
 ## Brief
 
@@ -105,8 +105,18 @@ Comment SQUAD 👇 Apne squad ko tag karo
 
 ## Feedback
 
-(waiting)
+### Round 1 (2026-12-11, Dhruvi)
+
+- "Change Yash's name to Rohit. The XXL guy (Kunal) looks really big compared to the other 4: lower his height a
+  little, but keep it noticeable. In the end scene the dulha's legs are not visible."
+- Done: Yash → Rohit everywhere (voice, captions, chat, boxes, notes, cast); Kunal's height factor 1.12 → 1.05 (still
+  the tallest); the groom's sherwani is shorter (hem 260 → 190) so his churidar legs show.
+- New voice take 2 (male, same voice) → `output/male-bs-take2-tight.mp3`. It had a burst of noise in its last 0.2 s,
+  so it was cut at 39.02 s with a short fade → `output/male-bs-take2-clean.mp3`; checked silent at the end. (The steady
+  voice model was out of free quota for the day.) Captions re-timed. Video 2:
+  `output/2026-12-11-baraat-matching-sherwani-v2.mp4` (40.5 s).
 
 ## Teammate changes
 
-(none yet)
+- The friend who opens the app is **Rohit** (not Yash). Kunal is only a little taller than the others. The groom's
+  legs show in full-body shots. Keep these every round. (Dhruvi, 2026-12-11)
