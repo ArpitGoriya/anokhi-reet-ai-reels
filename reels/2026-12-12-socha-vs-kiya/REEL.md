@@ -1,6 +1,7 @@
 # Socha vs Kiya (2026-12-12)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-12); voice take 1 waiting for a listen
+- **Voice take 1:** `output/female-socha-vs-kiya-take1.mp3` (35.9 s) — approved: pending
 - **Voice:** female (narrator) — proposed
 - **Length:** about 30 s (short reel)
 - **Reference:** a WhatsApp video (2026-12-12, 27 s, music only): two shops side by side, "planning" vs "execution",
