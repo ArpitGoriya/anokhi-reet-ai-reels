@@ -1,6 +1,7 @@
 # Socha vs Kiya (2026-12-12)
 
-- **Status:** round 2: new script (secret at the end) waiting for approval
+- **Status:** final (round 2) rendered in high quality (2026-12-12)
+- **Voice take 2 (final):** `output/female-socha-vs-kiya-take2.mp3` (40.8 s), approved with the round 2 script
 - **Voice take 1:** `output/female-socha-vs-kiya-take1.mp3` (35.9 s) — approved: yes (2026-12-12)
 - **Voice:** female (narrator) — proposed
 - **Length:** about 30 s (short reel)
@@ -17,6 +18,7 @@
 
 ## Teammate changes
 
+- (round 2) Say **"rental boutique"**, not "shop"/"dukaan" (voice, captions, signs: "RAMESH / MEENA · Rental Boutique").
 - (round 2) Keep the secret for the end: say "Secret aakhir mein bataungi" in the hook; hide Anokhi Reet
   (no "Listed" toast, no chip, phone screen hidden) until the reveal; the last beat shows her phone: listed on Anokhi Reet.
 
@@ -48,8 +50,14 @@
 1. Video 1: 2 scenes (one street for all the time jumps + end card), `--hq` → `output/2026-12-12-socha-vs-kiya-HQ.mp4` (about 40 s).
 
 2. Feedback: "booking aa gayi, secret last mein batana hai" → new script with a curiosity hook and the reveal at the end.
+3. "rental boutique word add karna hai, shop nahi, make final video" → take 2, 3 scenes (street with hidden secret,
+   reveal: zoom into Meena's phone with a SECRET stamp, end card), `--hq` final (about 45 s).
 
 ## Lessons
+
+- Curiosity hooks ("Secret aakhir mein bataungi") work best when the app stays hidden on screen too: back of the phone,
+  no app name on notifications, until the reveal.
+- Keep stamps off the thing being revealed (the SECRET stamp first covered the Anokhi Reet header).
 
 - The reference had no voice; a short voice-over made the app message clear.
 - Whisper heard the words but matched only 31 of 102; all starts were set from the words it heard.

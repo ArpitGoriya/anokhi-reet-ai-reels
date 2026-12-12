@@ -3327,13 +3327,13 @@ function compareCardSVG(id, left, right) {
 
 // ===== Socha vs Kiya (2026-12-12): two shops on one street, a growing second floor, a paper tower =====
 // twoShopStreetBG(id, o): two shopfronts side by side (left x 20-520, right x 560-1060; roof at y 500, sidewalk at 1180).
-// o.left / o.right = sign text. Ids: `${id}-shL` (left shutter: scale it 1,k from the top), `${id}-in<L|R>` (interiors),
+// o.left / o.right = sign text, o.sub = a small second line on both signs (e.g. 'Rental Boutique'). Ids: `${id}-shL` (left shutter: scale it 1,k from the top), `${id}-in<L|R>` (interiors),
 // `${id}-fl2` (right second floor: scale 1,k from its base at y 500), `${id}-scaf` (scaffolding), `${id}-tag` (a chip
 // on the right sign). Left side looks faded, right side bright.
 function twoShopStreetBG(id, o = {}) {
   const roof = (x) => `<rect x="${x - 10}" y="470" width="520" height="40" fill="#C8643B" stroke="${OL}" stroke-width="${OW}"/>` + [...Array(13)].map((_, i) => `<path d="M${x + i * 40},472 v36" stroke="#9E4A2A" stroke-width="3"/>`).join('');
   const shop = (x, sign, bright) => `<rect x="${x}" y="500" width="500" height="680" fill="${bright ? '#F6E6C8' : '#E2D6C2'}" stroke="${OL}" stroke-width="${OW}"/>` + roof(x) +
-    `<rect x="${x + 60}" y="535" width="380" height="84" rx="10" fill="${bright ? C.woodDark : '#8C7A6A'}" stroke="${OL}" stroke-width="${OW}"/><text x="${x + 250}" y="591" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${bright ? C.gold : '#E2D6C2'}">${sign}</text>` +
+    `<rect x="${x + 60}" y="535" width="380" height="84" rx="10" fill="${bright ? C.woodDark : '#8C7A6A'}" stroke="${OL}" stroke-width="${OW}"/>` + (o.sub ? `<text x="${x + 250}" y="575" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="${bright ? C.gold : '#E2D6C2'}">${sign}</text><text x="${x + 250}" y="604" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="${bright ? '#FFF2DF' : '#E2D6C2'}">${o.sub}</text>` : `<text x="${x + 250}" y="591" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${bright ? C.gold : '#E2D6C2'}">${sign}</text>`) +
     `<path d="M${x + 20},640 H${x + 480} L${x + 500},705 H${x} Z" fill="${bright ? C.red : '#A9A097'}" stroke="${OL}" stroke-width="${OW}"/>` + [...Array(6)].map((_, i) => `<path d="M${x + 40 + i * 80},640 L${x + 30 + i * 80 + 40},640 L${x + 30 + i * 80 + 50},705 L${x + 20 + i * 80 + 10},705 Z" fill="${bright ? '#FFF2DF' : '#CFC8BF'}"/>`).join('') +
     `<rect x="${x + 40}" y="715" width="420" height="465" fill="${bright ? '#F3D29C' : '#5A463A'}" stroke="${OL}" stroke-width="${OW}"/>`;
   const rack = (x, cols, dull) => `<path d="M${x + 60},770 H${x + 440}" stroke="${C.woodDark}" stroke-width="8"/>` + cols.map((c, i) => `<g transform="translate(${x + 105 + i * 98},770)" opacity="${dull ? .55 : 1}">${lehengaHangerSVG('', { c: c[0], d: c[1] }, .3)}</g>`).join('');
