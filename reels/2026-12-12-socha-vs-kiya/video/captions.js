@@ -1,11 +1,66 @@
 // Caption chunks: [id, Roman Hinglish caption (*gold* words), number of script.txt words it covers]
-// tools/caption_timing.py fills STARTS / VOICE_END / DURATION from the voice (re-run after every voice take).
+// tools/caption_timing.py fills STARTS / WORDS / VOICE_END / DURATION from the voice (re-run after every voice take).
 const CHUNKS = [
-  ['c1', 'Ek *sawaal*:', 2],
-  ['c2', 'shaadi ka outfit *kitni baar* pehnte ho?', 6],
-  ['c3', 'Ye hain *Hetal ben*.', 4],
-  ['c4', 'Follow karo *Anokhi Reet.*', 4],
+  ['c1', 'Do dukaanein...', 2],
+  ['c2', 'ek hi *bazaar.*', 3],
+  ['c3', 'Din ek...', 2],
+  ['c4', 'Ramesh bhai soch rahe hain,', 5],
+  ['c5', '*online* jaaun ya nahi?', 4],
+  ['c6', 'Meena ben ne usi din', 5],
+  ['c7', 'apne outfits *Anokhi Reet* pe', 5],
+  ['c8', '*list* kar diye.', 3],
+  ['c9', 'Hafta do...', 2],
+  ['c10', 'Ramesh bhai ki planning ki', 5],
+  ['c11', 'file *moti* ho gayi.', 4],
+  ['c12', 'Meena ben ki', 3],
+  ['c13', '*pehli booking* aa gayi.', 4],
+  ['c14', 'Mahina teen...', 2],
+  ['c15', 'Ramesh bhai abhi bhi', 4],
+  ['c16', '*soch* rahe hain.', 3],
+  ['c17', 'Meena ben ki dukaan ke bahar', 6],
+  ['c18', '*line* lag gayi.', 3],
+  ['c19', 'Saal ek...', 2],
+  ['c20', 'ek ke paas *planning ke kaagaz...*', 6],
+  ['c21', 'doosri ke paas *nayi manzil.*', 5],
+  ['c22', 'Planning achhi hai...', 3],
+  ['c23', 'par dukaan,', 2],
+  ['c24', '*shuru karne* se chalti hai.', 5],
+  ['c25', 'Aaj hi apni shop', 4],
+  ['c26', '*Anokhi Reet* pe list karein...', 5],
+  ['c27', 'aur *follow* karein Anokhi Reet.', 5],
 ];
-// Chunk start times (s): placeholder until a voice exists.
-const STARTS = [0.2, 1.6, 4.4, 6.6];
-const VOICE_END = 8.6, DURATION = 9.6;
+
+// Chunk start times (s): tools/caption_timing.py (faster-whisper; chunks [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] set by hand from the voice's pauses), voice female-socha-vs-kiya-take1.mp3.
+const STARTS = [
+  0.32, 1.52, 2.62, 3.57, 4.86, 7.14, 8.30, 9.66, 10.80, 11.69, 12.96, 14.45, 15.06, 16.22, 17.91, 19.14,
+  20.24, 21.64, 22.92, 24.45, 26.09, 28.24, 29.51, 30.30, 32.04, 32.86, 34.17];
+// When each script word of a chunk is spoken (drives the word-by-word highlight).
+const WORDS = [
+  [0.4, 0.6],
+  [1.6, 1.74, 1.88],
+  [2.7, 3.0],
+  [3.65, 3.92, 4.14, 4.35, 4.57],
+  [4.94, 5.52, 5.94, 6.21],
+  [7.22, 7.47, 7.67, 7.83, 8.03],
+  [8.38, 8.6, 8.94, 9.23, 9.45],
+  [9.74, 9.96, 10.1],
+  [10.88, 11.18],
+  [11.77, 12.0, 12.19, 12.34, 12.74],
+  [13.04, 13.32, 13.6, 13.77],
+  [14.53, 14.72, 14.87],
+  [15.14, 15.33, 15.62, 15.71],
+  [16.3, 17.02],
+  [17.99, 18.32, 18.59, 18.86],
+  [19.22, 19.37, 19.52],
+  [20.32, 20.56, 20.75, 20.9, 21.18, 21.33],
+  [21.72, 22.02, 22.21],
+  [23.0, 23.51],
+  [24.53, 24.68, 24.82, 25.01, 25.4, 25.55],
+  [26.17, 26.53, 26.72, 26.97, 27.16],
+  [28.32, 28.69, 28.94],
+  [29.59, 29.72],
+  [30.38, 30.62, 30.86, 31.01, 31.25],
+  [32.12, 32.25, 32.38, 32.59],
+  [32.94, 33.19, 33.38, 33.5, 33.68],
+  [34.25, 34.39, 34.68, 34.89, 35.18]];
+const VOICE_END = 35.58, DURATION = 39.6; // DURATION held ~4 s after the voice for the end card (re-set after re-timing)

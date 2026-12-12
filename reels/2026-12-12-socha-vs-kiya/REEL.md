@@ -1,7 +1,7 @@
 # Socha vs Kiya (2026-12-12)
 
-- **Status:** script approved (2026-12-12); voice take 1 waiting for a listen
-- **Voice take 1:** `output/female-socha-vs-kiya-take1.mp3` (35.9 s) — approved: pending
+- **Status:** video 1 (high quality) rendered (2026-12-12); sent
+- **Voice take 1:** `output/female-socha-vs-kiya-take1.mp3` (35.9 s) — approved: yes (2026-12-12)
 - **Voice:** female (narrator) — proposed
 - **Length:** about 30 s (short reel)
 - **Reference:** a WhatsApp video (2026-12-12, 27 s, music only): two shops side by side, "planning" vs "execution",
@@ -35,11 +35,20 @@
 | 10 | Planning achhi hai... par dukaan, shuru karne se chalti hai. | Pull back: both shops; title. | **Shuru karo.** |
 | 11 | Aaj hi apni shop Anokhi Reet pe list karein... aur follow karein Anokhi Reet. | Meena waves; "List your shop" pill; follow card pressed. | |
 
-## Added to the library (planned)
+## Added to the library
 
-- `twoShopStreetBG` (two shopfronts on one street, with a time label) and a building that grows a floor.
-- New character: Rameshbhai (the shop owner who keeps planning); paper tower that grows and topples.
+- `twoShopStreetBG(id, o)`: two shopfronts side by side (faded left, bright right) with a shutter, an "Anokhi Reet ✓"
+  chip, scaffolding and a second floor that grows.
+- `paperTowerSVG` + `paperTowerUpd`: a stack of papers that grows sheet by sheet and topples.
+- Reused `RAMESH_SHOP` (rental-shop Rameshbhai) and `MEENA.shop`; no new character needed.
 
 ## Feedback rounds
 
+1. Video 1: 2 scenes (one street for all the time jumps + end card), `--hq` → `output/2026-12-12-socha-vs-kiya-HQ.mp4` (about 40 s).
+
 ## Lessons
+
+- The reference had no voice; a short voice-over made the app message clear.
+- Whisper heard the words but matched only 31 of 102; all starts were set from the words it heard.
+- One set for a time-lapse: put it in a `<g transform="translate(0,80)">` and zoom a little (cam 1.06) so it fills
+  the frame and leaves room for captions under the sidewalk.

@@ -3324,3 +3324,45 @@ function compareCardSVG(id, left, right) {
   return `<g id="${id}">` + col(left, -230, left[2] === '✅') + col(right, 230, right[2] === '✅') +
     `<circle r="56" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}"/><text y="18" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${C.text}">VS</text></g>`;
 }
+
+// ===== Socha vs Kiya (2026-12-12): two shops on one street, a growing second floor, a paper tower =====
+// twoShopStreetBG(id, o): two shopfronts side by side (left x 20-520, right x 560-1060; roof at y 500, sidewalk at 1180).
+// o.left / o.right = sign text. Ids: `${id}-shL` (left shutter: scale it 1,k from the top), `${id}-in<L|R>` (interiors),
+// `${id}-fl2` (right second floor: scale 1,k from its base at y 500), `${id}-scaf` (scaffolding), `${id}-tag` (a chip
+// on the right sign). Left side looks faded, right side bright.
+function twoShopStreetBG(id, o = {}) {
+  const roof = (x) => `<rect x="${x - 10}" y="470" width="520" height="40" fill="#C8643B" stroke="${OL}" stroke-width="${OW}"/>` + [...Array(13)].map((_, i) => `<path d="M${x + i * 40},472 v36" stroke="#9E4A2A" stroke-width="3"/>`).join('');
+  const shop = (x, sign, bright) => `<rect x="${x}" y="500" width="500" height="680" fill="${bright ? '#F6E6C8' : '#E2D6C2'}" stroke="${OL}" stroke-width="${OW}"/>` + roof(x) +
+    `<rect x="${x + 60}" y="535" width="380" height="84" rx="10" fill="${bright ? C.woodDark : '#8C7A6A'}" stroke="${OL}" stroke-width="${OW}"/><text x="${x + 250}" y="591" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${bright ? C.gold : '#E2D6C2'}">${sign}</text>` +
+    `<path d="M${x + 20},640 H${x + 480} L${x + 500},705 H${x} Z" fill="${bright ? C.red : '#A9A097'}" stroke="${OL}" stroke-width="${OW}"/>` + [...Array(6)].map((_, i) => `<path d="M${x + 40 + i * 80},640 L${x + 30 + i * 80 + 40},640 L${x + 30 + i * 80 + 50},705 L${x + 20 + i * 80 + 10},705 Z" fill="${bright ? '#FFF2DF' : '#CFC8BF'}"/>`).join('') +
+    `<rect x="${x + 40}" y="715" width="420" height="465" fill="${bright ? '#F3D29C' : '#5A463A'}" stroke="${OL}" stroke-width="${OW}"/>`;
+  const rack = (x, cols, dull) => `<path d="M${x + 60},770 H${x + 440}" stroke="${C.woodDark}" stroke-width="8"/>` + cols.map((c, i) => `<g transform="translate(${x + 105 + i * 98},770)" opacity="${dull ? .55 : 1}">${lehengaHangerSVG('', { c: c[0], d: c[1] }, .3)}</g>`).join('');
+  let fl2 = `<g id="${id}-fl2"><rect x="560" y="210" width="500" height="290" fill="#F6E6C8" stroke="${OL}" stroke-width="${OW}"/><rect x="550" y="180" width="520" height="40" fill="#C8643B" stroke="${OL}" stroke-width="${OW}"/>`;
+  [640, 860].forEach(x => { fl2 += `<path d="M${x},440 V320 Q${x + 80},250 ${x + 160},320 V440 Z" fill="#9CCFE0" stroke="${OL}" stroke-width="${OW}"/><path d="M${x + 80},275 V440 M${x},370 H${x + 160}" stroke="${OL}" stroke-width="4"/><rect x="${x - 10}" y="440" width="180" height="16" fill="${C.woodLight}" stroke="${OL}" stroke-width="3"/>`; });
+  fl2 += `</g>`;
+  let scaf = `<g id="${id}-scaf" stroke="#7A5A3A" stroke-width="10" stroke-linecap="round" fill="none">` + [575, 810, 1045].map(x => `<path d="M${x},500 V170"/>`).join('') + [440, 330, 220].map(y => `<path d="M575,${y} H1045"/>`).join('') + `<path d="M575,440 L810,330 L1045,220" stroke-width="6"/></g>`;
+  return `<rect width="${W}" height="${H}" fill="#BFE3F2"/><rect y="760" width="${W}" height="${H}" fill="#D7EEF6" opacity=".5"/>` +
+    [[160, 170], [480, 110], [900, 150]].map(([x, y]) => `<g fill="#fff" opacity=".9"><ellipse cx="${x}" cy="${y}" rx="70" ry="26"/><ellipse cx="${x + 40}" cy="${y - 14}" rx="44" ry="24"/></g>`).join('') +
+    scaf + fl2 + shop(20, o.left || 'RAMESH DRESSES', false) + shop(560, o.right || 'MEENA RENTALS', true) +
+    `<rect x="520" y="500" width="40" height="680" fill="#CDBFA8" stroke="${OL}" stroke-width="4"/>` +
+    `<g id="${id}-inL">${rack(20, [['#8C8A86', '#6E6C68'], ['#A39C92', '#857E74'], ['#8C8A86', '#6E6C68'], ['#A39C92', '#857E74']], true)}</g>` +
+    `<g id="${id}-inR">${rack(560, [[C.red, C.redDark], [C.pink, C.pinkDark], [C.teal, C.tealDark], [C.marigold, '#C9821E']])}</g>` +
+    `<g transform="translate(60,715)"><g id="${id}-shL">${shutterSVG(id + 'L', 420, 465)}</g></g>` +
+    `<g transform="translate(950,498)"><g id="${id}-tag" opacity="0"><rect x="-80" y="-24" width="160" height="48" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="${C.red}">Anokhi Reet ✓</text></g></g>` +
+    `<rect y="1180" width="${W}" height="70" fill="#CFC3B0" stroke="${OL}" stroke-width="4"/><rect y="1250" width="${W}" height="${H}" fill="#8F877F"/>`;
+}
+// paperTowerSVG(id, n): a stack of n paper sheets (`${id}-s<i>`, bottom first) standing on (0,0); show `count` sheets with
+// paperTowerUpd(id, n, count, fall): fall 0..1 tips the tower over to the right and throws the top sheets into the air
+function paperTowerSVG(id, n = 40) {
+  return `<g id="${id}">` + [...Array(n)].map((_, i) => `<g id="${id}-s${i}"><rect x="-60" y="-14" width="120" height="14" rx="2" fill="${i % 5 === 4 ? '#F3E3C0' : '#FFFFFF'}" stroke="${OL}" stroke-width="2.5"/></g>`).join('') + `</g>`;
+}
+function paperTowerUpd(id, n, count, fall = 0) {
+  for (let i = 0; i < n; i++) {
+    const el = $(`${id}-s${i}`), on = i < count, wob = Math.sin(i * 1.7) * 6;
+    if (fall <= 0) { tf(el, wob, -i * 14, 1); op(el, on ? 1 : 0); continue; }
+    const fly = i > n * .55, a = fall * 80 * Math.PI / 180, r = i * 14;
+    let x = Math.sin(a) * r + wob, y = -Math.cos(a) * r, rot = fall * 80;
+    if (fly) { const k = fall; x += Math.sin(i * 2.3) * 220 * k; y -= Math.sin(k * Math.PI) * (120 + (i % 7) * 30) - k * 200; rot += i * 47 * k; }
+    tf(el, x, Math.min(y, 0), 1, rot); op(el, on ? 1 : 0);
+  }
+}

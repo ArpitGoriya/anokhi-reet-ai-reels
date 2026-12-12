@@ -22,7 +22,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `HEMABEN` | **Hemaben**, 40s, rental shop owner. Confident and practical; works out the numbers on a chalkboard and talks to camera. | Bun, round glasses, sindoor, marigold kurta with maroon dupatta, maroon skirt | Ek lehenge ka hisaab (2026-11-18) |
 | `LAB_M`, `LAB_W` | **Researchers** for "a study found…" beats. | White coats, glasses | Hetal's lehenga |
 | `KAVITA.shop` / `.night` / `.mall` | **Kavita**, 30s, owns a lehenga rental shop. Soft-hearted, said yes to every bargain until she learned. | Long braid, marigold kurta with red dupatta and red lehenga skirt at the shop; purple with glasses for late-night accounts; teal at the mall | Kavita aur Bargain (2026-11-17) |
-| `MEENA.shop` / `.night` | **Meena**, 30s-40s, runs a lehenga rental shop in Ahmedabad. Hardworking; learns to put her stock online. | Bun, sindoor, emerald kurta with pink dupatta and pink lehenga skirt; marigold at night | Meena ki dukaan (2026-11-17), Sab pehle se pata hai, Meena Rentals walkthrough (2026-11-27), Reel wali shop (2026-12-10) |
+| `MEENA.shop` / `.night` | **Meena**, 30s-40s, runs a lehenga rental shop in Ahmedabad. Hardworking; learns to put her stock online. | Bun, sindoor, emerald kurta with pink dupatta and pink lehenga skirt; marigold at night | Meena ki dukaan (2026-11-17), Sab pehle se pata hai, Meena Rentals walkthrough (2026-11-27), Reel wali shop (2026-12-10), Socha vs Kiya (2026-12-12) |
 | `PATI` | **Meena's husband**, 40s. Calm; asks the simple question that matters. | Short hair, blue shirt | Meena ki dukaan |
 | `PAPA.shop` / `.young` / `.night` | **Papa**, 50s-60s, has run his rental shop since 1998. Proud, warm, trusts face to face. | Grey hair, moustache, cream kurta (black hair when young; glasses at night) | Papa aur beti (2026-11-17) |
 | `BETI` | **Beti**, 20s, his daughter. Puts the shop online. | Ponytail, teal kurti, yellow dupatta | Papa aur beti |
@@ -94,7 +94,7 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `RIDDHI_C` + `COUSINS[0..8]` + `MATCH(look)` | **Riddhi** (not `RIDDHI`), the organiser cousin, and nine more cousins; `MATCH()` dresses anyone in the matching pink-gold set. | Everyday kurtis / matching pink-gold lehengas | Sangeet ka matching drama (2026-12-01) |
 | `CHOREO` | The sangeet **choreographer**. | Quiff, black tee | Sangeet ka matching drama |
 | `PRAKASH` | **Prakashbhai**, a rental shop owner whose season's biggest booking came from one family. | Grey hair, glasses, moustache, cream kurta | Sangeet ka matching drama |
-| `RAMESH_SHOP` | **Rameshbhai** (not the tailor `RAMESH`), a rental-shop owner whose season crowd walked out. | Moustache, beige kurta | Season mein dukaan full (2026-12-01) |
+| `RAMESH_SHOP` | **Rameshbhai** (not the tailor `RAMESH`), a rental-shop owner whose season crowd walked out. | Moustache, beige kurta | Season mein dukaan full (2026-12-01), Socha vs Kiya (2026-12-12) |
 | `KARTIK` | **Kartik**, his son, who listed the shop online. | Quiff, teal shirt, jeans | Season mein dukaan full |
 | `SHOPPER_F` + `SHOPPERS[0..5]` | A customer who comes in ready to try, and a crowd of customers. | Pink top, jeans / everyday clothes | Season mein dukaan full |
 | `INSPECTOR` | **Inspector Patel**, 40s-50s, a serious police inspector with a notebook; his own wife turns out to be a customer. | Khaki uniform with police cap (`police: true`), moustache | Chori ho gayi! (2026-12-02) |

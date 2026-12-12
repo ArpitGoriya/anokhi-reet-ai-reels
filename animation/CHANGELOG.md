@@ -205,6 +205,13 @@ See [GUIDE.md](GUIDE.md) section 8.
   `albumOpen(id, k)` (maroon covers fold to the spine).
 - **New cast:** Diya (`DIYA_B`, not `DIYA`), her Bhabhi (`BHABHI_D`).
 
+## 2026-12-12: two shops on one street, paper tower (Socha vs Kiya)
+
+- **New sets/props:** `twoShopStreetBG(id, o)` (two shopfronts side by side for "one does, one waits" time-lapses:
+  left shutter `${id}-shL`, right second floor `${id}-fl2`, scaffolding `${id}-scaf`, chip `${id}-tag`),
+  `paperTowerSVG(id, n)` + `paperTowerUpd(id, n, count, fall)` (papers pile up, then topple).
+- Note: `buffetCounterSVG` is defined twice by teammates (the later one wins); not changed.
+
 ## 2026-12-10: market street from above, QR standee (Reel wali shop)
 
 - **New props:** `marketTopBG(id, n)` + `marketTopUpd(id, t, t0, n)` (a market street seen from above with a small
