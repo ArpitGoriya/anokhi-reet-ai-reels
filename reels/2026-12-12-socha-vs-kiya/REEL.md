@@ -1,6 +1,6 @@
 # Socha vs Kiya (2026-12-12)
 
-- **Status:** video 1 (high quality) rendered (2026-12-12); sent
+- **Status:** round 2: new script (secret at the end) waiting for approval
 - **Voice take 1:** `output/female-socha-vs-kiya-take1.mp3` (35.9 s) — approved: yes (2026-12-12)
 - **Voice:** female (narrator) — proposed
 - **Length:** about 30 s (short reel)
@@ -17,7 +17,8 @@
 
 ## Teammate changes
 
-- (none yet)
+- (round 2) Keep the secret for the end: say "Secret aakhir mein bataungi" in the hook; hide Anokhi Reet
+  (no "Listed" toast, no chip, phone screen hidden) until the reveal; the last beat shows her phone: listed on Anokhi Reet.
 
 ## Script + storyboard
 
@@ -45,6 +46,8 @@
 ## Feedback rounds
 
 1. Video 1: 2 scenes (one street for all the time jumps + end card), `--hq` → `output/2026-12-12-socha-vs-kiya-HQ.mp4` (about 40 s).
+
+2. Feedback: "booking aa gayi, secret last mein batana hai" → new script with a curiosity hook and the reveal at the end.
 
 ## Lessons
 
