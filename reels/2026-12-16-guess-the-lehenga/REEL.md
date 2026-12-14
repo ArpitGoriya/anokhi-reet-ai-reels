@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14 (to post Wed 16 Dec, 9:30 AM)
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -113,7 +113,11 @@ Aisa lehenga chahiye? Comment LEHENGA 👇
 ## Teammate changes
 
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14: the voice reads "Reet" as "riit" otherwise).
+- **Dhruvi, 2026-12-14:** characters' lower half must be visible: full bodies in every scene, no half-body close-ups.
+  **Suggested default** for all reels.
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-14):** "At 4 seconds the lower half of the girl is not visible, and many scenes are like
+  that." Every half-body (bust) shot is now full body: scenes 2, 4, 5, 6, 8, 9, 11 and 12. The slot-machine tag moved up
+  between the heads, and the 👀 off Diya's hand. Video 2 → `output/2026-12-16-guess-the-lehenga-v2.mp4` (46.0 s).

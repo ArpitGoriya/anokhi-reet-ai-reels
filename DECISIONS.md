@@ -59,3 +59,8 @@
 
 - Dhruvi heard "Anokhi Reet" read as "Anokhi riit" by the voice. Writing it in Devanagari in `script.txt` ("अनोखी रीत")
   makes the voice say "Reet". Captions still show "Anokhi Reet". Applied in the husband-gift reel; suggested for all reels.
+
+## 2026-12-14: Full bodies in every scene (suggested default, for the owner)
+
+- Dhruvi: the lower half of characters should be visible. Use full-body `stand()` in every scene, not half-body
+  `bust()` close-ups (the end card already shows full bodies). Applied in the guess-the-lehenga reel, video 2.

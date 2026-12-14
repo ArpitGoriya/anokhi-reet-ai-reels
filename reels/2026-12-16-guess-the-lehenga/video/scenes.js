@@ -35,12 +35,12 @@ addScene(0, 'c3', {
 
 // ================= S2 "Comment mein likho, phir end tak dekho 👀" — Diya winks =================
 addScene('c3', 'c4', {
-  svg: receptionBG('s2') + bust('s2d', DI, 540, FLOOR + 230, 1.08) + EMO('s2e', 840, 780, '👀', 90),
+  svg: receptionBG('s2') + stand('s2d', DI, 540, feet(.9), .9) + EMO('s2e', 870, 560, '👀', 90),
   html: LBL('c3', 'Comment mein likho, phir <span class="hl">end tak</span> dekho 👀', '', 360, 40),
   noWm: true, cam: [1, 1.05], fy: 880, capY: 1400,
   upd(t) {
     popIn('s2e', t, T('c3') + .6);
-    life('s2d', t, { pivot: 0, mouth: 'smirk', brows: 'up', wink: t > T('c3') + .9, look: [0, 0], tilt: -6, R: [100, -60], hR: 'point', L: CLASP, hL: 'open', seed: 5 });
+    life('s2d', t, { mouth: 'smirk', brows: 'up', wink: t > T('c3') + .9, look: [0, 0], tilt: -6, R: [100, -60], hR: 'point', L: CLASP, hL: 'open', seed: 5 });
   }
 });
 
@@ -60,38 +60,38 @@ addScene('c4', 'c6', {
 
 // ================= S4 Mausi touches the dupatta — "Ye toh BAHUT mehenga hoga! 😳" — the tag rolls to 💸 =================
 addScene('c6', 'c8', {
-  svg: receptionBG('s4') + bust('s4d', DI, 330, FLOOR + 200, .98) + bust('s4m', MA, 790, FLOOR + 220, .98) + TAG('s4t', 560, 640, .72),
+  svg: receptionBG('s4') + stand('s4d', DI, 330, feet(.8), .8) + stand('s4m', MA, 760, feet(.8), .8) + TAG('s4t', 545, 505, .6),
   html: BUB(640, 380, 'c7', 'Ye toh <b>BAHUT</b> mehenga hoga! 😳', 38),
   noWm: true, cam: [1, 1.04], fy: 860, capY: 1400,
   upd(t) {
     roll('s4t', t, [[T('c7') + .2, 0, 1, .6]]);
-    life('s4m', t, { pivot: 0, mouth: t > T('c7') ? talkMouth(t, t < T('c8') - .2) : 'o', brows: 'up', look: [-.8, .3], tilt: -4, L: [130, -110], hL: 'open', R: CLASP, hR: 'open', seed: 6 });
-    life('s4d', t, { pivot: 0, mouth: 'smile', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
+    life('s4m', t, { mouth: t > T('c7') ? talkMouth(t, t < T('c8') - .2) : 'o', brows: 'up', look: [-.8, .3], tilt: -4, L: [130, -110], hL: 'open', R: CLASP, hR: 'open', seed: 6 });
+    life('s4d', t, { mouth: 'smile', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
   }
 });
 
 // ================= S5 Chachi pushes up her specs — "Nahi nahi…" → "Pure SILVER ka kaam… ekdum DESIGNER! 🧐" — tag 💸💸 =================
 addScene('c8', 'c10', {
-  svg: receptionBG('s5') + bust('s5d', DI, 330, FLOOR + 200, .98) + bust('s5c', CH, 790, FLOOR + 220, .98) + TAG('s5t', 560, 640, .72),
+  svg: receptionBG('s5') + stand('s5d', DI, 330, feet(.8), .8) + stand('s5c', CH, 760, feet(.78), .78) + TAG('s5t', 545, 505, .6),
   html: BUB(760, 380, 'c8', 'Nahi nahi… 🤚', 40, 'c9-0.05') + BUB(700, 380, 'c9', 'Pure <b>SILVER</b> ka kaam…<br>ekdum <b>DESIGNER!</b> 🧐', 38),
   noWm: true, cam: [1, 1.04], fy: 860, capY: 1400,
   upd(t) {
     roll('s5t', t, [[T('c8'), 1, 1, .1], [T('c9') + .3, 1, 2, .6]]);
-    life('s5c', t, { pivot: 0, mouth: talkMouth(t, t < T('c10') - .2), brows: 'sure', look: [-.8, .2], tilt: 4, R: t < T('c9') ? [100, -60] : THINK, hR: 'point', L: CLASP, hL: 'open', seed: 7 });
-    life('s5d', t, { pivot: 0, mouth: 'smile', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
+    life('s5c', t, { mouth: talkMouth(t, t < T('c10') - .2), brows: 'sure', look: [-.8, .2], tilt: 4, R: t < T('c9') ? [100, -60] : THINK, hR: 'point', L: CLASP, hL: 'open', seed: 7 });
+    life('s5d', t, { mouth: 'smile', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
   }
 });
 
 // ================= S6 Neel, confident, phone in hand — "Bade DESIGNER ka hai… PAKKA! 😎" — tag 💸💸💸 =================
 addScene('c10', 'c11', {
-  svg: receptionBG('s6') + bust('s6d', DI, 330, FLOOR + 200, .98) + bust('s6n', NE, 790, FLOOR + 220, .98) + MINIPHONE('s6ph') + TAG('s6t', 560, 640, .72),
+  svg: receptionBG('s6') + stand('s6d', DI, 330, feet(.8), .8) + stand('s6n', NE, 760, feet(.82), .82) + MINIPHONE('s6ph') + TAG('s6t', 545, 505, .6),
   html: BUB(760, 380, 'c10', 'Bade <b>DESIGNER</b> ka hai…<br><b>PAKKA!</b> 😎', 40),
   noWm: true, cam: [1, 1.04], fy: 860, capY: 1400,
   upd(t) {
     roll('s6t', t, [[T('c10') + 1, 2, 3, .6]]);
-    const A = life('s6n', t, { pivot: 0, mouth: talkMouth(t, t < T('c11') - .2), brows: 'sure', look: [-.8, 0], tilt: -4, R: [100, -60], hR: 'fist', L: CLASP, hL: 'open', seed: 8 });
+    const A = life('s6n', t, { mouth: talkMouth(t, t < T('c11') - .2), brows: 'sure', look: [-.8, 0], tilt: -4, R: [100, -60], hR: 'fist', L: CLASP, hL: 'open', seed: 8 });
     atHand('s6ph', 's6n', A.hr, 0, -20, 0, 1);
-    life('s6d', t, { pivot: 0, mouth: 'grin', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
+    life('s6d', t, { mouth: 'grin', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
   }
 });
 
@@ -109,24 +109,24 @@ addScene('c11', 'c13', {
 
 // ================= S8 Mausi leans in, whispering — "Sach bata… KITNE ka liya? 🤫" =================
 addScene('c13', 'c15', {
-  svg: receptionBG('s8') + bust('s8d', DI, 380, FLOOR + 200, .98) + `<g id="s8mw">${bust('s8m', MA, 0, 0, .98)}</g>`,
+  svg: receptionBG('s8') + stand('s8d', DI, 360, feet(.8), .8) + `<g id="s8mw">${stand('s8m', MA, 0, 0, .8)}</g>`,
   html: BUB(620, 380, 'c14', 'Sach bata… <b>KITNE</b> ka liya? 🤫', 40),
   noWm: true, cam: [1, 1.05], fy: 860, capY: 1400,
   upd(t) {
-    const k = P(t, T('c13'), .9, E.inOut); tf($('s8mw'), lerp(860, 720, k), FLOOR + 220, 1);
-    life('s8m', t, { pivot: 0, mouth: t > T('c14') ? talkMouth(t, t < T('c15') - .2) : 'flat', brows: 'up', look: [-.9, 0], tilt: lerp(0, -12, k), L: [130, -150], hL: 'open', R: CLASP, hR: 'open', seed: 6 });
-    life('s8d', t, { pivot: 0, mouth: 'smile', brows: 'up', look: [.8, 0], tilt: 6, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
+    const k = P(t, T('c13'), .9, E.inOut); tf($('s8mw'), lerp(860, 660, k), feet(.8), 1);
+    life('s8m', t, { mouth: t > T('c14') ? talkMouth(t, t < T('c15') - .2) : 'flat', brows: 'up', look: [-.9, 0], tilt: lerp(0, -12, k), L: [130, -150], hL: 'open', R: CLASP, hR: 'open', seed: 6 });
+    life('s8d', t, { mouth: 'smile', brows: 'up', look: [.8, 0], tilt: 6, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
   }
 });
 
 // ================= S9 the slot machine spins 🎰 and stops at "RENT ✓ 😌" — "Liya hi NAHI… RENT pe hai 😌" =================
 addScene('c15', 'c17', {
-  svg: receptionBG('s9') + `<circle cx="540" cy="760" r="380" fill="url(#glow)" opacity=".5"/>` + bust('s9d', DI, 300, FLOOR + 200, 1.0) + TAG('s9t', 700, 720, 1.05) + sparks([[540, 560], [900, 560], [880, 900]], 'c16+0.6'),
+  svg: receptionBG('s9') + `<circle cx="540" cy="760" r="380" fill="url(#glow)" opacity=".5"/>` + stand('s9d', DI, 300, feet(.84), .84) + TAG('s9t', 760, 700, 1.0) + sparks([[540, 560], [900, 560], [880, 900]], 'c16+0.6'),
   html: BUB(540, 360, 'c16', 'Liya hi <b>NAHI</b>… <b>RENT</b> pe hai 😌', 44),
   noWm: true, cam: [1, 1.05], fy: 840, capY: 1400,
   upd(t) {
     roll('s9t', t, [[T('c15'), 3, 3, .1], [T('c15') + .3, 3, 14, 2.6]]);
-    life('s9d', t, { pivot: 0, mouth: t > T('c16') ? talkMouth(t, t < T('c17') - .2) : 'smirk', brows: 'up', look: [.5, -.2], tilt: -4, R: [150, -40], hR: 'thumb', L: CLASP, hL: 'open', seed: 5 });
+    life('s9d', t, { mouth: t > T('c16') ? talkMouth(t, t < T('c17') - .2) : 'smirk', brows: 'up', look: [.5, -.2], tilt: -4, R: [150, -40], hR: 'thumb', L: CLASP, hL: 'open', seed: 5 });
   }
 });
 
@@ -143,26 +143,26 @@ addScene('c17', 'c18', {
 
 // ================= S11 "Aapka guess kya tha? 👇" — comments =================
 addScene('c18', 'c19', {
-  svg: `<rect width="${W}" height="${H}" fill="#FBE3EA"/>` + rosettes('s11r', 540, 900, .14, '#F2B6C4') + bust('s11d', DI, 300, FLOOR + 200, .95) +
+  svg: `<rect width="${W}" height="${H}" fill="#FBE3EA"/>` + rosettes('s11r', 540, 900, .14, '#F2B6C4') + stand('s11d', DI, 230, feet(.74), .74) +
     `<g transform="translate(540,0)">${commentChipsSVG('s11c', ['Kharida 💸', 'Designer 😍', 'Rent pe hi lagta tha 😎', 'Close! 😉'])}</g>`,
   html: LBL('c18', 'Aapka <span class="hl">guess</span> kya tha? 👇', '', 340, 46),
   noWm: true, cam: [1, 1.03], fy: 880, capY: 1320,
   upd(t) {
     tf($('s11r'), 540, 900, 1, t * 6); commentChips('s11c', 4, t, T('c18') + .3, .45, -60, 1100);
-    life('s11d', t, { pivot: 0, mouth: 'grin', brows: 'up', look: [.8, -.3], tilt: -4, R: [150, -150], hR: 'point', L: CLASP, hL: 'open', seed: 5 });
+    life('s11d', t, { mouth: 'grin', brows: 'up', look: [.8, -.3], tilt: -4, R: [150, -150], hR: 'point', L: CLASP, hL: 'open', seed: 5 });
   }
 });
 
 // ================= S12 Chachi quietly pulls out her phone — "Beta… LINK bhejna 🙈" =================
 addScene('c19', 'c22', {
-  svg: receptionBG('s12') + bust('s12d', DI, 330, FLOOR + 200, .98) + bust('s12c', CH, 790, FLOOR + 220, .98) + MINIPHONE('s12ph') + EMO('s12e', 960, 600, '🙈', 70),
+  svg: receptionBG('s12') + stand('s12d', DI, 330, feet(.8), .8) + stand('s12c', CH, 760, feet(.78), .78) + MINIPHONE('s12ph') + EMO('s12e', 960, 600, '🙈', 70),
   html: LBL('c19', 'Thodi der… sab <span class="hl">chup</span> 😶', 'c21-0.05') + BUB(760, 380, 'c21', 'Beta… <b>LINK</b> bhejna 🙈', 44),
   noWm: true, cam: [1, 1.04], fy: 860, capY: 1400,
   upd(t) {
     const out = P(t, T('c20') + .2, .6, E.out);
-    const A = life('s12c', t, { pivot: 0, mouth: t > T('c21') ? talkMouth(t, t < T('c22') - .2) : 'flat', brows: t > T('c21') ? 'worry' : 'norm', look: [-.7, .4], tilt: t > T('c21') ? 6 : 0, R: out > 0 ? [lerp(9, 110, out), lerp(-14, -90, out)] : [9, -14], hR: 'fist', L: CLASP, hL: 'open', seed: 7 });
+    const A = life('s12c', t, { mouth: t > T('c21') ? talkMouth(t, t < T('c22') - .2) : 'flat', brows: t > T('c21') ? 'worry' : 'norm', look: [-.7, .4], tilt: t > T('c21') ? 6 : 0, R: out > 0 ? [lerp(9, 110, out), lerp(-14, -90, out)] : [9, -14], hR: 'fist', L: CLASP, hL: 'open', seed: 7 });
     atHand('s12ph', 's12c', A.hr, 0, -20, 0, 1); op($('s12ph'), out > 0 ? 1 : 0);
-    life('s12d', t, { pivot: 0, mouth: t > T('c21') + .4 ? 'grin' : 'smile', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
+    life('s12d', t, { mouth: t > T('c21') + .4 ? 'grin' : 'smile', brows: 'up', look: [.8, 0], tilt: 3, R: CLASP, L: CLASP, hL: 'open', hR: 'open', seed: 5 });
     popIn('s12e', t, T('c21') + .4);
   }
 });
