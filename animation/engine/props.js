@@ -3366,3 +3366,39 @@ function paperTowerUpd(id, n, count, fall = 0) {
     tf(el, x, Math.min(y, 0), 1, rot); op(el, on ? 1 : 0);
   }
 }
+
+// ===== Canada cousin 23 kg (2026-12-14) =====
+// airportBG(id, o): an airport hall: pale blue wall, a big window with a plane taking off, an "ARRIVALS ✈️" board
+// (o.departures: "DEPARTURES ✈️"), shiny floor at FLOOR
+function airportBG(id, o = {}) {
+  return `<rect width="${W}" height="${H}" fill="#E4EEF6"/><rect x="60" y="420" width="960" height="560" rx="20" fill="#BFE3F2" stroke="${OL}" stroke-width="${OW}"/>` +
+    [300, 540, 780].map(x => `<path d="M${x},420 V980" stroke="${OL}" stroke-width="6"/>`).join('') +
+    `<g transform="translate(700,640) rotate(-14)"><path d="M-160,0 Q-150,-26 -100,-26 L150,-26 Q190,-20 200,0 Q190,20 150,24 L-100,24 Q-150,24 -160,0 Z" fill="#fff" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-20,-24 L40,-110 L70,-110 L50,-24 Z M-20,24 L40,100 L70,100 L50,24 Z M-150,-20 L-170,-70 L-140,-70 L-110,-24 Z" fill="#D94F4F" stroke="${OL}" stroke-width="4"/></g>` +
+    `<rect x="300" y="250" width="480" height="110" rx="18" fill="#22344F" stroke="${OL}" stroke-width="${OW}"/><text x="540" y="322" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#FFD25C" letter-spacing="3">${o.departures ? 'DEPARTURES' : 'ARRIVALS'} ✈️</text>` +
+    `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#C9D3DD"/>` + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 216},${FLOOR} L${i * 216 - 120},${H}" stroke="#B3BFCB" stroke-width="5"/>`).join('') +
+    `<path d="M0,${FLOOR} H${W}" stroke="${OL}" stroke-width="${OW}"/>`;
+}
+// suitcaseSVG(id, col, w): a big hard-shell suitcase standing on wheels, base on (0,0), w wide (h = 1.3 w), handle up.
+// `${id}-lid` is the front shell (tf it to swing open); `${id}-in` (hidden) shows what's inside: put things in it.
+function suitcaseSVG(id, col = '#D94F4F', w = 300) {
+  const h = w * 1.3;
+  return `<g id="${id}"><path d="M${-w * .15},${-h} V${-h - 120} H${w * .15} V${-h}" fill="none" stroke="#4A4A52" stroke-width="12"/>` +
+    `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h - 16}" rx="26" fill="#F2E6C9" stroke="${OL}" stroke-width="${OW}"/><g id="${id}-in" opacity="0"></g>` +
+    `<g id="${id}-lid"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h - 16}" rx="26" fill="${col}" stroke="${OL}" stroke-width="${OW}"/>` +
+    [-.25, 0, .25].map(k => `<path d="M${w * k},${-h + 20} V-36" stroke="#00000033" stroke-width="10"/>`).join('') +
+    `<rect x="${-w / 2 + 30}" y="${-h * .55}" width="90" height="56" rx="8" fill="#fff" stroke="${OL}" stroke-width="3"/><text x="${-w / 2 + 75}" y="${-h * .55 + 38}" text-anchor="middle" font-size="30">🍁</text></g>` +
+    [-1, 1].map(k => `<circle cx="${k * w * .35}" cy="-8" r="14" fill="#2E2E33" stroke="${OL}" stroke-width="3"/>`).join('') + `</g>`;
+}
+// luggageScaleSVG(id): an airport check-in scale (a grey platform, a post with a digital screen `${id}-n` and status
+// `${id}-l`), platform top on (0,0), 380 wide; scaleSet(id, kg) shows kg: red with ⚠️ above 23, green ✅ otherwise.
+function luggageScaleSVG(id) {
+  return `<g id="${id}"><rect x="-190" y="0" width="380" height="40" rx="10" fill="#8C96A3" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="170" y="-260" width="30" height="270" fill="#6F7884" stroke="${OL}" stroke-width="4"/><g transform="translate(185,-300)"><rect id="${id}-scr" x="-120" y="-70" width="240" height="140" rx="18" fill="#CFEBD6" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<text id="${id}-n" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="${C.text}">0 KG</text><text id="${id}-l" y="54" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}"></text></g></g>`;
+}
+function scaleSet(id, kg) {
+  const a = $(`${id}-n`), l = $(`${id}-l`), r = $(`${id}-scr`); if (!a) return;
+  a.textContent = Math.round(kg) + ' KG'; const over = kg >= 23;
+  r.setAttribute('fill', over ? '#F6B3B0' : '#CFEBD6'); l.textContent = kg < 1 ? '' : over ? 'LIMIT ⚠️' : 'OK ✅';
+}

@@ -877,3 +877,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `secondHandShopBG`, `shopCounterFrontSVG`, `compareCardSVG` (two-column ❌ vs ✅ card).
 - engine: `checks` look option (checked shirt).
 - cast: `AVNI_W.red`, `RED_GOTA_P`, `PRAVIN_P`, `KRUPA_LB`.
+
+## 2026-12-14: Canada cousin 23 kg
+
+- props: `airportBG` (arrivals / departures), `suitcaseSVG` (lid opens on its contents), `luggageScaleSVG` + `scaleSet`.
+- cast: `MAHI_N` (NRI cousin, hoodie + six function looks), `DHWANI_N` (green kurti).

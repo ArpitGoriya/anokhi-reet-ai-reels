@@ -1023,3 +1023,13 @@ const RED_GOTA_P = { c: '#B3122B', d: '#8C0D20', b: '#E8C25E', dupatta: '#E8C25E
 AVNI_W.red = dress(AVNI_W_BASE, { hairStyle: 'braid', top: RED_GOTA_P.c, topD: RED_GOTA_P.d, cape: '#F2C14E', necklace: true, embroidery: true, skirt: { c: RED_GOTA_P.c, d: RED_GOTA_P.d, b: RED_GOTA_P.b, w: 210, pattern: 'border', pc: '#F2C14E' } });
 const PRAVIN_P = { male: true, mustache: true, wide: true, hairStyle: 'short', hair: '#2A1E18', skin: '#A86B48', skin2: '#93593A', top: '#4F7FB5', topD: '#3C6694', checks: '#E8EEF6', buttons: true, sleeveTo: .55, pants: { c: '#5B5046', d: '#463D35', hem: 40 } };
 const KRUPA_LB = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A14', top: '#B79AE0', topD: '#9A7DC6', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+
+// Canada cousin 23 kg (2026-12-14): NRI cousin Mahi (MAHI_N.home hoodie + jeans + sneakers; then one look per function,
+// drawn from the KRUPA_G looks with Mahi's face: mehendi, haldi, sangeet, shaadi, reception, pagphera) and narrator
+// Dhwani (DHWANI_N, green kurti). MAHI_N_LEH = hanger versions for app cards, same order as MAHI_N_FUNCS.
+const MAHI_N_BASE = { earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#3A2418' };
+const MAHI_N_FUNCS = [['mehendi', 'mandvo', 'Mehendi 💚'], ['haldi', 'pithi', 'Haldi 💛'], ['sangeet', 'garba', 'Sangeet 💃'], ['shaadi', 'lagan', 'Shaadi ❤️'], ['reception', 'reception', 'Reception ✨'], ['pagphera', 'sagai', 'Pagphera 🌸']];
+const MAHI_N = { home: dress(MAHI_N_BASE, { hairStyle: 'long', hoodie: true, sleeveTo: 1, top: '#D94F4F', topD: '#B53A3A', pants: { c: '#3D5A80', d: '#2E4766', hem: 30 } }) };
+MAHI_N_FUNCS.forEach(([k, from]) => { MAHI_N[k] = Object.assign({}, KRUPA_G[from], MAHI_N_BASE, { bangles: true }); });
+const MAHI_N_LEH = [2, 3, 4, 5, 6, 0].map(i => KRUPA_G_LEH[i]);
+const DHWANI_N = { hairStyle: 'braid', earrings: true, bangles: true, bindi: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D', top: '#3E9B5E', topD: '#2E7E4A', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -29,7 +29,7 @@
 - "Anokhi Reet pe dono ne…" → "Ek app pe dono ne…"; the phone shows "? ? ?"; the reveal "Aur woh app? Anokhi Reet." comes
   before the CTA. Caption changed to match.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-14)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,35 @@ Comment OUTFIT 👇 NRI cousin ko tag karo
 ```
 
 **Pinned comment:** Apne NRI cousin ko tag karo ✈️😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-cc-take1-tight.mp3`
+  (pauses 0.35 s, 41.9 s). Clean ending (checked).
+- Captions: 23, timed with faster-whisper (94 of 120 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-14-canada-cousin-23-kg.mp4`, 43.1 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–5.1 s | airport arrivals | Mahi (red hoodie, jeans) rolls her red 🍁 suitcase onto the check-in scale: 0 → "23 KG · LIMIT ⚠️", the scale shakes, Mahi 😬 · "Canada se cousin… 23 kg mein 6 FUNCTIONS?! ✈️" |
+| 2 | 5.1–8.3 s | home | The suitcase swings open: three puffy jackets 🧥 and just two folded suits · "Didi, 23 kg ka limit tha…" → "aur 6 functions hain! 😭" |
+| 3 | 8.3–12.2 s | cream | Six function circles pop in with a look each: Mehendi 💚 · Haldi 💛 · Sangeet 💃 · Shaadi ❤️ · Reception ✨ · Pagphera 🌸 |
+| 4 | 12.2–15.3 s | pale blue | Mahi thinks: a cloud with Canada snow ❄️🏔️ and a lehenga, then a big red ❌ · "Wahan pehnegi KAHAN? 🤷‍♀️" → "Khareedna bhi bekaar ❌" |
+| 5 | 15.3–18.3 s | home | Dhwani (green kurti): "Tension mat le… 😌" → "Yahin RENT kar lete hain 😌"; Mahi grins, thumbs up |
+| 6 | 18.3–24.1 s | phone → trial room | "? ? ?" app: 6 function cards pop in, each "Rent ✓" · "Dono ne saath 6 looks 📲" → trial room: three curtains open on Mahi in three looks · "📅 Ek din trial · sab FIX ✅" |
+| 7 | 24.1–27.3 s | pale blue | "Ghar mein koi NRI shaadi ke liye aata hai? 👇" · comments "Haan, har saal ✈️", "USA wale 🇺🇸", "UK wale 🇬🇧", "Australia wale 🦘" |
+| 8 | 27.3–31.2 s | cream | Six-tile collage of Mahi in every look · relatives: "Canada wali toh FULL DESI ban gayi! 😍" |
+| 9 | 31.2–38.7 s | airport departures | Mahi lifts the suitcase easily onto the scale: "15 KG · OK ✅" · "Jaate time airport pe… ✈️" → "Suitcase phir bhi HALKA 🪶" → "6 looks · Luggage ZERO 😎" |
+| 10 | 38.7–40.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 40.5–43.1 s | pink | Mahi (reception look) waving and Dhwani thumbs up (full body), comment box types OUTFIT, logo · "Har function ka look, bina luggage ✈️" → "Comment OUTFIT 👇" |
+
+## Library additions
+
+- props: `airportBG(id, {departures})` (airport hall with a plane in the window and an ARRIVALS / DEPARTURES board),
+  `suitcaseSVG(id, col, w)` (hard-shell suitcase whose lid swings open on `${id}-in`), `luggageScaleSVG(id)` + `scaleSet(id, kg)`
+  (check-in scale, red "LIMIT ⚠️" at 23 kg and up, green "OK ✅" below).
+- cast: `MAHI_N` (.home hoodie + jeans; one look per function, `MAHI_N_FUNCS`, `MAHI_N_LEH`), `DHWANI_N` (green kurti).
 
 ## Teammate changes
 
