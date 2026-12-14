@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14 (to post Wed 16 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
   before the CTA.
 - Fixed a typo in the brief: "Uaha nikla" → "Aur jo nikla…". Mummy speaks with "boli / hans padi / chup rahi".
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-14)
 
 Script: [script.txt](script.txt)
 
@@ -71,6 +71,38 @@ Comment RENT 👇 Mummy ko bhejo 😂
 ```
 
 **Pinned comment:** Aapki Mummy ne "beti ki shaadi ke liye" kya sambhal ke rakha hai? 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-bk-take1-tight.mp3`
+  (pauses 0.35 s, 52.7 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 26, timed with faster-whisper (108 of 167 words matched), every start snapped by hand to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-16-beti-ki-shaadi-ke-liye.mp4`, 53.9 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.3 s | home | Mummy (maroon saree, specs on her head) holds the mint lehenga in a plastic cover; Sneha (peach kurti) 😐 · "Mummy ka PLAN: beti ki shaadi ke liye 🙄" → "Sambhal ke rakh… teri BETI ki shaadi mein kaam aayega! 🙏" |
+| 2 | 6.3–8.9 s | home | Sneha laughs to camera · "Mummy… meri toh abhi SHAADI bhi nahi hui 😂" |
+| 3 | 8.9–14.1 s | cream | A ruled maths card: "Meri shaadi: ?" → "Beti ki shaadi: 2051 😳"; Sneha thinking, then shocked · "25+ SAAL baad 📅" |
+| 4 | 14.1–16.1 s | night | The "2051" card: flying car, saucer, robots, and the mint lehenga in a dusty, cobwebbed cover · "Fashion 10 baar BADAL jayega 😂" |
+| 5 | 16.1–19.7 s | home | Sneha opens the old steel trunk · "Aur SABOOT? 👇" |
+| 6 | 19.7–27.6 s | home | Mummy's 1998 orange lehenga rises out of the trunk, sparkles · "Mummy ne bhi 'beti ke liye' rakha tha 😂" → "CHAMAKDAAR orange 🧡" → "Bade SEQUINS · PHOOLE sleeves ✨" |
+| 7 | 27.6–30.1 s | home | Sneha in the 1998 lehenga with puffed sleeves, arms up; Mummy bursts out laughing 🤣 · "Pehen ke dikhaya… 💃" → "Mummy KHUD hans padi 🤣" |
+| 8 | 30.1–32.9 s | phone | "? ? ?" app: Photo → Size → Rent → Ready → "Mint Lehenga · Rent par" · "Apna lehenga… ek app pe ✓ 📲" |
+| 9 | 32.9–36.9 s | cream | Comparison card: "25 SAAL · Almari mein band 🔒 jaale 🕸️ ❌" VS "HAR MAHINA · Kisi ki SHAADI mein nachte 💃 ✅" |
+| 10 | 36.9–40.6 s | pink | "Mummy ne kuch 'beti ke liye' rakha hai? 👇" · comments "Lehenga 😂", "Saree 🥻", "Pura trunk 🙈", "Gehne bhi 💍" |
+| 11 | 40.6–42.8 s | home | "1 saal baad… 📅" · Mummy holds the phone, the BOOKINGS counter climbs to 12 🔥, her specs slide down onto her nose 😳 |
+| 12 | 42.8–47.7 s | home | Mummy looks at the trunk, then at Sneha · "Thodi der… chup 🤔" → "Beta… MERA wala bhi daal de 🙈" |
+| 13 | 47.7–49.6 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 49.6–53.9 s | mint | Sneha in her mint lehenga waving and Mummy holding up her orange one (full body), comment box types RENT, logo · "Apne outfits RENT par do, aur kamao ✨" → "Comment RENT 👇" |
+
+## Library additions
+
+- props: `plasticCoverSVG(w, h)` (clear zipped garment cover), `futureCardSVG(id, year)` (a "future" card: neon year,
+  flying car, saucer, robots, with a slot for a dusty item).
+- engine: look options `puff: colour` (90s puffed sleeves) and `specsUp` (glasses pushed up on the head).
+- cast: `SNEHA_M` (.home / .mint / .orange98), `MUMMY_M` (+ .down), `MINT_M`, `ORANGE98_M`.
 
 ## Teammate changes
 

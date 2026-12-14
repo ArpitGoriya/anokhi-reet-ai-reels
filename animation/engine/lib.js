@@ -103,6 +103,8 @@ function person(id, o = {}) {
   const wb = o.buff ? 52 : 14;
   s += `<path d="M${-tw},-205 Q${-tw - 6},-250 -60,-262 L60,-262 Q${tw + 6},-250 ${tw},-205 L${tw - wb},0 L${-tw + wb},0 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   if (o.buff && !o.buttons) s += `<path d="M-92,-170 Q-46,-140 -6,-168 M92,-170 Q46,-140 6,-168" fill="none" stroke="${topD}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
+  // puff: colour, big 90s puffed sleeves on the shoulders (Beti ki shaadi ke liye, 2026-12-14)
+  if (o.puff) s += [-1, 1].map(k => `<ellipse cx="${k * (tw + 4)}" cy="-232" rx="46" ry="40" fill="${o.puff}" stroke="${OL}" stroke-width="${OW}"/><path d="M${k * (tw - 24)},-250 q${k * 26},-18 ${k * 52},0" fill="none" stroke="#ffffff88" stroke-width="6"/>`).join('');
   // checks: colour, a checked shirt: a grid of thin lines over the torso (Lehenga bechne gayi, 2026-12-11)
   if (o.checks) s += [...Array(7)].map((_, i) => `<path d="M${-tw + 14 + i * (2 * tw - 28) / 6},-250 L${-tw + wb + 8 + i * (2 * tw - 2 * wb - 16) / 6},-4" stroke="${o.checks}" stroke-width="7" opacity=".55"/>`).join('') +
     [...Array(6)].map((_, i) => { const y = -236 + i * 42, w = tw - (wb - 14) * (y + 236) / 236 - 10; return `<path d="M${-w},${y} H${w}" stroke="${o.checks}" stroke-width="7" opacity=".55"/>`; }).join('');
@@ -198,6 +200,8 @@ function person(id, o = {}) {
   if (o.tilak) s += `<path d="M-30,-452 H30 M-34,-438 H34 M-30,-424 H30" stroke="#F3D9A4" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-438" r="7" fill="${C.red}"/>`;
   // a maang tikka (look option tikka: colour of the stone): a gold chain down the parting to a pendant on the forehead (Guess the lehenga, 2026-12-14)
   if (o.tikka) s += `<path d="M0,-478 V-440" stroke="${C.gold}" stroke-width="4"/><circle cx="0" cy="-432" r="10" fill="${o.tikka}" stroke="${C.gold}" stroke-width="4"/><circle cx="0" cy="-417" r="4" fill="${C.gold}"/>`;
+  // specsUp: reading glasses pushed up on the head (Beti ki shaadi ke liye, 2026-12-14)
+  if (o.specsUp) s += `<g fill="none" stroke="${OL}" stroke-width="5"><circle cx="-34" cy="-466" r="22"/><circle cx="34" cy="-466" r="22"/><path d="M-12,-468 Q0,-474 12,-468"/></g>`;
   if (o.glasses) s += `<g fill="none" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="-378" r="27"/><circle cx="38" cy="-378" r="27"/><path d="M-11,-380 Q0,-388 11,-380"/></g>`;
   // a beaded chain from the glasses down round the neck (look option glassesChain: colour), e.g. a sharp-eyed aunty (Aunty pichli baar, 2026-12-10)
   if (o.glasses && o.glassesChain) s += `<path d="M-64,-372 Q-86,-300 -34,-262 Q0,-250 34,-262 Q86,-300 64,-372" fill="none" stroke="${o.glassesChain}" stroke-width="5" stroke-dasharray="3 7" stroke-linecap="round"/>`;

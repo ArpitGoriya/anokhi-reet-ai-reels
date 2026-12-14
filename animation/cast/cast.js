@@ -1056,3 +1056,18 @@ const MAUSI_G = dress({ hairStyle: 'bun', sindoor: true, bangles: true, earrings
 const CHACHI_G = dress({ hairStyle: 'bun', bangles: true, earrings: true, glasses: true, skin: '#C08660', skin2: '#A8704C', hair: '#3A2A22' },
   { top: '#7A4FB0', topD: '#5E3A8E', pallu: '#B79AE0', border: C.gold, skirt: { c: '#7A4FB0', d: '#5E3A8E', b: C.gold, w: 205, saree: true }, drape: { c: '#7A4FB0', b: C.gold } });
 const NEEL_G = { male: true, hairStyle: 'short', hair: '#1E1510', skin: '#B57C55', skin2: '#9C6743', top: '#F2E2C4', topD: '#D9C39A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } };
+
+// Beti ki shaadi ke liye (2026-12-14): Sneha (SNEHA_M .home peach kurti / .mint her mint lehenga with a pink border /
+// .orange98 Mummy's 1998 lehenga: shiny orange, big sequins, puffed sleeves) and Mummy (MUMMY_M, maroon saree, specs up on
+// her head; .down = specs slid down onto her nose). MINT_M / ORANGE98_M = hanger versions.
+const MINT_M = { c: '#9ED9C3', d: '#7CC2A9', b: '#F06A9A', dupatta: '#F9C9DB' };
+const ORANGE98_M = { c: '#F28C28', d: '#D96E12', b: '#F2C14E', dupatta: '#FFB347' };
+const SNEHA_M_BASE = { earrings: true, bangles: true, bindi: true, skin: '#C98E68', skin2: '#B07A56', hair: '#20140E' };
+const SNEHA_M = {
+  home: dress(SNEHA_M_BASE, { hairStyle: 'long', top: '#F7B99A', topD: '#E39C7B', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  mint: dress(SNEHA_M_BASE, { hairStyle: 'braid', necklace: true, top: MINT_M.d, topD: '#5FA88E', cape: MINT_M.dupatta, border: MINT_M.b, embroidery: true, skirt: { c: MINT_M.c, d: MINT_M.d, b: MINT_M.b, w: 220, pattern: 'border', pc: MINT_M.b } }),
+  orange98: dress(SNEHA_M_BASE, { hairStyle: 'long', necklace: true, top: ORANGE98_M.d, topD: '#B85A0C', puff: ORANGE98_M.c, cape: ORANGE98_M.dupatta, border: C.gold, embroidery: true, skirt: { c: ORANGE98_M.c, d: ORANGE98_M.d, b: ORANGE98_M.b, w: 235, pattern: 'sequin', pc: '#FFE27A' } }),
+};
+const MUMMY_M = dress({ hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, wide: true, specsUp: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18' },
+  { top: '#8E1B2C', topD: '#6B1220', pallu: '#C0394F', border: C.gold, skirt: { c: '#8E1B2C', d: '#6B1220', b: C.gold, w: 210, saree: true }, drape: { c: '#8E1B2C', b: C.gold } });
+MUMMY_M.down = Object.assign({}, MUMMY_M, { specsUp: false, glasses: true });

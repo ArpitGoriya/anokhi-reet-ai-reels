@@ -3442,3 +3442,21 @@ function slotTagSVG(id, items, w = 340) {
 function slotTagSet(id, items, pos, spin = 0) {
   const n = items.length, p = ((pos % n) + n) % n; tf($(`${id}-strip`), 0, -p * 110, 1); op($(`${id}-blur`), clamp(spin) * .55);
 }
+
+// ===== Beti ki shaadi ke liye (2026-12-14) =====
+// plasticCoverSVG(w, h): a clear plastic garment cover with a zip, hook at (0,0); draw it over a lehengaHangerSVG
+function plasticCoverSVG(w = 300, h = 470) {
+  return `<path d="M${-w * .22},40 L${w * .22},40 L${w / 2},${h} Q0,${h + 26} ${-w / 2},${h} Z" fill="#DDEFF7" fill-opacity=".45" stroke="#8FB6C8" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M0,46 V${h + 8}" stroke="#8FB6C8" stroke-width="4" stroke-dasharray="8 5"/><path d="M${-w * .3},90 L${-w * .4},${h - 40}" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>`;
+}
+// futureCardSVG(id, year): a big "future" card centred on (0,0), 860 x 900: night sky with stars, the year in neon, a
+// flying car, robots and a saucer (pieces `${id}-car` / `${id}-ufo` for bobbing). Put a dusty lehenga in `${id}-slot`.
+function futureCardSVG(id, year = '2051') {
+  const stars = [...Array(26)].map((_, i) => `<circle cx="${-400 + (i * 137) % 800}" cy="${-420 + (i * 71) % 300}" r="${2 + i % 3}" fill="#fff" opacity=".8"/>`).join('');
+  return `<g id="${id}"><rect x="-430" y="-450" width="860" height="900" rx="40" fill="#1B1F4A" stroke="${OL}" stroke-width="${OW}"/>${stars}` +
+    `<text y="-250" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" fill="#7FF3FF" stroke="#2BD4E8" stroke-width="3" letter-spacing="8">${year}</text>` +
+    `<g id="${id}-car"><text x="-260" y="-110" text-anchor="middle" font-size="110">🚗</text><path d="M-330,-80 h-60 M-330,-60 h-40" stroke="#7FF3FF" stroke-width="6" stroke-linecap="round"/></g>` +
+    `<g id="${id}-ufo"><text x="280" y="-120" text-anchor="middle" font-size="100">🛸</text></g>` +
+    `<text x="-290" y="330" text-anchor="middle" font-size="140">🤖</text><text x="300" y="330" text-anchor="middle" font-size="120">🤖</text>` +
+    `<rect x="-430" y="360" width="860" height="90" rx="0" fill="#2A2F66"/><g id="${id}-slot"></g></g>`;
+}

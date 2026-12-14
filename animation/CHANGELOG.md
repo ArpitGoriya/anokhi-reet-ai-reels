@@ -893,3 +893,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `slotTagSVG` + `slotTagSet` (slot-machine price tag, items can be text or emoji).
 - engine: `tikka` look option (maang tikka).
 - cast: `DIYA_G`, `BLUSH_G`, `MAUSI_G`, `CHACHI_G`, `NEEL_G`.
+
+## 2026-12-14: Beti ki shaadi ke liye
+
+- props: `plasticCoverSVG`, `futureCardSVG` ("2051" card).
+- engine: `puff` (puffed sleeves) and `specsUp` (glasses on the head) look options.
+- cast: `SNEHA_M` (peach kurti / mint lehenga / 1998 orange lehenga), `MUMMY_M` (+ `.down`), `MINT_M`, `ORANGE98_M`.
