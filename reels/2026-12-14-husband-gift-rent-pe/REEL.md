@@ -1,0 +1,77 @@
+# Reel: Husband ne lehenga gift kiya… aur maine use RENT pe de diya 😳
+
+- **Date started:** 2026-12-14
+- **Made by:** Dhruvi
+- **Status:** script written, waiting for approval
+
+## Brief
+
+- **About:** Vivek gifts wife Payal a lehenga for their anniversary. She wears it once at the party, then lists it for
+  rent. Vivek is upset ("Mera gift? Rent pe?!") and doesn't talk for two days. A month later she gives him a gift box:
+  the watch he'd been eyeing all year, "from your lehenga's bookings". He hugs her: "Next anniversary, two lehengas:
+  one for you, one for the business." Reveal: Anokhi Reet.
+- **For:** Couples; lenders (people with occasion wear lying in the almari). Tag-your-husband reel.
+- **One message:** An outfit worn once can keep earning. Comment "RENT".
+- **Voice:** **female** (Payal narrates).
+- **Characters:** Payal (rose-gold lehenga at the party; lilac kurti at home), Vivek (blue shirt), party guests.
+  New cast `PAYAL_A`, `VIVEK_A`.
+- **Props:** balloons "Happy Anniversary 💕", almari, phone listing, flip calendar + booking bells, a wrapped gift box
+  with a watch inside.
+- **Sets:** home (sofa, almari), anniversary party.
+- **Length:** about 44 s (the voice decides). **Music:** none. **CTA:** RENT.
+
+## Not applied (brand "Never say")
+
+- **No rupee amounts** (not even "Udaharan"): "₹50,000 ka lehenga" → "bade pyaar se lehenga gift kiya"; the
+  "₹50,000 · Udaharan" tag is dropped.
+- "Ye tumhare lehenge ne kharidi hai" → "Ye tumhare lehenge ki bookings se aayi hai" (Payal's own story; no amount).
+- Comment prompt "sabse mehenga gift" → "sabse khaas gift" (keeps price talk out).
+
+## App name only at the end (Dhruvi's standing wish)
+
+- "Anokhi Reet pe list kar diya" → "ek app pe list kar diya"; phone shows "? ? ?"; reveal "Aur woh app? Anokhi Reet."
+  before the CTA.
+
+## Script and storyboard (approved: not yet)
+
+Script: [script.txt](script.txt)
+
+| # | About when | Voice (caption) | On screen |
+|---|------|-------|-----------|
+| 1 | 0–4 s | Husband ne anniversary pe bade pyaar se lehenga gift kiya… Aur maine use rent pe de diya. | Payal holds up the rose-gold lehenga; Vivek behind her, shocked · "Husband ka GIFT… maine RENT pe de diya 😳" |
+| 2 | 4–7 s | Aur unka reaction? End tak dekho. | "Unka reaction? End tak dekho 👀" · Payal winks |
+| 3 | 7–12 s | Anniversary party mein lehenga pehna… sab bole, "Kitna sundar!" | Party: balloons "Happy Anniversary 💕", Payal in rose-gold with Vivek · guests "Kitna sundar! 😍" |
+| 4 | 12–14 s | Phir lehenga almari mein. | The almari closes on the lehenga 🔒 |
+| 5 | 14–17 s | Agle hafte maine use ek app pe list kar diya. | Phone ("? ? ?"): Photo → Size → Rent → Ready ✓ · "Rose-gold Lehenga · Rent par ✓" |
+| 6 | 17–23 s | Vivek ko pata chala… aur woh naraz. "Mera gift? Rent pe?!" Do din baat nahi ki. | Vivek sees the listing on her phone · "Mera GIFT? Rent pe?! 😤" · he sits on the sofa, arms crossed, turned away · "2 din baat nahi 😶" |
+| 7 | 23–26 s | Ek mahine baad… | Calendar page tears away · 🔔🔔🔔 bookings · "1 mahina baad… 📅" |
+| 8 | 26–32 s | …maine unhe ek gift box diya. Andar… wahi watch… "Ye tumhare lehenge ki bookings se aayi hai." | Payal hands Vivek a gift box · it opens: a watch ⌚ · his jaw drops 😳 · "Ye tumhare LEHENGE ki bookings se 😌" |
+| 9 | 32–35 s | Aapke husband ya wife ne aapko sabse khaas gift kya diya hai? Comment mein batao! | "Sabse KHAAS gift kya mila? 👇" · comments "Phone 📱", "Gold 💍", "Kuch nahi 😭" |
+| 10 | 35–40 s | Vivek ne hug kiya… aur phir bole, "Agli anniversary pe do lehenge dunga…" | Vivek hugs Payal, pulls back grinning · "Agli anniversary pe DO lehenge… ek tumhare liye, ek BUSINESS ke liye 😂" |
+| 11 | 40–42 s | Aur woh app? Anokhi Reet. | **The reveal:** "? ? ?" turns into Anokhi Reet ✨ |
+| 12 | 42–46 s | Apne outfits rent par dekar kamana hai? Comment karo RENT. | End card: Payal in rose-gold and Vivek with his watch (full body), logo · "Apne outfits rent par do, aur kamao ✨" · comment box types RENT |
+
+## Caption (amounts out, app name at the end)
+
+```
+Husband ne anniversary pe lehenga gift kiya… aur maine use rent pe de diya 😳
+"Mera gift? Rent pe?!" 😤 2 din baat nahi ki 😶
+
+1 mahine baad: wahi watch jo woh saal bhar se dekh rahe the ⌚
+"Ye tumhare lehenge ki bookings se aayi hai" 😌
+
+Woh app? Anokhi Reet ✨
+Comment RENT 👇 Husband ko tag karo 😂
+
+#AnniversaryGift #HusbandWife #RentAndEarn #LehengaOnRent #AnokhiReet
+```
+
+**Pinned comment:** Husband ko tag karo aur unka reaction batao 😂👇
+
+## Teammate changes
+
+(none yet)
+
+## Feedback
+
+(waiting)
