@@ -170,3 +170,4 @@ functions, a vendor on the Anokhi Reet app.
 - Couple **Payal** (`PAYAL_A`, lilac kurti / rose-gold lehenga) and **Vivek** (`VIVEK_A`, blue shirt) (Husband gift rent pe, 2026-12-14).
 - **Diya** (`DIYA_G`, blush-pink lehenga, silver work, maang tikka), **Mausi** (`MAUSI_G`, green saree), **Chachi** (`CHACHI_G`, purple saree, specs) and cousin **Neel** (`NEEL_G`, sherwani) (Guess the lehenga, 2026-12-14).
 - **Sneha** (`SNEHA_M`: peach kurti, mint lehenga, Mummy's 1998 orange lehenga with puffed sleeves) and her **Mummy** (`MUMMY_M`, maroon saree, specs on her head; `.down`) (Beti ki shaadi ke liye, 2026-12-14).
+- Couple **Janvi** (`JANVI_P`: white tee, red gown, pastel lehenga, black Indo-western, yellow saree) and **Raj** (`RAJ_P`: grey hoodie, black suit, cream kurta, bandhgala, sherwani); photographer Sameer = `PHOTOG_CAP` (Pre-wedding 4 looks, 2026-12-14).

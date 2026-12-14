@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -34,7 +34,7 @@
 - Gowns and men's suits / bandhgalas must be on the app. If not, swap the gown look for a second lehenga and the suit
   for a kurta set.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-14; gowns / men's suits on the app not yet confirmed)
 
 Script: [script.txt](script.txt)
 
@@ -71,6 +71,35 @@ Comment LOOK 👇 Apne partner ko tag karo
 ```
 
 **Pinned comment:** Apne partner ko tag karo jiske saath shoot plan hai 📸💕👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-pw-take1-tight.mp3`
+  (pauses 0.35 s, 37.3 s). Brand name written "अनोखी रीत". The last word "LOOK" comes after a short pause and is loud;
+  it is the word, not noise (checked by the pause pattern), so the ending was kept.
+- Captions: 18. faster-whisper matched only 24 of 113 words, so every start was set by hand from the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-14-pre-wedding-4-looks.mp4`, 38.5 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–2.8 s | camera viewfinder | Four thumbnails pop in with a flash each: the couple at a fort (red gown + black suit), a lake (pastel lehenga + cream kurta), a field (black Indo-western + bandhgala), a cafe (yellow saree + sherwani) · "Pre-wedding shoot · 4 looks · 1 DIN 📸" |
+| 2 | 2.8–8.0 s | home | Janvi (white tee) on a video call with Sameer (red cap, camera) · "4 alag looks chahiye! 📸" · icons pop: Gown 👗 · Lehenga 💃 · Indo-west 🖤 · Saree 💛 |
+| 3 | 8.0–9.4 s | home | Raj (grey hoodie) · "Aur mere liye bhi 4? 😳" |
+| 4 | 9.4–14.7 s | cream | A screen "8 outfits = Budget? 😱" over the shocked couple → thought cloud "Dobara KAB pehnenge? 🤷" |
+| 5 | 14.7–18.5 s | phone | "? ? ?" app: Gown, Lehenga, Indo-west, Saree cards pop in "Rent ✓" + "Raj ke 4 looks ✓ 🤵" · "Phir… ek app 📲" → "Dono ke 4-4 looks ✓ · 📅 trial" |
+| 6 | 18.5–20.7 s | trial room | Two curtains open; the couple flips through all four looks · "Shoot READY ✅" |
+| 7 | 20.7–24.4 s | pink | "Pre-wedding shoot hua ya hone wala? 👇" · comments "Hone wala 📸", "Ho gaya 😍", "Budget nahi 😭", "February mein! 💍" |
+| 8 | 24.4–28.5 s | fort → lake → field → cafe | The couple in each look at each spot, a camera flash at each · "Shoot ka din 📸" → "Ek hi din mein 4 alag COUPLE lag rahe ho! 😍" |
+| 9 | 28.5–32.2 s | cafe | Sameer lowers his camera, thumbs up · "Photos: life bhar 📸" + "Outfits: sirf 1 din 😌" |
+| 10 | 32.2–34.3 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 34.3–38.5 s | pink | Janvi in the red gown waving and Raj in the black suit (full body), comment box types LOOK, logo · "Shoot ke liye looks chahiye? 📸" → "Comment LOOK 👇" |
+
+## Library additions
+
+- props: `shootLocationBG(id, kind)` with four spots: 'fort', 'lake', 'field', 'cafe'.
+- cast: `JANVI_P` (.home / .gown / .lehenga / .iw / .saree, `JANVI_P_LEH`), `RAJ_P` (.home / .suit / .kurta / .bandh / .sherwani),
+  `PW_LOOKS` (the four couple pairings + spot). Sameer = existing `PHOTOG_CAP`.
 
 ## Teammate changes
 

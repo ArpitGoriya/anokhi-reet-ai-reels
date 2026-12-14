@@ -1071,3 +1071,25 @@ const SNEHA_M = {
 const MUMMY_M = dress({ hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, wide: true, specsUp: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18' },
   { top: '#8E1B2C', topD: '#6B1220', pallu: '#C0394F', border: C.gold, skirt: { c: '#8E1B2C', d: '#6B1220', b: C.gold, w: 210, saree: true }, drape: { c: '#8E1B2C', b: C.gold } });
 MUMMY_M.down = Object.assign({}, MUMMY_M, { specsUp: false, glasses: true });
+
+// Pre-wedding 4 looks (2026-12-14): bride-to-be Janvi (JANVI_P .home white tee; .gown red flowing gown, .lehenga pastel,
+// .iw black Indo-western set, .saree yellow) and fiance Raj (RAJ_P .home grey hoodie; .suit black, .kurta cream, .bandh
+// black bandhgala, .sherwani). Photographer Sameer = PHOTOG_CAP. JANVI_P_LEH = hanger versions for app cards.
+const JANVI_P_BASE = { earrings: true, bangles: true, skin: '#C98E68', skin2: '#B07A56', hair: '#1E130D' };
+const JANVI_P = {
+  home: dress(JANVI_P_BASE, { hairStyle: 'long', top: '#FAFAF5', topD: '#E3E1D6', pants: { c: '#3D5A80', d: '#2E4766', hem: 30 } }),
+  gown: dress(JANVI_P_BASE, { hairStyle: 'long', necklace: true, top: '#C0262D', topD: '#97151B', sleeveTo: 1, skirt: { c: '#D3313A', d: '#A81E26', b: '#A81E26', w: 250 } }),
+  lehenga: dress(JANVI_P_BASE, { hairStyle: 'braid', gajra: true, necklace: true, bindi: true, top: '#C9BEF0', topD: '#A99BDA', cape: '#F9D7E3', border: C.gold, embroidery: true, skirt: { c: '#F6C9D8', d: '#E4A9BE', b: '#C9BEF0', w: 225, pattern: 'sequin', pc: '#FFFFFF' } }),
+  iw: dress(JANVI_P_BASE, { hairStyle: 'bun', necklace: true, top: '#23232A', topD: '#121216', cape: '#3A3A44', border: C.gold, embroidery: true, skirt: { c: '#2C2C34', d: '#18181D', b: C.gold, w: 175, pattern: 'border', pc: C.gold } }),
+  saree: dress(JANVI_P_BASE, { hairStyle: 'bun', gajra: true, necklace: true, bindi: true, top: '#F5C531', topD: '#D9A61C', pallu: '#FFE38A', border: '#C0262D', skirt: { c: '#F5C531', d: '#D9A61C', b: '#C0262D', w: 210, saree: true }, drape: { c: '#F5C531', b: '#C0262D' } }),
+};
+const JANVI_P_LEH = [{ c: '#D3313A', d: '#A81E26', b: '#A81E26', dupatta: '#D3313A' }, { c: '#F6C9D8', d: '#E4A9BE', b: '#C9BEF0', dupatta: '#F9D7E3' }, { c: '#2C2C34', d: '#18181D', b: C.gold, dupatta: '#3A3A44' }, { c: '#F5C531', d: '#D9A61C', b: '#C0262D', dupatta: '#FFE38A' }];
+const RAJ_P_BASE = { male: true, hairStyle: 'short', beard: true, skin: '#B57C55', skin2: '#9C6743', hair: '#1A120D' };
+const RAJ_P = {
+  home: dress(RAJ_P_BASE, { hoodie: true, sleeveTo: 1, top: '#8C939C', topD: '#737A83', pants: { c: '#3A3F4A', d: '#2A2E36', hem: 30 } }),
+  suit: dress(RAJ_P_BASE, { top: '#23232A', topD: '#121216', collar: true, buttons: true, sleeveTo: 1, pants: { c: '#23232A', d: '#121216', hem: 30 } }),
+  kurta: dress(RAJ_P_BASE, { top: '#F2E6CC', topD: '#DCCBA8', embroidery: true, sleeveTo: 1, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  bandh: dress(RAJ_P_BASE, { top: '#2C2C34', topD: '#18181D', buttons: true, embroidery: true, sleeveTo: 1, pants: { c: '#E8DCC8', d: '#CFC2AA', hem: 40 } }),
+  sherwani: dress(RAJ_P_BASE, { top: '#F2E2C4', topD: '#D9C39A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } }),
+};
+const PW_LOOKS = [['gown', 'suit', 'fort'], ['lehenga', 'kurta', 'lake'], ['iw', 'bandh', 'field'], ['saree', 'sherwani', 'cafe']];

@@ -899,3 +899,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `plasticCoverSVG`, `futureCardSVG` ("2051" card).
 - engine: `puff` (puffed sleeves) and `specsUp` (glasses on the head) look options.
 - cast: `SNEHA_M` (peach kurti / mint lehenga / 1998 orange lehenga), `MUMMY_M` (+ `.down`), `MINT_M`, `ORANGE98_M`.
+
+## 2026-12-14: Pre-wedding 4 looks
+
+- props: `shootLocationBG` (fort, lake, field, cafe).
+- cast: `JANVI_P` (gown, pastel lehenga, black Indo-western, yellow saree), `RAJ_P` (suit, kurta, bandhgala, sherwani), `PW_LOOKS`.

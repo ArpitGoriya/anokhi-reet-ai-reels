@@ -3460,3 +3460,34 @@ function futureCardSVG(id, year = '2051') {
     `<text x="-290" y="330" text-anchor="middle" font-size="140">🤖</text><text x="300" y="330" text-anchor="middle" font-size="120">🤖</text>` +
     `<rect x="-430" y="360" width="860" height="90" rx="0" fill="#2A2F66"/><g id="${id}-slot"></g></g>`;
 }
+
+// ===== Pre-wedding 4 looks (2026-12-14) =====
+// shootLocationBG(id, kind): four pre-wedding shoot spots, ground at FLOOR: 'fort' (sandstone walls, arches, domes),
+// 'lake' (hills, still water, a wooden jetty), 'field' (golden field, low sun, a lone tree), 'cafe' (brick wall, fairy
+// lights, a cafe window and a small round table)
+function shootLocationBG(id, kind = 'fort') {
+  let s = '';
+  if (kind === 'fort') {
+    s = `<rect width="${W}" height="${H}" fill="#F7D9B0"/><circle cx="820" cy="340" r="80" fill="#FFE7A8"/>` +
+      `<rect x="0" y="420" width="${W}" height="${FLOOR - 420}" fill="#D99A5B" stroke="${OL}" stroke-width="${OW}"/>` +
+      [140, 400, 680, 940].map(x => `<path d="M${x - 90},${FLOOR} V700 Q${x},560 ${x + 90},700 V${FLOOR} Z" fill="#B9773E" stroke="${OL}" stroke-width="${OW}"/><path d="M${x - 60},${FLOOR} V720 Q${x},620 ${x + 60},720 V${FLOOR}" fill="#7A4A26"/>`).join('') +
+      [200, 540, 880].map(x => `<path d="M${x - 70},420 Q${x - 70},320 ${x},300 Q${x + 70},320 ${x + 70},420 Z" fill="#E7B27A" stroke="${OL}" stroke-width="${OW}"/><path d="M${x},300 V270" stroke="${OL}" stroke-width="5"/>`).join('') +
+      [...Array(12)].map((_, i) => `<rect x="${i * 92}" y="400" width="52" height="30" fill="#D99A5B" stroke="${OL}" stroke-width="3"/>`).join('') + floorSVG('#C98A55');
+  } else if (kind === 'lake') {
+    s = `<rect width="${W}" height="${H}" fill="#CFE8F2"/><path d="M0,620 L200,420 L380,560 L600,380 L820,560 L1080,440 V760 H0 Z" fill="#8DB5A0" stroke="${OL}" stroke-width="4"/>` +
+      `<rect y="760" width="${W}" height="${FLOOR - 760}" fill="#7FB8D6"/>` + [820, 900, 980].map((y, i) => `<path d="M${100 + i * 160},${y} h${180 - i * 30} M${600 - i * 80},${y + 40} h120" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>`).join('') +
+      `<path d="M0,${FLOOR - 20} H${W}" stroke="${OL}" stroke-width="${OW}"/>` + floorSVG('#B48A5C') +
+      [...Array(10)].map((_, i) => `<path d="M${i * 120},${FLOOR + 10} V${H}" stroke="#8C6A44" stroke-width="5"/>`).join('');
+  } else if (kind === 'field') {
+    s = `<rect width="${W}" height="${H}" fill="#FCE3B8"/><circle cx="300" cy="640" r="130" fill="#FFB65C" opacity=".9"/>` +
+      `<rect y="700" width="${W}" height="${FLOOR - 700}" fill="#E8B94E"/>` + [...Array(30)].map((_, i) => `<path d="M${(i * 41) % W},${720 + (i * 37) % (FLOOR - 740)} q6,-26 0,-40" stroke="#C9952E" stroke-width="5" fill="none"/>`).join('') +
+      `<g transform="translate(880,700)"><rect x="-14" y="-220" width="28" height="220" fill="#7A5A3A" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-260" r="110" fill="#6E9A5A" stroke="${OL}" stroke-width="${OW}"/></g>` +
+      floorSVG('#D8A63E');
+  } else {
+    s = `<rect width="${W}" height="${H}" fill="#B65C45"/>` + [...Array(28)].map((_, r) => [...Array(9)].map((_, c) => `<rect x="${c * 130 - (r % 2) * 65}" y="${300 + r * 40}" width="122" height="34" fill="#C46A51" stroke="#9E4B37" stroke-width="3"/>`).join('')).join('') +
+      `<rect x="140" y="520" width="380" height="420" rx="16" fill="#FFE9B8" stroke="${OL}" stroke-width="${OW}"/><path d="M330,520 V940 M140,730 H520" stroke="${OL}" stroke-width="6"/>` +
+      `<text x="790" y="530" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="#FFF2DF">CAFE ☕</text>` + fairyLightsSVG(420) +
+      `<g transform="translate(820,${FLOOR - 120})"><ellipse rx="110" ry="22" fill="#5A3B26" stroke="${OL}" stroke-width="4"/><path d="M0,0 V120" stroke="${OL}" stroke-width="10"/><text y="-30" text-anchor="middle" font-size="50">☕</text></g>` + floorSVG('#6B4A3A');
+  }
+  return s;
+}
