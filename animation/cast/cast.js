@@ -1033,3 +1033,14 @@ const MAHI_N = { home: dress(MAHI_N_BASE, { hairStyle: 'long', hoodie: true, sle
 MAHI_N_FUNCS.forEach(([k, from]) => { MAHI_N[k] = Object.assign({}, KRUPA_G[from], MAHI_N_BASE, { bangles: true }); });
 const MAHI_N_LEH = [2, 3, 4, 5, 6, 0].map(i => KRUPA_G_LEH[i]);
 const DHWANI_N = { hairStyle: 'braid', earrings: true, bangles: true, bindi: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D', top: '#3E9B5E', topD: '#2E7E4A', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+
+// Husband gift rent pe (2026-12-14): Payal (PAYAL_A .home lilac kurti / .leh rose-gold anniversary lehenga ROSEGOLD_A)
+// and her husband Vivek (VIVEK_A, blue shirt; .watch = with his new wristwatch).
+const ROSEGOLD_A = { c: '#E7A79A', d: '#C9867A', b: '#F2D3A0', dupatta: '#F6D9CF' };
+const PAYAL_A_BASE = { earrings: true, bangles: true, bindi: true, skin: '#C98E68', skin2: '#B07A56', hair: '#20140E' };
+const PAYAL_A = {
+  home: dress(PAYAL_A_BASE, { hairStyle: 'long', top: '#C7B3E6', topD: '#A994CF', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  leh: dress(PAYAL_A_BASE, { hairStyle: 'bun', gajra: true, necklace: true, top: ROSEGOLD_A.d, topD: '#B47064', cape: ROSEGOLD_A.dupatta, border: C.gold, embroidery: true, skirt: { c: ROSEGOLD_A.c, d: ROSEGOLD_A.d, b: ROSEGOLD_A.b, w: 220, pattern: 'sequin', pc: '#FFF1D6' } }),
+};
+const VIVEK_A = { male: true, mustache: true, hairStyle: 'short', hair: '#1E1510', skin: '#B57C55', skin2: '#9C6743', top: '#3F7CC0', topD: '#2F64A0', buttons: true, collar: true, pants: { c: '#3A3F4A', d: '#2A2E36', hem: 40 } };
+VIVEK_A.watch = Object.assign({}, VIVEK_A, { watch: true });

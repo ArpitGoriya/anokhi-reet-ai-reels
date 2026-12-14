@@ -3402,3 +3402,27 @@ function scaleSet(id, kg) {
   a.textContent = Math.round(kg) + ' KG'; const over = kg >= 23;
   r.setAttribute('fill', over ? '#F6B3B0' : '#CFEBD6'); l.textContent = kg < 1 ? '' : over ? 'LIMIT ⚠️' : 'OK ✅';
 }
+
+// ===== Husband gift rent pe (2026-12-14) =====
+// balloonBunchSVG(id, cols): a bunch of 5 shiny balloons on curly strings, strings meeting at (0,0); `${id}` bobs
+function balloonBunchSVG(id, cols = ['#F06A9A', '#F2C14E', '#E7A79A', '#C9BEF0', '#E2384D']) {
+  const pos = [[-70, -330], [0, -380], [70, -330], [-35, -260], [40, -250]];
+  return `<g id="${id}">` + pos.map(([x, y], i) => `<path d="M0,0 C${x * .3},${y * .3} ${x * .8},${y * .5} ${x},${y + 56}" fill="none" stroke="${OL}" stroke-width="3"/>` +
+    `<ellipse cx="${x}" cy="${y}" rx="48" ry="58" fill="${cols[i % cols.length]}" stroke="${OL}" stroke-width="4"/><path d="M${x - 8},${y + 56} l8,10 l8,-10 Z" fill="${cols[i % cols.length]}" stroke="${OL}" stroke-width="3"/>` +
+    `<ellipse cx="${x - 16}" cy="${y - 20}" rx="10" ry="16" fill="#fff" opacity=".6"/>`).join('') + `</g>`;
+}
+// anniversaryBannerSVG(text): a bunting of pastel flags with a "Happy Anniversary 💕" card under it, centred on (0,0)
+function anniversaryBannerSVG(text = 'Happy Anniversary 💕') {
+  const cols = ['#F06A9A', '#F2C14E', '#C9BEF0', '#E7A79A'];
+  return `<path d="M-460,-60 Q0,10 460,-60" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    [...Array(11)].map((_, i) => { const x = -440 + i * 88, y = -60 + 70 * (1 - Math.pow((x / 460), 2)) * .9; return `<path d="M${x - 30},${y - 4} L${x + 30},${y - 4} L${x},${y + 52} Z" fill="${cols[i % 4]}" stroke="${OL}" stroke-width="3"/>`; }).join('') +
+    `<rect x="-300" y="70" width="600" height="96" rx="48" fill="#fff" stroke="${OL}" stroke-width="${OW}"/><text y="134" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="${C.red}">${text}</text>`;
+}
+// watchSVG(sc): a men's wristwatch lying open (strap + round gold dial), centred on (0,0), about 300 x 110 at sc 1
+function watchSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><rect x="-150" y="-24" width="300" height="48" rx="20" fill="#5A3B26" stroke="${OL}" stroke-width="4"/>` +
+    [-110, -80, 80, 110].map(x => `<circle cx="${x}" cy="0" r="5" fill="#2A1B12"/>`).join('') +
+    `<circle r="58" fill="${C.gold}" stroke="${OL}" stroke-width="5"/><circle r="46" fill="#FFFDF5" stroke="${OL}" stroke-width="3"/>` +
+    [0, 1, 2, 3].map(i => `<path d="M0,-40 V-32" stroke="${OL}" stroke-width="4" transform="rotate(${i * 90})"/>`).join('') +
+    `<path d="M0,0 V-30 M0,0 L20,8" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="${OL}"/></g>`;
+}

@@ -882,3 +882,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `airportBG` (arrivals / departures), `suitcaseSVG` (lid opens on its contents), `luggageScaleSVG` + `scaleSet`.
 - cast: `MAHI_N` (NRI cousin, hoodie + six function looks), `DHWANI_N` (green kurti).
+
+## 2026-12-14: Husband gift rent pe
+
+- props: `balloonBunchSVG`, `anniversaryBannerSVG`, `watchSVG`.
+- cast: `PAYAL_A` (lilac kurti / rose-gold lehenga), `ROSEGOLD_A`, `VIVEK_A` (blue shirt).

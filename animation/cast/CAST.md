@@ -167,3 +167,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Avni** (`AVNI_W`: .home mustard top, .leh wine lehenga) and watchman **Mohanbhai** (`MOHAN_W`, khaki uniform and cap) (Watchman teesri baar, 2026-12-11).
 - Avni's red sagai lehenga (`AVNI_W.red`, `RED_GOTA_P`), shopkeeper **Pravinbhai** (`PRAVIN_P`, checked shirt) and friend **Krupa** (`KRUPA_LB`, lavender kurti) (Lehenga bechne gayi, 2026-12-11).
 - NRI cousin **Mahi** (`MAHI_N`, red hoodie + jeans, then six function looks) and narrator **Dhwani** (`DHWANI_N`, green kurti) (Canada cousin 23 kg, 2026-12-14).
+- Couple **Payal** (`PAYAL_A`, lilac kurti / rose-gold lehenga) and **Vivek** (`VIVEK_A`, blue shirt) (Husband gift rent pe, 2026-12-14).

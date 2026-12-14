@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
 - "Anokhi Reet pe list kar diya" → "ek app pe list kar diya"; phone shows "? ? ?"; reveal "Aur woh app? Anokhi Reet."
   before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-14)
 
 Script: [script.txt](script.txt)
 
@@ -67,6 +67,35 @@ Comment RENT 👇 Husband ko tag karo 😂
 ```
 
 **Pinned comment:** Husband ko tag karo aur unka reaction batao 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-hg-take1-tight.mp3`
+  (pauses 0.35 s, 45.4 s). Clean ending (checked).
+- Captions: 24, timed with faster-whisper (117 of 142 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-14-husband-gift-rent-pe.mp4`, 46.6 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–5.3 s | home | Payal (lilac kurti) holds up the rose-gold lehenga; Vivek (blue shirt) goes from smiling to shocked 😳 · "Husband ka GIFT… maine RENT pe de diya 😳" |
+| 2 | 5.3–7.8 s | lilac | Payal winks · "Unka reaction? End tak dekho 👀" |
+| 3 | 7.8–11.5 s | anniversary party | Bunting, "Happy Anniversary 💕", balloons; Payal in rose-gold with Vivek, two guests · "Kitna sundar! 😍" |
+| 4 | 11.5–12.9 s | home | The almari closes on the lehenga 🔒 · "Phir lehenga ALMARI mein 🔒" |
+| 5 | 12.9–15.6 s | phone | "? ? ?" app: Photo → Size → Rent → Ready → "Rose-gold Lehenga · Rent par" · "Agle hafte… ek app pe list ✓ 📲" |
+| 6 | 15.6–19.6 s | home | Vivek holds her phone and sees the listing, turns angry · "Mera GIFT? Rent pe?! 😤" |
+| 7 | 19.6–20.9 s | home, sofa | Vivek on the sofa, arms crossed, turned away · "2 din baat nahi 😶" |
+| 8 | 20.9–29.3 s | home, sofa | "1 mahina baad… 📅" with three 🔔 · Payal hands him a lilac gift box, the lid flies off, a watch ⌚ rises; his jaw drops 😳 · "Wahi WATCH ⌚😳" → "Ye tumhare LEHENGE ki bookings se 😌" |
+| 9 | 29.3–33.8 s | lilac | "Sabse KHAAS gift kya mila? 👇" · comments "Phone 📱", "Gold 💍", "Kuch nahi 😭", "Surprise trip ✈️" |
+| 10 | 33.8–40.1 s | home | Vivek hugs Payal, hearts burst; then he grins · "Agli anniversary pe DO lehenge… 😏" → "Ek tumhare liye… ek BUSINESS ke liye 😂" |
+| 11 | 40.1–42.0 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 42.0–46.6 s | pink | Payal in rose-gold waving and Vivek thumbs up (full body), comment box types RENT, logo · "Apne outfits RENT par do, aur kamao ✨" → "Comment RENT 👇" |
+
+## Library additions
+
+- props: `balloonBunchSVG(id, cols)` (five shiny balloons on strings), `anniversaryBannerSVG(text)` (bunting + a
+  "Happy Anniversary 💕" card), `watchSVG(sc)` (men's wristwatch with a gold dial).
+- cast: `PAYAL_A` (.home lilac kurti / .leh rose-gold lehenga, `ROSEGOLD_A`), `VIVEK_A` (blue shirt).
 
 ## Teammate changes
 
