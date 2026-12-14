@@ -196,6 +196,8 @@ function person(id, o = {}) {
   if (o.bindi !== false && !male) s += o.bindi === 'big' ? `<circle cx="0" cy="-420" r="13" fill="${C.red}" stroke="${C.gold}" stroke-width="3"/>` : `<circle cx="0" cy="-418" r="7" fill="${C.red}"/>`;
   // a pandit's tilak (look option tilak: true): three sandal lines with a red dot (Dulha gayab, 2026-12-02)
   if (o.tilak) s += `<path d="M-30,-452 H30 M-34,-438 H34 M-30,-424 H30" stroke="#F3D9A4" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-438" r="7" fill="${C.red}"/>`;
+  // a maang tikka (look option tikka: colour of the stone): a gold chain down the parting to a pendant on the forehead (Guess the lehenga, 2026-12-14)
+  if (o.tikka) s += `<path d="M0,-478 V-440" stroke="${C.gold}" stroke-width="4"/><circle cx="0" cy="-432" r="10" fill="${o.tikka}" stroke="${C.gold}" stroke-width="4"/><circle cx="0" cy="-417" r="4" fill="${C.gold}"/>`;
   if (o.glasses) s += `<g fill="none" stroke="${OL}" stroke-width="5"><circle cx="-38" cy="-378" r="27"/><circle cx="38" cy="-378" r="27"/><path d="M-11,-380 Q0,-388 11,-380"/></g>`;
   // a beaded chain from the glasses down round the neck (look option glassesChain: colour), e.g. a sharp-eyed aunty (Aunty pichli baar, 2026-12-10)
   if (o.glasses && o.glassesChain) s += `<path d="M-64,-372 Q-86,-300 -34,-262 Q0,-250 34,-262 Q86,-300 64,-372" fill="none" stroke="${o.glassesChain}" stroke-width="5" stroke-dasharray="3 7" stroke-linecap="round"/>`;

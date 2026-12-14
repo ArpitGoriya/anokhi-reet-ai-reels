@@ -887,3 +887,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `balloonBunchSVG`, `anniversaryBannerSVG`, `watchSVG`.
 - cast: `PAYAL_A` (lilac kurti / rose-gold lehenga), `ROSEGOLD_A`, `VIVEK_A` (blue shirt).
+
+## 2026-12-14: Guess the lehenga
+
+- props: `slotTagSVG` + `slotTagSet` (slot-machine price tag, items can be text or emoji).
+- engine: `tikka` look option (maang tikka).
+- cast: `DIYA_G`, `BLUSH_G`, `MAUSI_G`, `CHACHI_G`, `NEEL_G`.

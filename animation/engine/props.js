@@ -3426,3 +3426,19 @@ function watchSVG(sc = 1) {
     [0, 1, 2, 3].map(i => `<path d="M0,-40 V-32" stroke="${OL}" stroke-width="4" transform="rotate(${i * 90})"/>`).join('') +
     `<path d="M0,0 V-30 M0,0 L20,8" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="${OL}"/></g>`;
 }
+
+// ===== Guess the lehenga (2026-12-14) =====
+// slotTagSVG(id, items, w): a big price tag whose window is a slot-machine reel of items (text or emoji), centred on
+// (0,0), w wide. slotTagSet(id, items, pos, spin) shows item `pos` (fractional while rolling; spin 0..1 adds blur).
+function slotTagSVG(id, items, w = 340) {
+  const h = 150, L = -w / 2;
+  return `<g id="${id}"><path d="M0,${-h / 2 - 70} V${-h / 2}" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="${-h / 2 - 76}" r="10" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M${L + 20},${-h / 2} H${-L - 20} L${-L + 30},0 L${-L - 20},${h / 2} H${L + 20} Q${L},${h / 2} ${L},${h / 2 - 20} V${-h / 2 + 20} Q${L},${-h / 2} ${L + 20},${-h / 2} Z" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<circle cx="${-L - 6}" cy="0" r="10" fill="${C.cream}" stroke="${OL}" stroke-width="4"/>` +
+    `<clipPath id="${id}-cp"><rect x="${L + 22}" y="${-h / 2 + 22}" width="${w - 70}" height="${h - 44}" rx="14"/></clipPath><rect x="${L + 22}" y="${-h / 2 + 22}" width="${w - 70}" height="${h - 44}" rx="14" fill="#FFFDF5" stroke="${OL}" stroke-width="4"/>` +
+    `<g clip-path="url(#${id}-cp)"><g id="${id}-strip">` + items.concat([items[0]]).map((it, i) => `<text x="${(w - 70) / 2 + L + 22}" y="${i * 110 + 22}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="${C.red}">${it}</text>`).join('') +
+    `</g></g><rect id="${id}-blur" x="${L + 22}" y="${-h / 2 + 22}" width="${w - 70}" height="${h - 44}" rx="14" fill="#FFFDF5" opacity="0"/></g>`;
+}
+function slotTagSet(id, items, pos, spin = 0) {
+  const n = items.length, p = ((pos % n) + n) % n; tf($(`${id}-strip`), 0, -p * 110, 1); op($(`${id}-blur`), clamp(spin) * .55);
+}

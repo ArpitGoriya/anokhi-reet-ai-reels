@@ -1044,3 +1044,15 @@ const PAYAL_A = {
 };
 const VIVEK_A = { male: true, mustache: true, hairStyle: 'short', hair: '#1E1510', skin: '#B57C55', skin2: '#9C6743', top: '#3F7CC0', topD: '#2F64A0', buttons: true, collar: true, pants: { c: '#3A3F4A', d: '#2A2E36', hem: 40 } };
 VIVEK_A.watch = Object.assign({}, VIVEK_A, { watch: true });
+
+// Guess the lehenga (2026-12-14): Diya (DIYA_G, blush-pink lehenga with heavy silver work and a maang tikka; BLUSH_G =
+// the hanger version), Mausi (MAUSI_G, green saree, big earrings), Chachi (CHACHI_G, purple saree, specs) and cousin
+// Neel (NEEL_G, cream-gold sherwani).
+const BLUSH_G = { c: '#F2B6C4', d: '#DE95A7', b: '#DDE3EA', dupatta: '#FADDE4' };
+const DIYA_G = { hairStyle: 'bun', gajra: true, tikka: '#F2B6C4', earrings: true, bangles: true, necklace: true, bindi: false, skin: '#C98E68', skin2: '#B07A56', hair: '#20140E',
+  top: BLUSH_G.d, topD: '#C77B8F', cape: BLUSH_G.dupatta, border: '#C9D2DC', embroidery: true, skirt: { c: BLUSH_G.c, d: BLUSH_G.d, b: BLUSH_G.b, w: 230, pattern: 'sequin', pc: '#FFFFFF' } };
+const MAUSI_G = dress({ hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, wide: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18' },
+  { top: '#2E8B57', topD: '#226B43', pallu: '#7CC79A', border: C.gold, skirt: { c: '#2E8B57', d: '#226B43', b: C.gold, w: 210, saree: true }, drape: { c: '#2E8B57', b: C.gold } });
+const CHACHI_G = dress({ hairStyle: 'bun', bangles: true, earrings: true, glasses: true, skin: '#C08660', skin2: '#A8704C', hair: '#3A2A22' },
+  { top: '#7A4FB0', topD: '#5E3A8E', pallu: '#B79AE0', border: C.gold, skirt: { c: '#7A4FB0', d: '#5E3A8E', b: C.gold, w: 205, saree: true }, drape: { c: '#7A4FB0', b: C.gold } });
+const NEEL_G = { male: true, hairStyle: 'short', hair: '#1E1510', skin: '#B57C55', skin2: '#9C6743', top: '#F2E2C4', topD: '#D9C39A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } };

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14 (to post Wed 16 Dec, 9:30 AM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -36,7 +36,7 @@
 - "Rent pe. Anokhi Reet se." → "rent pe hai." mid-reel; the name comes only at the reveal "Aur woh app? अनोखी रीत।"
   (Devanagari so the voice says "Reet").
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-14)
 
 Script: [script.txt](script.txt)
 
@@ -78,6 +78,37 @@ Aisa lehenga chahiye? Comment LEHENGA 👇
 **Pinned comment:** Aapka guess kya tha? Honest answer do 😂👇
 
 **Note (from the brief):** reply to the first comments with "Close! End tak dekho 😉" so people stay until the reveal.
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-gl-take1-tight.mp3`
+  (pauses 0.35 s, 44.8 s). Clean ending (checked). Brand name written "अनोखी रीत" in the script.
+- Captions: 24, timed with faster-whisper (114 of 133 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-16-guess-the-lehenga.mp4`, 46.0 s)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.4 s | reception hall | Diya (blush-pink lehenga, silver work, maang tikka) poses beside a floating "? ? ?" price tag · "GUESS karo: KHAREEDA ya RENT? 👇" |
+| 2 | 4.4–6.5 s | reception | Diya winks · "Comment mein likho, phir end tak dekho 👀" |
+| 3 | 6.5–10.6 s | reception | Diya walks in; Mausi (green saree), Chachi (purple saree, specs) and Neel (sherwani) turn one by one 😍 · "Cousin ki shaadi… ENTRY ✨" → "Sab rishtedaar ghoom gaye 😍" |
+| 4 | 10.6–14.2 s | reception | Mausi reaches for the dupatta · "Ye toh BAHUT mehenga hoga! 😳" · the tag rolls to 💸 |
+| 5 | 14.2–17.9 s | reception | Chachi: "Nahi nahi… 🤚" → "Pure SILVER ka kaam… ekdum DESIGNER! 🧐" · tag 💸💸 |
+| 6 | 17.9–20.6 s | reception | Neel with his phone: "Bade DESIGNER ka hai… PAKKA! 😎" · tag 💸💸💸 |
+| 7 | 20.6–24.3 s | reception | All three stare, mouths open · "Sab ko lag raha tha LOTTERY lagi hai 😂" 🎰 |
+| 8 | 24.3–27.7 s | reception | Mausi leans in · "Sach bata… KITNE ka liya? 🤫" |
+| 9 | 27.7–31.0 s | reception | The tag spins like a slot machine and stops at "RENT ✓" · "Liya hi NAHI… RENT pe hai 😌" |
+| 10 | 31.0–32.2 s | reception | The three frozen, a cricket 🦗 hops past · "Sab CHUP 😶" |
+| 11 | 32.2–34.5 s | pink | "Aapka guess kya tha? 👇" · comments "Kharida 💸", "Designer 😍", "Rent pe hi lagta tha 😎", "Close! 😉" |
+| 12 | 34.5–40.1 s | reception | "Thodi der… sab chup 😶"; Chachi quietly pulls out her phone · "Beta… LINK bhejna 🙈" |
+| 13 | 40.1–42.0 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 42.0–46.0 s | pink | Diya (full body) waving with Mausi, Chachi and Neel, comment box types LEHENGA, logo · "Designer wala look, rent pe 💗" → "Comment LEHENGA 👇" |
+
+## Library additions
+
+- props: `slotTagSVG(id, items)` + `slotTagSet(id, items, pos, spin)` (a big price tag with a slot-machine reel window).
+- engine: look option `tikka: colour` (maang tikka).
+- cast: `DIYA_G` + `BLUSH_G`, `MAUSI_G` (green saree), `CHACHI_G` (purple saree, specs), `NEEL_G` (sherwani).
 
 ## Teammate changes
 
