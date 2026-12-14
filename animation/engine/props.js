@@ -3491,3 +3491,59 @@ function shootLocationBG(id, kind = 'fort') {
   }
   return s;
 }
+
+// ===== Har second ek truck (2026-12-14): garbage truck, landfill, smoke, stopwatch, fact card, dustbin, share icon =====
+// garbageTruckSVG(id, col): a garbage truck facing right, standing on its wheels' line (0,0), about 560 wide. The tipper
+// bed `${id}-bed` pivots at its back-bottom corner (-250,-70): tf($(id+'-bed'), 0, 0, 1, -angle, -250, -70) tips it.
+// `${id}-spill` (inside the bed, hidden) is the heap of clothes that slides out.
+function garbageTruckSVG(id, col = '#5E8C6A') {
+  const wheel = x => `<g transform="translate(${x},-34)"><circle r="40" fill="#2E2E33" stroke="${OL}" stroke-width="${OW}"/><circle r="16" fill="#9AA0A6" stroke="${OL}" stroke-width="3"/></g>`;
+  const cloth = (x, y, c, r) => `<path d="M${x - 34},${y + 10} Q${x - 20},${y - 26} ${x},${y - 12} Q${x + 24},${y - 30} ${x + 36},${y + 6} Q${x + 10},${y + 24} ${x - 34},${y + 10} Z" fill="${c}" stroke="${OL}" stroke-width="3" transform="rotate(${r},${x},${y})"/>`;
+  return `<g id="${id}"><rect x="-260" y="-110" width="520" height="40" rx="8" fill="#4A4A52" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M150,-110 V-250 H230 L278,-180 V-110 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M168,-236 H222 L258,-184 H168 Z" fill="#BFE3F2" stroke="${OL}" stroke-width="4"/>` +
+    `<g id="${id}-bed"><g id="${id}-spill" opacity="0">${cloth(-170, -296, '#C2185B', -10)}${cloth(-90, -300, '#F2B544', 14)}${cloth(-10, -296, '#3D7FC1', -6)}${cloth(70, -292, '#7FB069', 8)}${cloth(-130, -320, '#9C6ADE', 4)}${cloth(30, -322, '#E8714A', -12)}</g>` +
+    `<path d="M-250,-70 V-280 H140 V-70 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-220,-250 H110 M-220,-200 H110 M-220,-150 H110" stroke="${OL}" stroke-width="3" opacity=".3"/>` +
+    `<text x="-55" y="-160" text-anchor="middle" font-size="64">🗑️</text></g>` + wheel(-170) + wheel(-60) + wheel(200) + `</g>`;
+}
+// clothesPileSVG(w, muted): a heap of crumpled clothes, base centred on (0,0), w wide (muted = greyer colours)
+function clothesPileSVG(w = 600, muted = true) {
+  const cols = muted ? ['#8E7F86', '#9C9077', '#7D8C99', '#8C9A84', '#A08A7C', '#7F7488'] : ['#C2185B', '#F2B544', '#3D7FC1', '#7FB069', '#E8714A', '#9C6ADE'];
+  let s = `<path d="M${-w / 2},0 Q${-w / 4},${-w * .42} 0,${-w * .46} Q${w / 4},${-w * .42} ${w / 2},0 Z" fill="#7A6F66" stroke="${OL}" stroke-width="${OW}"/>`;
+  for (let i = 0; i < 26; i++) { const a = (i * 137.5) % 360, rr = (i % 7) / 7, x = Math.cos(a * Math.PI / 180) * w * .38 * rr, y = -w * .05 - Math.abs(Math.sin(a * Math.PI / 180)) * w * .32 * (1 - rr * .6);
+    s += `<path d="M${x - 30},${y + 8} Q${x - 16},${y - 20} ${x},${y - 8} Q${x + 18},${y - 24} ${x + 30},${y + 4} Q${x + 8},${y + 20} ${x - 30},${y + 8} Z" fill="${cols[i % 6]}" stroke="${OL}" stroke-width="3" transform="rotate(${(i * 47) % 60 - 30},${x},${y})"/>`; }
+  return s;
+}
+// landfillBG(id, o): a grey landfill: hazy sky, distant heaps, a dirt road at FLOOR, a big clothes pile on the left and
+// (o.fire) a smouldering heap on the right with smoke puffs `${id}-sm0..4` (smokeRise moves them). Muted on purpose.
+function landfillBG(id, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#C9C6C0"/><circle cx="820" cy="360" r="70" fill="#E3DED3" opacity=".8"/>` +
+    `<path d="M0,760 Q160,600 330,700 Q520,560 700,690 Q880,600 1080,720 V${FLOOR} H0 Z" fill="#A39D94"/>` +
+    `<rect y="${FLOOR - 40}" width="${W}" height="${H - FLOOR + 40}" fill="#8F877C"/><path d="M0,${FLOOR - 40} H${W}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M140,520 l18,-10 l18,10 M220,480 l14,-8 l14,8" fill="none" stroke="#5F5A54" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<g transform="translate(${o.pileX || 250},${FLOOR - 40})">${clothesPileSVG(o.pileW || 560)}</g>`;
+  if (o.fire) s += `<g transform="translate(860,${FLOOR - 40})">${clothesPileSVG(380)}<path d="M-40,-150 Q-20,-200 0,-170 Q20,-220 40,-160 Q30,-130 0,-140 Q-30,-125 -40,-150 Z" fill="#E8714A" stroke="${OL}" stroke-width="3"/></g>` +
+    [0, 1, 2, 3, 4].map(i => `<g id="${id}-sm${i}"><circle r="${60 + i * 12}" fill="#6E6A66" opacity=".55"/></g>`).join('');
+  return s;
+}
+function smokeRise(id, t, x = 860, y = 920) { for (let i = 0; i < 5; i++) { const k = ((t * .35 + i / 5) % 1); tf($(`${id}-sm${i}`), x + Math.sin(k * 6 + i) * 40, y - k * 620, .6 + k * .9); op($(`${id}-sm${i}`), (1 - k) * .9); } }
+// stopwatchSVG(id): a round stopwatch with a sweeping hand `${id}-h` and a seconds number `${id}-n` (<text>, set .textContent)
+function stopwatchSVG(id) {
+  return `<g id="${id}"><rect x="-16" y="-104" width="32" height="22" rx="6" fill="#4A4A52" stroke="${OL}" stroke-width="4"/><circle r="86" fill="#fff" stroke="${OL}" stroke-width="${OW}"/><circle r="70" fill="none" stroke="#E2384D" stroke-width="6" stroke-dasharray="6 16"/>` +
+    `<path id="${id}-h" d="M0,0 V-60" stroke="#E2384D" stroke-width="7" stroke-linecap="round"/><circle r="8" fill="${OL}"/><text id="${id}-n" y="44" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">1s</text></g>`;
+}
+// factCardSVG(id, lines, src, w): a clean white fact card centred on (0,0): quote lines (big) and a source line
+function factCardSVG(id, lines, src, w = 860) {
+  const h = 70 + lines.length * 62 + 60;
+  return `<g id="${id}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="28" fill="#fff" stroke="${OL}" stroke-width="${OW}"/><rect x="${-w / 2 + 26}" y="${-h / 2 + 30}" width="10" height="${h - 60}" rx="5" fill="${C.red}"/>` +
+    lines.map((l, i) => `<text x="${-w / 2 + 64}" y="${-h / 2 + 88 + i * 62}" font-family="Inter" font-weight="900" font-size="46" fill="${C.text}">${l}</text>`).join('') +
+    `<text x="${-w / 2 + 64}" y="${h / 2 - 34}" font-family="Inter" font-weight="700" font-size="32" fill="#767676">${src}</text></g>`;
+}
+// dustbinSVG(sc): a grey dustbin with a lid, standing on (0,0), about 200 tall at sc 1
+function dustbinSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-70,-170 L-56,0 H56 L70,-170 Z" fill="#8A9096" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-30,-140 V-24 M0,-140 V-24 M30,-140 V-24" stroke="${OL}" stroke-width="4" opacity=".35"/>` +
+    `<rect x="-84" y="-196" width="168" height="28" rx="10" fill="#6E747A" stroke="${OL}" stroke-width="${OW}"/><rect x="-22" y="-212" width="44" height="18" rx="6" fill="#6E747A" stroke="${OL}" stroke-width="4"/></g>`;
+}
+// shareIconSVG(r): Instagram-style share (paper plane) in a white circle, centred on (0,0)
+function shareIconSVG(r = 60) {
+  return `<circle r="${r}" fill="#fff" stroke="${OL}" stroke-width="5"/><path d="M${-r * .5},${-r * .05} L${r * .5},${-r * .42} L${r * .18},${r * .5} L${r * .02},${r * .08} Z M${r * .02},${r * .08} L${r * .5},${-r * .42}" fill="#3D7FC1" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+}

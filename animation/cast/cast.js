@@ -1093,3 +1093,15 @@ const RAJ_P = {
   sherwani: dress(RAJ_P_BASE, { top: '#F2E2C4', topD: '#D9C39A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } }),
 };
 const PW_LOOKS = [['gown', 'suit', 'fort'], ['lehenga', 'kurta', 'lake'], ['iw', 'bandh', 'field'], ['saree', 'sherwani', 'cafe']];
+
+// Har second ek truck (2026-12-14): narrator Anaya (ANAYA_T, mint kurti, calm) and the girls who wear the same red
+// lehenga (LAALI_LOOK) at four weddings: TRUCK_GIRLS[0] is the first bride, 1-3 are renters (mehendi, sangeet, shaadi).
+const ANAYA_T = dress({ earrings: true, bangles: true, skin: '#C98E68', skin2: '#B07A56', hair: '#20140E' },
+  { hairStyle: 'long', top: '#9FD8C2', topD: '#7EC0A8', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const TRUCK_RED = { top: C.lehenga, topD: C.lehengaDark, cape: '#E8C25E', necklace: true, skirt: { c: C.lehenga, d: C.lehengaDark, b: C.gold, w: 215, pattern: 'border', pc: '#E8C25E' } };
+const TRUCK_GIRLS = [
+  dress({ earrings: true, bangles: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D', hairStyle: 'bun', gajra: true }, TRUCK_RED),
+  dress({ earrings: true, bangles: true, skin: '#E0AE86', skin2: '#C99470', hair: '#2A1A10', hairStyle: 'braid' }, TRUCK_RED),
+  dress({ earrings: true, bangles: true, glasses: true, skin: '#B77B55', skin2: '#9E6644', hair: '#140D09', hairStyle: 'long' }, TRUCK_RED),
+  dress({ earrings: true, bangles: true, bindi: true, skin: '#D39B74', skin2: '#BC845E', hair: '#3A2416', hairStyle: 'bun' }, TRUCK_RED),
+];

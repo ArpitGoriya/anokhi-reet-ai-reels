@@ -904,3 +904,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `shootLocationBG` (fort, lake, field, cafe).
 - cast: `JANVI_P` (gown, pastel lehenga, black Indo-western, yellow saree), `RAJ_P` (suit, kurta, bandhgala, sherwani), `PW_LOOKS`.
+
+## 2026-12-14: Har second ek truck
+
+- props: `garbageTruckSVG`, `clothesPileSVG`, `landfillBG` + `smokeRise`, `stopwatchSVG`, `factCardSVG`, `dustbinSVG`, `shareIconSVG`.
+- grey-to-colour turn with a CSS saturate filter on a scene group.
+- cast: `ANAYA_T`, `TRUCK_GIRLS`, `TRUCK_RED`.

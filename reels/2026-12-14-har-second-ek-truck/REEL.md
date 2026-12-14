@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -33,7 +33,7 @@
 - "Anokhi Reet pe aapke sheher ki rental shops…" → "Ek app pe aapke sheher ki rental shops…"; phone shows "? ? ?";
   reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-14)
 
 Script: [script.txt](script.txt)
 
@@ -68,6 +68,35 @@ Comment RENT 👇
 **Pinned comment:** Aapki almari mein kitne outfits sirf ek baar pehne hue hain? 👇
 
 **Auto-DM for RENT (from the brief):** two buttons, "👗 Outfit rent karna hai" / "💰 Apna outfit rent pe dena hai".
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-ht-take1-tight.mp3`
+  (pauses 0.35 s, 41.8 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 18, timed with faster-whisper (116 of 143 words matched), every start snapped by hand to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-14-har-second-ek-truck.mp4`, 43.1 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.0 s | phone → grey landfill | A reel opens on a phone ▶️, zooms out to the landfill; a garbage truck drives in and tips clothes onto the heap · ⏱️ counts seconds · "Har SECOND… 1 TRUCK kapda kachre mein 🚛😳" |
+| 2 | 6.0–14.6 s | grey landfill | Anaya (mint kurti), worried; a truck rolls past again and again; a burning heap smokes · "Ye main nahi keh rahi… 🙅‍♀️" → fact card **"Har second, 1 truck kapda landfill ya jalaya jaata hai" – UN, 2019** → "Landfill 🗑️ ya JALAYA 🔥" · ⏱️ keeps counting |
+| 3 | 14.6–18.3 s | wedding (grey) | A bride twirls in the red lehenga, one photo flash 📸 · "1 baar pehna 📸" |
+| 4 | 18.3–20.4 s | home (grey) | The almari shuts on the lehenga (it has a little face), cobweb, "2024 · 2025 · 2026" fly past; the door creaks open, a dustbin appears, the lehenga looks at it, sad, a tear · "Saalon ALMARI 🔒 → Phir? 🗑️" |
+| 5 | 20.4–22.6 s | home | **The turn:** colours come back, the bin fades, the lehenga hops out of the almari with star eyes ✨ · "Lekin… RENT pe? ✨" |
+| 6 | 22.6–25.5 s | mehendi → sangeet → haldi → shaadi | Four different girls wear the same red lehenga, counter 1/4 → 4/4, 🔄 spins · "RENT = 1 outfit, KAI shaadiyan 🔄💃" |
+| 7 | 25.5–30.7 s | mint | Anaya points at a big "? ? ?" phone: 📍 City → 🎉 Occasion → outfits from Shop 1, 2, 3 → picked, "Booked ✓" · "Ek app pe… sheher ki shops 📲" → "Naya mat khareedo… RENT karo 👗" |
+| 8 | 30.7–34.3 s | home | Anaya opens her almari: three once-worn lehengas → list screen Photo · Size · Rent · Ready → "Pink Lehenga · Rent par ✓" · "Almari wale outfits → RENT pe do 💰" |
+| 9 | 34.3–37.6 s | cream | An arrow pointing at the dustbin flips to a mandap 💐, the bin gets a red ✕; coins drop into a jar · "Kachre mein NAHI… shaadi mein ✨" + "Aur aap kamaoge 💰" |
+| 10 | 37.6–39.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 39.5–43.1 s | mint | Anaya waves; the happy lehenga swings on a stand beside her; share icon pulses; comment box types RENT; logo · "Share karo 🔁 · Comment RENT 👇" |
+
+## Library additions
+
+- props: `garbageTruckSVG` (tipping bed + clothes spill), `clothesPileSVG`, `landfillBG` (+ burning heap, `smokeRise`),
+  `stopwatchSVG`, `factCardSVG` (quote + source), `dustbinSVG`, `shareIconSVG`.
+- Scene trick: a grey look (CSS `saturate`) that turns to full colour at the story's turn.
+- cast: `ANAYA_T` (mint kurti), `TRUCK_GIRLS` (four girls in the same red lehenga), `TRUCK_RED`.
 
 ## Teammate changes
 
