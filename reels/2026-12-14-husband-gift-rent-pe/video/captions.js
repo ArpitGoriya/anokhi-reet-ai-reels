@@ -27,7 +27,7 @@ const CHUNKS = [
 ];
 
 // Chunk start times (s): tools/caption_timing.py (faster-whisper, 117 of 142 words matched), voice female-hg-take1-tight.mp3.
-const STARTS = [0.00, 1.38, 3.30, 5.27, 7.83, 9.49, 11.48, 12.91, 15.56, 17.76, 19.56, 20.87, 23.36, 24.56, 26.34, 28.16, 29.28, 30.66, 33.77, 35.81, 37.88, 40.05, 42.04, 44.03];
+const STARTS = [0.00, 1.38, 3.30, 5.27, 7.83, 9.49, 11.48, 12.91, 15.56, 17.76, 19.56, 20.87, 23.36, 24.56, 26.34, 28.16, 29.28, 30.66, 33.77, 35.81, 37.88, 40.05, 42.41, 44.40];
 // When each script word of a chunk is spoken (drives the word-by-word highlight).
 const WORDS = [
   [0.0, 0.56, 0.73, 1.23],
@@ -54,4 +54,4 @@ const WORDS = [
   [40.05, 40.1, 40.15, 40.58, 41.32],
   [42.04, 42.71, 43.05, 43.25, 43.36, 43.56, 43.88],
   [44.03, 44.08, 44.56]];
-const VOICE_END = 45.08, DURATION = 46.62;
+const VOICE_END = 45.45, DURATION = 46.99;

@@ -55,3 +55,7 @@
   with `tools/github_login.py` (Git's own sign-in window on Windows, GitHub's `gh` device code on Mac). Saves use
   GitHub's no-reply email so no real emails appear publicly.
 
+## 2026-12-14: Brand name in scripts (suggested default, for the owner)
+
+- Dhruvi heard "Anokhi Reet" read as "Anokhi riit" by the voice. Writing it in Devanagari in `script.txt` ("अनोखी रीत")
+  makes the voice say "Reet". Captions still show "Anokhi Reet". Applied in the husband-gift reel; suggested for all reels.

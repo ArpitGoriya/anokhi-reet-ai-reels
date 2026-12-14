@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-14
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -99,8 +99,11 @@ Comment RENT 👇 Husband ko tag karo 😂
 
 ## Teammate changes
 
-(none yet)
+- **Dhruvi, 2026-12-14:** "Reet" in the reveal sounded like "riit". The brand name is written in Devanagari in the script
+  ("अनोखी रीत") so the voice says it as "Reet". Keep this in every round. **Suggested default** for all reels.
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-14):** "Anokhi Reet" at the end sounded like "riit". Re-recorded only the reveal line
+  ("और वो app? अनोखी रीत।", take 1 of 2) and spliced it into the voice at 39.95 s; the last two captions moved 0.37 s later.
+  Voice → `output/female-hg-take2-reet.mp3`; video 2 → `output/2026-12-14-husband-gift-rent-pe-v2.mp4` (47.0 s).
