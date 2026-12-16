@@ -173,3 +173,4 @@ functions, a vendor on the Anokhi Reet app.
 - Couple **Janvi** (`JANVI_P`: white tee, red gown, pastel lehenga, black Indo-western, yellow saree) and **Raj** (`RAJ_P`: grey hoodie, black suit, cream kurta, bandhgala, sherwani); photographer Sameer = `PHOTOG_CAP` (Pre-wedding 4 looks, 2026-12-14).
 - **Anaya** (`ANAYA_T`, mint kurti, calm narrator) and four girls who wear the same red lehenga (`TRUCK_GIRLS`) (Har second ek truck, 2026-12-14).
 - **Kinjal** (`KINJAL_PM`: lilac pyjamas, her old magenta lehenga, the new emerald-gold lehenga) and cousin **Pihu** (`PIHU_PM`, yellow kurti) (Phone memories same lehenga, 2026-12-16).
+- New mom **Krisha** (`KRISHA_B`: loose peach t-shirt, mint anarkali), husband **Amit** (`AMIT_B`, glasses) and baby **Vihaan** (`babySVG`, props) (Baby ka 1st birthday, 2026-12-16).

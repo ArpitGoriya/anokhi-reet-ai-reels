@@ -915,3 +915,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `memoryCardSVG` (generic Memories photo card), `nightOverlaySVG` (night veil with phone glow).
 - cast: `KINJAL_PM` (pyjamas / magenta lehenga / emerald-gold lehenga), `PIHU_PM`, `MAG_PM`, `EM_PM`.
+
+## 2026-12-16: Baby ka 1st birthday
+
+- props: `babySVG` + `babyMood` (first baby in the cast), `birthdayCakeSVG`, `birthdayRoomBG`.
+- cast: `KRISHA_B`, `ANARKALI_B`, `AMIT_B`.

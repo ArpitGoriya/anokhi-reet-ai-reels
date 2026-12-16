@@ -3565,3 +3565,47 @@ function memoryCardSVG(id, w, h, head, scene, o = {}) {
 function nightOverlaySVG(id, cx, cy, r = 260) {
   return `<radialGradient id="${id}-g" cx="${cx}" cy="${cy}" r="${r}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0E1330" stop-opacity="0"/><stop offset=".55" stop-color="#0E1330" stop-opacity=".25"/><stop offset="1" stop-color="#0E1330" stop-opacity=".62"/></radialGradient><rect id="${id}" width="${W}" height="${H}" fill="url(#${id}-g)"/>`;
 }
+
+// ===== Baby ka 1st birthday (2026-12-16): a baby, a birthday cake, a birthday room =====
+// babySVG(id, sc, col): a baby about one year old in a onesie (col), centred on its tummy (0,0), about 200 tall at sc 1:
+// open eyes `${id}-eo`, sleeping eyes `${id}-ec`, smile `${id}-ms`, crying mouth `${id}-mc`, tears `${id}-tr`,
+// a "Zzz" `${id}-z`; babyMood(id, t, mood) with mood = happy | cry | sleep. Hold it with atHand at a parent's hand.
+function babySVG(id, sc = 1, col = '#8FC3EC') {
+  return `<g id="${id}"><g transform="scale(${sc})">` +
+    `<path d="M-46,10 Q-60,80 -30,96 L30,96 Q60,80 46,10 Q40,-30 0,-30 Q-40,-30 -46,10 Z" fill="${col}" stroke="${OL}" stroke-width="4"/>` +
+    `<ellipse cx="-26" cy="100" rx="20" ry="12" fill="#E3A37E" stroke="${OL}" stroke-width="3"/><ellipse cx="26" cy="100" rx="20" ry="12" fill="#E3A37E" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M-44,0 Q-70,20 -62,44" fill="none" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M-44,0 Q-70,20 -62,44" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round"/><circle cx="-62" cy="48" r="11" fill="#E3A37E" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M44,0 Q70,20 62,44" fill="none" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M44,0 Q70,20 62,44" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round"/><circle cx="62" cy="48" r="11" fill="#E3A37E" stroke="${OL}" stroke-width="3"/>` +
+    `<circle cx="0" cy="-74" r="52" fill="#E3A37E" stroke="${OL}" stroke-width="4"/><path d="M-12,-124 Q0,-140 10,-124" fill="none" stroke="#2A1A10" stroke-width="6" stroke-linecap="round"/>` +
+    `<ellipse cx="-30" cy="-60" rx="10" ry="6" fill="#FF9BB0" opacity=".7"/><ellipse cx="30" cy="-60" rx="10" ry="6" fill="#FF9BB0" opacity=".7"/>` +
+    `<g id="${id}-eo"><circle cx="-17" cy="-80" r="7" fill="${OL}"/><circle cx="17" cy="-80" r="7" fill="${OL}"/><circle cx="-15" cy="-82" r="2.5" fill="#fff"/><circle cx="19" cy="-82" r="2.5" fill="#fff"/></g>` +
+    `<g id="${id}-ec" opacity="0"><path d="M-25,-80 Q-17,-72 -9,-80 M9,-80 Q17,-72 25,-80" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/></g>` +
+    `<path id="${id}-ms" d="M-12,-56 Q0,-44 12,-56" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>` +
+    `<ellipse id="${id}-mc" cx="0" cy="-50" rx="12" ry="10" fill="#8A2A2A" stroke="${OL}" stroke-width="3" opacity="0"/>` +
+    `<g id="${id}-tr" opacity="0"><path d="M-24,-72 q-6,14 0,20 q6,-6 0,-20 Z M24,-72 q-6,14 0,20 q6,-6 0,-20 Z" fill="#7FC4F0" stroke="${OL}" stroke-width="2"/></g>` +
+    `<text id="${id}-z" x="40" y="-120" font-family="Inter" font-weight="900" font-size="34" fill="#5E6BB0" opacity="0">Zzz</text></g></g>`;
+}
+function babyMood(id, t, mood = 'happy') {
+  const cry = mood === 'cry', sl = mood === 'sleep';
+  op($(id + '-eo'), sl || cry ? 0 : 1); op($(id + '-ec'), sl || cry ? 1 : 0); op($(id + '-ms'), cry ? 0 : 1); op($(id + '-mc'), cry ? 1 : 0);
+  op($(id + '-tr'), cry ? 1 : 0); op($(id + '-z'), sl ? .6 + .4 * Math.sin(t * 3) : 0);
+  if (cry) tf($(id + '-mc'), 0, 0, 1, 0, 0, -50, 1, .8 + .3 * Math.abs(Math.sin(t * 9)));
+}
+// birthdayCakeSVG(n): a two-tier birthday cake with a big candle number n (flame flickers via `.flicker` if any), base (0,0)
+function birthdayCakeSVG(n = 1) {
+  return `<rect x="-130" y="-120" width="260" height="120" rx="20" fill="#F7C7D8" stroke="${OL}" stroke-width="5"/><path d="M-130,-96 Q-98,-70 -66,-96 Q-34,-70 0,-96 Q34,-70 66,-96 Q98,-70 130,-96" fill="none" stroke="#fff" stroke-width="10"/>` +
+    `<rect x="-90" y="-210" width="180" height="94" rx="18" fill="#FFF2DF" stroke="${OL}" stroke-width="5"/><circle cx="-50" cy="-160" r="8" fill="#E2384D"/><circle cx="0" cy="-150" r="8" fill="#3D7FC1"/><circle cx="50" cy="-160" r="8" fill="#F2C14E"/>` +
+    `<text x="0" y="-222" text-anchor="middle" font-family="Inter" font-weight="900" font-size="110" fill="#3D7FC1" stroke="${OL}" stroke-width="4">${n}</text>` +
+    `<path d="M0,-338 Q-14,-310 0,-298 Q14,-310 0,-338 Z" fill="#F2B544" stroke="${OL}" stroke-width="3"/>` +
+    `<rect x="-200" y="0" width="400" height="22" rx="8" fill="${C.woodLight}" stroke="${OL}" stroke-width="4"/>`;
+}
+// birthdayRoomBG(id, text): a party room: pastel wall, bunting with a "Happy 1st Birthday" card, two balloon bunches
+// (`${id}-b0/-b1` bob), confetti dots, a floor at FLOOR; o.noBanner leaves only a string (keeps faces clear)
+function birthdayRoomBG(id, text = 'Happy 1st Birthday 🎂', o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#FDEFF4"/><rect y="${FLOOR - 220}" width="${W}" height="220" fill="#F9E0EA"/>` +
+    [...Array(40)].map((_, i) => `<circle cx="${(i * 197) % W}" cy="${380 + (i * 113) % (FLOOR - 420)}" r="${5 + i % 4}" fill="${['#F06A9A', '#F2C14E', '#8FC3EC', '#A8E0C8'][i % 4]}" opacity=".55"/>`).join('') +
+    (o.noBanner ? `<path d="M60,420 Q540,500 1020,420" fill="none" stroke="${OL}" stroke-width="4"/>` : `<g transform="translate(540,470) scale(.92)">${anniversaryBannerSVG(text)}</g>`) +
+    `<g transform="translate(110,${FLOOR - 60})">${balloonBunchSVG(id + '-b0', ['#8FC3EC', '#F2C14E', '#F06A9A', '#A8E0C8', '#C9BEF0'])}</g>` +
+    `<g transform="translate(970,${FLOOR - 60})">${balloonBunchSVG(id + '-b1', ['#F06A9A', '#A8E0C8', '#8FC3EC', '#F2C14E', '#E7A79A'])}</g>` + floorSVG('#E2C6A8');
+  return s;
+}

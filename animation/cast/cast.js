@@ -1121,3 +1121,18 @@ const PIHU_PM = dress({ earrings: true, bangles: true, skin: '#D9A07A', skin2: '
   { hairStyle: 'long', top: '#F5C531', topD: '#D9A61C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
 // Mausi in a royal-blue silk saree for the Phone memories wedding (Dhruvi, round 1, 2026-12-16)
 const MAUSI_BLUE = dress(MAUSI_G, { top: '#2F5FB3', topD: '#234A8F', pallu: '#8FB4EC', border: C.gold, skirt: { c: '#2F5FB3', d: '#234A8F', b: C.gold, w: 210, saree: true }, drape: { c: '#2F5FB3', b: C.gold } });
+
+// Baby ka 1st birthday (2026-12-16): new mom Krisha (KRISHA_B .home loose peach t-shirt + pyjama, .mint soft mint
+// anarkali with a light dupatta), husband Amit (AMIT_B .home tee, .party kurta). The baby is babySVG (props).
+// Relatives = MAUSI_G, CHACHI_G.
+const KRISHA_B_BASE = { earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' };
+const KRISHA_B = {
+  home: dress(KRISHA_B_BASE, { hairStyle: 'bun', top: '#F3B79B', topD: '#DE9C80', sleeveTo: .55, pants: { c: '#8C94B8', d: '#737BA0', hem: 30 } }),
+  mint: dress(KRISHA_B_BASE, { hairStyle: 'braid', gajra: true, bindi: true, necklace: true, top: '#A8E0C8', topD: '#86C9AE', cape: '#E6F7EF', border: C.gold, embroidery: true, sleeveTo: 1, skirt: { c: '#A8E0C8', d: '#86C9AE', b: C.gold, w: 190, pattern: 'border', pc: '#F2D98A' } }),
+};
+const ANARKALI_B = { c: '#A8E0C8', d: '#86C9AE', b: C.gold, pattern: 'border', pc: '#F2D98A', dupatta: '#E6F7EF' };
+const AMIT_B_BASE = { male: true, hairStyle: 'short', glasses: true, skin: '#B57C55', skin2: '#9C6743', hair: '#1A120D' };
+const AMIT_B = {
+  home: dress(AMIT_B_BASE, { top: '#4F86C6', topD: '#3A6CA8', pants: { c: '#3A3F4A', d: '#2A2E36', hem: 30 } }),
+  party: dress(AMIT_B_BASE, { top: '#F2E6CC', topD: '#DCCBA8', embroidery: true, sleeveTo: 1, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+};

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -25,7 +25,7 @@
 - Amit: "Anokhi Reet pe dekh…" → "Ek app pe dekh, aaram se ek outfit rent pe le le."; phone shows "? ? ?"; reveal
   "Aur woh app? अनोखी रीत।" before the CTA. No amounts.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-16)
 
 Script: [script.txt](script.txt)
 
@@ -60,6 +60,35 @@ Comment OUTFIT 👇 New mom friends ko tag karo
 ```
 
 **Pinned comment:** New moms, aapne baby ke pehle function mein kya pehna tha? 💚👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-bb-take1-tight.mp3`
+  (pauses 0.35 s, 40.7 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 17, timed with faster-whisper (99 of 129 words matched), every start snapped by hand to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-16-baby-ka-first-birthday.mp4`, 42 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–5.1 s | birthday room | Bunting + "Happy 1st Birthday 🎂", balloons; Mausi clicks photos (flashes), Amit holds baby Vihaan by the "1" cake; Krisha at the edge in her peach t-shirt 😅 · "Baby ka 1st birthday… aur MUMMY? 😅" |
+| 2 | 5.1–7.7 s | home | Krisha holds an old orange kurti up to the mirror · "Purane kapde FIT nahi 🙈" (gentle, no weight jokes) |
+| 3 | 7.7–10.7 s | home | Baby on her hip; she picks up her phone and the baby cries 😭 · "Shopping ka TIME? 😂" |
+| 4 | 10.7–14.3 s | cream | A list "Is mahine: Diapers 🍼 ✓ · Toys 🧸 ✓ · Party 🎈 ✓ · Outfit? ❌" · "Naya outfit? Budget bhi nahi 😩" |
+| 5 | 14.3–18.1 s | home | Amit holding the baby · "Ek app pe dekh… 📲" → "Aaram se rent pe le le 😌" |
+| 6 | 18.1–21.5 s | bedroom at night | Baby asleep on the bed (Zzz); Krisha browses the "? ? ?" app → mint anarkali picked, Booked ✓ · "Baby so raha tha… 😴" → "Ek comfortable anarkali 💚 · 📅 trial" |
+| 7 | 21.5–24.0 s | trial room | Krisha in the mint anarkali, smiling; Amit with the baby, thumbs up · "1 ghanta, sirf MERE liye 🥹" |
+| 8 | 24.0–27.8 s | mint | "New moms, pehle function mein kya pehna? 👇" · comments "Jo fit aaya 😅", "Purana kurta 🙈", "Rent kiya 😎", "Yaad hi nahi 😂" |
+| 9 | 27.8–32.3 s | birthday room | Krisha in mint holding the baby, glowing ✨, Mausi and Chachi either side · "Party mein… sab rishtedaar 👀" → "Mummy toh baby se zyada GLOW kar rahi hai! 😍" |
+| 10 | 32.3–35.4 s | pink | Three photo frames "Cake 🎂 · Family 💚 · Us 🥹", Krisha smiling in each · "Har photo mein MAIN bhi 🥹" |
+| 11 | 35.4–37.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 37.5–42 s | mint | Krisha in mint with the baby, waving; Amit thumbs up (full body); comment box types OUTFIT; logo · "Har function ke liye comfortable look 💚" |
+
+## Library additions
+
+- props: `babySVG` + `babyMood` (the cast's first baby: happy / cry / sleep), `birthdayCakeSVG` (number candle),
+  `birthdayRoomBG` (bunting, balloons, confetti; `noBanner` option).
+- cast: `KRISHA_B` (.home loose t-shirt / .mint anarkali), `ANARKALI_B`, `AMIT_B` (.home / .party).
 
 ## Teammate changes
 
