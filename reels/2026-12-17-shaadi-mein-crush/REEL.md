@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16 (post: Thu 17 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
   reveal "Aur woh app? अनोखी रीत।" right after "…baat karne ka topic hai").
 - "Insta" is said as a word only; no Instagram logo on screen. No amounts.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-16)
 
 Script: [script.txt](script.txt)
 
@@ -67,6 +67,37 @@ Comment LOOK 👇 Bestie ko tag karo
 ```
 
 **Pinned comment:** Bestie ko tag karo jo hamesha aapko hype karti hai 💗👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-cr-take1-tight.mp3`
+  (pauses 0.35 s, 50.9 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 20. faster-whisper matched 79 of 152 words, so every start was set by hand from the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-17-shaadi-mein-crush.mp4`, 52.1 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–3.8 s | bedroom | A message "Cousin Riya: Aarav bhi aa raha hai 😉"; Avni (lavender oversized tee) drops her phone on the bed, hands on her cheeks, hearts float 💗 · "Shaadi mein mera CRUSH aane wala hai 😳" |
+| 2 | 3.8–7.8 s | college corridor | Flashback: Avni peeks over her notebook at Aarav (denim shirt) · "⏪ College · Aarav, senior 😍" → "3 saal se bas DOOR se 🙈" |
+| 3 | 7.8–12.0 s | home | The almari opens on three old lehengas, tags "Insta pe daala ✓" "Usne dekha ✓" · "Sab PURANE outfits 😩" |
+| 4 | 12.0–16.8 s | bedroom | Pooja (yellow kurti) bounces in · "Ye mauka DOBARA nahi milega! 😤" → "Kuch aisa pehen ki wo dekhta reh jaaye 💅" |
+| 5 | 16.8–18.7 s | pink | Calculator ❌ · Avni sighs · "Naya khareedna? Budget nahi 😮‍💨" |
+| 6 | 18.7–21.9 s | phone | Pooja points at the "? ? ?" app: dusty-rose lehenga picked → Booked ✓ · "Ek app… dusty rose lehenga 💗" |
+| 7 | 21.9–24.9 s | trial room | Avni twirls in dusty rose; Pooja screams · "📅 Trial ✓" → "YAHI! Bas YAHI! 😍" |
+| 8 | 24.9–27.7 s | pink | "Shaadi mein kabhi crush aaya hai? 👇" · comments "Haan 🙈", "Har shaadi mein 😂", "Abhi tak nahi 😭", "Usi se shaadi hui 💍" |
+| 9 | 27.7–31.0 s | pink wedding, fairy lights | Avni walks in; Aarav (ivory sherwani) turns and freezes, hearts · "Entry 💗" → "Aarav ne mud ke dekha 😳" |
+| 10 | 31.0–34.7 s | wedding | Aarav walks up, hand behind his head · "Hi… tum AVNI ho na? College wali? 😊" · 😳 |
+| 11 | 34.7–38.8 s | wedding | "Baat shuru hui… 💬" → Avni, shy: "Ye lehenga… RENT pe hai 🙈" |
+| 12 | 38.8–44.1 s | wedding | Aarav laughs, points at his sherwani · "Sach? Meri SHERWANI bhi 😂" → "Wahi app?! 😳" / "Wahi app! 😂" · 🤝 |
+| 13 | 44.1–46.3 s | wedding | Both laughing, a burst of hearts · "Ab baat karne ka TOPIC mil gaya 💗😂" |
+| 14 | 46.3–48.4 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 15 | 48.4–52.1 s | pink | Pooja, Avni in dusty rose and Aarav in ivory (full body), comment box types LOOK, logo · "Aisa look chahiye? 💗" |
+
+## Library additions
+
+- props: `collegeCorridorBG` (windows, notice board, lockers), `tagPillSVG` (a small pinned label for tagging things).
+- cast: `AVNI_C` (.home / .rose), `ROSE_C`, `POOJA_C`, `AARAV_C` (.college / .sherwani).
 
 ## Teammate changes
 

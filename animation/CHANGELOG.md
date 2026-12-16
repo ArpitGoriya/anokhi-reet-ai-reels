@@ -920,3 +920,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `babySVG` + `babyMood` (first baby in the cast), `birthdayCakeSVG`, `birthdayRoomBG`.
 - cast: `KRISHA_B`, `ANARKALI_B`, `AMIT_B`.
+
+## 2026-12-17: Shaadi mein crush
+
+- props: `collegeCorridorBG`, `tagPillSVG`.
+- cast: `AVNI_C` (oversized tee / dusty-rose lehenga), `ROSE_C`, `POOJA_C`, `AARAV_C` (denim shirt / ivory sherwani).

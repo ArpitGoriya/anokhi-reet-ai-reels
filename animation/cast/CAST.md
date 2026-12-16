@@ -174,3 +174,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Anaya** (`ANAYA_T`, mint kurti, calm narrator) and four girls who wear the same red lehenga (`TRUCK_GIRLS`) (Har second ek truck, 2026-12-14).
 - **Kinjal** (`KINJAL_PM`: lilac pyjamas, her old magenta lehenga, the new emerald-gold lehenga) and cousin **Pihu** (`PIHU_PM`, yellow kurti) (Phone memories same lehenga, 2026-12-16).
 - New mom **Krisha** (`KRISHA_B`: loose peach t-shirt, mint anarkali), husband **Amit** (`AMIT_B`, glasses) and baby **Vihaan** (`babySVG`, props) (Baby ka 1st birthday, 2026-12-16).
+- **Avni** (`AVNI_C`: lavender oversized tee, dusty-rose lehenga with silver), best friend **Pooja** (`POOJA_C`, yellow kurti) and crush **Aarav** (`AARAV_C`: denim shirt, ivory sherwani) (Shaadi mein crush, 2026-12-17).

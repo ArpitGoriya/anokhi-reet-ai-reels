@@ -1136,3 +1136,20 @@ const AMIT_B = {
   home: dress(AMIT_B_BASE, { top: '#4F86C6', topD: '#3A6CA8', pants: { c: '#3A3F4A', d: '#2A2E36', hem: 30 } }),
   party: dress(AMIT_B_BASE, { top: '#F2E6CC', topD: '#DCCBA8', embroidery: true, sleeveTo: 1, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
 };
+
+// Shaadi mein crush (2026-12-17): Avni (AVNI_C; not AVNI_W) .home oversized lavender t-shirt, .rose dusty-rose lehenga
+// with silver work; best friend Pooja (POOJA_C, yellow kurti, the hype friend); crush Aarav (AARAV_C .college denim
+// shirt, .sherwani ivory). ROSE_C = hanger look.
+const AVNI_C_BASE = { earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const ROSE_C = { c: '#D99AA5', d: '#BF7E8A', b: '#D9DCE3', pattern: 'sequin', pc: '#F2F4F8', dupatta: '#F2D3D9' };
+const AVNI_C = {
+  home: dress(AVNI_C_BASE, { hairStyle: 'long', top: '#B9A6E0', topD: '#9C88C8', sleeveTo: .5, pants: { c: '#5C6B7A', d: '#46525E', hem: 30 } }),
+  rose: dress(AVNI_C_BASE, { hairStyle: 'long', bindi: true, necklace: true, top: ROSE_C.c, topD: ROSE_C.d, cape: ROSE_C.dupatta, border: '#D9DCE3', embroidery: true, skirt: { c: ROSE_C.c, d: ROSE_C.d, b: '#D9DCE3', w: 225, pattern: 'sequin', pc: '#F2F4F8' } }),
+};
+const POOJA_C = dress({ earrings: true, hoops: true, bangles: true, skin: '#B77B55', skin2: '#9E6644', hair: '#140D09' },
+  { hairStyle: 'braid', top: '#F5C531', topD: '#D9A61C', embroidery: true, pants: { c: '#FFFFFF', d: '#E6E0D9', hem: 150 } });
+const AARAV_C_BASE = { male: true, hairStyle: 'quiff', skin: '#B57C55', skin2: '#9C6743', hair: '#1A120D' };
+const AARAV_C = {
+  college: dress(AARAV_C_BASE, { top: '#5B7FB5', topD: '#47679A', collar: true, buttons: true, pants: { c: '#2E3A52', d: '#222B3E', hem: 30 } }),
+  sherwani: dress(AARAV_C_BASE, { top: '#F4EAD5', topD: '#DCCBA8', buttons: true, embroidery: true, sleeveTo: 1, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } }),
+};

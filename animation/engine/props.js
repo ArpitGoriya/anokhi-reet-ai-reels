@@ -3609,3 +3609,21 @@ function birthdayRoomBG(id, text = 'Happy 1st Birthday 🎂', o = {}) {
     `<g transform="translate(970,${FLOOR - 60})">${balloonBunchSVG(id + '-b1', ['#F06A9A', '#A8E0C8', '#8FC3EC', '#F2C14E', '#E7A79A'])}</g>` + floorSVG('#E2C6A8');
   return s;
 }
+
+// ===== Shaadi mein crush (2026-12-17) =====
+// collegeCorridorBG(id): a college corridor: cream wall with tall windows, a notice board with pinned papers, a row of
+// lockers on the right, pillars, a stone floor at FLOOR
+function collegeCorridorBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#F4EBD9"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#E5D6BC"/>`;
+  [80, 400].forEach(x => { s += `<rect x="${x}" y="430" width="220" height="380" rx="8" fill="#CFE6F2" stroke="${OL}" stroke-width="${OW}"/><path d="M${x + 110},430 V810 M${x},620 H${x + 220}" stroke="${OL}" stroke-width="6"/>`; });
+  s += `<g transform="translate(860,560)"><rect x="-150" y="-110" width="300" height="220" rx="10" fill="#C9955E" stroke="${OL}" stroke-width="${OW}"/>` +
+    [[-90, -50, '#FFF'], [10, -60, '#F9E08A'], [-60, 40, '#BFE3F2'], [60, 30, '#F7C7D8']].map(([x, y, c]) => `<rect x="${x - 40}" y="${y - 34}" width="80" height="68" fill="${c}" stroke="${OL}" stroke-width="3" transform="rotate(${x / 20},${x},${y})"/><circle cx="${x}" cy="${y - 28}" r="6" fill="${C.red}"/>`).join('') + `</g>`;
+  for (let i = 0; i < 3; i++) s += `<g transform="translate(${740 + i * 110},${FLOOR - 330})"><rect x="0" y="0" width="100" height="330" rx="6" fill="#8FA9C2" stroke="${OL}" stroke-width="4"/><path d="M20,30 h60 M20,46 h60 M20,62 h60" stroke="${OL}" stroke-width="3"/><circle cx="82" cy="170" r="7" fill="${OL}"/></g>`;
+  s += [330, 700].map(x => `<rect x="${x - 20}" y="380" width="40" height="${FLOOR - 380}" fill="#EADFC8" stroke="${OL}" stroke-width="4"/>`).join('');
+  return s + floorSVG('#BFB3A2');
+}
+// tagPillSVG(text, col): a small rounded label with a pin dot, centred on (0,0) (for "Usne dekha ✓" style tags)
+function tagPillSVG(text, col = '#FFFFFF') {
+  const w = text.length * 17 + 46;
+  return `<rect x="${-w / 2}" y="-26" width="${w}" height="52" rx="26" fill="${col}" stroke="${OL}" stroke-width="4"/><circle cx="${-w / 2 + 20}" cy="0" r="7" fill="${C.red}"/><text x="12" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${text}</text>`;
+}
