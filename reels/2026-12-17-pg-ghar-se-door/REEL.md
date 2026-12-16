@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16 (post: Thu 17 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
 - Anokhi Reet has live listings in Ahmedabad. If not, swap the PG city (keep it different from the home city).
 - The trial/appointment flow before posting.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-16)
 
 Script: [script.txt](script.txt)
 
@@ -71,6 +71,38 @@ Comment LEHENGA 👇 Roommate ko tag karo
 ```
 
 **Pinned comment:** Ghar se door rehne wale, aapke function ke kapde kahan rehte hain? 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-pg-take1-tight.mp3`
+  (pauses 0.35 s, 48.4 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 18, timed with faster-whisper (122 of 151 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-17-pg-ghar-se-door.mp4`, 49.6 s; full bodies in every scene, Mummy too)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–5.2 s | PG room | Riddhi (mustard office kurti, jeans) holds the invite; a map line "Rajkot 🏠 — 300 km — Ahmedabad 🏢" · "Ghar se 300 KM door… aur SHAADI ka invite 😩" |
+| 2 | 5.2–6.4 s | pink | Phone invite "Shruti weds Karan 💍" + calendar "PARSO · 2 din" · "Shaadi PARSO 😱" |
+| 3 | 6.4–10.6 s | PG room | The cupboard opens: 4 kurtis on hangers, 2 folded jeans · "Bas ITNA hi 🥲" |
+| 4 | 10.6–12.5 s | PG room | Thought cloud "Rajkot 🏠" with the home almari full of lehengas · "Saare lehenge GHAR pe 🏠" |
+| 5 | 12.5–19.1 s | PG room | Video call card: Mummy (green saree) full body in her kitchen · "Courier karwa deti hoon 📦" → "Courier: 4 din 🚚" + "Shaadi: 2 din 💍" · 😩 |
+| 6 | 19.1–22.2 s | blue | A list "PG ka budget: PG rent ✓ · Tiffin ✓ · Metro ✓ · Naya lehenga? ❌" · "PG BUDGET 😅" |
+| 7 | 22.2–26.0 s | PG room | Tanvi (grey hoodie, glasses) by her desk and laptop · "Ek app dekh! Yahin AHMEDABAD mein 📲" |
+| 8 | 26.0–30.0 s | phone | "? ? ?" app: 📍 Ahmedabad → teal lehenga picked → Booked ✓ · "📍 Ahmedabad · paas ki dukaan" |
+| 9 | 30.0–32.4 s | trial room | Riddhi twirls in teal; Tanvi thumbs up · "📅 Agle din trial" → "Ekdum PERFECT ✅" |
+| 10 | 32.4–36.4 s | blue | "Ghar se door? Kapde kahan hain? 👇" · comments "Ghar pe 😭", "Courier ka wait 📦", "Ab rent 😎", "Mummy ke paas 🙈" |
+| 11 | 36.4–38.4 s | marigold wedding | Shruti (bride, red) hugs Riddhi, hearts; the phone rings 📹 · "Shaadi mein… Mummy ka video call 📹" |
+| 12 | 38.4–43.2 s | wedding | Riddhi with her phone, the call card with Mummy squinting · "Ye KAUNSA lehenga hai? Ghar pe toh nahi tha! 🤔" → "Mummy… ye AHMEDABAD ka hai 😎" |
+| 13 | 43.2–45.4 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 45.4–49.6 s | blue | Riddhi in teal waving, Tanvi thumbs up (full body); comment box types LEHENGA; logo · "Ghar se door bhi perfect look 📍" |
+
+## Library additions
+
+- props: `pgRoomBG` (two single beds, backpack, shelf, calendar), `kitchenBG`, `videoCallSVG` (a generic video-call
+  card that shows a full-body caller in their own set), `mapLineSVG` ("home — 300 km — city"), `kurtaHangerSVG`,
+  `jeansFoldSVG`.
+- cast: `RIDDHI_P` (.office / .teal), `TEAL_P`, `TANVI_P`, `SHRUTI_P`, `MUMMY_P`.
 
 ## Teammate changes
 

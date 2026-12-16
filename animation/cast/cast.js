@@ -1153,3 +1153,19 @@ const AARAV_C = {
   college: dress(AARAV_C_BASE, { top: '#5B7FB5', topD: '#47679A', collar: true, buttons: true, pants: { c: '#2E3A52', d: '#222B3E', hem: 30 } }),
   sherwani: dress(AARAV_C_BASE, { top: '#F4EAD5', topD: '#DCCBA8', buttons: true, embroidery: true, sleeveTo: 1, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } }),
 };
+
+// Ghar se door, PG (2026-12-17): Riddhi (RIDDHI_P; not the udhaar reel's Riddhi) .office mustard kurti + jeans, .teal
+// lehenga with gold work; roommate Tanvi (TANVI_P, grey hoodie); bride Shruti (SHRUTI_P, cameo); Mummy on a video call
+// from Rajkot (MUMMY_P, green saree). TEAL_P = the teal lehenga on a hanger / app card.
+const RIDDHI_P_BASE = { earrings: true, bangles: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' };
+const TEAL_P = { c: '#178A8A', d: '#106A6A', b: C.gold, pattern: 'butti', pc: C.gold, dupatta: '#E9C46A' };
+const RIDDHI_P = {
+  office: dress(RIDDHI_P_BASE, { hairStyle: 'pony', top: '#E2A93B', topD: '#C48C24', embroidery: true, sleeveTo: .5, pants: { c: '#3F5A82', d: '#30476A', hem: 30 } }),
+  teal: dress(RIDDHI_P_BASE, { hairStyle: 'long', bindi: true, necklace: true, top: TEAL_P.c, topD: TEAL_P.d, cape: TEAL_P.dupatta, border: C.gold, embroidery: true, skirt: { c: TEAL_P.c, d: TEAL_P.d, b: C.gold, w: 225, pattern: 'butti', pc: C.gold } }),
+};
+const TANVI_P = dress({ glasses: true, earrings: true, skin: '#D19A72', skin2: '#B9825C', hair: '#2A1E18' },
+  { hairStyle: 'bun', top: '#8C96A3', topD: '#6F7884', hoodie: true, sleeveTo: 1, pants: { c: '#2F3A4E', d: '#232C3D', hem: 30 } });
+const SHRUTI_P = dress({ earrings: true, bangles: true, necklace: true, gajra: true, skin: '#C98B62', skin2: '#B07856' },
+  { hairStyle: 'bun', top: '#B3122E', topD: '#8A0D22', cape: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#B3122E', d: '#8A0D22', b: C.gold, w: 225, pattern: 'sequin', pc: C.gold } });
+const MUMMY_P = dress({ hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, wide: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18' },
+  { top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });

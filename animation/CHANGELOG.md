@@ -925,3 +925,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `collegeCorridorBG`, `tagPillSVG`.
 - cast: `AVNI_C` (oversized tee / dusty-rose lehenga), `ROSE_C`, `POOJA_C`, `AARAV_C` (denim shirt / ivory sherwani).
+
+## 2026-12-17: Ghar se door, PG
+
+- props: `pgRoomBG`, `kitchenBG`, `videoCallSVG` (full-body caller inside a call card), `mapLineSVG`, `kurtaHangerSVG`, `jeansFoldSVG`.
+- cast: `RIDDHI_P`, `TEAL_P`, `TANVI_P`, `SHRUTI_P`, `MUMMY_P`.

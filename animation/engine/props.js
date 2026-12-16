@@ -3627,3 +3627,55 @@ function tagPillSVG(text, col = '#FFFFFF') {
   const w = text.length * 17 + 46;
   return `<rect x="${-w / 2}" y="-26" width="${w}" height="52" rx="26" fill="${col}" stroke="${OL}" stroke-width="4"/><circle cx="${-w / 2 + 20}" cy="0" r="7" fill="${C.red}"/><text x="12" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${text}</text>`;
 }
+
+// ===== Ghar se door, PG (2026-12-17): PG room, kitchen, video-call card, distance map line, kurta hangers =====
+// pgRoomBG(id): a small PG room: pale blue wall, a single bed on each side (headboards at the edges), a backpack on the
+// floor, a tiny wall shelf (top-left) with a water bottle, a calendar (top-right) and a window; floor at FLOOR
+function pgRoomBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#DCE8EF"/><rect y="${FLOOR - 250}" width="${W}" height="250" fill="#C9DAE4"/>` +
+    `<rect x="430" y="440" width="220" height="250" rx="8" fill="#CFE6F2" stroke="${OL}" stroke-width="${OW}"/><path d="M540,440 V690 M430,565 H650" stroke="${OL}" stroke-width="6"/>` +
+    `<rect x="40" y="470" width="150" height="16" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="4"/><rect x="70" y="400" width="34" height="70" rx="10" fill="#6FB7E0" stroke="${OL}" stroke-width="4"/><rect x="124" y="420" width="44" height="50" rx="4" fill="#F2C14E" stroke="${OL}" stroke-width="4"/>` +
+    `<g transform="translate(960,540) rotate(-4)"><rect x="-60" y="-70" width="120" height="140" rx="8" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-60" y="-70" width="120" height="34" rx="8" fill="${C.red}"/><text y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="52" fill="${C.text}">17</text></g>`;
+  s += `<g transform="translate(150,${FLOOR - 120})">${bedSVG(0, 0, 300, '#7FA7C9').replace('<g transform="translate(0,0)">', '<g>')}</g>`;
+  s += `<g transform="translate(930,${FLOOR - 120}) scale(-1,1)">${bedSVG(0, 0, 300, '#E39AAE')}</g>`;
+  s += `<g transform="translate(330,${FLOOR - 10})"><path d="M-55,0 V-110 Q-55,-150 0,-150 Q55,-150 55,-110 V0 Z" fill="#3E6E8E" stroke="${OL}" stroke-width="${OW}"/><rect x="-36" y="-80" width="72" height="54" rx="10" fill="#2F5670" stroke="${OL}" stroke-width="4"/><path d="M-30,-150 Q0,-185 30,-150" fill="none" stroke="${OL}" stroke-width="6"/></g>`;
+  return s + floorSVG('#B8A58C');
+}
+// kitchenBG(id): a home kitchen: tiled wall, a counter with a gas stove and a pressure cooker, a shelf of steel jars,
+// floor at FLOOR (for a parent on a video call)
+function kitchenBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#F5EEDC"/>`;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) s += `<rect x="${c * 120 + 4}" y="${560 + r * 70}" width="112" height="62" rx="4" fill="#E7F0EC" stroke="#C9D6CF" stroke-width="3"/>`;
+  s += `<rect x="80" y="430" width="920" height="18" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>` +
+    [140, 240, 340, 760, 860, 960].map((x, i) => `<rect x="${x - 34}" y="${350}" width="68" height="80" rx="10" fill="${i % 2 ? '#C9CED6' : '#B8BEC8'}" stroke="${OL}" stroke-width="4"/><rect x="${x - 38}" y="340" width="76" height="14" rx="6" fill="#9AA2AE" stroke="${OL}" stroke-width="3"/>`).join('') +
+    `<rect x="0" y="${FLOOR - 200}" width="${W}" height="200" fill="#C9955E" stroke="${OL}" stroke-width="${OW}"/><rect x="0" y="${FLOOR - 220}" width="${W}" height="30" fill="#E8E1D3" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<g transform="translate(820,${FLOOR - 220})"><rect x="-120" y="-24" width="240" height="24" rx="6" fill="#2E2E33" stroke="${OL}" stroke-width="4"/><path d="M-50,-24 v-8 h-40 v8 M90,-24 v-8 h-40 v8" stroke="${OL}" stroke-width="4" fill="none"/>` +
+    `<rect x="-90" y="-110" width="80" height="78" rx="18" fill="#C9CED6" stroke="${OL}" stroke-width="4"/><rect x="-70" y="-130" width="40" height="22" rx="6" fill="#2E2E33" stroke="${OL}" stroke-width="3"/></g>`;
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#BFA98A"/>`;
+}
+// videoCallSVG(id, w, h, name, scene, o): a generic video-call card centred on (0,0) (no app logo): the caller's name and
+// a call timer at the top, the caller's `scene` (full-frame W x H, people on FLOOR) clipped inside and scaled to the
+// card's width, a small self-view box (o.self: inner SVG, drawn 1080-wide) and a red hang-up button at the bottom
+function videoCallSVG(id, w, h, name, scene, o = {}) {
+  const pw = w - 30, ph = h - 30, sc = pw / W, ty = ph - (FLOOR + 90) * sc;
+  return `<g id="${id}"><rect x="${-w / 2 + 8}" y="${-h / 2 + 12}" width="${w}" height="${h}" rx="40" fill="${OL}" opacity=".25"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="40" fill="#1E1E24" stroke="${OL}" stroke-width="5"/>` +
+    `<clipPath id="${id}-cp"><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" rx="30"/></clipPath><g clip-path="url(#${id}-cp)"><g transform="translate(${-pw / 2},${-ph / 2 + ty}) scale(${sc})">${scene}</g>` +
+    `<rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="110" fill="#000" opacity=".35"/></g>` +
+    `<text x="0" y="${-ph / 2 + 50}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#fff">${name}</text><text x="0" y="${-ph / 2 + 88}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="#D8D2E8">📹 ${o.sub || 'Video call · 00:42'}</text>` +
+    (o.self ? `<g transform="translate(${pw / 2 - 110},${-ph / 2 + 200})"><rect x="-80" y="-110" width="160" height="220" rx="18" fill="#DCE8EF" stroke="#fff" stroke-width="5"/><clipPath id="${id}-sc"><rect x="-80" y="-110" width="160" height="220" rx="18"/></clipPath><g clip-path="url(#${id}-sc)">${o.self}</g></g>` : '') +
+    `<g transform="translate(0,${ph / 2 - 70})"><circle r="44" fill="#E23D3D" stroke="${OL}" stroke-width="4"/><path d="M-24,4 Q0,-16 24,4" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g></g>`;
+}
+// mapLineSVG(a, b, km): a "home —— 300 km —— city" pill centred on (0,0): two end labels and a dashed line with a pin
+function mapLineSVG(a, b, km, w = 900) {
+  return `<rect x="${-w / 2}" y="-46" width="${w}" height="92" rx="46" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
+    `<text x="${-w / 2 + 30}" y="12" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${a}</text><text x="${w / 2 - 30}" y="12" text-anchor="end" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${b}</text>` +
+    `<path d="M-150,0 H150" stroke="${C.red}" stroke-width="6" stroke-dasharray="14 12"/><rect x="-70" y="-24" width="140" height="48" rx="24" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${km}</text>`;
+}
+// kurtaHangerSVG(col, sc): a plain kurti on a hanger (hook at (0,0)); jeansFoldSVG(col): a pair of folded jeans
+function kurtaHangerSVG(col = '#E2A93B', sc = 1, col2 = '#C48C24') {
+  return `<g transform="scale(${sc})"><path d="M0,0 v14 M-40,40 L0,14 L40,40" fill="none" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-44,40 L-74,70 L-60,96 L-40,80 L-46,250 H46 L40,80 L60,96 L74,70 L44,40 Q0,58 -44,40 Z" fill="${col}" stroke="${OL}" stroke-width="5"/><path d="M0,48 V120" stroke="${col2}" stroke-width="6"/></g>`;
+}
+function jeansFoldSVG(col = '#3F5A82') {
+  return `<rect x="-70" y="-22" width="140" height="44" rx="10" fill="${col}" stroke="${OL}" stroke-width="4"/><path d="M-50,-4 h100" stroke="#C9A24A" stroke-width="3" stroke-dasharray="6 6"/>`;
+}
