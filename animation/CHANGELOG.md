@@ -935,3 +935,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `rainbowGlowSVG`, `hangSignSVG`.
 - cast: `PIHU_B` (four theme looks incl. a gown and a sharara), `BM_THEMES`, `BM_FRIENDS` + `bmDress()` for matching squads.
+
+## 2026-12-17: Dukaan online kyun
+
+- props: `shopFrontSVG`, `shopListScreen`.
+- cast: `RAKESH_S`, `DISHA_S`, `SHOP_WALKINS`.

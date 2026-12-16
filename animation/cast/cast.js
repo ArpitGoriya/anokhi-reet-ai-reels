@@ -1189,3 +1189,15 @@ function bmDress(base, th) {
   const [c, d] = { lilac: ['#B9A2E3', '#9A82C9'], peach: ['#F6B08E', '#E08F6D'], mint: ['#9FDCC4', '#7EC2A8'], yellow: ['#F5C531', '#D9A61C'] }[th];
   return dress(base, { top: c, topD: d, cape: '#FFFFFF', border: C.gold, necklace: true, skirt: { c, d, b: C.gold, w: 215 } });
 }
+
+// Dukaan online kyun (2026-12-17): shop owner Rakeshbhai (RAKESH_S, 45, cream shirt, measuring tape round his neck,
+// calm), customer Disha (DISHA_S; not the saas reel's Disha), and walk-in customers (SHOP_WALKINS) for the busy shop.
+const RAKESH_S = dress({ male: true, hairStyle: 'short', mustache: true, skin: '#B07550', skin2: '#97613F', hair: '#3A2E28' },
+  { top: '#F1E6CF', topD: '#D9CBAE', collar: true, buttons: true, tape: true, sleeveTo: .5, pants: { c: '#5B5248', d: '#463F37', hem: 30 } });
+const DISHA_S = dress({ earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { hairStyle: 'pony', top: '#4FA3A5', topD: '#3A8587', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const SHOP_WALKINS = [
+  dress({ earrings: true, bangles: true, skin: '#B77B55', skin2: '#9E6644', hair: '#140D09' }, { hairStyle: 'braid', top: '#E06A8A', topD: '#C24F70', pants: { c: '#FFFFFF', d: '#E6E0D9', hem: 150 } }),
+  dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' }, { top: '#5B7FB5', topD: '#47679A', collar: true, buttons: true, pants: { c: '#2E3A52', d: '#222B3E', hem: 30 } }),
+  dress({ earrings: true, glasses: true, skin: '#D19A72', skin2: '#B9825C', hair: '#2A1E18' }, { hairStyle: 'bun', top: '#F2C14E', topD: '#D9A61C', pants: { c: '#3F5A82', d: '#30476A', hem: 30 } }),
+];

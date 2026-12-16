@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -39,7 +39,7 @@
 - The appointment/trial flow (scene 6 shows it directly).
 - Auto-DM for SHOP: shop onboarding steps or the WhatsApp number.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-16)
 
 Script: [script.txt](script.txt)
 
@@ -74,6 +74,35 @@ Comment SHOP 👇
 ```
 
 **Pinned comment:** Aapki dukaan kis sheher mein hai? 👇
+
+## Voice
+
+- Male (Sadachbia) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/male-dk-take1-tight.mp3`
+  (pauses 0.35 s, 33.5 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 13. faster-whisper matched 58 of 114 words, so every start was set by hand from the voice's pauses.
+- **The "Rental shop owners 🏪" strip was left out:** at the top it sat in Instagram's header and was too small to
+  read; the opening title says "Rental dukaan hai? 🏪" instead.
+
+## Video storyboard (video 1: `output/2026-12-17-dukaan-online-kyun.mp4`, 35.2 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–3.9 s | Rakesh Dresses (empty) | Racks full, no customers, a fly buzzing; Rakeshbhai (cream shirt, measuring tape) raises a hand · "Rental dukaan hai? 🏪 Ye ZAROOR suno 👂" |
+| 2 | 3.9–9.2 s | Disha's home | Disha with her phone by the sofa; a search bar types "lehenga on rent near me"; chips "Outfit 👗 · Size 📏 · Rent 🏷️" · "Customer pehle PHONE pe dhoondhta hai 📱" |
+| 3 | 9.2–11.9 s | home + phone | "? ? ?" results: Shree Fashion, Navrang Rentals, Krishna Dresses; she taps one and walks off · "Jo DIKHTA hai, wahi BIKTA hai 👀" |
+| 4 | 11.9–17.0 s | street | Rakesh Dresses (empty, fly) and Shree Fashion side by side; Disha walks past his shop, eyes on her phone, to the other · "Maal achha ✅ · Online nahi ❌" → "= Customer NAHI 😩" |
+| 5 | 17.0–18.8 s | shop + phone | Rakeshbhai with the "? ? ?" app: "🏪 Rakesh Dresses" and his outfits · "Ek app pe apni dukaan list karo 📲" |
+| 6 | 18.8–23.3 s | Disha's home | She sees his outfits, taps a red lehenga ✓ → "📅 Appointment Booked ✓" · "📲 Customer dekhta hai" → "📅 Appointment ✓" |
+| 7 | 23.3–25.4 s | Rakesh Dresses | Disha walks in holding up her phone; Rakeshbhai holds up the same red lehenga · "🏪 Seedha AAPKI dukaan" |
+| 8 | 25.4–28.9 s | shop | Rakeshbhai counts; a plain green "? ? ?" chat sends photos; badges "✅ WhatsApp se shuru · ✅ Apni city ke customers · ✅ Aasaan setup" · "Shuru karna AASAAN 👍" |
+| 9 | 28.9–31.0 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 10 | 31.0–35.2 s | Rakesh Dresses (busy) | The same shop, now with 4 customers holding phones; Rakeshbhai points down at us; comment box types SHOP; logo |
+
+## Library additions
+
+- props: `shopFrontSVG` (a rental shop front for street scenes), `shopListScreen` (generic search results: query,
+  Outfit/Size/Rent chips, three shop cards, a tap ring).
+- cast: `RAKESH_S` (shop owner with a measuring tape), `DISHA_S`, `SHOP_WALKINS` (three walk-in customers).
 
 ## Teammate changes
 

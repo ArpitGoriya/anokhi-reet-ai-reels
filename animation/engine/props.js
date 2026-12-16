@@ -3692,3 +3692,35 @@ function hangSignSVG(text, w = 420) {
   return `<path d="M${-w / 2 + 40},-80 L${-w / 2 + 60},-34 M${w / 2 - 40},-80 L${w / 2 - 60},-34" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-86" r="8" fill="${OL}"/><path d="M${-w / 2 + 40},-80 Q0,-100 ${w / 2 - 40},-80" fill="none" stroke="${OL}" stroke-width="4"/>` +
     `<rect x="${-w / 2}" y="-36" width="${w}" height="72" rx="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${text}</text>`;
 }
+
+// ===== Dukaan online kyun (2026-12-17): shop fronts on a street, a shop list screen, a "top strip" label =====
+// shopFrontSVG(name, o): a rental shop front, 460 wide, its bottom on (0,0): sign board (name), striped awning (o.awn),
+// a glass window with a small rack of outfits, an open door; o.wall colour
+function shopFrontSVG(name, o = {}) {
+  const wall = o.wall || '#E8A33D', awn = o.awn || '#C0262D';
+  let s = `<rect x="-230" y="-760" width="460" height="760" fill="${wall}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-200" y="-730" width="400" height="100" rx="12" fill="url(#mar)" stroke="${OL}" stroke-width="${OW}"/><text y="-666" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#F7E6C4">${name}</text>`;
+  for (let i = 0; i < 8; i++) s += `<path d="M${-240 + i * 60},-610 h60 l-8,70 h-44 z" fill="${i % 2 ? '#FFF8EC' : awn}" stroke="${OL}" stroke-width="4"/>`;
+  s += `<rect x="-200" y="-520" width="230" height="330" rx="8" fill="#CFE6F2" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-190,-490 H20" stroke="${C.goldTan}" stroke-width="6"/>` +
+    [[C.lehenga, C.lehengaDark], [C.emerald, C.emeraldDark], [C.pink, C.pinkDark]].map(([c, d], i) => `<g transform="translate(${-150 + i * 65},-440)">${lehengaHangerSVG('', { c, d }, .36)}</g>`).join('') +
+    `<rect x="60" y="-460" width="140" height="460" rx="8" fill="#5B3A1E" stroke="${OL}" stroke-width="${OW}"/><circle cx="180" cy="-230" r="8" fill="${C.gold}"/>`;
+  return s;
+}
+// shopListScreen(id, names): a phone search-results screen for phoneSVG(…, 560, 1000, inner): a "? ? ?" header, the
+// query, filter chips Outfit / Size / Rent and three shop cards `${id}-k0..2` (hidden; pop them) with a small rack
+// picture, the shop name and "Lehenga · Sherwani"; `${id}-tap` is a tap ring on card 0 (hidden)
+function shopListScreen(id, names = ['Shop 1', 'Shop 2', 'Shop 3']) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#FFFDF7"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-380 L-264,-380 Z" fill="#7A1B2A"/><text x="-230" y="-420" font-family="Inter" font-weight="900" font-size="30" fill="#F7E6C4">? ? ?</text>` +
+    `<rect x="-234" y="-356" width="468" height="64" rx="32" fill="#F1ECE4" stroke="${OL}" stroke-width="3"/><text x="-206" y="-314" font-family="Inter" font-weight="700" font-size="24" fill="#655C57">🔍 lehenga on rent near me</text>` +
+    ['Outfit', 'Size', 'Rent'].map((c, i) => `<rect x="${-234 + i * 158}" y="-272" width="144" height="52" rx="26" fill="#fff" stroke="${OL}" stroke-width="3"/><text x="${-162 + i * 158}" y="-238" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="${C.text}">${c}</text>`).join('');
+  names.forEach((n, i) => {
+    const y = -190 + i * 210;
+    s += `<g id="${id}-k${i}" opacity="0"><rect x="-234" y="${y}" width="468" height="188" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
+      `<rect x="-216" y="${y + 18}" width="150" height="152" rx="14" fill="#FBE7D4"/>` +
+      [[C.lehenga, C.lehengaDark], [C.emerald, C.emeraldDark]].map(([c, d], j) => `<g transform="translate(${-176 + j * 70},${y + 120})">${lehengaHangerSVG('', { c, d }, .28)}</g>`).join('') +
+      `<text x="-44" y="${y + 80}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">🏪 ${n}</text><text x="-44" y="${y + 126}" font-family="Inter" font-weight="700" font-size="24" fill="#655C57">Lehenga · Sherwani</text></g>`;
+  });
+  return s + `<circle id="${id}-tap" cx="0" cy="-96" r="60" fill="none" stroke="${C.gold}" stroke-width="10" opacity="0"/>`;
+}
