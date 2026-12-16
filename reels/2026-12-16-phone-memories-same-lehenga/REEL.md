@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16 (post: Wed 16 Dec, 3:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -24,7 +24,7 @@
 - Pihu: "Is saal Anokhi Reet se kuch naya rent kar" → "Is saal ek app se kuch naya rent kar"; phone shows "? ? ?";
   reveal "Aur woh app? अनोखी रीत।" before the CTA. No amounts anywhere.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-16)
 
 Script: [script.txt](script.txt)
 
@@ -62,6 +62,38 @@ Comment LEHENGA 👇
 ```
 
 **Pinned comment:** Aapke phone ki memories mein kaunsa outfit sabse zyada baar dikhta hai? 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-pm-take1-tight.mp3`
+  (pauses 0.35 s, 52.1 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 22. faster-whisper matched 62 of 149 words, so every start was set by hand from the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-16-phone-memories-same-lehenga.mp4`, 53.4 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.9 s | bedroom at night | Kinjal (lilac pyjamas) by her bed, phone glow on her; a "✨ Memories · 3 saal pehle aaj…" pop-up · "Phone ki MEMORIES… aur SAME lehenga 😭" |
+| 2 | 4.9–7.4 s | Memories card | Photo 1: yellow-marigold wedding, Kinjal in the magenta lehenga · "2023 📸 · magenta lehenga" |
+| 3 | 7.4–12.7 s | Memories card | Photo 2: pink-floral wedding, same lehenga · "2024 📸" · 😬 |
+| 4 | 12.7–15.3 s | Memories card | Photo 3: blue-lights wedding, same lehenga · "2025 📸" · 🤦‍♀️ |
+| 5 | 15.3–18.2 s | bedroom at night | The three cards side by side above Kinjal, who covers her face · "3 saal · 3 shaadi · 1 LEHENGA 😭" |
+| 6 | 18.2–22.4 s | bedroom at night | Generic family group chat: Mummy "Shaadi ki photos 📸😍", Pihu "Di kitni pyaari 💕", Mausi "Ye wala PHIR se? 👀"; Kinjal hides her face, 🙈 |
+| 7 | 22.4–26.6 s | home | Kinjal opens the almari: the magenta lehenga again · "Is saal bhi cousin ki shaadi 💍" → "Phir WAHI lehenga? 😩" |
+| 8 | 26.6–31.3 s | home | Pihu (yellow kurti) marches in and grabs the phone · "BAS! 😤" → "Is saal ek app se kuch NAYA rent kar 😤" |
+| 9 | 31.3–35.0 s | phone | "? ? ?" app: 🎉 Shaadi → emerald-gold card picked → Booked ✓ · "Emerald-gold 💚 · 📅 Trial ✓" |
+| 10 | 35.0–35.9 s | bedroom | Kinjal twirls in emerald-gold at a standing mirror · "Ekdum NAYA look ✨" |
+| 11 | 35.9–39.9 s | mint | "Memories mein koi outfit baar baar? 👇" · comments "Haan 😭", "Ek kurta 5 saal se 🙈", "Main hamesha naya 😎", "Mera bhi magenta 😂" |
+| 12 | 39.9–44.0 s | white-gold wedding, fairy lights | Kinjal in emerald-gold; Mausi turns, surprised · "Shaadi mein… Mausi 👀" → "Arre! Is baar toh kuch ALAG! 😍" |
+| 13 | 44.0–47.1 s | Memories card | "Ek saal pehle aaj · 2026": Kinjal in emerald-gold, sparkles · "Agle saal ki memory: NAYI 😎" |
+| 14 | 47.1–49.3 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 15 | 49.3–53.4 s | mint | Kinjal in emerald-gold waving and Pihu (full body), comment box types LEHENGA, logo · "Har saal naya lehenga 💚" |
+
+## Library additions
+
+- props: `memoryCardSVG` (a generic "✨ Memories" photo card, no app logo, story bars, year tag; draws any scene as the
+  photo), `nightOverlaySVG` (night veil with a phone-glow hole).
+- cast: `KINJAL_PM` (.home / .mag / .em), `PIHU_PM`, `MAG_PM`, `EM_PM`. Mausi = `MAUSI_G`.
 
 ## Teammate changes
 

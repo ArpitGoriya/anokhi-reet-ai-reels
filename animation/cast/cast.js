@@ -1105,3 +1105,17 @@ const TRUCK_GIRLS = [
   dress({ earrings: true, bangles: true, glasses: true, skin: '#B77B55', skin2: '#9E6644', hair: '#140D09', hairStyle: 'long' }, TRUCK_RED),
   dress({ earrings: true, bangles: true, bindi: true, skin: '#D39B74', skin2: '#BC845E', hair: '#3A2416', hairStyle: 'bun' }, TRUCK_RED),
 ];
+
+// Phone memories same lehenga (2026-12-16): Kinjal (KINJAL_PM; not KINJAL / KINJAL_C / KINJAL_M): .home lilac pyjama set,
+// .mag her old magenta lehenga (in every photo), .em the new emerald-gold lehenga; cousin Pihu (PIHU_PM, yellow kurti).
+// MAG_PM / EM_PM = hanger looks. Mausi = MAUSI_G.
+const KINJAL_PM_BASE = { earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const MAG_PM = { c: '#C2185B', d: '#99124A', b: C.gold, pattern: 'border', pc: '#F2C14E', dupatta: '#F06A9A' };
+const EM_PM = { c: C.emerald, d: C.emeraldDark, b: C.gold, pattern: 'sequin', pc: '#F2C14E', dupatta: '#F2C14E' };
+const KINJAL_PM = {
+  home: dress(KINJAL_PM_BASE, { hairStyle: 'bun', top: '#C9B8EC', topD: '#A996D6', pants: { c: '#C9B8EC', d: '#A996D6', hem: 30 } }),
+  mag: dress(KINJAL_PM_BASE, { hairStyle: 'braid', bindi: true, necklace: true, top: MAG_PM.c, topD: MAG_PM.d, cape: MAG_PM.dupatta, border: C.gold, skirt: { c: MAG_PM.c, d: MAG_PM.d, b: C.gold, w: 210, pattern: 'border', pc: '#F2C14E' } }),
+  em: dress(KINJAL_PM_BASE, { hairStyle: 'braid', gajra: true, bindi: true, necklace: true, top: EM_PM.c, topD: EM_PM.d, cape: '#F2C14E', border: C.gold, embroidery: true, skirt: { c: EM_PM.c, d: EM_PM.d, b: C.gold, w: 225, pattern: 'sequin', pc: '#F2C14E' } }),
+};
+const PIHU_PM = dress({ earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#2A1A10' },
+  { hairStyle: 'long', top: '#F5C531', topD: '#D9A61C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });

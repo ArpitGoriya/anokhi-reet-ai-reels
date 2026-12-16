@@ -3547,3 +3547,21 @@ function dustbinSVG(sc = 1) {
 function shareIconSVG(r = 60) {
   return `<circle r="${r}" fill="#fff" stroke="${OL}" stroke-width="5"/><path d="M${-r * .5},${-r * .05} L${r * .5},${-r * .42} L${r * .18},${r * .5} L${r * .02},${r * .08} Z M${r * .02},${r * .08} L${r * .5},${-r * .42}" fill="#3D7FC1" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
 }
+
+// ===== Phone memories same lehenga (2026-12-16) =====
+// memoryCardSVG(id, w, h, head, scene, o): a generic phone "Memories" photo card centred on (0,0), no app logo: story
+// bars at the top (o.bars count, o.cur = how many are full), a "✨ Memories" line and a head text (e.g. "3 saal pehle
+// aaj"), and the photo: `scene` is drawn in full-frame coordinates (W x H) and scaled to the card's width, showing the
+// floor part (people stand on FLOOR); a year tag bottom-left (o.year, `${id}-yr`).
+function memoryCardSVG(id, w, h, head, scene, o = {}) {
+  const pw = w - 40, ph = h - 170, sc = pw / W, ty = ph - (FLOOR + 70) * sc, bars = o.bars || 3, cur = o.cur || 1, bw = (pw - (bars - 1) * 10) / bars;
+  return `<g id="${id}"><rect x="${-w / 2 + 8}" y="${-h / 2 + 12}" width="${w}" height="${h}" rx="34" fill="${OL}" opacity=".25"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="34" fill="#1E1E24" stroke="${OL}" stroke-width="5"/>` +
+    [...Array(bars)].map((_, i) => `<rect x="${-pw / 2 + i * (bw + 10)}" y="${-h / 2 + 22}" width="${bw}" height="8" rx="4" fill="#fff" opacity="${i < cur ? 1 : .35}"/>`).join('') +
+    `<text x="${-pw / 2}" y="${-h / 2 + 78}" font-family="Inter" font-weight="900" font-size="34" fill="#fff">✨ Memories</text><text x="${-pw / 2}" y="${-h / 2 + 122}" font-family="Inter" font-weight="700" font-size="30" fill="#D8D2E8">${head}</text>` +
+    `<clipPath id="${id}-cp"><rect x="${-pw / 2}" y="${-h / 2 + 150}" width="${pw}" height="${ph}" rx="20"/></clipPath><g clip-path="url(#${id}-cp)"><g transform="translate(${-pw / 2},${-h / 2 + 150 + ty}) scale(${sc})">${scene}</g></g>` +
+    (o.year ? `<g id="${id}-yr" transform="translate(${-pw / 2 + 90},${h / 2 - 60})"><rect x="-74" y="-34" width="148" height="68" rx="34" fill="#fff" stroke="${OL}" stroke-width="4"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${o.year}</text></g>` : '') + `</g>`;
+}
+// nightOverlaySVG(cx, cy): a dark-blue night veil over the whole frame with a soft phone-glow hole at (cx, cy)
+function nightOverlaySVG(id, cx, cy, r = 260) {
+  return `<radialGradient id="${id}-g" cx="${cx}" cy="${cy}" r="${r}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0E1330" stop-opacity="0"/><stop offset=".55" stop-color="#0E1330" stop-opacity=".25"/><stop offset="1" stop-color="#0E1330" stop-opacity=".62"/></radialGradient><rect id="${id}" width="${W}" height="${H}" fill="url(#${id}-g)"/>`;
+}

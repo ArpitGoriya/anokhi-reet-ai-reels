@@ -910,3 +910,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `garbageTruckSVG`, `clothesPileSVG`, `landfillBG` + `smokeRise`, `stopwatchSVG`, `factCardSVG`, `dustbinSVG`, `shareIconSVG`.
 - grey-to-colour turn with a CSS saturate filter on a scene group.
 - cast: `ANAYA_T`, `TRUCK_GIRLS`, `TRUCK_RED`.
+
+## 2026-12-16: Phone memories same lehenga
+
+- props: `memoryCardSVG` (generic Memories photo card), `nightOverlaySVG` (night veil with phone glow).
+- cast: `KINJAL_PM` (pyjamas / magenta lehenga / emerald-gold lehenga), `PIHU_PM`, `MAG_PM`, `EM_PM`.
