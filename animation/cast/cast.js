@@ -1119,3 +1119,5 @@ const KINJAL_PM = {
 };
 const PIHU_PM = dress({ earrings: true, bangles: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#2A1A10' },
   { hairStyle: 'long', top: '#F5C531', topD: '#D9A61C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+// Mausi in a royal-blue silk saree for the Phone memories wedding (Dhruvi, round 1, 2026-12-16)
+const MAUSI_BLUE = dress(MAUSI_G, { top: '#2F5FB3', topD: '#234A8F', pallu: '#8FB4EC', border: C.gold, skirt: { c: '#2F5FB3', d: '#234A8F', b: C.gold, w: 210, saree: true }, drape: { c: '#2F5FB3', b: C.gold } });

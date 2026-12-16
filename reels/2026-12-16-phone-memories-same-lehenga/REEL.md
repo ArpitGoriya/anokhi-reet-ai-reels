@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16 (post: Wed 16 Dec, 3:30 PM)
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made (round 1 feedback applied), waiting for feedback
 
 ## Brief
 
@@ -100,7 +100,11 @@ Comment LEHENGA 👇
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14).
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
 - Generic "Memories" UI, no Google / Apple / Facebook logo; three clearly different weddings (brief).
+- Mausi wears a royal-blue saree at the wedding (`MAUSI_BLUE`), not green (Dhruvi, 2026-12-16).
 
 ## Feedback
 
-(waiting)
+### Round 1 (Dhruvi, 2026-12-16) → video 2 (`output/2026-12-16-phone-memories-same-lehenga-v2.mp4`)
+
+- "At 40 seconds change the Mausi's saree colour to blue": Mausi now wears a royal-blue silk saree with a light-blue
+  pallu and gold border (`MAUSI_BLUE` in cast.js). Same in the family chat? (the chat has no picture of her, so no change.)

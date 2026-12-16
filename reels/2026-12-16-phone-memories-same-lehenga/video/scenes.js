@@ -2,7 +2,7 @@
 // Kinjal (KINJAL_PM: .home lilac pyjamas, .mag old magenta lehenga, .em new emerald-gold) narrates; cousin Pihu (PIHU_PM);
 // Mausi (MAUSI_G). Generic "Memories" cards (memoryCardSVG), no app logos; three clearly different weddings
 // (weddingThemeBG marigold / pink / blue). Full bodies in every scene. App = "ek app" / "? ? ?" until the reveal.
-const KJ = KINJAL_PM, PH = PIHU_PM, MS = MAUSI_G;
+const KJ = KINJAL_PM, PH = PIHU_PM, MS = MAUSI_BLUE;
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
 const feet = sc => FLOOR + 40 - 372 * sc;
 const flash = (id, col = '#fff') => `<rect id="${id}" width="${W}" height="${H}" fill="${col}" opacity="0"/>`;
