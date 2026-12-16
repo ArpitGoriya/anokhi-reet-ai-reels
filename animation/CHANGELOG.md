@@ -930,3 +930,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `pgRoomBG`, `kitchenBG`, `videoCallSVG` (full-body caller inside a call card), `mapLineSVG`, `kurtaHangerSVG`, `jeansFoldSVG`.
 - cast: `RIDDHI_P`, `TEAL_P`, `TANVI_P`, `SHRUTI_P`, `MUMMY_P`.
+
+## 2026-12-17: Bridesmaid indradhanush
+
+- props: `rainbowGlowSVG`, `hangSignSVG`.
+- cast: `PIHU_B` (four theme looks incl. a gown and a sharara), `BM_THEMES`, `BM_FRIENDS` + `bmDress()` for matching squads.

@@ -3679,3 +3679,16 @@ function kurtaHangerSVG(col = '#E2A93B', sc = 1, col2 = '#C48C24') {
 function jeansFoldSVG(col = '#3F5A82') {
   return `<rect x="-70" y="-22" width="140" height="44" rx="10" fill="${col}" stroke="${OL}" stroke-width="4"/><path d="M-50,-4 h100" stroke="#C9A24A" stroke-width="3" stroke-dasharray="6 6"/>`;
 }
+
+// ===== Bridesmaid indradhanush (2026-12-17): rainbow glow, theme-wardrobe sign, booking card stack =====
+// rainbowGlowSVG(id, r): a soft rainbow fan of 6 arcs centred on (0,0) (opening upward), hidden; grow it with
+// tf(el, 0, 0, k) and fade with op (a wardrobe that "bursts" into colour)
+function rainbowGlowSVG(id, r = 360) {
+  const cols = ['#E5484D', '#F5A524', '#F5D524', '#5CC489', '#4C8CE0', '#9A6BE0'];
+  return `<g id="${id}" opacity="0">` + cols.map((c, i) => `<path d="M${-(r - i * 34)},0 A${r - i * 34},${r - i * 34} 0 0 1 ${r - i * 34},0" fill="none" stroke="${c}" stroke-width="30" stroke-linecap="round" opacity=".85"/>`).join('') + `</g>`;
+}
+// hangSignSVG(text, w): a little wooden sign hanging from two strings, centred on (0,0) (e.g. "🌈 Theme Wardrobe")
+function hangSignSVG(text, w = 420) {
+  return `<path d="M${-w / 2 + 40},-80 L${-w / 2 + 60},-34 M${w / 2 - 40},-80 L${w / 2 - 60},-34" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-86" r="8" fill="${OL}"/><path d="M${-w / 2 + 40},-80 Q0,-100 ${w / 2 - 40},-80" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="${-w / 2}" y="-36" width="${w}" height="72" rx="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${text}</text>`;
+}

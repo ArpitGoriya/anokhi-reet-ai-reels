@@ -1169,3 +1169,23 @@ const SHRUTI_P = dress({ earrings: true, bangles: true, necklace: true, gajra: t
   { hairStyle: 'bun', top: '#B3122E', topD: '#8A0D22', cape: '#F2A08F', border: C.gold, embroidery: true, skirt: { c: '#B3122E', d: '#8A0D22', b: C.gold, w: 225, pattern: 'sequin', pc: C.gold } });
 const MUMMY_P = dress({ hairStyle: 'bun', sindoor: true, bangles: true, earrings: true, necklace: true, wide: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1E18' },
   { top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });
+
+// Bridesmaid indradhanush (2026-12-17): Pihu (PIHU_B; not PIHU_PM) .home white kurti, and her four theme looks
+// .lilac lehenga, .peach lehenga, .mint gown, .yellow sharara; BM_THEMES = [key, bride, label, colour, bg] per wedding;
+// BM_FRIENDS = three friend bases dressed in each theme with bmDress(base, theme) for the squad photos.
+const PIHU_B_BASE = { earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const PIHU_B = {
+  home: dress(PIHU_B_BASE, { hairStyle: 'long', top: '#FFFFFF', topD: '#E6E0D9', embroidery: true, pants: { c: '#F4B9C8', d: '#E39AAE', hem: 150 } }),
+  lilac: dress(PIHU_B_BASE, { hairStyle: 'long', necklace: true, bindi: true, top: '#B9A2E3', topD: '#9A82C9', cape: '#E3D7F7', border: C.gold, embroidery: true, skirt: { c: '#B9A2E3', d: '#9A82C9', b: C.gold, w: 222, pattern: 'sequin', pc: '#FFFFFF' } }),
+  peach: dress(PIHU_B_BASE, { hairStyle: 'braid', gajra: true, necklace: true, top: '#F6B08E', topD: '#E08F6D', cape: '#FBD9C8', border: C.gold, embroidery: true, skirt: { c: '#F6B08E', d: '#E08F6D', b: C.gold, w: 222, pattern: 'butti', pc: C.gold } }),
+  mint: dress(PIHU_B_BASE, { hairStyle: 'long', necklace: true, top: '#9FDCC4', topD: '#7EC2A8', sleeveTo: 1, skirt: { c: '#A8E2CB', d: '#82C8AE', b: '#82C8AE', w: 250 } }),
+  yellow: dress(PIHU_B_BASE, { hairStyle: 'braid', gajra: true, top: '#F5C531', topD: '#D9A61C', pallu: '#FFE8A3', border: '#E0457B', pants: { c: '#F5C531', d: '#D9A61C', flare: true, print: '#E0457B', hem: 130 } }),
+};
+const BM_THEMES = [['lilac', 'Riya', 'LILAC 💜', '#B9A2E3', '#EFE8FB'], ['peach', 'Sneha', 'PEACH 🍑', '#F6B08E', '#FDEBE2'], ['mint', 'Krupa', 'MINT 💚', '#9FDCC4', '#E2F6EE'], ['yellow', 'Isha', 'YELLOW 💛', '#F5C531', '#FFF5D6']];
+const BM_FRIENDS = [{ earrings: true, bangles: true, skin: '#B77B55', skin2: '#9E6644', hair: '#140D09', hairStyle: 'bun' },
+  { earrings: true, bangles: true, skin: '#D19A72', skin2: '#B9825C', hair: '#2A1E18', hairStyle: 'pony' },
+  { earrings: true, bangles: true, glasses: true, skin: '#A86B48', skin2: '#93593A', hair: '#1E140F', hairStyle: 'long' }];
+function bmDress(base, th) {
+  const [c, d] = { lilac: ['#B9A2E3', '#9A82C9'], peach: ['#F6B08E', '#E08F6D'], mint: ['#9FDCC4', '#7EC2A8'], yellow: ['#F5C531', '#D9A61C'] }[th];
+  return dress(base, { top: c, topD: d, cape: '#FFFFFF', border: C.gold, necklace: true, skirt: { c, d, b: C.gold, w: 215 } });
+}

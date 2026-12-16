@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-16
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -24,7 +24,7 @@
 - App only at the end: "chaaron Anokhi Reet pe list kar diye" → "chaaron **ek app pe rent pe** list kar diye"; phone
   "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-16)
 
 Script: [script.txt](script.txt)
 
@@ -58,6 +58,38 @@ Comment RENT 👇 Apni bride squad ko tag karo
 ```
 
 **Pinned comment:** Aapki saheli ki shaadi mein kaunsa theme colour tha? 👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-bm-take1-tight.mp3`
+  (pauses 0.35 s, 43.9 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 17, timed with faster-whisper (91 of 125 words matched), every start snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-17-bridesmaid-indradhanush.mp4`, 45.1 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–3.9 s | home | Pihu (white kurti) opens her wardrobe: lilac, peach, mint, yellow inside and a rainbow glows behind it 🌈 · "Bridesmaid THEME ke 4 outfits… ab almari mein 🌈" |
+| 2 | 3.9–5.6 s | blue-lights wedding | Squad photo, all in lilac, camera flash · "Riya ki shaadi · LILAC 💜" |
+| 3 | 5.6–7.0 s | pink floral wedding | Squad in peach · "Sneha ki shaadi · PEACH 🍑" |
+| 4 | 7.0–8.1 s | white-chandelier wedding | Squad in mint (Pihu in a mint gown) · "Krupa ki shaadi · MINT 💚" |
+| 5 | 8.1–9.7 s | marigold wedding | Squad in yellow (Pihu in a yellow sharara) · "Isha ki shaadi · YELLOW 💛" |
+| 6 | 9.7–13.4 s | cream | The four outfits pop in a row · "4 shaadi · 4 theme · 4 outfits 😩" |
+| 7 | 13.4–16.2 s | home | The wardrobe opens on the rainbow again, Pihu 😅 · "Almari mein INDRADHANUSH 🌈" |
+| 8 | 16.2–19.2 s | home | Pihu holds up the lilac lehenga · cloud "Lilac phir KAB? 🤷‍♀️" · "Par pehnungi kab? 🤔" |
+| 9 | 19.2–24.2 s | cream | 💡, then little bride squads in lilac and peach pop in · "Mere jaise aur bhi BRIDE SQUADS 👯‍♀️" + "Unhe bhi theme outfits chahiye 💜🍑💚" |
+| 10 | 24.2–27.0 s | phone | "? ? ?" app, "Meri listings · Rent par ✓": the four outfits pop in · "Lilac ✓ Peach ✓ Mint ✓ Yellow ✓" |
+| 11 | 27.0–31.5 s | mint | Booking cards pop: "Lilac lehenga · Squad 💜 ✓", "Peach lehenga · Squad 🍑 ✓", "Mint gown · Squad 💚 ✓" · "Bookings aane lagi 🔔" |
+| 12 | 31.5–35.0 s | peach | "Kitni shaadiyon mein theme outfit? 👇" · comments "3 😅", "5 🙈", "Har ek 😭", "Abhi 2 baaki 😂" |
+| 13 | 35.0–38.4 s | home | Wardrobe with a hanging sign "🌈 Theme Wardrobe", Pihu in lilac, thumbs up · "Ab meri almari…" → "Poore SHEHER ki theme wardrobe 😎" |
+| 14 | 38.4–40.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 15 | 40.5–45.1 s | lilac | Pihu in lilac (full body) waving by a rack of the four outfits; comment box types RENT; logo · "Apne outfits RENT par do, aur kamao ✨" |
+
+## Library additions
+
+- props: `rainbowGlowSVG` (a rainbow fan that grows behind something), `hangSignSVG` (a little hanging wooden sign).
+- cast: `PIHU_B` (.home / .lilac / .peach / .mint gown / .yellow sharara), `BM_THEMES`, `BM_FRIENDS` + `bmDress()`
+  (dress any friend in a theme colour for squad photos).
 
 ## Teammate changes
 
