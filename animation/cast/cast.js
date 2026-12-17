@@ -1306,3 +1306,10 @@ const HETAL_L = {
 };
 const DADI_L_YOUNG = dress({ hairStyle: 'bun', bindi: true, bangles: true, necklace: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
   { top: SILK_RED.c, topD: SILK_RED.d, pallu: SILK_RED.c, border: SILK_RED.b, skirt: { c: SILK_RED.c, d: SILK_RED.d, b: SILK_RED.b, w: 210, saree: true, pattern: 'border', pc: SILK_RED.b }, drape: { c: SILK_RED.c, b: SILK_RED.b } });
+
+// Packers teen dabbe (2026-12-18): Nidhi (NIDHI_P, grey t-shirt, hair tied back, jeans) and the packer Sonu bhaiya
+// (SONU_P, blue uniform shirt and cap, navy trousers).
+const NIDHI_P = dress({ hairStyle: 'bun', earrings: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { top: '#9AA0A8', topD: '#80868E', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
+const SONU_P = dress({ male: true, hairStyle: 'short', mustache: true, cap: '#2F5FA8', skin: '#A86B48', skin2: '#93593A', hair: '#140D09' },
+  { top: '#3C72C4', topD: '#2F5FA8', buttons: true, pants: { c: '#23324F', d: '#1A2640', hem: 20 } });

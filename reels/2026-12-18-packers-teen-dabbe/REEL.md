@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -24,7 +24,7 @@
   header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - Same-city move, as the brief's note asks (the new flat is in the same city; a small "Same city 📍" tag).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -59,6 +59,34 @@ Comment RENT 👇
 ```
 
 **Pinned comment:** Aapke ghar shift karte waqt sabse zyada dabbe kiske the? 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model, quota back), take 1 →
+  `output/female-pd-take1-tight.mp3` (pauses 0.35 s, 45.1 s). Clean ending (checked).
+- Captions: 16, timed with faster-whisper (120 of 144 words matched), starts snapped to the voice's pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-18-packers-teen-dabbe.mp4`, 46.3 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.3 s | half-packed flat | Sonu bhaiya (blue uniform, cap, tape roll) and Nidhi by three boxes "LEHENGA 1 · 2 · 3" · big text "3 DABBE sirf lehenge 📦😂" · "Madam, 3 dabbe SIRF lehengon ke?! 😳" |
+| 2 | 6.3–9.4 s | cream | Nidhi worried, Sonu pointing · "Aage jo bola, socho 👀" |
+| 3 | 9.4–13.7 s | half-packed flat | Boxes drop in one by one: KITCHEN ("Kitchen 1 🍽️"), BOOKS ("Books 1 📚"), LEHENGA 1/2/3 ("LEHENGA 3 👗👗👗"); Nidhi hides her face |
+| 4 | 13.7–17.6 s | half-packed flat | A bill unrolls (Kitchen 1, Books 1, Lehenga 3, "Per dabba 💸"); Sonu points at it · "Per dabba CHARGE hai… aur ye sab PEHENTE ho? 🤔" |
+| 5 | 17.6–22.5 s | cream | Nidhi thinking · card "Pichle saal kitne pehne?" → "0 😶" |
+| 6 | 22.5–26.6 s | light blue | Phone "? ? ?" List karo: Photo, Size, Rent, Ready ✓, counter ×1 → ×9 · "Shift hone se PEHLE list ✅" |
+| 7 | 26.6–29.3 s | split | LEFT a sealed box "LEHENGE 🔒" · "Almari mein 📦" · RIGHT two girls in lehengas at a marigold wedding · "Shaadiyon mein SHIFT 💃" |
+| 8 | 29.3–32.9 s | cream | "Shifting mein sabse zyada DABBE kiske? 👇" · "Kapde 😂", "Shoes 👠", "Mummy ke bartan 🍽️", "Books 📚" |
+| 9 | 32.9–35.9 s | new flat | One almari opens, neat, space inside ✨; 🔔 "Lehenga booked · Shaadi 💃" · "Same city 📍 · Naya ghar · JAGAH hi jagah ✨" |
+| 10 | 35.9–40.1 s | new flat | Sonu in the doorway, shy · "Madam… meri WIFE ke liye ek dekh lena? 😅" |
+| 11 | 40.1–42.1 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 42.1–46.3 s | light blue | Sonu (thumbs up) and Nidhi (waving) by the neat almari, comment box types RENT, logo · "Apne outfits rent par do, aur kamao ✨" |
+
+## Library additions
+
+- props: `movingBoxSVG(label, sc, o)` (taped cardboard moving box with a marker label), `tapeRollSVG()`.
+- cast: `NIDHI_P` (grey t-shirt, hair tied back), `SONU_P` (packer: blue uniform and cap).
 
 ## Teammate changes
 

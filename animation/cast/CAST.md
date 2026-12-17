@@ -186,3 +186,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Pooja** (`POOJA_A`, lilac kurti) and husband **Amit** (`AMIT_A`, grey t-shirt, moustache) (Doosri almari, 2026-12-18).
 - **Hetal** (`HETAL_G`, cream kurti / red-and-white gharchola), **Dadi** (`DADI_G`, white saree, specs; `.young` bride), **Dadaji** (`DADAJI_G`, white kurta) and relatives (Dadi ka gharchola, 2026-12-18).
 - **Hetal** new look (`HETAL_L`, cream kurti with open hair / red silk saree with a wide gold border) and young Dadi in the same saree (`DADI_L_YOUNG`) (Dadi laal saree, 2026-12-18).
+- **Nidhi** (`NIDHI_P`, grey t-shirt, hair tied back) and packer **Sonu bhaiya** (`SONU_P`, blue uniform and cap) (Packers teen dabbe, 2026-12-18).

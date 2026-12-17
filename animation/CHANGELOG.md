@@ -980,3 +980,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `walkingStickSVG`, `personChatScreen` (one-to-one chat with a sent photo and a reply).
 - cast: `HETAL_L`, `DADI_L_YOUNG`, `SILK_RED`.
+
+## 2026-12-18: Packers teen dabbe
+
+- props: `movingBoxSVG` (labelled moving box), `tapeRollSVG`.
+- cast: `NIDHI_P`, `SONU_P` (packer).

@@ -3922,3 +3922,19 @@ function stageBannerBG(id, title = 'ANOKHI REET', sub = '', by = 520) {
   for (let y = 1240; y < H; y += 70) s += `<path d="M0,${y} H${W}" stroke="${C.woodDark}" stroke-width="4" opacity=".5"/>`;
   return s;
 }
+
+// ===== Packers teen dabbe (2026-12-18): moving boxes =====
+// movingBoxSVG(label, sc, o): a taped cardboard moving box, base centre on (0,0), 260 x 200 at sc 1, with a marker
+// label (o.red: the label in red marker; o.emo: a big emoji under it; o.open: flaps open instead of taped shut).
+function movingBoxSVG(label = '', sc = 1, o = {}) {
+  const top = o.open ? `<path d="M-130,-200 L-170,-250 L-20,-250 L0,-200 Z M130,-200 L170,-250 L20,-250 L0,-200 Z" fill="#C99A62" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`
+    : `<rect x="-26" y="-200" width="52" height="96" fill="#E8D7A8" opacity=".9"/>`;
+  return `<g transform="scale(${sc})"><rect x="-130" y="-200" width="260" height="200" rx="6" fill="#D2A670" stroke="${OL}" stroke-width="6"/>` +
+    `<path d="M-130,-150 H130" stroke="#B88A55" stroke-width="4"/>` + top +
+    `<text y="-60" text-anchor="middle" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="800" font-size="${label.length > 8 ? 40 : 50}" fill="${o.red ? C.red : '#2A1A12'}">${label}</text>` +
+    (o.emo ? `<text y="-14" text-anchor="middle" font-size="40">${o.emo}</text>` : '') + `</g>`;
+}
+// tapeRollSVG(sc): a roll of brown packing tape (to hold in a hand), centred on (0,0)
+function tapeRollSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><circle r="34" fill="#C9A15E" stroke="${OL}" stroke-width="5"/><circle r="16" fill="#F7EEDC" stroke="${OL}" stroke-width="4"/><path d="M30,10 L70,24 L66,36 L26,22 Z" fill="#E3C27F" stroke="${OL}" stroke-width="3"/></g>`;
+}
