@@ -143,7 +143,7 @@ addScene('c12', 'c13', {
 
 // ================= S10 Sonu at the door, shy — "Madam… meri WIFE ke liye ek dekh lena? 😅" =================
 addScene('c13', 'c15', {
-  svg: NEWFLAT('s10') + roomDoorSVG(140, 'back') + stand('s10s', SN, 260, feet(.76), .76) + roomDoorSVG(140, 'front') + stand('s10n', ND, 760, feet(.76), .76) + EMO('s10e', 560, 760, '😅', 64),
+  svg: NEWFLAT('s10') + peekDoorSVG(140, 'back') + stand('s10s', SN, 260, feet(.76), .76) + peekDoorSVG(140, 'front') + stand('s10n', ND, 760, feet(.76), .76) + EMO('s10e', 560, 760, '😅', 64),
   html: BUB(540, 340, 'c14', 'Madam… meri <b>WIFE</b> ke liye ek dekh lena? 😅', 34),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1280,
   upd(t) {

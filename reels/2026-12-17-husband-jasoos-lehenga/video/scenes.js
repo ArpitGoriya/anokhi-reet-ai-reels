@@ -17,7 +17,7 @@ const DAY = id => homeBG(id, { noShelf: true, noClock: true });
 const DOOR_X = 800, DOOR_C = DOOR_X + 115;
 const LEH = id => `<g id="${id}">${lehengaHangerSVG('', BRIDAL_J, .62)}</g>`;
 // someone peeking in the doorway: back, the person (drawn by the caller), front
-const door = (who) => roomDoorSVG(DOOR_X, 'back') + who + roomDoorSVG(DOOR_X, 'front');
+const door = (who) => peekDoorSVG(DOOR_X, 'back') + who + peekDoorSVG(DOOR_X, 'front');
 
 // ================= S1 night: Nisha at the mirror with her red bridal lehenga; Karan peeking at the door (frame 0) =================
 addScene(0, 'c3', {
