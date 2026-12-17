@@ -1,9 +1,9 @@
 # 50 Saal Baad Dulhan (2026-12-17)
 
-- **Status:** script approved (2026-12-17); dialogue take 1 waiting for a listen
+- **Status:** video 1 (high quality) rendered (2026-12-17); voice approved
 - **Takes:** `output/male-50-saal-dada-take1.mp3` (22.3 s) + `output/female-50-saal-owner-take1.mp3` (19.5 s), joined by
   `dialog_join.py` into `output/dialog-50-saal-take1.mp3` (47.8 s; 1.6 s quiet walk-in, longer gaps before the gift
-  and the closing lines) — approved: pending
+  and the closing lines) — approved ("Sounds good")
 - **Voices:** dialogue reel: DADA = male voice, OWNER (young woman with glasses, the boutique owner) = female voice;
   she also says the closing lines. Two takes joined in order (same method as Pichli Shaadi). Dadi has no lines.
 - **Length:** about 40 s
@@ -40,7 +40,7 @@
 | 8 | OWNER: Kuch lehenge pehne nahi jaate... jee liye jaate hain. | Anniversary day: Dadi as a bride in red, Dada smiling, the family clapping; flash → family-photo freeze frame | ❤ |
 | 9 | OWNER: Anokhi Reet... har khushi ke liye ek lehenga. | End card: logo, "Apne paas ki shops se lehenga rent karo · anokhireet.in", follow card | **End card** |
 
-## Added to the library (planned)
+## Added to the library
 
 - New characters: Dada (`DS_DADA`, white kurta-dhoti, topi), Dadi (`DS_DADI`, cotton saree; `.bride` red lehenga;
   `.young` for the flashback), the boutique owner (`DS_OWNER`, young woman with glasses).
@@ -50,3 +50,7 @@
 ## Feedback rounds
 
 ## Lessons
+
+- Waist-up shots of a saree look: drop the floor-length `drape`, or it hangs below the frame like a strip.
+- `cap` draws a round cap; a Gandhi topi needed its own `topi` option.
+- Shop name invented for the story: "Shringaar Bridals" (not a real listed shop).

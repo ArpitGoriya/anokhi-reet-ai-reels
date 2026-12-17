@@ -3979,3 +3979,61 @@ function coupleRoomBG(id) {
 function rupeeEyesSVG() {
   return [-38, 38].map(x => `<g transform="translate(${x},0)"><circle r="26" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text y="13" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="${C.redDark}">₹</text></g>`).join('');
 }
+
+// ===== 50 Saal Baad Dulhan (2026-12-17): bridal boutique, potli, black-and-white flashback, tears =====
+// bridalBoutiqueBG(id, o): an ivory-and-gold bridal rental boutique: a crystal chandelier (`${id}-ch` sways), three tall
+// arched glass windows with red / pink / maroon bridal lehengas on mannequins in spotlights, gold mouldings, a cream
+// marble floor from y 1000. o.sign: a gold-script name board on top.
+function bridalBoutiqueBG(id, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#FBF1E2"/><rect y="0" width="${W}" height="120" fill="#F1DDBE"/><path d="M0,120 H${W}" stroke="${C.goldTan}" stroke-width="8"/>`;
+  for (let x = 60; x < W; x += 160) s += `<path d="M${x},150 V960" stroke="#EFDCC0" stroke-width="6"/>`;
+  [[190, '#B5121B', '#8C0C14'], [540, '#F4B6C2', '#E08FA0'], [890, '#7A1030', '#5A0A22']].forEach(([x, c, d]) => {
+    s += `<path d="M${x - 130},960 V420 Q${x - 130},280 ${x},280 Q${x + 130},280 ${x + 130},420 V960 Z" fill="#FFF8EC" stroke="${C.goldTan}" stroke-width="10"/>` +
+      `<path d="M${x - 112},950 V424 Q${x - 112},300 ${x},300 Q${x + 112},300 ${x + 112},424 V950 Z" fill="#F6E4CC"/><path d="M${x - 60},300 L${x - 90},950 H${x + 90} L${x + 60},300 Z" fill="#FFFFFF" opacity=".55"/>` +
+      `<path d="M${x - 80},330 L${x - 30},440 M${x + 40},330 L${x + 80},420" stroke="#fff" stroke-width="8" opacity=".7" stroke-linecap="round"/>` +
+      `<g transform="translate(${x},930)">${mannequinSVG(c, d, '#E8C25E', .62)}</g>`;
+  });
+  s += `<rect y="960" width="${W}" height="40" fill="${C.goldTan}"/><rect y="1000" width="${W}" height="${H - 1000}" fill="#F4E9D8"/>` +
+    [...Array(6)].map((_, i) => `<path d="M${i * 220 - 60},1000 L${i * 220 - 260},${H}" stroke="#E3D3BC" stroke-width="5"/>`).join('') + `<path d="M0,1180 H${W} M0,1420 H${W}" stroke="#E3D3BC" stroke-width="5"/>`;
+  s += `<g id="${id}-ch"><path d="M540,0 V70" stroke="${C.goldTan}" stroke-width="6"/><path d="M430,90 Q540,150 650,90" fill="none" stroke="${C.gold}" stroke-width="10"/>` +
+    [-90, -45, 0, 45, 90].map((dx, i) => `<path d="M${540 + dx},${100 + Math.abs(dx) * -.2} v${i % 2 ? 40 : 60}" stroke="#E8DCC8" stroke-width="3"/><path d="M${540 + dx},${150 + (i % 2 ? -20 : 0)} l-10,18 10,18 10,-18 z" fill="#E9F6FB" stroke="${C.goldTan}" stroke-width="2"/>`).join('') +
+    `<circle cx="540" cy="80" r="16" fill="${C.gold}" stroke="${OL}" stroke-width="3"/></g>`;
+  if (o.sign) s += `<g transform="translate(540,190)"><rect x="-260" y="-44" width="520" height="88" rx="44" fill="#FFF8EC" stroke="${C.goldTan}" stroke-width="6"/><text y="17" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="48" fill="${C.goldTan}">${o.sign}</text></g>`;
+  return s;
+}
+function bridalBoutiqueUpd(id, t) { tf($(id + '-ch'), 0, 0, 1, Math.sin(t * 1.2) * 1.2, 540, 0); }
+// glassCounterSVG(y): a glass-topped display counter across the frame at y (front edge), with folded dupattas inside
+function glassCounterSVG(y = FLOOR) {
+  return `<rect x="-20" y="${y}" width="${W + 40}" height="${H - y}" fill="#E9DCC6" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="30" y="${y + 24}" width="${W - 60}" height="150" rx="10" fill="#DFF1F4" stroke="${C.goldTan}" stroke-width="5"/>` +
+    ['#B5121B', '#E8C25E', '#F4B6C2', '#1F7A4D', '#7A1030'].map((c, i) => `<rect x="${70 + i * 200}" y="${y + 104}" width="150" height="50" rx="8" fill="${c}" stroke="${OL}" stroke-width="3"/><path d="M${80 + i * 200},${y + 120} H${210 + i * 200}" stroke="${C.gold}" stroke-width="4"/>`).join('') +
+    `<path d="M40,${y + 40} L120,${y + 160} M200,${y + 40} L250,${y + 120}" stroke="#fff" stroke-width="6" opacity=".7" stroke-linecap="round"/><rect x="-20" y="${y - 12}" width="${W + 40}" height="16" fill="${C.goldTan}"/>`;
+}
+// potliSVG(id): a small cloth bundle (potli) tied with a red string. `${id}-shut` is the closed bundle, `${id}-open` the
+// opened cloth with coins and folded notes on it; potliOpen(id, k) cross-fades them (k 0…1).
+function potliSVG(id) {
+  return `<g id="${id}-open" opacity="0"><path d="M-170,30 Q-150,-40 -60,-50 Q0,-70 60,-50 Q150,-40 170,30 Q0,70 -170,30 Z" fill="#E7D3AE" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-120,10 Q0,-30 120,10" fill="none" stroke="#C9B48C" stroke-width="4"/>` +
+    [[-90, -6, -10], [-30, -18, 8], [40, -10, -6]].map(([x, y, r]) => `<g transform="translate(${x},${y}) rotate(${r})"><rect x="-46" y="-20" width="92" height="40" rx="4" fill="#BFD9B4" stroke="${OL}" stroke-width="3"/><circle r="10" fill="none" stroke="#7FA672" stroke-width="3"/></g>`).join('') +
+    [[-110, 20], [-60, 26], [10, 22], [70, 18], [120, 24], [100, -8], [-10, 4]].map(([x, y]) => coinSVG(x, y, 15)).join('') + `</g>` +
+    `<g id="${id}-shut"><path d="M-90,40 Q-110,-30 -40,-50 Q0,-58 40,-50 Q110,-30 90,40 Q0,64 -90,40 Z" fill="#E7D3AE" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-40,-50 Q-30,-90 -50,-110 M40,-50 Q30,-90 50,-110 M0,-56 V-104" stroke="#E7D3AE" stroke-width="22" stroke-linecap="round"/><path d="M-40,-52 Q0,-40 40,-52" stroke="${C.red}" stroke-width="8" fill="none"/>` +
+    `<path d="M-60,0 Q0,16 60,0" stroke="#C9B48C" stroke-width="4" fill="none"/></g>`;
+}
+function potliOpen(id, k) { op($(id + '-shut'), 1 - clamp(k * 2)); op($(id + '-open'), clamp(k * 2 - .6)); tf($(id + '-open'), 0, 0, lerp(.7, 1, E.back(clamp(k)))); }
+// BW_DEFS: put once in a scene's svg, then wrap a flashback in <g filter="url(#bw)"> for an old black-and-white photo
+// look (with flashbackFrameSVG or filmGrainSVG on top).
+const BW_DEFS = `<defs><filter id="bw"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".9" intercept=".06"/><feFuncG type="linear" slope=".9" intercept=".05"/><feFuncB type="linear" slope=".85" intercept=".04"/></feComponentTransfer></filter></defs>`;
+// filmGrainSVG(id): old-film scratches and dust (`${id}-g`; filmGrainUpd jumps them around every frame)
+function filmGrainSVG(id) { return `<g id="${id}-g" opacity=".55">${[...Array(6)].map((_, i) => `<path id="${id}-s${i}" d="M0,0 V${300 + i * 90}" stroke="#2A2420" stroke-width="2"/>`).join('')}${[...Array(14)].map((_, i) => `<circle id="${id}-d${i}" r="${2 + i % 3}" fill="#2A2420"/>`).join('')}</g>`; }
+function filmGrainUpd(id, t) {
+  const f = Math.floor(t * 12);
+  for (let i = 0; i < 6; i++) { const r = Math.sin(f * 12.9 + i * 78.2) * 43758.5 % 1; tf($(`${id}-s${i}`), Math.abs(r) * W, Math.abs(r * 7 % 1) * 900, 1); op($(`${id}-s${i}`), Math.abs(r) > .5 ? 1 : 0); }
+  for (let i = 0; i < 14; i++) { const r = Math.sin(f * 4.1 + i * 31.7) * 9999.1 % 1; tf($(`${id}-d${i}`), Math.abs(r) * W, Math.abs(r * 13 % 1) * H, 1); }
+}
+// tears(id, t, on): shiny tears that well up and roll down from a character's eyes (adds them to the head once)
+function tears(id, t, on) {
+  if (!$(id + '-tr')) $(id + '-eyes').insertAdjacentHTML('afterend', `<g id="${id}-tr">${[-1, 1].map(s => `<path id="${id}-tr${s < 0 ? 'L' : 'R'}" d="M0,-12 Q10,4 0,12 Q-10,4 0,-12 Z" fill="#9EDCF6" stroke="${OL}" stroke-width="2.5"/>`).join('')}<path d="M-54,-362 Q-38,-356 -22,-362 M22,-362 Q38,-356 54,-362" stroke="#9EDCF6" stroke-width="6" fill="none" stroke-linecap="round"/></g>`);
+  op($(id + '-tr'), on ? 1 : 0); if (!on) return;
+  ['L', 'R'].forEach((s, i) => { const k = (t * .55 + i * .45) % 1; tf($(`${id}-tr${s}`), (s === 'L' ? -40 : 40), -350 + k * 70, .8 + k * .3); op($(`${id}-tr${s}`), Math.sin(k * Math.PI)); });
+}

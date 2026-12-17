@@ -3,6 +3,19 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-17: bridal boutique, black-and-white flashback, tears, potli, Gandhi topi (50 Saal Baad Dulhan)
+
+- **New set:** `bridalBoutiqueBG(id, {sign})` + `bridalBoutiqueUpd` (ivory-and-gold boutique, chandelier, three arched
+  glass windows with bridal lehengas), `glassCounterSVG(y)` (glass display counter with folded dupattas).
+- **Flashback look:** put `BW_DEFS` in the svg and wrap the memory in `<g filter="url(#bw)">`; add `filmGrainSVG(id)` +
+  `filmGrainUpd(id, t)` for old-film scratches.
+- **Emotion:** `tears(id, t, on)`: wet eyes and tears rolling down, added to any character's head.
+- **New prop:** `potliSVG(id)` + `potliOpen(id, k)`: a cloth bundle that opens to show coins and notes.
+- **New look option:** `topi: colour` (white Gandhi topi).
+- **New cast:** `DS_DADA` (+.young), `DS_DADI` (+.bride, .young), `DS_OWNER`.
+- **Tip:** a pinned top line ("50 Years Of Love ❤️") in every scene's html keeps the reel's promise on screen the
+  whole time; slow emotional reels need 0.8-1 s pauses before the key line.
+
 ## 2026-12-17: two-voice dialogue, couple's bedroom, rupee eyes (Pichli Shaadi Wala Lehenga)
 
 - **Two-voice dialogue reels:** record all of one character's lines in one take (male / female), then join them in

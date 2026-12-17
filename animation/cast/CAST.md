@@ -99,6 +99,9 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `SR_RENTER` | **The renter**, a young Gujarati girl who wants her size in her budget. `.kurti` everyday, `.garba` chaniya choli. | Long braid, pink kurti | Shop aur Renter (2026-12-17) |
 | `PP_PATI` | **Pati**, a 30s husband who panics about bills, then wants to list his own sherwani. `.shirt` light blue check shirt, `.sherwani` gold sherwani. | Moustache, check shirt | Pichli Shaadi Wala Lehenga (2026-12-17) |
 | `PP_PATNI` | **Patni**, smart and a little smug: rents the new lehenga and lists the old one. `.old` maroon lehenga (Pinky's wedding), `.glam` blush-pink designer lehenga. | Long open hair, bindi | Pichli Shaadi Wala Lehenga (2026-12-17) |
+| `DS_DADA` | **Dada**, 75, shy and loving; saved coins in a potli for his wife's bridal look. `.young` the groom 50 years ago. | White kurta-dhoti, white Gandhi topi, white moustache | 50 Saal Baad Dulhan (2026-12-17) |
+| `DS_DADI` | **Dadi**, 70, very shy. `.bride` red bridal lehenga, `.young` the bride 50 years ago in an old plain saree. Use `{...DS_DADI, drape: null}` for busts. | Grey bun, peach cotton saree | 50 Saal Baad Dulhan (2026-12-17) |
+| `DS_OWNER` | **The bridal boutique owner**, a young kind woman who tears up easily. | Glasses, long open hair, emerald kurti | 50 Saal Baad Dulhan (2026-12-17) |
 | `KARTIK` | **Kartik**, his son, who listed the shop online. | Quiff, teal shirt, jeans | Season mein dukaan full |
 | `SHOPPER_F` + `SHOPPERS[0..5]` | A customer who comes in ready to try, and a crowd of customers. | Pink top, jeans / everyday clothes | Season mein dukaan full |
 | `INSPECTOR` | **Inspector Patel**, 40s-50s, a serious police inspector with a notebook; his own wife turns out to be a customer. | Khaki uniform with police cap (`police: true`), moustache | Chori ho gayi! (2026-12-02) |

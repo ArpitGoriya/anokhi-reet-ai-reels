@@ -220,6 +220,8 @@ function person(id, o = {}) {
     `<path d="M-104,-470 H104 L106,-440 H-106 Z" fill="#3A2A1E" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
     `<path d="M-100,-442 Q0,-452 100,-442 L118,-418 Q0,-430 -118,-418 Z" fill="#1E1A1A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
     `<circle cx="0" cy="-494" r="17" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><path d="M0,-504 l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1 z" fill="${C.red}"/>`;
+  // topi: colour, a white Gandhi topi (boat-shaped cotton cap with a centre crease) (50 Saal Baad Dulhan, 2026-12-17)
+  if (o.topi) s += `<path d="M-104,-436 L-92,-506 Q0,-530 92,-506 L104,-436 Q0,-452 -104,-436 Z" fill="${o.topi}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-92,-506 Q0,-478 92,-506" fill="none" stroke="${OL}" stroke-width="3" opacity=".45"/>`;
   if (o.cap) s +=`<path d="M-98,-430 Q-104,-548 0,-552 Q104,-548 98,-430 Z" fill="${o.cap}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,-552 V-432" stroke="${OL}" stroke-width="3" opacity=".5"/><circle cx="0" cy="-552" r="9" fill="${o.cap}" stroke="${OL}" stroke-width="3"/><path d="M-100,-436 Q0,-452 100,-436 L124,-414 Q0,-424 -124,-414 Z" fill="${o.cap}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
   s += `</g>`; // head
   // arms (paths updated each frame)

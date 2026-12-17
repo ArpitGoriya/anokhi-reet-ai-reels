@@ -1343,3 +1343,21 @@ const PP_PATNI = {
   old: { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07550', top: '#8E1B2A', topD: '#6E1320', pallu: '#C9A24A', border: '#C9A24A', skirt: { c: '#8E1B2A', d: '#6E1320', b: '#C9A24A', w: 220 } },
   glam: { hairStyle: 'long', earrings: true, bindi: true, bangles: true, necklace: true, embroidery: true, skin: '#C98B62', skin2: '#B07550', top: '#F4B6C2', topD: '#E08FA0', pallu: '#F7E3B0', border: C.gold, skirt: { c: '#F4B6C2', d: '#E08FA0', b: C.gold, w: 250 } }
 };
+
+// ===== 50 Saal Baad Dulhan (2026-12-17) =====
+// Dada: 75, white kurta-dhoti and white topi, white moustache; shy, loving. .young = the groom 50 years ago (flashback).
+const DS_DADA = dress({ male: true, mustache: true, topi: '#FBF8F2', hair: '#D8D3CC', skin: '#9C6644', skin2: '#86553A' },
+  { top: '#FBF8F2', topD: '#E2DCD0', buttons: true, sleeveTo: .95, pants: { c: '#FBF8F2', d: '#E2DCD0', hem: 150 } });
+DS_DADA.young = dress({ male: true, mustache: true, hair: '#1E140F', skin: '#A86B48', skin2: '#93593A' },
+  { top: '#FBF8F2', topD: '#E2DCD0', buttons: true, pants: { c: '#FBF8F2', d: '#E2DCD0', hem: 150 } });
+// Dadi: 70, grey bun, simple peach cotton saree with a thin red border; very shy. .bride = red bridal lehenga (the gift),
+// .young = the bride 50 years ago in an old plain saree, no lehenga (flashback).
+const DS_DADI = dress({ hairStyle: 'greybun', wide: true, bindi: true, bangles: true, skin: '#A86B48', skin2: '#93593A' },
+  { top: '#E9B98C', topD: '#D29B6A', pallu: '#E9B98C', border: '#B5121B', skirt: { c: '#E9B98C', d: '#D29B6A', b: '#B5121B', w: 210, saree: true }, drape: { c: '#E9B98C', b: '#B5121B' } });
+DS_DADI.bride = dress({ hairStyle: 'greybun', wide: true, bindi: true, bangles: true, necklace: true, earrings: true, embroidery: true, skin: '#A86B48', skin2: '#93593A' },
+  { top: '#B5121B', topD: '#8C0C14', pallu: '#E8C25E', border: C.gold, skirt: { c: '#B5121B', d: '#8C0C14', b: C.gold, w: 250 } });
+DS_DADI.young = dress({ hairStyle: 'bun', bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' },
+  { top: '#D9CDBA', topD: '#BFB19A', pallu: '#D9CDBA', border: '#8C7A62', skirt: { c: '#D9CDBA', d: '#BFB19A', b: '#8C7A62', w: 200, saree: true }, drape: { c: '#D9CDBA', b: '#8C7A62' } });
+// The boutique owner: a young woman with glasses and long open hair, emerald kurti; kind, tears up easily.
+const DS_OWNER = dress({ hairStyle: 'long', glasses: true, earrings: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F' },
+  { top: '#1F7A4D', topD: '#165C39', border: C.gold, pants: { c: '#F3E3C0', d: '#DCC8A0', hem: 150 } });
