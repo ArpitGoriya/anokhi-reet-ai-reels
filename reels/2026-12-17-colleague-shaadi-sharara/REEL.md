@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made (round 1), waiting for feedback
 
 ## Brief
 
@@ -113,7 +113,12 @@ Office wale dost ko tag karo 😂
 
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14).
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
+- Write "rent" as "रेंट" in the script so the voice doesn't say "ront" (Dhruvi, 2026-12-17). **Suggested default** for all reels.
 
 ## Feedback
 
-(waiting)
+### Round 1 (Dhruvi, 2026-12-17) → video 2 (`output/2026-12-17-colleague-shaadi-sharara-v2.mp4`, 62.7 s)
+
+- "During the CTA 'Outfit chahiye ya rent par dena hai?' rent sounds like 'ront'" → the last line is now written with
+  rent in Hindi letters ("Outfit चाहिए या अपना रेंट पे देना है? Comment करो रेंट।"), re-recorded (same voice) and
+  spliced in after "Anokhi Reet"; everything before it is unchanged. On-screen captions still show "rent" / "RENT".
