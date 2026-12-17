@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** video made (video 1, backup-model voice), waiting for feedback
+- **Status:** video 2 made (round 1: owner's reply says "Dadi ki hai"), waiting for feedback
 
 ## Brief
 
@@ -46,7 +46,7 @@ Script: [script.txt](script.txt)
 | 10 | 36–38 s | "Dekho… bilkul meri jawani jaisi." | Dadi to relatives, proud · "Dekho… bilkul meri JAWANI jaisi 😌" |
 | 11 | 38–41 s | Aur Dadaji peeche se bole, "Tum isse zyada sundar thi." | Dadaji leaning on his stick, smiling · "Tum isse zyada sundar thi 😏❤️" · Dadi blushes |
 | 12 | 41–45 s | Shaadi ke baad, saree lautaate waqt, maine uski malkin ko Dadi ke saath ek photo bheji. | Hetal (cream kurti) with her phone: a photo of her with Dadi flies out 📸 · "Saree lautaate waqt… ek photo bheji 📸" |
-| 13 | 45–49 s | Unka jawab aaya… "Ye saree meri Nani ki thi. Aaj wo bhi bahut khush hongi." | A reply from Krupa (small profile picture): "Ye saree meri NANI ki thi. Aaj wo bhi bahut khush hongi 🥹" · Hetal holds the phone to her heart (a beat to let it sit) |
+| 13 | 45–49 s | Unka jawab aaya… "Ye saree meri Dadi ki hai. Aaj wo bhi bahut khush hongi." | A reply from Krupa (small profile picture): "Ye saree meri NANI ki thi. Aaj wo bhi bahut khush hongi 🥹" · Hetal holds the phone to her heart (a beat to let it sit) |
 | 14 | 49–51 s | Ek saree… do Dadiyon ki yaad. | "Ek saree… do DADIYON ki yaad 💕" over both old photos side by side |
 | 15 | 51–53 s | Aur woh app? Anokhi Reet. | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
 | 16 | 53–57 s | Kya aapke paas bhi koi aisi saree hai jo kisi ki yaad ban sakti hai? Comment karo RENT. | End card: Hetal in the red saree, Dadi and Dadaji (full body), logo · "Aapki saree bhi kisi ki yaad ban sakti hai 💕" · comment box types RENT |
@@ -61,7 +61,7 @@ Ek app pe bilkul waisi hi laal silk saree rent pe mili, wahi sone ki border ❤�
 
 Dadi: "Bilkul meri jawani jaisi" · Dadaji: "Tum isse zyada sundar thi" 😏
 
-Aur saree ki malkin ka message: "Ye saree meri Nani ki thi. Aaj wo bhi bahut khush hongi" 🥹
+Aur saree ki malkin ka message: "Ye saree meri Dadi ki hai. Aaj wo bhi bahut khush hongi" 🥹
 Ek saree… do Dadiyon ki yaad 💕
 
 Woh app? Anokhi Reet ✨
@@ -97,8 +97,8 @@ Outfit chahiye ya apni saree rent pe deni hai? Comment RENT 👇 Dadi ko bhejo
 | 10 | 35.2–37.5 s | wedding | Dadi with two relatives (😍) · "Dekho… bilkul meri JAWANI jaisi 😌" |
 | 11 | 37.5–40.9 s | wedding | Dadaji walks in leaning on his walking stick · "Tum isse zyada sundar thi 😏❤️" · Dadi blushes |
 | 12 | 40.9–45.7 s | old home | Hetal sends a photo of her with Dadi: it flies into a chat with Krupa · "Saree lautaate waqt… ek photo bheji 📸" |
-| 13 | 45.7–50.3 s | soft pink | Krupa's chat: "typing…" → reply · "Ye saree meri NANI ki thi 🥹" · "Aaj wo bhi bahut khush hongi 💕" |
-| 14 | 50.3–52.5 s | dark | Two old sepia photos side by side (Dadi and Krupa's Nani as brides), 💕 · "Ek saree… do DADIYON ki yaad 💕" |
+| 13 | 45.7–50.3 s | soft pink | Krupa's chat: "typing…" → reply · "Ye saree meri DADI ki hai 🥹" · "Aaj wo bhi bahut khush hongi 💕" |
+| 14 | 50.3–52.5 s | dark | Two old sepia photos side by side (Dadi and Krupa's Dadi as brides), 💕 · "Ek saree… do DADIYON ki yaad 💕" |
 | 15 | 52.5–54.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
 | 16 | 54.5–60 s | pink | Dadaji (stick), Hetal (red saree, waving) and Dadi · comment box types RENT, logo · "Aapki saree bhi kisi ki YAAD ban sakti hai 💕" |
 
@@ -110,9 +110,14 @@ Outfit chahiye ya apni saree rent pe deni hai? Comment RENT 👇 Dadi ko bhejo
 
 ## Teammate changes
 
+- The owner's reply says "Ye saree meri **Dadi ki hai**" (not "Nani ki thi"), in the chat, bubbles, captions and voice (Dhruvi, 2026-12-17).
+
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14); "rent" as "रेंट" (Dhruvi, 2026-12-17).
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-17):** "around 50 secs when the chat shows, in the message from lister say 'ye saree meri
+  dadi ki hai'". Done: the reply line re-recorded as "ये साड़ी मेरी दादी की है। आज वो भी बहुत खुश होंगी।" with the
+  first-choice model (its quota was back), spliced in at 46.70 s → `output/female-dl-v2.mp3` (59.5 s); chat text,
+  bubbles, caption and script updated; later captions shifted +0.70 s. Video 2: `output/2026-12-18-dadi-laal-saree-v2.mp4`.

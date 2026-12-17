@@ -16,14 +16,14 @@ const CHUNKS = [
   ['c14', 'Aur *Dadaji* peeche se bole, "Tum isse *zyada sundar* thi."', 10],
   ['c15', 'Shaadi ke baad, saree lautaate waqt, maine uski *malkin* ko Dadi ke saath ek *photo* bheji.', 16],
   ['c16', 'Unka *jawab* aaya…', 3],
-  ['c17', '"Ye saree meri *Nani ki* thi. Aaj wo bhi *bahut khush* hongi."', 12],
+  ['c17', '"Ye saree meri *Dadi ki* hai. Aaj wo bhi *bahut khush* hongi."', 12],
   ['c18', 'Ek saree… *do Dadiyon* ki yaad.', 6],
   ['c19', 'Aur woh app? *Anokhi Reet.*', 5],
   ['c20', 'Kya aapke paas bhi koi aisi saree hai jo *kisi ki yaad* ban sakti hai? Comment karo *RENT.*', 18],
 ];
 
 // Chunk start times (s): tools/caption_timing.py (faster-whisper, 175 of 201 words matched), voice female-dl-take1-tight.mp3.
-const STARTS = [0.00, 2.27, 4.92, 8.49, 10.96, 15.02, 18.42, 19.95, 23.93, 27.06, 30.64, 32.37, 35.15, 37.54, 40.88, 45.67, 46.86, 50.33, 52.53, 54.50];
+const STARTS = [0.00, 2.27, 4.92, 8.49, 10.96, 15.02, 18.42, 19.95, 23.93, 27.06, 30.64, 32.37, 35.15, 37.54, 40.88, 45.67, 46.80, 51.03, 53.23, 55.20];
 // When each script word of a chunk is spoken (drives the word-by-word highlight).
 const WORDS = [
   [0.0, 0.05, 0.42, 0.64, 0.9, 1.06, 1.4, 1.68],
@@ -46,4 +46,4 @@ const WORDS = [
   [50.02, 50.33, 50.9, 51.25, 51.86, 51.98],
   [52.2, 52.53, 52.58, 53.06, 53.82],
   [54.18, 54.5, 55.04, 55.24, 55.38, 55.52, 55.74, 56.06, 56.18, 56.5, 56.72, 56.84, 57.14, 57.28, 57.58, 57.72, 58.05, 58.44]];
-const VOICE_END = 58.6, DURATION = 60.0;
+const VOICE_END = 59.3, DURATION = 60.7;

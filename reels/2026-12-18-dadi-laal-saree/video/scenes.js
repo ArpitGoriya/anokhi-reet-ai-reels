@@ -173,7 +173,7 @@ addScene('c14', 'c15', {
 // ================= S12 after the wedding: Hetal sends the owner a photo with Dadi — "Saree lautaate waqt… ek photo bheji 📸" =================
 addScene('c15', 'c16', {
   svg: OLDHOME('s12') + stand('s12h', HG.home, 300, feet(.78), .78) +
-    `<g transform="translate(750,800) scale(.6)">${phoneSVG('s12ph', 0, 0, 560, 1000, personChatScreen('Krupa', KRUPA_PIC, DUOPHOTO('s12dp'), 'Ye saree meri NANI ki thi.|Aaj wo bhi bahut|khush hongi 🥹', ['c15+1.6', '99']))}</g>` +
+    `<g transform="translate(750,800) scale(.6)">${phoneSVG('s12ph', 0, 0, 560, 1000, personChatScreen('Krupa', KRUPA_PIC, DUOPHOTO('s12dp'), 'Ye saree meri DADI ki hai.|Aaj wo bhi bahut|khush hongi 🥹', ['c15+1.6', '99']))}</g>` +
     `<g id="s12fly" opacity="0">${DUOPHOTO('s12f')}</g>`,
   html: LBL('c15', 'Saree <span class="hl">lautaate</span> waqt… ek photo bheji 📸', '', 340, 40),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1230,
@@ -187,9 +187,9 @@ addScene('c15', 'c16', {
 // ================= S13 the reply from Krupa; Hetal holds the phone to her heart =================
 addScene('c16', 'c18', {
   svg: `<rect width="${W}" height="${H}" fill="#F3E3EA"/>` + rosettes('s13r0', 540, 900, .14, '#E8C9D6') +
-    `<g transform="translate(540,880) scale(.74)">${phoneSVG('s13ph', 0, 0, 560, 1000, personChatScreen('Krupa', KRUPA_PIC, DUOPHOTO('s13dp'), 'Ye saree meri <tspan font-weight="900" fill="#B3141C">NANI</tspan> ki thi.|Aaj wo bhi bahut|khush hongi 🥹', ['-1', 'c17']))}</g>` +
+    `<g transform="translate(540,880) scale(.74)">${phoneSVG('s13ph', 0, 0, 560, 1000, personChatScreen('Krupa', KRUPA_PIC, DUOPHOTO('s13dp'), 'Ye saree meri <tspan font-weight="900" fill="#B3141C">DADI</tspan> ki hai.|Aaj wo bhi bahut|khush hongi 🥹', ['-1', 'c17']))}</g>` +
     EMO('s13e', 880, 700, '🥹', 80),
-  html: BUB(540, 330, 'c17+0.2', 'Ye saree meri <b>NANI</b> ki thi 🥹', 40) + BUB(540, 420, 'c17+1.3', 'Aaj wo bhi bahut <b>khush</b> hongi 💕', 40),
+  html: BUB(540, 330, 'c17+0.2', 'Ye saree meri <b>DADI</b> ki hai 🥹', 40) + BUB(540, 420, 'c17+1.3', 'Aaj wo bhi bahut <b>khush</b> hongi 💕', 40),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1280,
   upd(t) {
     tf($('s13r0'), 540, 900, 1, t * 6);
