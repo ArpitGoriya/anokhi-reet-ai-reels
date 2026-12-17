@@ -1264,3 +1264,24 @@ const POOJA_A = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles:
   { top: '#B8A1DC', topD: '#9A82C2', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
 const AMIT_A = dress({ male: true, hairStyle: 'quiff', mustache: true, skin: '#B57C55', skin2: '#9C6743', hair: '#140D09' },
   { top: '#7D8794', topD: '#646D78', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } });
+
+// Dadi ka gharchola (2026-12-18): Hetal (HETAL_G .home cream kurti / .gharchola red-and-white bandhani gharchola saree
+// with a gold border), Dadi (DADI_G white saree, specs, grey bun, prayer beads; DADI_G.young = Dadi as a young bride in
+// her gharchola, for the old photo), Dadaji (DADAJI_G white kurta, specs, grey hair) and two relatives (RELATIVES_G).
+const GHARCHOLA = { c: '#B5121B', d: '#8C0C14', dupatta: '#B5121B', pattern: 'polka', pc: '#FFFFFF' };
+const HETAL_G_BASE = { hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const HETAL_G = {
+  home: dress(HETAL_G_BASE, { top: '#F2E6CF', topD: '#D9CBAE', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  gharchola: dress(HETAL_G_BASE, { gajra: true, necklace: true, sindoor: false, top: '#B5121B', topD: '#8C0C14', pallu: '#B5121B', border: C.gold,
+    skirt: { c: '#B5121B', d: '#8C0C14', b: C.gold, w: 210, saree: true, pattern: 'polka', pc: '#FFFFFF' }, drape: { c: '#B5121B', b: C.gold } }),
+};
+const DADI_G = dress({ hairStyle: 'greybun', glasses: true, wide: true, bindi: true, bangles: true, necklace: true, skin: '#B97A55', skin2: '#A0663F' },
+  { top: '#F7F4EE', topD: '#DCD6CB', pallu: '#F7F4EE', border: '#C9A24A', skirt: { c: '#F7F4EE', d: '#DCD6CB', b: '#C9A24A', w: 210, saree: true }, drape: { c: '#F7F4EE', b: '#C9A24A' } });
+DADI_G.young = dress({ hairStyle: 'bun', bindi: true, bangles: true, necklace: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { top: '#B5121B', topD: '#8C0C14', pallu: '#B5121B', border: C.gold, skirt: { c: '#B5121B', d: '#8C0C14', b: C.gold, w: 210, saree: true, pattern: 'polka', pc: '#FFFFFF' }, drape: { c: '#B5121B', b: C.gold } });
+const DADAJI_G = dress({ male: true, hairStyle: 'short', glasses: true, mustache: true, skin: '#B97A55', skin2: '#A0663F', hair: '#BDB8B0' },
+  { top: '#F7F4EE', topD: '#DCD6CB', buttons: true, sleeveTo: .95, pants: { c: '#F7F4EE', d: '#DCD6CB', hem: 150 } });
+const RELATIVES_G = [
+  dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, wide: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' }, { top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 205, saree: true }, drape: { c: '#2F8A4E', b: C.gold } }),
+  dress({ hairStyle: 'long', earrings: true, bindi: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#E86F8A', topD: '#C9546F', pallu: '#F7C3CF', border: C.gold, pants: { c: '#F7C3CF', d: '#E3A8B6', hem: 150 } }),
+];

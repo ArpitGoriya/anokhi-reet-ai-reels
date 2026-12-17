@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script approved (Dhruvi, 2026-12-17); voice waiting: the first-choice voice model's daily free quota is used up
+- **Status:** video made (video 1, backup-model voice), waiting for feedback
 
 ## Brief
 
@@ -67,13 +67,38 @@ Comment OUTFIT 👇 Dadi ko bhejo
 
 **Pinned comment:** Aapki Dadi ya Nani ka aapke liye kya sapna hai? 🥹👇
 
-## Voice (not made yet)
+## Voice
 
-- 2026-12-17: gemini-3.1-flash-tts-preview said its daily free quota was used up, so `gen_voice.py` fell back to
-  gemini-3.8-flash-tts. Both backup takes (`output/female-dg-take1.mp3`, `-take2.mp3`, ~81 s) **read the voice
-  instructions aloud** for the first 30 s ("To read the script below aloud as a young Indian woman…"), mispronounce
-  words and end in noise, so they can't be used. Next step: record again with the first-choice model after its quota
-  resets (no extra keys or accounts, per the rules). For the owner: the backup model reads the persona prompt aloud.
+- 2026-12-17: gemini-3.1-flash-tts-preview's daily free quota was used up, so `gen_voice.py` fell back to
+  gemini-3.8-flash-tts. That model **read the voice instructions aloud** for the first 30 s, mispronounced a few words
+  and ended in noise. **Dhruvi chose to use the backup take anyway** ("Use the backup take"): take 2 trimmed to the
+  script only (30.70–79.95 s, end faded), pauses tightened to 0.35 s → `output/female-dg-take2-tight.mp3` (45.8 s).
+  Can be re-recorded with the first-choice model later if it doesn't sound right.
+- Captions: 16, timed with faster-whisper (101 of 142 words matched), starts snapped to the pauses by hand.
+- For the owner: the backup model reads the persona prompt aloud (needs the instructions sent differently).
+
+## Video storyboard (video 1: `output/2026-12-18-dadi-ka-gharchola.mp4`, 47.1 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.7 s | old home with a jhoola | Dadi (white saree, specs) holds up her old sepia wedding photo, Hetal beside her · big text "Dadi ka EK hi sapna 🥹" · "Meri aankhein tujhe ISME dekhna chahti hain 🥹" |
+| 2 | 4.7–7.2 s | dark | The sepia photo fills the screen: young Dadi as a bride under a marigold arch · "Laal-safed GHARCHOLA ❤️🤍" |
+| 3 | 7.2–10.2 s | old home | Wedding card "Kavya weds Rohan" pops up between them · "Cousin ki SHAADI 💍" |
+| 4 | 10.2–14.1 s | old home | Dadi opens her steel trunk: the old gharchola, faded with rips · "Phat gaya 😔" → "Rang ud gaya 😢" |
+| 5 | 14.1–17.5 s | cream | Hetal thinking · card "Naya gharchola? Bahut MEHENGA 😩" |
+| 6 | 17.5–22.7 s | pink | Phone "? ? ?": search types "Gharchola", the red gharchola gets ticked and booked; the old photo pops beside · "Bilkul WAISA hi ✨" |
+| 7 | 22.7–26.5 s | old home | Trial mirror: Hetal in the red-and-white gharchola, reflected; the old photo fades in beside the mirror · "Photo ZINDA ho gayi 🥹" |
+| 8 | 26.5–29.9 s | pink | "Dadi/Nani ka koi SAPNA? 👇" · "Shaadi dekhna 🥹", "Unka gehna pehnu 💛", "Bahut saare ❤️", "Nani ki saree 🥻" |
+| 9 | 29.9–34.3 s | marigold wedding | Hetal walks slowly up to Dadi; a tear rolls, Dadi's hand on her head 🙏 |
+| 10 | 34.3–38.1 s | marigold wedding | Dadi with two relatives (😍😍) · "Dekho… bilkul meri JAWANI jaisi 😌" |
+| 11 | 38.1–41.6 s | marigold wedding | Dadaji walks in from the right · "Tum isse zyada sundar thi 😏❤️" · Dadi blushes ☺️ |
+| 12 | 41.6–43.6 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 43.6–47.1 s | pink | Dadaji, Hetal (waving) and Dadi, full body · comment box types OUTFIT, logo · "Traditional outfit chahiye? ❤️🤍" |
+
+## Library additions
+
+- props: `sepiaPhotoSVG(id, w, h, scene)`: an old sepia photo print of any scene.
+- cast: `HETAL_G` (.home / .gharchola), `DADI_G` (+ `.young` bride), `DADAJI_G`, `RELATIVES_G`, `GHARCHOLA` look.
 
 ## Teammate changes
 

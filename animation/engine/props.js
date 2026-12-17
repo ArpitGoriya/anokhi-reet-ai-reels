@@ -3811,3 +3811,18 @@ function catalogueSVG(sc = 1) {
     `<rect x="40" y="-54" width="56" height="86" rx="4" fill="${C.woodDark}" stroke="${OL}" stroke-width="3"/><path d="M68,-50 V28" stroke="${OL}" stroke-width="3"/>` +
     `<text x="-64" y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="${C.text}">SOFA</text><text x="68" y="56" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="${C.text}">ALMARI</text></g>`;
 }
+
+// ===== Dadi ka gharchola (2026-12-18): an old sepia photograph =====
+// sepiaPhotoSVG(id, w, h, scene): an old photo print (cream border, slightly rotated feel left to the caller) centred on
+// (0,0), w x h; `scene` is drawn in full-frame coordinates (W x H) scaled to the photo's width, showing the floor part
+// (people stand on FLOOR), and toned to sepia with a soft vignette.
+function sepiaPhotoSVG(id, w, h, scene) {
+  const pw = w - 40, ph = h - 40, sc = pw / W, ty = ph - (FLOOR + 70) * sc;
+  return `<g id="${id}"><defs><filter id="${id}-sep" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".39 .77 .19 0 0 .35 .69 .17 0 0 .27 .53 .13 0 0 0 0 0 1 0"/></filter>` +
+    `<radialGradient id="${id}-vig" cx=".5" cy=".5" r=".7"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3A2A1A" stop-opacity=".45"/></radialGradient>` +
+    `<clipPath id="${id}-cp"><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}"/></clipPath></defs>` +
+    `<rect x="${-w / 2 + 8}" y="${-h / 2 + 12}" width="${w}" height="${h}" fill="${OL}" opacity=".25"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#F3E9D6" stroke="${OL}" stroke-width="5"/>` +
+    `<g clip-path="url(#${id}-cp)"><g filter="url(#${id}-sep)" transform="translate(${-pw / 2},${-ph / 2 + ty}) scale(${sc})">${scene}</g>` +
+    `<rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="url(#${id}-vig)"/></g>` +
+    `<rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="none" stroke="#8A7458" stroke-width="3"/></g>`;
+}

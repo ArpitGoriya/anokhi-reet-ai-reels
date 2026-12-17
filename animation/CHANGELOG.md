@@ -960,3 +960,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `deliveryTruckSVG`, `catalogueSVG`.
 - cast: `POOJA_A`, `AMIT_A`.
+
+## 2026-12-18: Dadi ka gharchola
+
+- props: `sepiaPhotoSVG` (old sepia photo of any scene).
+- cast: `HETAL_G`, `DADI_G` (+ `.young`), `DADAJI_G`, `RELATIVES_G`, `GHARCHOLA`.
