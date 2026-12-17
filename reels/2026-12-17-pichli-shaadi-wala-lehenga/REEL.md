@@ -1,6 +1,6 @@
 # Pichli Shaadi Wala Lehenga (2026-12-17)
 
-- **Status:** video 1 (high quality) rendered (2026-12-17); voice approved
+- **Status:** FINAL, approved by the teammate ("Looks good", 2026-12-17)
 - **Takes:** `output/male-pichli-shaadi-pati-take1.mp3` (24.7 s) + `output/female-pichli-shaadi-patni-take1.mp3` (17.7 s), joined by
   `dialog_join.py` (cut points + gaps) into `output/dialog-pichli-shaadi-take1.mp3` (47.1 s) — approved ("Sounds good")
 - **Voices:** dialogue reel: PATI = male voice, PATNI = female voice (our two approved voices). Recorded as two takes
