@@ -3826,3 +3826,16 @@ function sepiaPhotoSVG(id, w, h, scene) {
     `<rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="url(#${id}-vig)"/></g>` +
     `<rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="none" stroke="#8A7458" stroke-width="3"/></g>`;
 }
+// ===== Shop aur Renter (2026-12-17): big "comment WORD" pop-up =====
+// commentPopSVG(word, w): a big Instagram-style comment card centred on (0,0): avatar, "Comment karo 👇" and the
+// keyword huge in maroon, with a tail at the bottom left. For the last seconds of a "comment DETAIL" reel.
+function commentPopSVG(word = 'DETAIL', w = 780) {
+  const h = 330;
+  return `<rect x="${-w / 2 + 10}" y="${-h / 2 + 18}" width="${w}" height="${h}" rx="48" fill="#1A0402" opacity=".3"/>` +
+    `<path d="M${-w / 2 + 70},${h / 2 - 4} L${-w / 2 + 40},${h / 2 + 70} L${-w / 2 + 150},${h / 2 - 4} Z" fill="#fff" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="48" fill="#fff" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${-w / 2 + 60}" y="${h / 2 - 12}" width="100" height="16" fill="#fff"/>` +
+    `<circle cx="${-w / 2 + 80}" cy="${-h / 2 + 76}" r="36" fill="url(#mar)" stroke="${OL}" stroke-width="4"/><text x="${-w / 2 + 80}" y="${-h / 2 + 90}" text-anchor="middle" font-size="36">💬</text>` +
+    `<text x="${-w / 2 + 136}" y="${-h / 2 + 88}" font-family="Inter" font-weight="800" font-size="38" fill="#655C57">Comment karo 👇</text>` +
+    `<text y="${h / 2 - 60}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" letter-spacing="4" fill="${C.red}" stroke="${OL}" stroke-width="3">${word}</text>`;
+}

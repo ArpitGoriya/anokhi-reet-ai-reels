@@ -1285,3 +1285,12 @@ const RELATIVES_G = [
   dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, wide: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' }, { top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 205, saree: true }, drape: { c: '#2F8A4E', b: C.gold } }),
   dress({ hairStyle: 'long', earrings: true, bindi: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#E86F8A', topD: '#C9546F', pallu: '#F7C3CF', border: C.gold, pants: { c: '#F7C3CF', d: '#E3A8B6', hem: 150 } }),
 ];
+
+// ===== Shop aur Renter (2026-12-17) =====
+// Kaka: a Gujarati rental-shop owner in his 50s (grey hair and moustache, cream kurta). Bored at first, then busy and proud.
+const SR_KAKA = { male: true, wide: true, mustache: true, hair: '#9A948C', skin: '#A86B48', skin2: '#93593A', top: '#F2E6CC', topD: '#D9C8A4', embroidery: true };
+// The renter: a young Gujarati girl, long braid. .kurti = pink kurti for every day, .garba = a mirror-work chaniya choli.
+const SR_RENTER = {
+  kurti: { hairStyle: 'braid', top: C.pink, topD: C.pinkDark, skin: '#C98B62', skin2: '#B07550', earrings: true, bangles: true, pants: { c: '#F4EDE2', d: '#DCD2C3', hem: 150 } },
+  garba: { hairStyle: 'braid', top: C.lehenga, topD: C.lehengaDark, pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, skin: '#C98B62', skin2: '#B07550', earrings: true, bangles: true, skirt: { c: '#2F6E99', d: '#244F70', b: C.gold, w: 230 } }
+};

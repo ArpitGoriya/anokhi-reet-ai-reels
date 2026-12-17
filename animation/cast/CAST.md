@@ -95,6 +95,8 @@ characters are added here after their first reel (add them to `cast.js`, to the 
 | `CHOREO` | The sangeet **choreographer**. | Quiff, black tee | Sangeet ka matching drama |
 | `PRAKASH` | **Prakashbhai**, a rental shop owner whose season's biggest booking came from one family. | Grey hair, glasses, moustache, cream kurta | Sangeet ka matching drama |
 | `RAMESH_SHOP` | **Rameshbhai** (not the tailor `RAMESH`), a rental-shop owner whose season crowd walked out. | Moustache, beige kurta | Season mein dukaan full (2026-12-01), Socha vs Kiya (2026-12-12) |
+| `SR_KAKA` | **Kaka**, 50s, Gujarati rental-shop owner ("Jay Ambe Rentals"). Bored, then busy and proud. | Grey hair and moustache, cream kurta | Shop aur Renter (2026-12-17) |
+| `SR_RENTER` | **The renter**, a young Gujarati girl who wants her size in her budget. `.kurti` everyday, `.garba` chaniya choli. | Long braid, pink kurti | Shop aur Renter (2026-12-17) |
 | `KARTIK` | **Kartik**, his son, who listed the shop online. | Quiff, teal shirt, jeans | Season mein dukaan full |
 | `SHOPPER_F` + `SHOPPERS[0..5]` | A customer who comes in ready to try, and a crowd of customers. | Pink top, jeans / everyday clothes | Season mein dukaan full |
 | `INSPECTOR` | **Inspector Patel**, 40s-50s, a serious police inspector with a notebook; his own wife turns out to be a customer. | Khaki uniform with police cap (`police: true`), moustache | Chori ho gayi! (2026-12-02) |

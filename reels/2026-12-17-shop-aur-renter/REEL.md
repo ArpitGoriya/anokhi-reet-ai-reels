@@ -1,7 +1,7 @@
 # Shop aur Renter (2026-12-17)
 
-- **Status:** script approved (2026-12-17); voice take 1 waiting for a listen
-- **Voice take 1:** `output/male-shop-aur-renter-take1.mp3` — approved: pending
+- **Status:** video 1 (high quality) rendered (2026-12-17); sent
+- **Voice take 1:** `output/male-shop-aur-renter-take1.mp3` (41.9 s) — approved: yes (2026-12-17)
 - **Voice:** male (chosen 2026-12-17)
 - **Length:** about 42 s
 - **Source:** PDF "Anokhireet Reel Script - Shop and Renters" + a WhatsApp reference video (2026-12-17, 47 s, a
@@ -38,11 +38,20 @@
 | 11 | Aur shop ko mile naye customers... nayi inquiries... aur Anokhi Reet ke reels se naye followers bhi! | Shop busy; "New inquiry" notifications on Kaka's phone; an Anokhi Reet reel card, followers counting up |
 | 12 | Shop owner ho ya renter... Anokhi Reet sabke liye. Jaanna hai kaise? Comment karo DETAIL. | Kaka and Riya in front of an Anokhi Reet banner, phones up; big centred **DETAIL** pop-up; follow card |
 
-## Added to the library (planned)
+## Added to the library
 
-- New characters: Kaka (shop owner: grey moustache, cream kurta) and Riya (renter: long braid, pink kurti).
-- A "wall between them" split and a big DETAIL comment pop-up.
+- Characters: `SR_KAKA` (rental-shop owner: grey hair and moustache, cream kurta) and `SR_RENTER` (`.kurti` pink
+  kurti + braid, `.garba` mirror-work chaniya choli).
+- Prop: `commentPopSVG(word)`: a big "Comment karo 👇 DETAIL" card for the last seconds.
+- Reused: rentalShopBG, streetBG, splitSVG, ideaBulbSVG, outfitTile/sizeChips, cityMapSVG/mapPinSVG, rangeSlider,
+  groupChatScreen, trialRoomBG, doorstepSVG, appStepsSVG, bokehBG, fairyLightsSVG, notifSVG, instaPostSVG.
 
 ## Feedback rounds
 
+1. Video 1: 13 quick cuts, `--hq` → `output/2026-12-17-shop-aur-renter-HQ.mp4` (46 s; DETAIL card held ~4 s).
+
 ## Lessons
+
+- Shop name on screen "Jay Ambe Rentals" (not in the PDF); change it if the team wants a real partner's name.
+- Labels at y 1340 collide with captions (top 1352): keep scene labels at the top (y 360) or ≤ 1250.
+- instaPostSVG's `inner` is in scene coordinates: place a full-frame set with at(x, y + 60, set, w / 1080).

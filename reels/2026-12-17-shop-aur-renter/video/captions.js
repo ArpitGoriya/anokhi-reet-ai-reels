@@ -1,11 +1,68 @@
 // Caption chunks: [id, Roman Hinglish caption (*gold* words), number of script.txt words it covers]
-// tools/caption_timing.py fills STARTS / VOICE_END / DURATION from the voice (re-run after every voice take).
+// tools/caption_timing.py fills STARTS / WORDS / VOICE_END / DURATION from the voice (re-run after every voice take).
 const CHUNKS = [
-  ['c1', 'Ek *sawaal*:', 2],
-  ['c2', 'shaadi ka outfit *kitni baar* pehnte ho?', 6],
-  ['c3', 'Ye hain *Hetal ben*.', 4],
-  ['c4', 'Follow karo *Anokhi Reet.*', 4],
+  ['c1', 'Dukaan mein *500 lehenge...*', 5],
+  ['c2', 'par *customer kahan* hai?', 4],
+  ['c3', 'Aur udhar customer *pareshan...*', 4],
+  ['c4', 'mere *budget* mein,', 3],
+  ['c5', 'mere *size* ka lehenga kahan milega?', 6],
+  ['c6', 'Dukaan aur customer *paas-paas...*', 4],
+  ['c7', 'par ek doosre ko *pata hi nahi!*', 7],
+  ['c8', 'Tab aaya *Anokhi Reet.*', 4],
+  ['c9', 'Shop ke outfits app pe *list* karo...', 7],
+  ['c10', '*photo, size* aur *rent* ke saath.', 6],
+  ['c11', 'Ab renter ko *paas ki shops* dikhti hain...', 7],
+  ['c12', 'uske *budget* ke hisaab se.', 6],
+  ['c13', 'Shop se *direct chat...*', 4],
+  ['c14', '*contact share...* sab clear.', 4],
+  ['c15', 'Shop pe jaake *try* karo...', 5],
+  ['c16', 'ya *ghar pe* mangwao.', 4],
+  ['c17', '*Online booking...*', 2],
+  ['c18', 'aur *full tracking,* app mein.', 5],
+  ['c19', 'Use mila *apna look...*', 4],
+  ['c20', '*apne budget* mein.', 3],
+  ['c21', 'Aur shop ko mile *naye customers...*', 6],
+  ['c22', '*nayi inquiries...*', 2],
+  ['c23', 'aur Anokhi Reet ke reels se', 6],
+  ['c24', 'naye *followers* bhi!', 3],
+  ['c25', 'Shop owner ho ya renter...', 5],
+  ['c26', '*Anokhi Reet* sabke liye.', 4],
+  ['c27', 'Jaanna hai kaise?', 3],
+  ['c28', 'Comment karo *DETAIL.*', 3],
 ];
-// Chunk start times (s): placeholder until a voice exists.
-const STARTS = [0.2, 1.6, 4.4, 6.6];
-const VOICE_END = 8.6, DURATION = 9.6;
+
+// Chunk start times (s): tools/caption_timing.py (faster-whisper; chunks [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28] set by hand from the voice's pauses), voice male-shop-aur-renter-take1.mp3.
+const STARTS = [
+  0.22, 2.18, 3.22, 5.30, 6.36, 8.39, 10.58, 12.16, 13.78, 15.86, 17.63, 19.78, 21.12, 22.17, 24.11, 25.14,
+  26.24, 27.08, 28.92, 30.00, 31.14, 32.86, 33.56, 35.30, 36.50, 38.12, 39.66, 40.64];
+// When each script word of a chunk is spoken (drives the word-by-word highlight).
+const WORDS = [
+  [0.3, 0.69, 0.96, 1.29, 1.5],
+  [2.26, 2.38, 2.7, 2.88],
+  [3.3, 3.54, 3.84, 4.48],
+  [5.38, 5.67, 6.06],
+  [6.44, 6.69, 6.94, 7.1, 7.39, 7.64],
+  [8.47, 8.93, 9.17, 9.83],
+  [10.66, 10.77, 10.87, 11.07, 11.18, 11.32, 11.42],
+  [12.24, 12.46, 12.73, 13.2],
+  [13.86, 14.13, 14.31, 14.73, 14.96, 15.13, 15.41],
+  [15.94, 16.27, 16.54, 16.72, 17.0, 17.17],
+  [17.71, 17.91, 18.33, 18.53, 18.78, 18.98, 19.34],
+  [19.86, 20.01, 20.19, 20.43, 20.55, 20.76],
+  [21.2, 21.43, 21.57, 21.88],
+  [22.25, 22.76, 23.15, 23.36],
+  [24.19, 24.4, 24.53, 24.73, 24.9],
+  [25.22, 25.36, 25.5, 25.65],
+  [26.32, 26.64],
+  [27.16, 27.33, 27.61, 28.08, 28.3],
+  [29.0, 29.2, 29.44, 29.69],
+  [30.08, 30.37, 30.78],
+  [31.22, 31.39, 31.66, 31.83, 32.1, 32.27],
+  [32.94, 33.08],
+  [33.64, 33.83, 34.22, 34.51, 34.7, 35.04],
+  [35.38, 35.55, 36.08],
+  [36.58, 36.84, 37.16, 37.32, 37.49],
+  [38.2, 38.59, 38.87, 39.16],
+  [39.74, 40.0, 40.15],
+  [40.72, 41.0, 41.16]];
+const VOICE_END = 41.59, DURATION = 46.0; // DURATION held ~4 s after the voice for the DETAIL card (re-set after re-timing)

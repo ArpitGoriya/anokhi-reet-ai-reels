@@ -205,6 +205,12 @@ See [GUIDE.md](GUIDE.md) section 8.
   `albumOpen(id, k)` (maroon covers fold to the spine).
 - **New cast:** Diya (`DIYA_B`, not `DIYA`), her Bhabhi (`BHABHI_D`).
 
+## 2026-12-17: shop owner + renter, comment pop-up (Shop aur Renter)
+
+- **New characters:** `SR_KAKA` (rental-shop owner, grey moustache, cream kurta), `SR_RENTER.kurti / .garba` (braid).
+- **New prop:** `commentPopSVG(word, w)`: a big "Comment karo 👇 WORD" card for "comment DETAIL" endings.
+- Note: `roomDoorSVG` is now defined twice by teammates (the later one wins); not changed.
+
 ## 2026-12-12: two shops on one street, paper tower (Socha vs Kiya)
 
 - **New sets/props:** `twoShopStreetBG(id, o)` (two shopfronts side by side for "one does, one waits" time-lapses:
