@@ -1,8 +1,8 @@
 # Almari se Kamai Before 2027 (2026-12-17)
 
-- **Status:** script + text plan written; waiting for approval
+- **Status:** script approved (2026-12-17); voice take 1 (`output/female-almari-se-kamai-take1.mp3`, 76.6 s) waiting for a listen
 - **Voice:** female (speaks to girls 18-35, "main" = Anokhi Reet's account), slow
-- **Length:** about 95 s (278 words)
+- **Length:** about 80 s (voice 76.6 s, 278 words)
 - **Source:** PDF "Anokhireet Reel Script - Almari se Kamai" + a WhatsApp reference (2026-12-17: faceless text reel,
   black screen, "COMEBACK BEFORE 2027 🚨" banner on top with a small red "watch before …" line, a dark maroon band in
   the middle where white serif text types out letter by letter, "save karlo varna kho jayegi" at the bottom).
