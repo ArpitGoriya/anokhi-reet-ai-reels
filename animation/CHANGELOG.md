@@ -209,6 +209,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - **New characters:** `SR_KAKA` (rental-shop owner, grey moustache, cream kurta), `SR_RENTER.kurti / .garba` (braid).
 - **New prop:** `commentPopSVG(word, w)`: a big "Comment karo 👇 WORD" card for "comment DETAIL" endings.
+- **New sets (round 2, so reels stop looking alike):** `gujShopBG(id, {sign})` + `gujShopUpd` (Gujarati shop interior:
+  turquoise bandhani wall, arched niches with mannequins, toran, brass lanterns, spinning fan, patterned tiles),
+  `polStreetBG(id)` (old-city pol lane: painted houses, jharokhas, bandhani dupattas drying), `stageBannerBG(id, title,
+  sub, by)` (maroon stage, marigold strings, big cream banner). `SR_KAKA` now has trousers for standing shots.
 - Note: `roomDoorSVG` is now defined twice by teammates (the later one wins); not changed.
 
 ## 2026-12-12: two shops on one street, paper tower (Socha vs Kiya)

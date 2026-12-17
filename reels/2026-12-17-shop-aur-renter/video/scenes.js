@@ -1,6 +1,6 @@
 // ===== Shop aur Renter: 13 quick cuts (the reference reel's pace), timed to the voice (see captions.js) =====
 // Kaka (SR_KAKA, rental-shop owner) and the renter (SR_RENTER.kurti / .garba). Male narrator, no lip-sync.
-// New in the library: SR_KAKA, SR_RENTER, commentPopSVG. Reused: rentalShopBG, streetBG, splitSVG, ideaBulbSVG,
+// New in the library: SR_KAKA, SR_RENTER, commentPopSVG, gujShopBG, polStreetBG, stageBannerBG. Reused: splitSVG, ideaBulbSVG,
 // outfitTile/sizeChips, cityMapSVG/mapPinSVG, rangeSlider, groupChatScreen, trialRoomBG, doorstepSVG, appStepsSVG,
 // bokehBG, fairyLightsSVG, notifSVG, instaPostSVG.
 const RK = SR_RENTER.kurti, RG = SR_RENTER.garba;
@@ -11,11 +11,11 @@ const CUSTS = [dress(CUSTOMER_W, {}), dress(COLLEGE_GIRL, {}), dress(CUSTOMER_W,
 
 // ================= S1: 500 lehenge… but where is the customer? =================
 addScene(0, 'c3', {
-  svg: rentalShopBG('s1', { clock: true, clockX: 900, clockY: 640, noMirror: true }) + bust('k1', SR_KAKA, 540, FLOOR + 30, 1.0) + counterSVG(FLOOR + 30) + `<g id="s1-fly">${flySVG()}</g>`,
+  svg: gujShopBG('s1') + clockSVG('s1-clk', 890, 1080, 52) + bust('k1', SR_KAKA, 540, FLOOR + 30, 1.0) + counterSVG(FLOOR + 30) + `<g id="s1-fly">${flySVG()}</g>`,
   html: `<div class="title" style="top:420px;font-size:70px" data-t="0.05">Rental shop owners,<br><span class="g">ye dekho!</span></div>` + pillH(540, 1180, 'c2', '<span class="hl">Customer</span> kahan hai? 🤷', 'maroon'),
   cam: [1, 1.05],
   upd(t) {
-    flyBuzz($('s1-fly'), t, 560, 760, 120);
+    gujShopUpd('s1', t); flyBuzz($('s1-fly'), t, 560, 760, 120);
     $('s1-clk-m') && tf($('s1-clk-m'), 0, 0, 1, t * 120); $('s1-clk-h') && tf($('s1-clk-h'), 0, 0, 1, t * 10);
     const yawn = t > 1.2 && t < 2.1;
     life('k1', t, { pivot: 0, look: [Math.sin(t * 2.3) * .6, -0.3], mouth: yawn ? 'o' : 'flat', brows: 'worry', tilt: -6, R: yawn ? [150, 40] : THINK, hR: 'open' });
@@ -24,7 +24,7 @@ addScene(0, 'c3', {
 
 // ================= S2: the customer outside: my budget, my size — where? =================
 addScene('c3', 'c6', {
-  svg: streetBG('s2') + `<g id="s2-g">${stand('r2', RK, 0, 0, .8)}</g>`,
+  svg: polStreetBG('s2') + `<g id="s2-g">${stand('r2', RK, 0, 0, .8)}</g>`,
   html: `<div class="bubble" style="left:300px;top:520px" data-t="c4">Budget? 💸</div><div class="bubble" style="left:780px;top:640px" data-t="c5">Mera size? 📏</div>`,
   upd(t) {
     const g = glide(t, T('c3'), 2.6, 1150, 560); tf($('s2-g'), g[0], 820 + g[1], 1);
@@ -34,8 +34,8 @@ addScene('c3', 'c6', {
 
 // ================= S3: so close… but they don't know about each other =================
 addScene('c6', 'c8', {
-  svg: splitSVG('s3', rentalShopBG('s3a', { noMirror: true }) + bust('k3', SR_KAKA, 270, FLOOR + 30, .8) + counterSVG(FLOOR + 30),
-    streetBG('s3b') + stand('r3', RK, 810, 820, .78)),
+  svg: splitSVG('s3', gujShopBG('s3a') + bust('k3', SR_KAKA, 270, FLOOR + 30, .8) + counterSVG(FLOOR + 30),
+    polStreetBG('s3b') + stand('r3', RK, 810, 820, .78)),
   html: pillH(270, 360, 'c6+0.2', 'Dukaan 🏪') + pillH(810, 360, 'c6+0.5', 'Customer 📱') + pillH(540, 1200, 'c7+0.2', 'Pata hi <span class="hl">nahi!</span>', 'maroon big'),
   upd(t) {
     const shrug = t > T('c7');
@@ -46,10 +46,10 @@ addScene('c6', 'c8', {
 
 // ================= S4: then came Anokhi Reet =================
 addScene('c8', 'c9', {
-  svg: rentalShopBG('s4', { noMirror: true }) + bust('k4', SR_KAKA, 540, FLOOR + 30, 1.0) + counterSVG(FLOOR + 30) +
+  svg: gujShopBG('s4') + bust('k4', SR_KAKA, 540, FLOOR + 30, 1.0) + counterSVG(FLOOR + 30) +
     `<g transform="translate(800,560)"><g data-t="c8" data-k="pop">${at(0, 0, ideaBulbSVG(), .8)}</g></g>`,
   html: pillH(540, 360, 'c8+0.3', 'Tab aaya <span class="hl">Anokhi Reet</span>', 'gold big'),
-  upd(t) { life('k4', t, { pivot: 0, look: [0, -0.8], mouth: 'grin', brows: 'up', tilt: 4, R: IDEA, hR: 'point', y: hop(t, T('c8'), 14) }); }
+  upd(t) { gujShopUpd('s4', t); life('k4', t, { pivot: 0, look: [0, -0.8], mouth: 'grin', brows: 'up', tilt: 4, R: IDEA, hR: 'point', y: hop(t, T('c8'), 14) }); }
 });
 
 // ================= S5: list your outfits — photo, size and rent =================
@@ -119,11 +119,11 @@ addScene('c19', 'c21', {
 
 // ================= S11: the shop gets new customers, new inquiries =================
 addScene('c21', 'c23', {
-  svg: rentalShopBG('s11', { sign: SHOP, noMirror: true }) + bust('k11', SR_KAKA, 540, FLOOR + 30, .9) + counterSVG(FLOOR + 30) +
+  svg: gujShopBG('s11', { sign: SHOP }) + bust('k11', SR_KAKA, 540, FLOOR + 30, .9) + counterSVG(FLOOR + 30) +
     CUSTS.map((o, i) => `<g transform="translate(${[150, 930, 820][i]},${[880, 880, 940][i]})"><g data-t="c21+${(i * .2).toFixed(1)}" data-k="rise">${stand('cu' + i, o, 0, 0, .62)}</g></g>`).join('') +
     [0, 1, 2].map(i => `<g transform="translate(540,${330 + i * 132})"><g data-t="c22+${(i * .3).toFixed(1)}" data-k="drop">${notifSVG('Anokhi Reet', 'New inquiry 💬', 560)}</g></g>`).join(''),
   upd(t) {
-    life('k11', t, { pivot: 0, look: [0, -0.5], mouth: 'big', brows: 'up', tilt: 4, L: CLASP, R: CLASP, y: hop(t, T('c22'), 12) });
+    gujShopUpd('s11', t); life('k11', t, { pivot: 0, look: [0, -0.5], mouth: 'big', brows: 'up', tilt: 4, L: CLASP, R: CLASP, y: hop(t, T('c22'), 12) });
     CUSTS.forEach((_, i) => life('cu' + i, t, { look: [i ? -0.6 : 0.6, -0.1], mouth: 'smile', brows: 'up', seed: i + 2 }));
   }
 });
@@ -131,18 +131,17 @@ addScene('c21', 'c23', {
 // ================= S12: and new followers from Anokhi Reet's reels =================
 addScene('c23', 'c25', {
   svg: `<rect width="${W}" height="${H}" fill="#F3E3C0"/><circle cx="540" cy="760" r="520" fill="url(#glow)"/>` +
-    instaPostSVG('s12p', 250, 340, 580, at(250, 400, `<g>${rentalShopBG('s12bg', { sign: SHOP, noMirror: true })}</g>`, .537) + `<g transform="translate(540,640)"><circle r="60" fill="#fff" opacity=".9"/><path d="M-18,-30 L32,0 L-18,30 Z" fill="${C.red}"/></g>`, '❤️ Reel', 'Anokhi Reet') +
+    instaPostSVG('s12p', 250, 340, 580, at(250, 400, `<g>${gujShopBG('s12bg', { sign: SHOP })}</g>`, .537) + `<g transform="translate(540,640)"><circle r="60" fill="#fff" opacity=".9"/><path d="M-18,-30 L32,0 L-18,30 Z" fill="${C.red}"/></g>`, '❤️ Reel', 'Anokhi Reet') +
     [0, 1, 2].map(i => `<g transform="translate(540,1130)"><g data-t="c24+${(i * .35).toFixed(2)}" data-k="drop" data-out="${i < 2 ? `c24+${(i * .35 + .35).toFixed(2)}` : ''}">${notifSVG(SHOP, '+ New follower', 560)}</g></g>`).join(''),
   html: pillH(540, 360, 'c23+0.2', '<span class="hl">Anokhi Reet</span> ke reels 🎬', 'gold big')
 });
 
 // ================= S13: for shop owners and renters — comment DETAIL =================
 addScene('c25', 9999, {
-  svg: shopFrontBG('s13', { sign: 'ANOKHI REET', since: 'Shop owner ho ya renter · sabke liye' }) + rosettes('s13-r', 540, 760, .06, C.goldTan) +
-    stand('k13', SR_KAKA, 330, 965, .7) + stand('r13', RK, 750, 965, .7) +
+  svg: stageBannerBG('s13', 'ANOKHI REET', 'Shop owner ho ya renter · sabke liye', 470) + `<g id="s13-r"></g>` +
+    stand('k13', SR_KAKA, 330, 985, .68) + stand('r13', RK, 750, 985, .68) +
     `<g transform="translate(540,760)"><g data-t="c28" data-k="pop">${commentPopSVG('DETAIL')}</g></g>`,
-  html: pillH(540, 360, 'c26', '<span class="hl">Anokhi Reet</span> sabke liye', 'gold big') +
-    `<div class="follow" style="left:540px;top:1240px" data-t="c28+1.2"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn" id="s13-b"><span id="s13-f">Follow</span></span></div>`,
+  html: `<div class="follow" style="left:540px;top:1240px" data-t="c28+1.2"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn" id="s13-b"><span id="s13-f">Follow</span></span></div>`,
   noWm: true,
   upd(t) {
     tf($('s13-r'), 540, 760, 1, t * 5);

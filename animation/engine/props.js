@@ -3865,3 +3865,60 @@ function personChatScreen(name, pic, sent, reply, ats = ['-1', '-1']) {
     lines.map((l, i) => `<text x="-186" y="${-h / 2 + 50 + i * 40}" font-family="Inter" font-weight="700" font-size="29" fill="#141110">${l}</text>`).join('') + `</g></g>`;
   return s + `<rect x="-244" y="400" width="400" height="64" rx="32" fill="#fff"/><circle cx="210" cy="432" r="34" fill="#5E4B8B"/><path d="M196,416 L230,432 L196,448 L202,432 Z" fill="#fff"/>`;
 }
+
+// ===== Shop aur Renter round 2 (2026-12-17): three fresh sets, so this reel doesn't reuse the usual shop and street =====
+// gujShopBG(id, o): a Gujarati rental-shop interior: turquoise bandhani-dot wall, three cream arched niches with
+// mannequins in chaniya cholis, a marigold toran, brass lanterns, a ceiling fan (`${id}-fan`, spin it), patterned
+// floor tiles. o.sign = a small maroon board above the middle niche. Characters stand/bust at x 540 in front.
+function gujShopBG(id, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#2E8A84"/>`;
+  for (let y = 40; y < 1100; y += 54) for (let x = (y / 54) % 2 ? 27 : 0; x < W; x += 54) s += `<circle cx="${x}" cy="${y}" r="5" fill="#FFF2DF" opacity=".28"/><circle cx="${x}" cy="${y}" r="2" fill="#2E8A84"/>`;
+  s += `<rect y="1000" width="${W}" height="${H}" fill="#E9D6B4"/>`;
+  for (let x = 0; x < W; x += 90) for (let y = 1000; y < 1260; y += 90) s += `<path d="M${x + 45},${y} L${x + 90},${y + 45} L${x + 45},${y + 90} L${x},${y + 45} Z" fill="${((x + y) / 90) % 2 ? '#C98B4A' : '#D9A766'}" opacity=".55"/>`;
+  s += `<rect y="990" width="${W}" height="16" fill="${C.woodDark}" stroke="${OL}" stroke-width="4"/>`;
+  const niche = (x, c, d, dup) => `<path d="M${x - 150},1000 V560 Q${x - 150},400 ${x},380 Q${x + 150},400 ${x + 150},560 V1000 Z" fill="#7A2E1E" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${x - 128},1000 V566 Q${x - 128},424 ${x},404 Q${x + 128},424 ${x + 128},566 V1000 Z" fill="#F6E6C8" stroke="${C.gold}" stroke-width="6"/>` +
+    `<g transform="translate(${x},990)">${mannequinSVG(c, d, dup, .52)}</g>`;
+  s += niche(190, C.red, C.redDark, '#E8C25E') + niche(540, '#7A4FA0', '#5D3A7E', '#F2C14E') + niche(890, C.marigold, '#C77F22', C.pink);
+  [[360, 330], [720, 330]].forEach(([x, y]) => { s += `<path d="M${x},140 V${y - 40}" stroke="${C.woodDark}" stroke-width="4"/><path d="M${x - 30},${y - 40} H${x + 30} L${x + 22},${y + 30} H${x - 22} Z" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="70" fill="url(#glow)" opacity=".7"/>`; });
+  s += `<g transform="translate(540,130)"><path d="M0,-130 V-10" stroke="${OL}" stroke-width="8"/><g id="${id}-fan">` + [0, 120, 240].map(a => `<g transform="rotate(${a})"><path d="M0,0 L190,-14 Q205,0 190,14 Z" fill="#E8DCC8" stroke="${OL}" stroke-width="4"/></g>`).join('') + `</g><circle r="22" fill="${C.goldTan}" stroke="${OL}" stroke-width="4"/></g>`;
+  s += toranSVG(W, 230);
+  if (o.sign) s += `<g transform="translate(540,${o.signY || 330})"><rect x="-260" y="-38" width="520" height="76" rx="14" fill="url(#mar)" stroke="${OL}" stroke-width="${OW}"/><text y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${C.gold}">${o.sign}</text></g>`;
+  return s;
+}
+function gujShopUpd(id, t) { const f = $(`${id}-fan`); if (f) f.setAttribute('transform', `rotate(${(t * 140) % 360})`); }
+
+// polStreetBG(id): an old-city "pol" lane: tall painted houses with carved wooden balconies (jharokhas), a line of
+// bandhani dupattas drying across the lane, stone paving. A character walks along y ≈ 820 (stand, feet near 1120).
+function polStreetBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#F7D9A8"/><circle cx="820" cy="240" r="90" fill="#FFE9B8" opacity=".9"/>`;
+  const house = (x, w, top, col, dark) => {
+    let h = `<rect x="${x}" y="${top}" width="${w}" height="${1100 - top}" fill="${col}" stroke="${OL}" stroke-width="${OW}"/><rect x="${x - 10}" y="${top - 26}" width="${w + 20}" height="30" fill="${dark}" stroke="${OL}" stroke-width="4"/>`;
+    h += `<g transform="translate(${x + w / 2},${top + 170})"><rect x="-90" y="-70" width="180" height="140" rx="10" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/><path d="M-70,-50 Q-35,-90 0,-50 Q35,-90 70,-50 V50 H-70 Z" fill="#F3C27A" stroke="${OL}" stroke-width="4"/><path d="M-35,-60 V50 M0,-50 V50 M35,-60 V50" stroke="${C.woodDark}" stroke-width="5"/><rect x="-104" y="70" width="208" height="18" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>` +
+      [-80, -40, 0, 40, 80].map(px => `<path d="M${px},88 v26" stroke="${C.woodDark}" stroke-width="6"/>`).join('') + `</g>`;
+    h += `<path d="M${x + w / 2 - 70},1100 V${1100 - 230} Q${x + w / 2},${1100 - 300} ${x + w / 2 + 70},${1100 - 230} V1100 Z" fill="${dark}" stroke="${OL}" stroke-width="${OW}"/>`;
+    return h;
+  };
+  s += house(-20, 380, 360, '#3F5A9A', '#2C4170') + house(360, 360, 300, '#E3963E', '#B8732A') + house(720, 380, 400, '#D9577A', '#A93D5D');
+  s += `<path d="M0,560 Q540,640 ${W},560" fill="none" stroke="#5A463A" stroke-width="4"/>`;
+  [[90, 575, C.red], [260, 598, '#2E8A84'], [470, 610, C.marigold], [690, 606, C.pink], [900, 585, '#7A4FA0']].forEach(([x, y, c]) => {
+    s += `<g transform="translate(${x},${y})"><path d="M-60,0 H60 L52,190 Q0,210 -52,190 Z" fill="${c}" stroke="${OL}" stroke-width="4"/>` +
+      [...Array(12)].map((_, i) => `<circle cx="${-40 + (i % 4) * 27}" cy="${30 + Math.floor(i / 4) * 52}" r="5" fill="#fff" opacity=".85"/>`).join('') + `</g>`; });
+  s += `<rect y="1100" width="${W}" height="${H}" fill="#CDBBA0"/>`;
+  for (let y = 1100; y < H; y += 70) for (let x = (y / 70) % 2 ? 0 : 60; x < W; x += 120) s += `<rect x="${x}" y="${y}" width="116" height="66" rx="8" fill="none" stroke="#B3A084" stroke-width="3"/>`;
+  return s;
+}
+
+// stageBannerBG(id, title, sub): a small launch stage: maroon backdrop with marigold strings at the sides, fairy
+// lights, a big cream banner centred at y `by` (title in maroon, sub line), a wooden stage floor from y 1180. Characters on y ≈ 965.
+function stageBannerBG(id, title = 'ANOKHI REET', sub = '', by = 520) {
+  let s = `<rect width="${W}" height="${H}" fill="#5A0A0C"/><rect width="${W}" height="1190" fill="url(#mar)" opacity=".85"/>`;
+  for (let x = 60; x < W; x += 120) s += `<path d="M${x},0 V1190" stroke="#3A0507" stroke-width="10" opacity=".35"/>`;
+  [40, 120, 960, 1040].forEach(x => { for (let y = 20; y < 1150; y += 44) s += `<circle cx="${x}" cy="${y}" r="20" fill="${y % 88 ? C.marigold : '#F2C14E'}" stroke="${OL}" stroke-width="3"/>`; });
+  s += fairyLightsSVG(300);
+  s += `<g transform="translate(540,${by})"><rect x="-380" y="-120" width="760" height="240" rx="26" fill="#FFF2DF" stroke="${C.gold}" stroke-width="10"/><rect x="-380" y="-120" width="760" height="240" rx="26" fill="none" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<text y="${sub ? 10 : 34}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="96" fill="${C.red}">${title}</text>` + (sub ? `<text y="78" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" fill="#655C57">${sub}</text>` : '') + `</g>`;
+  s += `<rect y="1180" width="${W}" height="${H}" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/>`;
+  for (let y = 1240; y < H; y += 70) s += `<path d="M0,${y} H${W}" stroke="${C.woodDark}" stroke-width="4" opacity=".5"/>`;
+  return s;
+}

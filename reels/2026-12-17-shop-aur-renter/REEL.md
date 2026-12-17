@@ -1,6 +1,6 @@
 # Shop aur Renter (2026-12-17)
 
-- **Status:** video 1 (high quality) rendered (2026-12-17); sent
+- **Status:** final (round 2) rendered in high quality (2026-12-17)
 - **Voice take 1:** `output/male-shop-aur-renter-take1.mp3` (41.9 s) — approved: yes (2026-12-17)
 - **Voice:** male (chosen 2026-12-17)
 - **Length:** about 42 s
@@ -16,6 +16,8 @@
 
 ## Teammate changes
 
+- (round 2) Backgrounds must look **new**, not the usual rental shop / street / shop front seen in every reel: use
+  fresh sets made for this reel (Gujarati shop interior, old-city pol lane, launch stage).
 - From the PDF: hook text "Rental shop owners, ye dekho!"; "500 lehenge" is a hook number; big centred DETAIL pop-up
   in the last 4 s; caption and hashtags as in the PDF.
 - Brand fixes in our words: "Anokhireet" → "Anokhi Reet"; "perfect look, kam kharche mein" → "apna look, apne budget
@@ -42,6 +44,8 @@
 
 - Characters: `SR_KAKA` (rental-shop owner: grey hair and moustache, cream kurta) and `SR_RENTER` (`.kurti` pink
   kurti + braid, `.garba` mirror-work chaniya choli).
+- Sets (round 2): `gujShopBG` (turquoise bandhani wall, arched niches with mannequins, toran, fan, tiles),
+  `polStreetBG` (old-city lane, jharokhas, bandhani dupattas drying), `stageBannerBG` (launch stage with banner).
 - Prop: `commentPopSVG(word)`: a big "Comment karo 👇 DETAIL" card for the last seconds.
 - Reused: rentalShopBG, streetBG, splitSVG, ideaBulbSVG, outfitTile/sizeChips, cityMapSVG/mapPinSVG, rangeSlider,
   groupChatScreen, trialRoomBG, doorstepSVG, appStepsSVG, bokehBG, fairyLightsSVG, notifSVG, instaPostSVG.
@@ -49,8 +53,13 @@
 ## Feedback rounds
 
 1. Video 1: 13 quick cuts, `--hq` → `output/2026-12-17-shop-aur-renter-HQ.mp4` (46 s; DETAIL card held ~4 s).
+2. Feedback: "rental shop background is same in all videos, give unique" → new `gujShopBG`, `polStreetBG`,
+   `stageBannerBG`; Kaka got trousers for standing shots; final `--hq`.
 
 ## Lessons
+
+- The audience notices repeated backgrounds: give each reel at least one set of its own (Suggested default for the
+  owner: "no reel reuses the same main shop/street set as the last few reels").
 
 - Shop name on screen "Jay Ambe Rentals" (not in the PDF); change it if the team wants a real partner's name.
 - Labels at y 1340 collide with captions (top 1352): keep scene labels at the top (y 360) or ≤ 1250.

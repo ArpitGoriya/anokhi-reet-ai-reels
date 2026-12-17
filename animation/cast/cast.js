@@ -1288,7 +1288,7 @@ const RELATIVES_G = [
 
 // ===== Shop aur Renter (2026-12-17) =====
 // Kaka: a Gujarati rental-shop owner in his 50s (grey hair and moustache, cream kurta). Bored at first, then busy and proud.
-const SR_KAKA = { male: true, wide: true, mustache: true, hair: '#9A948C', skin: '#A86B48', skin2: '#93593A', top: '#F2E6CC', topD: '#D9C8A4', embroidery: true };
+const SR_KAKA = { male: true, wide: true, mustache: true, hair: '#9A948C', skin: '#A86B48', skin2: '#93593A', top: '#F2E6CC', topD: '#D9C8A4', embroidery: true, pants: { c: '#FBF6EC', d: '#E2D8C6', hem: 150 } };
 // The renter: a young Gujarati girl, long braid. .kurti = pink kurti for every day, .garba = a mirror-work chaniya choli.
 const SR_RENTER = {
   kurti: { hairStyle: 'braid', top: C.pink, topD: C.pinkDark, skin: '#C98B62', skin2: '#B07550', earrings: true, bangles: true, pants: { c: '#F4EDE2', d: '#DCD2C3', hem: 150 } },
