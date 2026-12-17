@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -29,7 +29,7 @@
 - **App only at the end:** "Anokhi Reet pe ek teal Indo-western" → "ek app pe"; phone header "? ? ?"; reveal "Aur woh
   app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -68,6 +68,37 @@ Comment OUTFIT 👇
 ```
 
 **Pinned comment:** Aapke office ki party ka dress code kya hota hai? 👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-op-take1-tight.mp3`
+  (pauses 0.35 s, 44.7 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 16; whisper matched only 69 of 127 words, so every start was set by hand from the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-17-office-party-best-dressed.mp4`, 45.9 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–5.0 s | party hall | Riya in teal (cape) with a trophy and a prize envelope, balloons, confetti · "Sabse KAM kharch… aur PRIZE jeeta 😎" |
+| 2 | 5.0–6.7 s | teal | Riya (office kurti), finger to lips 🤫 · "Kaise? End tak dekho 👀" |
+| 3 | 6.7–11.7 s | office | Mail window from "HR Team": "Year-end Party 🎉" · 📅 Friday, 7 PM · 👗 Dress code: ETHNIC · 🏆 Best Dressed ko PRIZE! |
+| 4 | 11.7–15.9 s | office | Two colleagues shopping on phones 🛍️🛒 · Shweta walks in with a big gold bag "💸" · "Poore office mein SHOPPING" → "Shweta: MEHENGA naya outfit 💸💸💸" |
+| 5 | 15.9–19.3 s | office | Thought cloud "Ek party ke liye ITNA? 🤔" → Riya crosses her arms 🙅‍♀️ "NAHI!" |
+| 6 | 19.3–22.4 s | teal | Phone "? ? ?": 🎉 Party → teal Indo-western ✓ → Booked; Riya changes into teal · "Ek app pe… RENT ✓" |
+| 7 | 22.4–25.2 s | party hall | Riya walks in, colleagues 😍😳 · "Entry li… sab DEKHTE reh gaye 😍" |
+| 8 | 25.2–27.9 s | teal | "Office mein aisi PARTY hoti hai? 👇" · comments "Haan 🎉", "Kabhi nahi 😭", "Abhi wali hai 😎", "Dress code kya? 🤔" |
+| 9 | 27.9–32.9 s | party hall | Mr. Mehta (grey suit) at the mic: "And the Best Dressed goes to… 🥁" → "RIYA! 🏆", gold flash, confetti; Riya lifts the trophy |
+| 10 | 32.9–36.1 s | party hall | Shweta: "Kahan se liya?! 😳" · Riya: "RENT pe 😌" |
+| 11 | 36.1–39.7 s | cream | Riya with the trophy · cards "Kharcha: thoda sa 🤏" · "Prize: POORA 🏆" · "Outfit: WAPAS ✅" |
+| 12 | 39.7–41.7 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 41.7–45.9 s | teal | Shweta 👍 and Riya with the trophy (full body), comment box types OUTFIT, logo · "Party ke liye OUTFIT? 🎉" |
+
+## Library additions
+
+- props: `trophySVG`, `micSVG` (hand mic), `officePartyBG` (party hall with lights, banner, balloons, low stage),
+  `mailWindowSVG` (a big desktop mail window with lines to reveal).
+- cast: `RIYA_O` (.office / .teal Indo-western with cape), `SHWETA_O` (.office / .party), `MEHTA_O` (boss, grey suit),
+  `OFFICE_MATES`.
 
 ## Teammate changes
 

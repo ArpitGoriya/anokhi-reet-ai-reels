@@ -3735,3 +3735,47 @@ function roomDoorSVG(x, part) {
   return `<path d="M${x - 16},${FLOOR} V${top - 16} H${x + 246} V${FLOOR}" fill="none" stroke="${C.woodDark}" stroke-width="30"/><path d="M${x - 16},${FLOOR} V${top - 16} H${x + 246} V${FLOOR}" fill="none" stroke="${OL}" stroke-width="4"/>` +
     `<path d="M${x + 230},${top} L${x + 300},${top - 30} L${x + 300},${FLOOR + 30} L${x + 230},${FLOOR} Z" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><circle cx="${x + 288}" cy="${FLOOR - 290}" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
 }
+
+// ===== Office party best dressed (2026-12-17): trophy, hand mic, office party hall, a big mail window =====
+// trophySVG(sc): a gold cup trophy on a dark base, base on (0,0), about 230 tall at sc 1
+function trophySVG(sc = 1) {
+  return `<g transform="scale(${sc})"><rect x="-56" y="-46" width="112" height="46" rx="6" fill="#4A3426" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-14" y="-96" width="28" height="52" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M-70,-230 L70,-230 Q66,-120 0,-100 Q-66,-120 -70,-230 Z" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-68,-214 Q-120,-210 -104,-170 Q-94,-146 -56,-140 M68,-214 Q120,-210 104,-170 Q94,-146 56,-140" fill="none" stroke="${OL}" stroke-width="12"/>` +
+    `<path d="M-68,-214 Q-120,-210 -104,-170 Q-94,-146 -56,-140 M68,-214 Q120,-210 104,-170 Q94,-146 56,-140" fill="none" stroke="${C.gold}" stroke-width="6"/>` +
+    `<path d="M-40,-216 Q-36,-150 -10,-124" fill="none" stroke="#FFF3C4" stroke-width="8" stroke-linecap="round" opacity=".8"/>` +
+    `<text y="-152" text-anchor="middle" font-size="44">⭐</text></g>`;
+}
+// micSVG(sc): a hand-held microphone, the grip end on (0,0), pointing up
+function micSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-9,0 L-13,-80 L13,-80 L9,0 Z" fill="#2E2E33" stroke="${OL}" stroke-width="4"/>` +
+    `<circle cx="0" cy="-100" r="24" fill="#9AA1AB" stroke="${OL}" stroke-width="${OW}"/><path d="M-18,-108 H18 M-20,-98 H20 M-18,-88 H18" stroke="#6B7280" stroke-width="3"/></g>`;
+}
+// officePartyBG(id, banner): an office party hall: plum wall with string lights, a banner `banner` (y 428-512), balloon
+// bunches at both sides (`${id}-b0/-b1`, they bob) and a low stage platform from x 140 to 940 standing on the floor
+function officePartyBG(id, banner = 'YEAR-END PARTY 🎉') {
+  return `<rect width="${W}" height="${H}" fill="#4B2A5C"/><rect y="${FLOOR - 260}" width="${W}" height="260" fill="#3C2149"/>` +
+    [...Array(16)].map((_, i) => `<circle cx="${30 + i * 68}" cy="${250 + Math.sin(i) * 14}" r="9" fill="${i % 2 ? C.gold : '#FFB3C7'}" class="twinkle" data-i="${i}"/>`).join('') +
+    `<path d="M0,250 Q540,300 1080,250" fill="none" stroke="#2A1530" stroke-width="3"/>` +
+    `<g transform="translate(540,470)"><rect x="-270" y="-42" width="540" height="84" rx="18" fill="${C.cream}" stroke="${C.gold}" stroke-width="7"/>` +
+    `<text y="15" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="${C.maroon}">${banner}</text></g>` +
+    `<rect x="140" y="${FLOOR - 40}" width="800" height="40" fill="#7A4A2E" stroke="${OL}" stroke-width="${OW}"/><rect x="140" y="${FLOOR - 40}" width="800" height="10" fill="#9C6A45"/>` +
+    `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#2E1A38"/>` +
+    `<g transform="translate(70,${FLOOR - 40})">${balloonBunchSVG(id + '-b0', ['#F06A9A', '#F2C14E', '#8FC3EC', '#C9BEF0', '#A8E0C8'])}</g>` +
+    `<g transform="translate(1010,${FLOOR - 40})">${balloonBunchSVG(id + '-b1', ['#F2C14E', '#A8E0C8', '#F06A9A', '#8FC3EC', '#E7A79A'])}</g>`;
+}
+// mailWindowSVG(id, from, subject, lines): a big desktop mail window centred on (0,0), 820 x 560; the body lines are
+// `${id}-l0..n-1` (hidden; reveal them one by one)
+function mailWindowSVG(id, from, subject, lines) {
+  let s = `<g id="${id}"><rect x="-410" y="-280" width="820" height="560" rx="24" fill="#fff" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-410,-216 V-256 Q-410,-280 -386,-280 H386 Q410,-280 410,-256 V-216 Z" fill="#3B6FB5" stroke="${OL}" stroke-width="${OW}"/>` +
+    [0, 1, 2].map(i => `<circle cx="${-370 + i * 34}" cy="-248" r="10" fill="${['#FF6B6B', '#F2C14E', '#7CE38B'][i]}"/>`).join('') +
+    `<text x="-250" y="-236" font-family="Inter" font-weight="900" font-size="30" fill="#fff">📧 Inbox</text>` +
+    `<text x="-370" y="-160" font-family="Inter" font-weight="700" font-size="28" fill="#6B7280">From: ${from}</text>` +
+    `<text x="-370" y="-108" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">${subject}</text>` +
+    `<path d="M-370,-80 H370" stroke="#E3E8EE" stroke-width="4"/>`;
+  lines.forEach((l, i) => { s += `<g id="${id}-l${i}" opacity="0"><rect x="-370" y="${-50 + i * 96}" width="740" height="76" rx="18" fill="${i === lines.length - 1 ? '#FFF3C4' : '#F2F5F9'}"/>` +
+    `<text x="-340" y="${-1 + i * 96}" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${l}</text></g>`; });
+  return s + '</g>';
+}

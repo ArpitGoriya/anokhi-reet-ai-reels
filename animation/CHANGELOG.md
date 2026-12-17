@@ -945,3 +945,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `roomDoorSVG` (half-open door to peek through).
 - cast: `NISHA_J`, `BRIDAL_J`, `KARAN_J` (own face, quiff + moustache), `SAAS_J` (+ `.up`).
+
+## 2026-12-17: Office party best dressed
+
+- props: `trophySVG`, `micSVG`, `officePartyBG`, `mailWindowSVG`.
+- cast: `RIYA_O`, `SHWETA_O`, `MEHTA_O`, `OFFICE_MATES`.

@@ -1215,3 +1215,23 @@ const KARAN_J = dress({ male: true, hairStyle: 'quiff', mustache: true, skin: '#
 const SAAS_J = dress({ hairStyle: 'greybun', glasses: true, glassesChain: '#D9A52E', wide: true, sindoor: true, bangles: true, earrings: true, necklace: true, skin: '#B97A55', skin2: '#A0663F' },
   { top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });
 SAAS_J.up = Object.assign({}, SAAS_J, { glasses: false, specsUp: true });
+
+// Office party best dressed (2026-12-17): Riya (RIYA_O .office kurti / .teal Indo-western with a long cape), colleague
+// Shweta (SHWETA_O .office / .party a shiny, heavy gold outfit), boss Mr. Mehta (MEHTA_O grey suit, glasses,
+// moustache) and two colleagues (OFFICE_MATES).
+const RIYA_O_BASE = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const RIYA_O = {
+  office: dress(RIYA_O_BASE, { top: '#F2A7B8', topD: '#D98A9C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  teal: dress(RIYA_O_BASE, { necklace: true, top: '#0E7C7B', topD: '#0A5E5D', embroidery: true, cape: '#3FB3AE', pants: { c: '#0E7C7B', d: '#0A5E5D', hem: 250, flare: true } }),
+};
+const SHWETA_O_BASE = { hairStyle: 'bun', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' };
+const SHWETA_O = {
+  office: dress(SHWETA_O_BASE, { top: '#8FA8D8', topD: '#7390C2', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+  party: dress(SHWETA_O_BASE, { necklace: true, bangles: true, top: '#D9A52E', topD: '#B8861C', cape: '#F2D27A', skirt: { c: '#D9A52E', d: '#B8861C', b: '#9E1B24', w: 210, pattern: 'sequin', pc: '#FFF3C4' } }),
+};
+const MEHTA_O = dress({ male: true, hairStyle: 'short', glasses: true, mustache: true, skin: '#B57C55', skin2: '#9C6743', hair: '#5A5A5A' },
+  { top: '#6B7280', topD: '#525863', lapels: '#7D8490', collar: '#F2F4F7', pants: { c: '#6B7280', d: '#525863', hem: 40 } });
+const OFFICE_MATES = [
+  dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' }, { top: '#4F9D7A', topD: '#3C7D60', pants: { c: '#2E3238', d: '#22262B', hem: 40 } }),
+  dress({ hairStyle: 'bun', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F' }, { top: '#E8A45C', topD: '#CC8840', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+];
