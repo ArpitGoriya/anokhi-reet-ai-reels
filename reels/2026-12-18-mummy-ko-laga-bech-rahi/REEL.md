@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1, backup-model voice), waiting for feedback
 
 ## Brief
 
@@ -31,7 +31,7 @@
   "Ting", as the brief suggests.
 - Hashtag "#Rajkot": swap for the target city when posting.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -73,6 +73,41 @@ Mummy ko bhejo 😂 · Comment RENT 👇
 ```
 
 **Pinned comment:** Aapke ghar ka sabse bada jasoos kaun hai? Tag karo 😂👇
+
+## Voice
+
+- 2026-12-17: the first-choice model's daily quota was used up again, so `gen_voice.py` used the backup model
+  (gemini-3.8-flash-tts). This take read **only the script** (no instructions); a noise burst at the very end was cut
+  (end faded at 67.5 s); pauses tightened to 0.35 s → `output/female-mb-take1-clean.mp3` (67.5 s). Some words may sound
+  slightly off; can be re-recorded with the first-choice model later.
+- Captions: 20, timed with faster-whisper (137 of 207 words matched), starts snapped to the pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-18-mummy-ko-laga-bech-rahi.mp4`, 68.7 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.6 s | home: front door, kitchen doorway | A girl (pink top) in the doorway hands Krupa (teal kurti) cash 💵, Krupa hands over the blue lehenga; Mummy peeks from the kitchen with a ladle 😳 · big text "Mummy ko laga main apne kapde BECH rahi hoon 😳" |
+| 2 | 6.6–9.2 s | soft teal | Krupa winks, 👍 · "Sach kya tha? End tak dekho 👀" |
+| 3 | 9.2–14.5 s | home | "📅 Week 1" · 🔔 · girl 1 comes in, swaps cash for the lehenga, leaves; Mummy watches |
+| 4 | 14.5–18.4 s | home | "📅 Week 2" · a different girl (orange kurti), same lehenga, cash again; Mummy's ladle drops 😱 |
+| 5 | 18.4–22.1 s | home | Harsh (chips) whispers to Mummy · "Mummy, Didi kuch toh DHANDA kar rahi hai 😏" |
+| 6 | 22.1–27.5 s | home | Mummy pulls the newspaper from Papa · "Shaadi ke kapde BECH rahi hai! Kal ko GEHNE bhi bech degi! 😱" · Papa 😮‍💨 |
+| 7 | 27.5–31.0 s | home, front door | Mummy, Papa and Harsh in a line, arms crossed, 🕵️ · "Agle din… JASOOS team 🕵️" |
+| 8 | 31.0–33.9 s | soft teal | "Ghar ka sabse bada JASOOS kaun? 👇" · "Mummy 🕵️‍♀️", "Chhota bhai 😏", "Saare 😂", "Papa 👀" |
+| 9 | 33.9–42.4 s | home, front door | 🔔 the door opens: girl 1 returns the lehenga folded; the family stares · "WAPAS?! 😳" |
+| 10 | 42.4–46.2 s | home | Krupa shows the phone "? ? ?": Royal Blue Lehenga · Rent par ✓ · "🔔 Booking ×3" · "BIKA nahi… RENT pe gaya tha 😎" |
+| 11 | 46.2–50.2 s | soft teal | Krupa holds the lehenga; Booking 1 ✓, 2 ✓, 3 ✓ pop · "Lehenga abhi bhi MERA ✅" |
+| 12 | 50.2–53.7 s | home | Papa lowers his newspaper · "Bech nahi rahi… KAMA rahi hai 😄" |
+| 13 | 53.7–59.7 s | home, almari | Mummy opens her almari and holds out 3 sarees; Harsh laughing 😂 · "Meri 3 sarees bhi le ja… par DHYAAN se, wapas aani chahiye! 😤" |
+| 14 | 59.7–61.8 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 15 | 61.8–68.7 s | soft teal | Papa, Mummy, Krupa (now in the blue lehenga, waving) and Harsh · comment box types RENT, logo · "Apne outfits rent par do, aur kamao ✨" → "Mummy ko bhejo 😂" |
+
+## Library additions
+
+- props: `cashFanSVG(n, sc)` (plain banknotes, no amount), `ladleSVG(len)` (kitchen ladle), `chipsPacketSVG(sc)`.
+- cast: `KRUPA_MB`, `MUMMY_MB`, `PAPA_MB`, `HARSH_MB`, `RENTERS_MB`, `BLUE_LEH_MB` (royal-blue lehenga, silver border).
+- fix: the peeking-doorway drawing from "Husband jasoos" is now `peekDoorSVG` (it had the same name as the older
+  `roomDoorSVG` door and replaced it in 7 older reels).
 
 ## Teammate changes
 

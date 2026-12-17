@@ -985,3 +985,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `movingBoxSVG` (labelled moving box), `tapeRollSVG`.
 - cast: `NIDHI_P`, `SONU_P` (packer).
+
+## 2026-12-18: Mummy ko laga bech rahi
+
+- props: `cashFanSVG` (plain notes, no amount), `ladleSVG`, `chipsPacketSVG`.
+- cast: `KRUPA_MB`, `MUMMY_MB`, `PAPA_MB`, `HARSH_MB`, `RENTERS_MB`, `BLUE_LEH_MB`.
+- fix: `roomDoorSVG(x, part)` (Husband jasoos) renamed `peekDoorSVG`; it had overridden the older `roomDoorSVG(id, x, y)` door.

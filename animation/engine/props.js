@@ -3939,3 +3939,20 @@ function movingBoxSVG(label = '', sc = 1, o = {}) {
 function tapeRollSVG(sc = 1) {
   return `<g transform="scale(${sc})"><circle r="34" fill="#C9A15E" stroke="${OL}" stroke-width="5"/><circle r="16" fill="#F7EEDC" stroke="${OL}" stroke-width="4"/><path d="M30,10 L70,24 L66,36 L26,22 Z" fill="#E3C27F" stroke="${OL}" stroke-width="3"/></g>`;
 }
+
+// ===== Mummy ko laga bech rahi (2026-12-18) =====
+// cashFanSVG(n, sc): a small fan of n plain banknotes (no amount printed), held at the bottom centre (0,0)
+function cashFanSVG(n = 3, sc = 1) {
+  return `<g transform="scale(${sc})">` + [...Array(n)].map((_, i) => { const a = (i - (n - 1) / 2) * 14;
+    return `<g transform="rotate(${a}) translate(0,-50)"><rect x="-56" y="-30" width="112" height="60" rx="7" fill="#8FCB98" stroke="${OL}" stroke-width="4"/><rect x="-46" y="-20" width="92" height="40" rx="5" fill="none" stroke="#3E8E4A" stroke-width="3"/><circle r="12" fill="#3E8E4A" opacity=".5"/></g>`; }).join('') + `</g>`;
+}
+// ladleSVG(len): a steel kitchen ladle (karchhi), handle end at (0,0), the bowl at the top; hold it with atHand
+function ladleSVG(len = 170) {
+  return `<rect x="-7" y="${-len}" width="14" height="${len}" rx="7" fill="#D8DEE4" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M-34,${-len - 4} Q0,${-len + 40} 34,${-len - 4} Z" fill="#C3CBD3" stroke="${OL}" stroke-width="4"/>`;
+}
+// chipsPacketSVG(sc): a crinkly yellow chips packet (no brand), centred on (0,0)
+function chipsPacketSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-46,-66 L46,-66 L40,-52 L44,52 L50,66 L-50,66 L-44,52 L-40,-52 Z" fill="#F7C548" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<ellipse cy="4" rx="28" ry="20" fill="#E9A23B" stroke="${OL}" stroke-width="3"/><path d="M-40,-52 H40 M-44,52 H44" stroke="#D9A52E" stroke-width="4"/></g>`;
+}

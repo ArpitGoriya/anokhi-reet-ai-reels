@@ -1313,3 +1313,20 @@ const NIDHI_P = dress({ hairStyle: 'bun', earrings: true, bindi: true, skin: '#C
   { top: '#9AA0A8', topD: '#80868E', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
 const SONU_P = dress({ male: true, hairStyle: 'short', mustache: true, cap: '#2F5FA8', skin: '#A86B48', skin2: '#93593A', hair: '#140D09' },
   { top: '#3C72C4', topD: '#2F5FA8', buttons: true, pants: { c: '#23324F', d: '#1A2640', hem: 20 } });
+
+// Mummy ko laga bech rahi (2026-12-18): Krupa (KRUPA_MB, teal kurti, open hair, jhumkas, small bindi), her royal-blue
+// lehenga with a silver border (BLUE_LEH_MB), Mummy (MUMMY_MB, maroon saree, specs on a chain), Papa (PAPA_MB, white
+// kurta, specs), little brother Harsh (HARSH_MB, yellow t-shirt) and two renter girls (RENTERS_MB).
+const BLUE_LEH_MB = { c: '#1F3FA6', d: '#152E80', dupatta: '#C9D2E8' };
+const KRUPA_MB = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { top: '#1E8C8A', topD: '#156E6C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const MUMMY_MB = dress({ hairStyle: 'bun', glasses: true, glassesChain: C.gold, wide: true, bindi: true, bangles: true, necklace: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' },
+  { top: '#8C1F2E', topD: '#6E1622', pallu: '#8C1F2E', border: C.gold, skirt: { c: '#8C1F2E', d: '#6E1622', b: C.gold, w: 210, saree: true }, drape: { c: '#8C1F2E', b: C.gold } });
+const PAPA_MB = dress({ male: true, wide: true, hairStyle: 'short', glasses: true, mustache: true, skin: '#B57C55', skin2: '#9C6743', hair: '#4A4540' },
+  { top: '#F7F4EE', topD: '#DCD6CB', buttons: true, sleeveTo: .95, pants: { c: '#F7F4EE', d: '#DCD6CB', hem: 150 } });
+const HARSH_MB = dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' },
+  { top: '#F2C14E', topD: '#D9A52E', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
+const RENTERS_MB = [
+  dress({ hairStyle: 'long', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#E86F8A', topD: '#C9546F', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  dress({ hairStyle: 'bun', earrings: true, bindi: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#F28C38', topD: '#D46F1E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+];
