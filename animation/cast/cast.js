@@ -1294,3 +1294,15 @@ const SR_RENTER = {
   kurti: { hairStyle: 'braid', top: C.pink, topD: C.pinkDark, skin: '#C98B62', skin2: '#B07550', earrings: true, bangles: true, pants: { c: '#F4EDE2', d: '#DCD2C3', hem: 150 } },
   garba: { hairStyle: 'braid', top: C.lehenga, topD: C.lehengaDark, pallu: '#F2C14E', border: C.gold, embroidery: true, necklace: true, skin: '#C98B62', skin2: '#B07550', earrings: true, bangles: true, skirt: { c: '#2F6E99', d: '#244F70', b: C.gold, w: 230 } }
 };
+// Dadi laal saree (2026-12-18): Hetal's new look (HETAL_L .home cream kurti, open hair, jhumkas / .saree red silk saree
+// with a wide gold zari border) and young Dadi in the same kind of saree (DADI_L_YOUNG, for the old photo). Dadi and
+// Dadaji are DADI_G / DADAJI_G (Dadaji gets a walking stick from walkingStickSVG).
+const SILK_RED = { c: '#B3141C', d: '#86101A', b: '#E2B33C' };
+const HETAL_L_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const HETAL_L = {
+  home: dress(HETAL_L_BASE, { top: '#F2E6CF', topD: '#D9CBAE', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  saree: dress(HETAL_L_BASE, { necklace: true, top: SILK_RED.c, topD: SILK_RED.d, pallu: SILK_RED.c, border: SILK_RED.b,
+    skirt: { c: SILK_RED.c, d: SILK_RED.d, b: SILK_RED.b, w: 210, saree: true, pattern: 'border', pc: SILK_RED.b }, drape: { c: SILK_RED.c, b: SILK_RED.b } }),
+};
+const DADI_L_YOUNG = dress({ hairStyle: 'bun', bindi: true, bangles: true, necklace: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { top: SILK_RED.c, topD: SILK_RED.d, pallu: SILK_RED.c, border: SILK_RED.b, skirt: { c: SILK_RED.c, d: SILK_RED.d, b: SILK_RED.b, w: 210, saree: true, pattern: 'border', pc: SILK_RED.b }, drape: { c: SILK_RED.c, b: SILK_RED.b } });

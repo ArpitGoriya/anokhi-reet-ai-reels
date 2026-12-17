@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1, backup-model voice), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
 - No real listing photo available: the 15–19 s card is drawn (a real app recording can be added in editing).
 - **To check before posting:** red silk sarees with a gold border are listed; the RENT auto-DM has both buttons.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -71,6 +71,42 @@ Outfit chahiye ya apni saree rent pe deni hai? Comment RENT 👇 Dadi ko bhejo
 ```
 
 **Pinned comment:** Aapki Dadi ya Nani ka aapke liye kya sapna hai? 🥹👇
+
+## Voice
+
+- 2026-12-17: the first-choice model's daily free quota was still used up, so `gen_voice.py` used the backup model
+  (gemini-3.8-flash-tts). As with Dadi ka gharchola (where Dhruvi chose the backup take), the first ~31 s were garbled
+  words plus the voice instructions read aloud: trimmed to the script only (31.25–96.55 s, end faded), pauses tightened
+  to 0.35 s → `output/female-dl-take1-tight.mp3` (58.8 s). Some words may sound slightly off; can be re-recorded with
+  the first-choice model after its quota resets.
+- Captions: 20, timed with faster-whisper (175 of 201 words matched), starts snapped to the pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-18-dadi-laal-saree.mp4`, 60 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.9 s | old home, jhoola | Dadi holds her sepia bride photo, Hetal (cream kurti, open hair) beside her · "Dadi ka EK hi sapna 🥹" · "Tujhe AISI hi saree mein dekhna hai 🥹" |
+| 2 | 4.9–8.5 s | dark | The sepia photo fills the screen: young Dadi in a silk saree with a wide border · "Laal RESHMI saree ❤️✨" |
+| 3 | 8.5–11.0 s | old home | Wedding card pops up · "Cousin ki SHAADI 💍" |
+| 4 | 11.0–15.0 s | old home | Dadi opens her steel trunk: the old saree folded, faded and torn · "Phat gayi 😔" → "Rang ud gaya 😢" |
+| 5 | 15.0–18.4 s | cream | Hetal thinking · card "Nayi silk saree? Bahut MEHENGI 😩" |
+| 6 | 18.4–23.9 s | pink | Phone "? ? ?": search "Laal silk saree" → red saree card ticked, Booked ✓; the old photo pops beside · "Bilkul WAISI hi ✨" |
+| 7 | 23.9–27.1 s | old home | Trial mirror: Hetal in the red silk saree, reflected; the old photo fades in · "Photo ZINDA ho gayi 🥹" |
+| 8 | 27.1–30.6 s | pink | "Dadi/Nani ka koi SAPNA? 👇" · comment chips |
+| 9 | 30.6–35.2 s | marigold wedding | Hetal walks slowly to Dadi; a tear, Dadi's hand on her head 🙏 |
+| 10 | 35.2–37.5 s | wedding | Dadi with two relatives (😍) · "Dekho… bilkul meri JAWANI jaisi 😌" |
+| 11 | 37.5–40.9 s | wedding | Dadaji walks in leaning on his walking stick · "Tum isse zyada sundar thi 😏❤️" · Dadi blushes |
+| 12 | 40.9–45.7 s | old home | Hetal sends a photo of her with Dadi: it flies into a chat with Krupa · "Saree lautaate waqt… ek photo bheji 📸" |
+| 13 | 45.7–50.3 s | soft pink | Krupa's chat: "typing…" → reply · "Ye saree meri NANI ki thi 🥹" · "Aaj wo bhi bahut khush hongi 💕" |
+| 14 | 50.3–52.5 s | dark | Two old sepia photos side by side (Dadi and Krupa's Nani as brides), 💕 · "Ek saree… do DADIYON ki yaad 💕" |
+| 15 | 52.5–54.5 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 16 | 54.5–60 s | pink | Dadaji (stick), Hetal (red saree, waving) and Dadi · comment box types RENT, logo · "Aapki saree bhi kisi ki YAAD ban sakti hai 💕" |
+
+## Library additions
+
+- props: `walkingStickSVG(h)` (walking stick for an elder), `personChatScreen(name, pic, sent, reply, ats)` (a generic
+  one-to-one chat: a sent photo, then "typing…" and a reply).
+- cast: `HETAL_L` (.home open hair / .saree red silk, wide gold border), `DADI_L_YOUNG`, `SILK_RED`.
 
 ## Teammate changes
 

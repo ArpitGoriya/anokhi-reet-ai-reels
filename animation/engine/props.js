@@ -3838,4 +3838,29 @@ function commentPopSVG(word = 'DETAIL', w = 780) {
     `<circle cx="${-w / 2 + 80}" cy="${-h / 2 + 76}" r="36" fill="url(#mar)" stroke="${OL}" stroke-width="4"/><text x="${-w / 2 + 80}" y="${-h / 2 + 90}" text-anchor="middle" font-size="36">💬</text>` +
     `<text x="${-w / 2 + 136}" y="${-h / 2 + 88}" font-family="Inter" font-weight="800" font-size="38" fill="#655C57">Comment karo 👇</text>` +
     `<text y="${h / 2 - 60}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" letter-spacing="4" fill="${C.red}" stroke="${OL}" stroke-width="3">${word}</text>`;
+
+// ===== Dadi laal saree (2026-12-18) =====
+// walkingStickSVG(h): a wooden walking stick with a curved handle; the handle top at (0,0), the tip h px below. Put it
+// at a person's hand (toScene) so they lean on it.
+function walkingStickSVG(h = 330) {
+  return `<g><path d="M0,0 q-34,-6 -40,22" fill="none" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M0,0 q-34,-6 -40,22" fill="none" stroke="${C.woodDark}" stroke-width="12" stroke-linecap="round"/>` +
+    `<path d="M0,0 V${h}" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M0,0 V${h}" stroke="${C.wood}" stroke-width="12" stroke-linecap="round"/></g>`;
+}
+// personChatScreen(name, pic, sent, reply, ats): a generic chat with one person (no app logo, plain colours), for phoneSVG:
+// a header with the person's round picture (`pic`: any svg drawn around (0,0) at ~60 px) and name; `sent` = svg of a photo
+// message (drawn in a 300 x 300 box centred on (0,0)) that pops at ats[0]; `reply` = their text (lines split on |) that
+// pops at ats[1] with "typing…" just before it.
+function personChatScreen(name, pic, sent, reply, ats = ['-1', '-1']) {
+  const lines = reply.split('|');
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#F3EEE6"/>` +
+    `<path d="M-264,-442 Q-264,-484 -222,-484 L222,-484 Q264,-484 264,-442 L264,-360 L-264,-360 Z" fill="#5E4B8B"/>` +
+    `<g transform="translate(-196,-418)"><clipPath id="pcs-${name}"><circle r="32"/></clipPath><circle r="34" fill="#fff"/><g clip-path="url(#pcs-${name})">${pic}</g></g>` +
+    `<text x="-148" y="-412" font-family="Inter" font-weight="800" font-size="34" fill="#fff">${name}</text><text x="-148" y="-380" font-family="Inter" font-weight="600" font-size="22" fill="#DCD3EE">online</text>`;
+  s += `<g transform="translate(70,-150)"><g data-t="${ats[0]}"><rect x="-170" y="-170" width="340" height="360" rx="22" fill="#DCEFD0" stroke="#BCD8AE" stroke-width="3"/>` +
+    `<g transform="translate(0,-10)">${sent}</g><path d="M106,166 l7,7 13,-13 M117,166 l7,7 13,-13" stroke="#3E9BD6" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>`;
+  const h = 40 + lines.length * 40;
+  s += `<g transform="translate(-40,${150 + h / 2})"><g data-t="${ats[1]}-0.9" data-out="${ats[1]}"><rect x="-200" y="-34" width="180" height="68" rx="22" fill="#fff" stroke="#E6E0D9" stroke-width="3"/><text x="-110" y="10" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="#8C847E">typing…</text></g>` +
+    `<g data-t="${ats[1]}"><rect x="-210" y="${-h / 2}" width="440" height="${h}" rx="22" fill="#fff" stroke="#E6E0D9" stroke-width="3"/>` +
+    lines.map((l, i) => `<text x="-186" y="${-h / 2 + 50 + i * 40}" font-family="Inter" font-weight="700" font-size="29" fill="#141110">${l}</text>`).join('') + `</g></g>`;
+  return s + `<rect x="-244" y="400" width="400" height="64" rx="32" fill="#fff"/><circle cx="210" cy="432" r="34" fill="#5E4B8B"/><path d="M196,416 L230,432 L196,448 L202,432 Z" fill="#fff"/>`;
 }
