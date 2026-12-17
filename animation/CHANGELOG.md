@@ -3,6 +3,16 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-17: two-voice dialogue, couple's bedroom, rupee eyes (Pichli Shaadi Wala Lehenga)
+
+- **Two-voice dialogue reels:** record all of one character's lines in one take (male / female), then join them in
+  script order with `reels/2026-12-17-pichli-shaadi-wala-lehenga/dialog_join.py` (cut points + gaps). In scenes.js a
+  `SPK` string (one letter per caption chunk) + `talkMouth` makes only the speaker's mouth move.
+- **New set:** `coupleRoomBG(id)`: peach bedroom, window, wedding photo, bed corner, a wardrobe whose doors
+  (`-wdL` / `-wdR`) open with `doorOpen` to show a sherwani (`-sher`).
+- **New prop:** `rupeeEyesSVG()`: spinning ₹ coins over a character's eyes (insert after `${id}-eyes`, at y -378).
+- **New cast:** `PP_PATI` (.shirt / .sherwani), `PP_PATNI` (.old / .glam).
+
 ## 2026-12-10: wedding themes, scoreboard badge, pillar, seen tags, glasses chain (Aunty pichli baar)
 
 - **New props:** `weddingThemeBG(id, theme)`, `counterBadgeSVG(id, label)` + `counterSet(id, n, emoji)`, `pillarSVG(x)`,

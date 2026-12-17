@@ -1,8 +1,8 @@
 # Pichli Shaadi Wala Lehenga (2026-12-17)
 
-- **Status:** script approved (2026-12-17); dialogue take 1 waiting for a listen
+- **Status:** video 1 (high quality) rendered (2026-12-17); voice approved
 - **Takes:** `output/male-pichli-shaadi-pati-take1.mp3` (24.7 s) + `output/female-pichli-shaadi-patni-take1.mp3` (17.7 s), joined by
-  `dialog_join.py` (cut points + gaps) into `output/dialog-pichli-shaadi-take1.mp3` (47.1 s) — approved: pending
+  `dialog_join.py` (cut points + gaps) into `output/dialog-pichli-shaadi-take1.mp3` (47.1 s) — approved ("Sounds good")
 - **Voices:** dialogue reel: PATI = male voice, PATNI = female voice (our two approved voices). Recorded as two takes
   (all Pati lines, all Patni lines), split at the pauses and joined in order. Only 2 of the day's recordings.
 - **Length:** about 40 s
@@ -38,7 +38,7 @@
 | 11 | PATI: Matlab... shaadi mein jaake bhi paise kamaogi?! Ruko... meri sherwani bhi list karo! | ₹ symbols spin in Pati's eyes; he runs to the wardrobe, pulls out his sherwani | |
 | 12 | PATNI: Har shaadi naya look... Rent. Earn. Repeat. Anokhi Reet! | Both dressed up, posing; Anokhi Reet logo; "Har shaadi naya look, bina naya lehenga khareede"; "Rent. Earn. Repeat."; "Download the app · anokhireet.in"; follow card | **End card** |
 
-## Added to the library (planned)
+## Added to the library
 
 - New characters: Pati (`PP_PATI`, blue check shirt, moustache) and Patni (`PP_PATNI`, long open hair; old maroon
   lehenga + new designer lehenga).
@@ -47,3 +47,7 @@
 ## Feedback rounds
 
 ## Lessons
+
+- Dialogue reels: one take per character, then join by the pauses; leave a longer gap (~1.4 s) before a big reveal
+  (here the glow-up entry) so the picture can land without words.
+- Keep pop-up labels to new information only; a label that repeats the caption is noise (removed 3 such pills).

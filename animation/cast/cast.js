@@ -1330,3 +1330,16 @@ const RENTERS_MB = [
   dress({ hairStyle: 'long', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#E86F8A', topD: '#C9546F', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
   dress({ hairStyle: 'bun', earrings: true, bindi: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#F28C38', topD: '#D46F1E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
 ];
+
+// ===== Pichli Shaadi Wala Lehenga (2026-12-17) =====
+// Pati: 30s, light blue check shirt, moustache; panics about bills, then wants to list his own sherwani.
+const PP_PATI = {
+  shirt: { male: true, mustache: true, hair: '#1E140F', skin: '#B97A55', skin2: '#A0663F', top: '#A9CBE8', topD: '#86ABCB', checks: '#6E95BF', pants: { c: '#3A4150', d: '#2B313D', hem: 150 } },
+  sherwani: { male: true, mustache: true, hair: '#1E140F', skin: '#B97A55', skin2: '#A0663F', top: '#E9CF8E', topD: '#C9AE6A', embroidery: true, buttons: true, pants: { c: '#FBF6EC', d: '#E2D8C6', hem: 150 } }
+};
+// Patni: 30s, long open hair, expressive, a little smug. .old = the maroon lehenga from Pinky's wedding, .glam = the new
+// rented designer lehenga (blush pink and gold).
+const PP_PATNI = {
+  old: { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07550', top: '#8E1B2A', topD: '#6E1320', pallu: '#C9A24A', border: '#C9A24A', skirt: { c: '#8E1B2A', d: '#6E1320', b: '#C9A24A', w: 220 } },
+  glam: { hairStyle: 'long', earrings: true, bindi: true, bangles: true, necklace: true, embroidery: true, skin: '#C98B62', skin2: '#B07550', top: '#F4B6C2', topD: '#E08FA0', pallu: '#F7E3B0', border: C.gold, skirt: { c: '#F4B6C2', d: '#E08FA0', b: C.gold, w: 250 } }
+};

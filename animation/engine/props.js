@@ -3956,3 +3956,26 @@ function chipsPacketSVG(sc = 1) {
   return `<g transform="scale(${sc})"><path d="M-46,-66 L46,-66 L40,-52 L44,52 L50,66 L-50,66 L-44,52 L-40,-52 Z" fill="#F7C548" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
     `<ellipse cy="4" rx="28" ry="20" fill="#E9A23B" stroke="${OL}" stroke-width="3"/><path d="M-40,-52 H40 M-44,52 H44" stroke="#D9A52E" stroke-width="4"/></g>`;
 }
+// ===== Pichli Shaadi Wala Lehenga (2026-12-17): a couple's bedroom, rupee eyes =====
+// coupleRoomBG(id): peach bedroom: window with teal curtains (left), a framed wedding photo, a bed corner (bottom left),
+// a tall wardrobe (right, x 760-1040) whose doors `${id}-wdL` / `${id}-wdR` open with doorOpen-style scaling (hinges
+// at x 760 / 1040) to show a gold sherwani inside (`${id}-sher`), a small oval mirror on the left door, wooden floor.
+function coupleRoomBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#F6DCCB"/>`;
+  for (let y = 60; y < 900; y += 120) for (let x = (y / 120) % 2 ? 60 : 0; x < W; x += 120) s += `<path d="M${x},${y - 16} L${x + 12},${y} L${x},${y + 16} L${x - 12},${y} Z" fill="#E9C4AE" opacity=".7"/>`;
+  s += `<rect y="900" width="${W}" height="14" fill="#E0B79C"/><rect y="1000" width="${W}" height="${H}" fill="#B98055"/>` + [...Array(10)].map((_, i) => `<path d="M0,${1040 + i * 90} H${W}" stroke="#9E6A44" stroke-width="4"/>`).join('');
+  s += `<rect x="60" y="300" width="240" height="380" fill="#BFE3F2" stroke="${OL}" stroke-width="${OW}"/><path d="M180,300 V680 M60,490 H300" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M40,270 H320" stroke="${C.woodDark}" stroke-width="10" stroke-linecap="round"/><path d="M40,270 Q90,480 50,720 L110,720 Q120,480 100,270 Z" fill="#2E8A84" stroke="${OL}" stroke-width="4"/><path d="M320,270 Q270,480 310,720 L250,720 Q240,480 260,270 Z" fill="#2E8A84" stroke="${OL}" stroke-width="4"/>`;
+  s += `<g transform="translate(540,380)"><rect x="-110" y="-90" width="220" height="180" rx="8" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}"/><rect x="-92" y="-72" width="184" height="144" fill="#F7E3CF"/>` +
+    `<circle cx="-30" cy="-14" r="20" fill="#B97A55"/><path d="M-60,72 Q-60,14 -30,12 Q0,14 0,72 Z" fill="#E9CF8E"/><circle cx="30" cy="-10" r="18" fill="#C98B62"/><path d="M0,72 Q0,18 30,16 Q60,18 60,72 Z" fill="#8E1B2A"/><path d="M-40,-38 Q-30,-46 -20,-38" stroke="#1E140F" stroke-width="10" fill="none"/></g>`;
+  s += `<rect x="-40" y="860" width="380" height="260" rx="20" fill="#F4B6C2" stroke="${OL}" stroke-width="${OW}"/><rect x="-40" y="760" width="120" height="360" rx="18" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/><ellipse cx="200" cy="860" rx="110" ry="40" fill="#fff" stroke="${OL}" stroke-width="4"/>`;
+  s += `<rect x="750" y="250" width="300" height="760" rx="10" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/><rect x="765" y="265" width="270" height="730" fill="#2A1A14"/>` +
+    `<g id="${id}-sher"><path d="M900,300 V330" stroke="#888" stroke-width="5"/><path d="M850,340 L900,320 L950,340 L965,700 Q900,720 835,700 Z" fill="#E9CF8E" stroke="${OL}" stroke-width="4"/><path d="M900,330 V700" stroke="${C.goldTan}" stroke-width="4"/>${[380, 440, 500, 560].map(y => `<circle cx="900" cy="${y}" r="7" fill="${C.gold}" stroke="${OL}" stroke-width="2"/>`).join('')}</g>` +
+    `<g transform="translate(765,265)"><g id="${id}-wdL"><rect width="135" height="730" fill="${C.wood}" stroke="${OL}" stroke-width="4"/><ellipse cx="68" cy="280" rx="44" ry="90" fill="#CFE6EE" stroke="${C.goldTan}" stroke-width="6"/><circle cx="120" cy="400" r="8" fill="${C.gold}"/></g></g>` +
+    `<g transform="translate(1035,265)"><g id="${id}-wdR"><rect x="-135" width="135" height="730" fill="${C.wood}" stroke="${OL}" stroke-width="4"/><rect x="-115" y="40" width="95" height="250" rx="6" fill="none" stroke="${C.woodDark}" stroke-width="5"/><rect x="-115" y="330" width="95" height="250" rx="6" fill="none" stroke="${C.woodDark}" stroke-width="5"/><circle cx="-120" cy="400" r="8" fill="${C.gold}"/></g></g>`;
+  return s;
+}
+// rupeeEyesSVG(): a pair of spinning "₹" coins to lay over a character's eyes (centre between the eyes at 0,0)
+function rupeeEyesSVG() {
+  return [-38, 38].map(x => `<g transform="translate(${x},0)"><circle r="26" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text y="13" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="${C.redDark}">₹</text></g>`).join('');
+}
