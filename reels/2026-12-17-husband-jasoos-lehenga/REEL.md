@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
   editing if wanted.
 - Saas ji: "Mummy ji ne chashma upar kiya aur **bolīn**" (respect form).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -76,6 +76,37 @@ Husband ko tag karo 😂 · Comment RENT 👇
 ## Posting notes (from the brief)
 
 - Post as a trial reel first; if it crosses ~15K in 48 hours, share it to the main feed on a Sun, Tue or Wed.
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-hj-take1-tight.mp3`
+  (pauses 0.35 s, 52.8 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 18, timed with faster-whisper (142 of 174 words matched), starts snapped to the voice's pauses.
+
+## Video storyboard (video 1: `output/2026-12-17-husband-jasoos-lehenga.mp4`, 54 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–6.8 s | bedroom, night | **Frame 0:** Nisha (light-blue kurti) at the mirror holding up her red bridal lehenga; Karan (white kurta-pyjama, Aman's face) in the half-open door 😳 · title "Husband ko laga main DOOSRI shaadi ki planning kar rahi hoon 😳" + "Baar baar SHAADI wala lehenga 👰" |
+| 2 | 6.8–9.0 s | pink | Nisha, finger to her lips 🤫 · "Sach kya tha? End tak dekho 👀" |
+| 3 | 9.0–14.1 s | bedroom, night | Almari open, Nisha holds the lehenga against herself; Karan slides into the doorway 👀 · "🌙 Raat ko… lehenga bahar" |
+| 4 | 14.1–17.7 s | bedroom, day | Lehenga on a stand by the window · Day 1 → Day 2 📸 (camera flashes) → Day 3 smiling at her phone · Karan: eyebrows up → arms crossed → sweating 😰 |
+| 5 | 17.7–21.2 s | kitchen | Karan whispers to Saas ji (green saree, specs on a chain) · "Mummy, ye kuch toh CHHUPA rahi hai! 😰" |
+| 6 | 21.2–24.0 s | bedroom, night | Karan and Saas ji in the doorway, one head above the other; Nisha photographs the lehenga (flashes) · "🌙 Agli raat… DO jasoos 🕵️‍♀️😂" |
+| 7 | 24.0–27.0 s | pink | "Aapke ghar ka JASOOS kaun hai? 👇" · comments "Husband 😂", "Saas 🧐", "Mummy 🕵️‍♀️", "Main khud 🙈" |
+| 8 | 27.0–30.0 s | bedroom, day | Karan bursts in, Saas ji behind · "Ye sab KYA hai?! 😤" |
+| 9 | 30.0–34.2 s | bedroom | Nisha's phone: "? ? ?" listing "Red Bridal Lehenga · Rent par ✓"; "🔔 Booking ✓ ×1 → ×3"; Karan 😳 · "Maine phone dikhaya… 📱" → "Ek app pe… aur 3 bookings 🔔" |
+| 10 | 34.2–37.5 s | cream | Nisha in the red lehenga, a coin jar fills · "1 baar pehna → har mahine SHAADI mein 💃" |
+| 11 | 37.5–42.9 s | bedroom | "Karan chup… 😶"; Saas ji pushes her specs up · "Bahu… MERA wala bhi daal de 🙈" |
+| 12 | 42.9–47.6 s | bedroom | Nisha smirks · "Pichli baar SHERWANI se daraya tha… ab hisaab BARABAR 😏" · Karan facepalms 🤦‍♂️ |
+| 13 | 47.6–49.4 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 49.4–54 s | pink | Karan, Nisha in the red lehenga, Saas ji (full body), comment box types RENT, logo · "Apne outfits RENT par do, aur kamao ✨" |
+
+## Library additions
+
+- props: `roomDoorSVG` (a half-open bedroom door; people stand in it to peek).
+- cast: `NISHA_J` (.home / .bridal), `BRIDAL_J`, `KARAN_J` (Aman's face from the sherwani reel, white kurta-pyjama),
+  `SAAS_J` (+ `.up` with specs pushed up).
 
 ## Teammate changes
 

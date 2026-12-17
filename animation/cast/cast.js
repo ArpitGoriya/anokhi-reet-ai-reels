@@ -1201,3 +1201,17 @@ const SHOP_WALKINS = [
   dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' }, { top: '#5B7FB5', topD: '#47679A', collar: true, buttons: true, pants: { c: '#2E3A52', d: '#222B3E', hem: 30 } }),
   dress({ earrings: true, glasses: true, skin: '#D19A72', skin2: '#B9825C', hair: '#2A1E18' }, { hairStyle: 'bun', top: '#F2C14E', topD: '#D9A61C', pants: { c: '#3F5A82', d: '#30476A', hem: 30 } }),
 ];
+
+// Husband jasoos (2026-12-17): wife Nisha (NISHA_J .home light-blue kurti, .bridal red bridal lehenga; BRIDAL_J = the
+// lehenga on a hanger), husband Karan (KARAN_J: Aman's face and build from "Biwi boli sherwani bech do" (AMAN_S_BASE)
+// in a white kurta-pyjama), Saas ji (SAAS_J green saree, specs on a chain; SAAS_J.up = specs pushed up).
+const NISHA_J_BASE = { earrings: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const BRIDAL_J = { c: '#C0262D', d: '#97151B', b: C.gold, pattern: 'border', pc: '#E8C25E', dupatta: '#E8A07A' };
+const NISHA_J = {
+  home: dress(NISHA_J_BASE, { hairStyle: 'long', top: '#9CC8EA', topD: '#7AAAD0', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  bridal: dress(NISHA_J_BASE, { hairStyle: 'bun', gajra: true, necklace: true, bindi: true, top: BRIDAL_J.c, topD: BRIDAL_J.d, cape: BRIDAL_J.dupatta, border: C.gold, embroidery: true, skirt: { c: BRIDAL_J.c, d: BRIDAL_J.d, b: C.gold, w: 230, pattern: 'border', pc: '#E8C25E' } }),
+};
+const KARAN_J = dress(AMAN_S_BASE, { top: '#FBFBF6', topD: '#DEDED4', buttons: true, pants: { c: '#FBFBF6', d: '#DEDED4', hem: 150 } });
+const SAAS_J = dress({ hairStyle: 'greybun', glasses: true, glassesChain: '#D9A52E', wide: true, sindoor: true, bangles: true, earrings: true, necklace: true, skin: '#B97A55', skin2: '#A0663F' },
+  { top: '#2F8A4E', topD: '#22693A', pallu: '#F3D58A', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });
+SAAS_J.up = Object.assign({}, SAAS_J, { glasses: false, specsUp: true });

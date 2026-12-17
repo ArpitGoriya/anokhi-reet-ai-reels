@@ -3724,3 +3724,14 @@ function shopListScreen(id, names = ['Shop 1', 'Shop 2', 'Shop 3']) {
   });
   return s + `<circle id="${id}-tap" cx="0" cy="-96" r="60" fill="none" stroke="${C.gold}" stroke-width="10" opacity="0"/>`;
 }
+
+// ===== Husband jasoos (2026-12-17): a half-open bedroom door to peek through =====
+// roomDoorSVG(x, part): a bedroom doorway on the room's wall, left edge at x, 230 wide, 600 tall, floor at FLOOR.
+// part 'back' = the dark corridor seen through it (draw the peeking people after it), part 'front' = the frame and the
+// door panel swung half open towards us on the right hinge (it hides a sliver of whoever stands in the doorway).
+function roomDoorSVG(x, part) {
+  const top = FLOOR - 600;
+  if (part === 'back') return `<rect x="${x}" y="${top}" width="230" height="600" fill="#5A4636"/><rect x="${x}" y="${top}" width="230" height="600" fill="#2A1F18" opacity=".35"/>`;
+  return `<path d="M${x - 16},${FLOOR} V${top - 16} H${x + 246} V${FLOOR}" fill="none" stroke="${C.woodDark}" stroke-width="30"/><path d="M${x - 16},${FLOOR} V${top - 16} H${x + 246} V${FLOOR}" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M${x + 230},${top} L${x + 300},${top - 30} L${x + 300},${FLOOR + 30} L${x + 230},${FLOOR} Z" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><circle cx="${x + 288}" cy="${FLOOR - 290}" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+}
