@@ -1,5 +1,5 @@
 // ===== Husband ko laga main DOOSRI shaadi ki planning kar rahi hoon… lehenga dekhkar! 😳 (female voice) =====
-// Nisha (NISHA_J .home / .bridal) narrates; husband Karan (KARAN_J, Aman's face from the sherwani reel); Saas ji
+// Nisha (NISHA_J .home / .bridal) narrates; husband Karan (KARAN_J, his own new face); Saas ji
 // (SAAS_J, SAAS_J.up = specs pushed up). The bedroom door (roomDoorSVG at x 800) is where they spy from.
 // Frame 0: Karan at the door + the big title. Full bodies in every scene. App = "ek app" / "? ? ?"; name at the reveal.
 const NJ = NISHA_J, KR = KARAN_J, SJ = SAAS_J;
@@ -85,7 +85,7 @@ addScene('c7', 'c8', {
 // ================= S6 next night: Karan and Saas ji at the door, one head above the other 😂; Nisha photographs the border =================
 addScene('c8', 'c9', {
   svg: NIGHT('s6') + garmentStandSVG(200, FLOOR - 560) + `<g transform="translate(200,${FLOOR - 560})">${lehengaHangerSVG('', BRIDAL_J, .8)}</g>` +
-    door(stand('s6k', KR, DOOR_C + 30, feet(.76), .76) + stand('s6s', SJ, DOOR_C - 30, feet(.56), .56)) + stand('s6n', NJ.home, 470, feet(.76), .76) + `<g id="s6ph">${MINIPHONE('s6m')}</g>` + flash('s6fl'),
+    door(stand('s6k', KR, DOOR_C + 30, feet(.7), .7) + stand('s6s', SJ, DOOR_C - 30, feet(.62), .62)) + stand('s6n', NJ.home, 470, feet(.76), .76) + `<g id="s6ph">${MINIPHONE('s6m')}</g>` + flash('s6fl'),
   html: LBL('c8', '🌙 Agli raat… <span class="hl">DO</span> jasoos 🕵️‍♀️😂', '', 340, 42),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1300,
   upd(t) {
@@ -156,10 +156,10 @@ addScene('c14', 'c16', {
   }
 });
 
-// ================= S12 Nisha smirks at Karan — "Pichli baar SHERWANI se daraya tha… ab hisaab BARABAR 😏"; Karan facepalms =================
+// ================= S12 Nisha smirks at Karan — "Doosri shaadi nahi… doosri kamaai ki planning thi 😏"; Karan facepalms =================
 addScene('c16', 'c17', {
   svg: DAY('s12') + stand('s12n', NJ.home, 330, feet(.8), .8) + stand('s12k', KR, 740, feet(.8), .8) + EMO('s12e', 740, 540, '🤦‍♂️', 70),
-  html: BUB(540, 340, 'c16+0.4', 'Pichli baar <b>SHERWANI</b> se daraya tha… ab hisaab <b>BARABAR</b> 😏', 30),
+  html: BUB(540, 340, 'c16+0.4', '<b>Doosri shaadi</b> nahi… <b>doosri kamaai</b> ki planning thi 😏', 34),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1220,
   upd(t) {
     life('s12n', t, { mouth: talkMouth(t, t < T('c17') - .4), brows: 'up', look: [.9, 0], tilt: 6, R: CLASP, hR: 'open', L: [150, -40], hL: 'open', seed: 3 });
