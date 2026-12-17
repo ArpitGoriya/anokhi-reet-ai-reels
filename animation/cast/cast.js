@@ -1235,3 +1235,25 @@ const OFFICE_MATES = [
   dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' }, { top: '#4F9D7A', topD: '#3C7D60', pants: { c: '#2E3238', d: '#22262B', hem: 40 } }),
   dress({ hairStyle: 'bun', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1E140F' }, { top: '#E8A45C', topD: '#CC8840', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
 ];
+
+// Colleague shaadi sharara (2026-12-17): Riya (RIYA_S .office mustard kurti, open hair, jhumkas, small bindi; .sharara
+// mint-green sharara set with mirror work and a sheer dupatta), Shweta (SHWETA_S .office smart magenta / .heavy a heavy
+// maroon-gold lehenga), office friends Kunal (KUNAL_S) and Priya (PRIYA_OS), boss Mehta sir (MEHTA_S grey bandhgala)
+// and the groom Amit (AMIT_S .office / .groom). New faces, not the office party reel's.
+const RIYA_S_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' };
+const RIYA_S = {
+  office: dress(RIYA_S_BASE, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  sharara: dress(RIYA_S_BASE, { necklace: true, top: '#A8DCC4', topD: '#86C2A6', embroidery: true, pallu: '#E4F6EE', border: '#DDE3EA', pants: { c: '#A8DCC4', d: '#86C2A6', flare: true, print: '#FFFFFF', hem: 130 } }),
+};
+const SHWETA_S_BASE = { hairStyle: 'bun', earrings: true, bindi: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' };
+const SHWETA_S = {
+  office: dress(SHWETA_S_BASE, { necklace: true, top: '#C2185B', topD: '#9C1249', pants: { c: '#2E2E3A', d: '#22222C', hem: 30 } }),
+  heavy: dress(SHWETA_S_BASE, { necklace: true, bangles: true, top: '#8E1B2B', topD: '#6E1220', cape: '#E8C25E', border: C.gold, embroidery: true, skirt: { c: '#8E1B2B', d: '#6E1220', b: C.gold, w: 235, pattern: 'sequin', pc: '#F2D27A' } }),
+};
+const HEAVY_S = { c: '#8E1B2B', d: '#6E1220', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#E8C25E' };
+const KUNAL_S = dress({ male: true, hairStyle: 'quiff', skin: '#B57C55', skin2: '#9C6743', hair: '#140D09' }, { top: '#3E7CB1', topD: '#2F6290', buttons: true, sleeveTo: .9, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const PRIYA_OS = dress({ hairStyle: 'long', earrings: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' }, { top: '#E86F8A', topD: '#C9546F', pallu: '#F7C3CF', border: C.gold, pants: { c: '#F7C3CF', d: '#E3A8B6', hem: 150 } });
+const MEHTA_S = dress({ male: true, hairStyle: 'short', glasses: true, mustache: true, skin: '#C08460', skin2: '#A86E4E', hair: '#8A8A8A' }, { top: '#6B7280', topD: '#525863', buttons: true, sleeveTo: .95, pants: { c: '#6B7280', d: '#525863', hem: 40 } });
+const AMIT_S = {
+  office: dress({ male: true, hairStyle: 'short', skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' }, { top: '#F2F4F7', topD: '#D6DAE0', collar: '#FFFFFF', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+};

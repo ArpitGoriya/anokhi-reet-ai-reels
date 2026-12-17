@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
 - The caption in the brief was cut off ("Office wale dost ko"); finished as "…tag karo 😂". The brief had no pinned
   comment; one is suggested below.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -76,6 +76,38 @@ Office wale dost ko tag karo 😂
 ```
 
 **Pinned comment (suggested):** Aapke office mein shaadi mein sabse zyada kaun tayyar hoke aata hai? Tag karo 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-cs-take1-tight.mp3`
+  (pauses 0.35 s, 61.1 s). Clean ending (checked). Brand name written "अनोखी रीत".
+- Captions: 21, timed with faster-whisper (138 of 198 words matched), starts snapped to the voice's pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-17-colleague-shaadi-sharara.mp4`, 62.2 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–5.3 s | reception | Office table: Riya in mint sharara; Kunal, Priya point 😍😍, Mehta sir 👍, Shweta (heavy lehenga) 😳 · "Poora OFFICE aaya… sabki nazar mere SHARARA pe 😍" |
+| 2 | 5.3–9.5 s | mint | Riya (mustard kurti) points, 😂 · "Office wale dost ko TAG karoge 😂" |
+| 3 | 9.5–13.6 s | office | Card "Amit weds Pooja 💍" floats up; Amit points at it · "💌 Amit ki shaadi ka card!" → Kunal, Priya, Riya: "Kya pehnoge? 🤔" × 3 |
+| 4 | 13.6–16.6 s | office | Shweta with a big maroon bag 💸 · "Shweta: HEAVY lehenga 💸💸💸" |
+| 5 | 16.6–21.1 s | home | Almari opens: office kurtis + an old suit, tag "Sabne dekha ✓" · Riya 😩 · "Almari: office ke kurte… 🥲" |
+| 6 | 21.1–23.9 s | cream | Riya shakes her head, a red ❌ · "Ek shaadi ke liye NAYA? 🤔" |
+| 7 | 23.9–28.1 s | mint | Phone "? ? ?": 🎉 Shaadi · Sharara → mint card ✓ → booked; Riya changes into the sharara and twirls · "Ek app pe… RENT ✓ 💚" |
+| 8 | 28.1–30.1 s | reception | Riya walks to the office table; Kunal and Priya turn 😍😍 · "Office wali TABLE pe… 👀" |
+| 9 | 30.1–34.9 s | reception | Priya: "Ye KAHAN se liya?! 😍" · Kunal: "Aaj toh tu DULHAN se kam nahi! 😂" |
+| 10 | 34.9–39.4 s | reception | Mehta sir (grey bandhgala) 👍 · "Riya, very nice. OFFICE mein bhi aise aaya karo 😄" · Riya 😊 |
+| 11 | 39.4–43.3 s | mint | "Sabse zyada kaun TAYYAR hoke aata hai? 👇" · "Main 😎", "Boss 😂", "HR wali 💅", "Dulhe ke dost 🕺" |
+| 12 | 43.3–49.0 s | reception | Shweta (heavy lehenga, sweat drop) leans in: "Kitne ka hai? 👀" · Riya: "RENT pe hai 😌" · "Shweta CHUP 😶" |
+| 13 | 49.0–55.7 s | office | "Aur agle hafte… 📅" · Shweta photographs her heavy lehenga (flashes) · phone "? ? ?" List karo → "Heavy Bridal Lehenga · Rent par ✓" · "Ek baar pehna… ab KAMAAYEGA 😎" |
+| 14 | 55.7–57.8 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 15 | 57.8–62.2 s | mint | Riya in mint waves, Shweta 👍 (full body), comment box types RENT, logo · "Outfit chahiye ya RENT pe dena hai? 👗💰" |
+
+## Library additions
+
+- props: `namedInviteSVG(a, b)` (an upright wedding card reading "a weds b 💍").
+- cast: `RIYA_S` (.office / .sharara), `SHWETA_S` (.office / .heavy), `HEAVY_S`, `KUNAL_S`, `PRIYA_OS`, `MEHTA_S`
+  (grey bandhgala), `AMIT_S`.
 
 ## Teammate changes
 

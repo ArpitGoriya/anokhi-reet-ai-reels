@@ -950,3 +950,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `trophySVG`, `micSVG`, `officePartyBG`, `mailWindowSVG`.
 - cast: `RIYA_O`, `SHWETA_O`, `MEHTA_O`, `OFFICE_MATES`.
+
+## 2026-12-17: Colleague shaadi sharara
+
+- props: `namedInviteSVG` (wedding card with the couple's names).
+- cast: `RIYA_S`, `SHWETA_S`, `HEAVY_S`, `KUNAL_S`, `PRIYA_OS`, `MEHTA_S`, `AMIT_S`.

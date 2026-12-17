@@ -3779,3 +3779,14 @@ function mailWindowSVG(id, from, subject, lines) {
     `<text x="-340" y="${-1 + i * 96}" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${l}</text></g>`; });
   return s + '</g>';
 }
+
+// ===== Colleague shaadi sharara (2026-12-17): a wedding card with the couple's names =====
+// namedInviteSVG(a, b, sc): an upright wedding card (maroon, gold border, kalash) reading "a weds b 💍", centred on (0,0)
+function namedInviteSVG(a, b, sc = 1) {
+  return `<g transform="scale(${sc})"><rect x="-150" y="-200" width="300" height="400" rx="16" fill="#7A1B2A" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="-132" y="-182" width="264" height="364" rx="10" fill="none" stroke="${C.gold}" stroke-width="5"/>` +
+    `<path d="M-30,-110 Q-40,-50 0,-40 Q40,-50 30,-110 Z" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><path d="M-16,-110 Q0,-150 16,-110" fill="#3E8E4A" stroke="${OL}" stroke-width="3"/>` +
+    `<text y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${C.gold}">${a}</text>` +
+    `<text y="70" text-anchor="middle" font-family="Inter" font-weight="700" font-size="30" fill="#F7E3B5">weds</text>` +
+    `<text y="124" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${C.gold}">${b} 💍</text></g>`;
+}
