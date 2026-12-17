@@ -3790,3 +3790,24 @@ function namedInviteSVG(a, b, sc = 1) {
     `<text y="70" text-anchor="middle" font-family="Inter" font-weight="700" font-size="30" fill="#F7E3B5">weds</text>` +
     `<text y="124" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${C.gold}">${b} 💍</text></g>`;
 }
+
+// ===== Doosri almari (2026-12-18): delivery truck, furniture catalogue, a fallen-clothes heap =====
+// deliveryTruckSVG(cargo, label): a small open delivery truck facing left, wheels' line on (0,0), about 520 wide; `cargo`
+// (SVG drawn with its base on the bed at (60,-110)) rides in the back; `label` is painted on the cab door.
+function deliveryTruckSVG(cargo = '', label = '🚚') {
+  const wheel = x => `<g transform="translate(${x},-34)"><circle r="38" fill="#2E2E33" stroke="${OL}" stroke-width="${OW}"/><circle r="15" fill="#9AA0A6" stroke="${OL}" stroke-width="3"/></g>`;
+  return `<g><g transform="translate(60,-110)">${cargo}</g>` +
+    `<rect x="-80" y="-130" width="330" height="70" rx="8" fill="#3E7CB1" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-90,-60 L-90,-200 Q-90,-220 -110,-220 L-200,-220 Q-240,-220 -250,-180 L-260,-110 L-260,-60 Z" fill="#F2C14E" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-120,-205 L-205,-205 Q-228,-205 -234,-180 L-240,-145 L-120,-145 Z" fill="#BFE3F2" stroke="${OL}" stroke-width="4"/>` +
+    `<text x="-170" y="-82" text-anchor="middle" font-size="40">${label}</text>` +
+    `<rect x="-265" y="-72" width="530" height="20" rx="8" fill="#5A5A5A" stroke="${OL}" stroke-width="4"/>` + wheel(-180) + wheel(170) + `</g>`;
+}
+// catalogueSVG(sc): an open furniture catalogue (a sofa and an almari pictured), centred on (0,0)
+function catalogueSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,-70 L-130,-84 L-130,70 L0,84 Z" fill="#FFF8EC" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M0,-70 L130,-84 L130,70 L0,84 Z" fill="#FFFDF7" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<rect x="-104" y="-40" width="80" height="34" rx="10" fill="${C.red}" stroke="${OL}" stroke-width="3"/><rect x="-110" y="-20" width="92" height="20" rx="8" fill="#A31D1D" stroke="${OL}" stroke-width="3"/>` +
+    `<rect x="40" y="-54" width="56" height="86" rx="4" fill="${C.woodDark}" stroke="${OL}" stroke-width="3"/><path d="M68,-50 V28" stroke="${OL}" stroke-width="3"/>` +
+    `<text x="-64" y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="${C.text}">SOFA</text><text x="68" y="56" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="${C.text}">ALMARI</text></g>`;
+}

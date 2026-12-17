@@ -1257,3 +1257,10 @@ const MEHTA_S = dress({ male: true, hairStyle: 'short', glasses: true, mustache:
 const AMIT_S = {
   office: dress({ male: true, hairStyle: 'short', skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' }, { top: '#F2F4F7', topD: '#D6DAE0', collar: '#FFFFFF', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
 };
+
+// Doosri almari (2026-12-18): Pooja (POOJA_A lilac kurti, plait) and her husband Amit (AMIT_A grey t-shirt, track
+// pants, beard stubble look via a moustache). New faces.
+const POOJA_A = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1E140F' },
+  { top: '#B8A1DC', topD: '#9A82C2', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const AMIT_A = dress({ male: true, hairStyle: 'quiff', mustache: true, skin: '#B57C55', skin2: '#9C6743', hair: '#140D09' },
+  { top: '#7D8794', topD: '#646D78', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } });

@@ -955,3 +955,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `namedInviteSVG` (wedding card with the couple's names).
 - cast: `RIYA_S`, `SHWETA_S`, `HEAVY_S`, `KUNAL_S`, `PRIYA_OS`, `MEHTA_S`, `AMIT_S`.
+
+## 2026-12-18: Doosri almari
+
+- props: `deliveryTruckSVG`, `catalogueSVG`.
+- cast: `POOJA_A`, `AMIT_A`.

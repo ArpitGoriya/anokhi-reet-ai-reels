@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17 (to post Fri 18 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -26,7 +26,7 @@
   "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - Amit "bole" (respect form, as the brief does later).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -63,6 +63,35 @@ Comment RENT 👇
 ```
 
 **Pinned comment:** Aapki almari ka darwaza band hota hai ya dhakka maarna padta hai? 😂👇
+
+## Voice
+
+- Female (Vindemiatrix) on gemini-3.1-flash-tts-preview (first-choice model), take 1 → `output/female-da-take1-tight.mp3`
+  (pauses 0.35 s, 46.5 s). Clean ending (checked). "अनोखी रीत" and "रेंट" in Hindi letters.
+- Captions: 16, timed with faster-whisper (108 of 143 words matched), starts snapped to the voice's pauses by hand.
+
+## Video storyboard (video 1: `output/2026-12-18-doosri-almari.mp4`, 47.5 s; full bodies in every scene)
+
+| # | Time | Set | On screen |
+|---|---|---|---|
+| 1 | 0–4.5 s | bedroom | Pooja pushes the stuffed almari shut with her back; at 1.6 s it bursts open and lehengas tumble out 😩 · "Almari FULL… doosri leni padegi? 😩" |
+| 2 | 4.5–8.2 s | lilac | Pooja points, 😂 · "End tak dekho, apni almari khologe 😂" |
+| 3 | 8.2–12.1 s | bedroom | Doors open → lehengas fall ("Kholo → lehenge GIRTE 🙈"); she pushes them shut → they pop open again ("Band karo → BAND HI NAHI 😤") |
+| 4 | 12.1–14.2 s | bedroom | Amit with a furniture catalogue (SOFA / ALMARI): "Ek aur ALMARI le lete hain 🤷‍♂️" · thought cloud: a delivery truck with a new almari |
+| 5 | 14.2–18.0 s | bedroom | Pooja by the open almari, thought cloud "Jo pehenti hi NAHI? 🤔" |
+| 6 | 18.0–21.7 s | cream | 12 lehengas pop in a grid, each tagged "1 baar ✓" · "12 outfits… sab 1 baar 🙈" |
+| 7 | 21.7–25.8 s | lilac | 3 lehengas + ❤️ kept · phone "? ? ?" List karo: Photo, Size, Rent, Ready ✓ → "9 outfits · Rent par ✓", counter ×1 → ×9 ✓ · "3 rakhe ❤️ · 9 rent pe 📲" |
+| 8 | 25.8–29.5 s | bedroom | The almari (3 inside) closes easily, sparkles · "Almari mein JAGAH ✨" → thought cloud: the truck with a red ✗ · "Doosri almari: CANCEL ✅" |
+| 9 | 29.5–32.2 s | lilac | "Aapki almari ka DARWAZA band hota hai? 👇" · "Nahi 😭", "Dhakka maarke 😂", "Kya almari? Bistar pe hai 🙈", "Haan 😎" |
+| 10 | 32.2–33.9 s | cream | "1 mahina baad… 📅" · 🔔 counter 0 → 9 bookings |
+| 11 | 33.9–41.0 s | bedroom | A red sofa slides in; Amit 👍 and Pooja beside it · "Bookings se… SOFA aa gaya 🛋️" → "Almari ne almari bachayi… aur SOFA bhi dila diya 😂" |
+| 12 | 41.0–43.0 s | maroon | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 43.0–47.5 s | lilac | Amit and Pooja (chai ☕, waving) in front of the sofa, comment box types RENT, logo · "Kam kapde · Zyada jagah · Extra kamaai 😎" |
+
+## Library additions
+
+- props: `deliveryTruckSVG(cargo, label)` (small open delivery truck), `catalogueSVG()` (furniture catalogue).
+- cast: `POOJA_A` (lilac kurti), `AMIT_A` (grey t-shirt, moustache).
 
 ## Teammate changes
 
