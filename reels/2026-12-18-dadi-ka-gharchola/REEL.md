@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-17
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** script approved (Dhruvi, 2026-12-17); voice waiting: the first-choice voice model's daily free quota is used up
 
 ## Brief
 
@@ -28,7 +28,7 @@
 - "Bahut mehenga" stays (no number). Dadi "bolīn" (respect form).
 - **To check before posting (from the brief):** that gharchola / panetar listings exist on the app.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-17)
 
 Script: [script.txt](script.txt)
 
@@ -66,6 +66,14 @@ Comment OUTFIT 👇 Dadi ko bhejo
 ```
 
 **Pinned comment:** Aapki Dadi ya Nani ka aapke liye kya sapna hai? 🥹👇
+
+## Voice (not made yet)
+
+- 2026-12-17: gemini-3.1-flash-tts-preview said its daily free quota was used up, so `gen_voice.py` fell back to
+  gemini-3.8-flash-tts. Both backup takes (`output/female-dg-take1.mp3`, `-take2.mp3`, ~81 s) **read the voice
+  instructions aloud** for the first 30 s ("To read the script below aloud as a young Indian woman…"), mispronounce
+  words and end in noise, so they can't be used. Next step: record again with the first-choice model after its quota
+  resets (no extra keys or accounts, per the rules). For the owner: the backup model reads the persona prompt aloud.
 
 ## Teammate changes
 
