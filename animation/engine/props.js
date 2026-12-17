@@ -3838,6 +3838,7 @@ function commentPopSVG(word = 'DETAIL', w = 780) {
     `<circle cx="${-w / 2 + 80}" cy="${-h / 2 + 76}" r="36" fill="url(#mar)" stroke="${OL}" stroke-width="4"/><text x="${-w / 2 + 80}" y="${-h / 2 + 90}" text-anchor="middle" font-size="36">💬</text>` +
     `<text x="${-w / 2 + 136}" y="${-h / 2 + 88}" font-family="Inter" font-weight="800" font-size="38" fill="#655C57">Comment karo 👇</text>` +
     `<text y="${h / 2 - 60}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" letter-spacing="4" fill="${C.red}" stroke="${OL}" stroke-width="3">${word}</text>`;
+}
 
 // ===== Dadi laal saree (2026-12-18) =====
 // walkingStickSVG(h): a wooden walking stick with a curved handle; the handle top at (0,0), the tip h px below. Put it
