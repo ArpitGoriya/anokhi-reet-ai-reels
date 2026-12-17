@@ -4037,3 +4037,28 @@ function tears(id, t, on) {
   op($(id + '-tr'), on ? 1 : 0); if (!on) return;
   ['L', 'R'].forEach((s, i) => { const k = (t * .55 + i * .45) % 1; tf($(`${id}-tr${s}`), (s === 'L' ? -40 : 40), -350 + k * 70, .8 + k * .3); op($(`${id}-tr${s}`), Math.sin(k * Math.PI)); });
 }
+
+// ===== Almari se Kamai (2026-12-17): typewriter text for faceless text-only reels =====
+// typewriterUpd(el, t, o): types the caption chunk being spoken into `el` (an HTML element), letter by letter at the
+// pace of the voice (CHUNKS / STARTS / WORDS from captions.js), *gold* words in o.gold (default brand gold), with a
+// blinking cursor. Returns the index of the chunk shown (-1 before the first). Use with noCap: true.
+function typewriterUpd(el, t, o = {}) {
+  if (!el) return -1; let i = -1;
+  for (let k = 0; k < STARTS.length; k++) if (t >= STARTS[k]) i = k;
+  if (i < 0 || (o.until && t > o.until)) { el.innerHTML = ''; return -1; }
+  const raw = CHUNKS[i][1], s = STARTS[i];
+  const w = (typeof WORDS !== 'undefined' && WORDS[i]) ? WORDS[i] : null;
+  const next = i + 1 < STARTS.length ? STARTS[i + 1] : (typeof VOICE_END !== 'undefined' ? VOICE_END : s + 2);
+  const te = Math.min(next - .1, w ? w[w.length - 1] + .35 : next - .2);
+  const plain = raw.replace(/\*/g, ''), n = Math.round(plain.length * clamp((t - s) / Math.max(.3, te - s)));
+  let out = '', c = 0, gold = false;
+  for (const ch of raw) {
+    if (ch === '*') { gold = !gold; continue; }
+    if (c >= n) break;
+    out += gold ? `<span style="color:${o.gold || '#F8D36A'}">${ch}</span>` : ch; c++;
+  }
+  const typing = n < plain.length, blink = typing || Math.floor(t * 2.6) % 2 === 0;
+  // one inner block, so a flex-centred box doesn't split the letters into items (which drops the spaces)
+  el.innerHTML = `<div style="white-space:pre-wrap">${out}<span style="color:${o.gold || '#F8D36A'};opacity:${blink ? 1 : 0}">|</span></div>`;
+  return i;
+}

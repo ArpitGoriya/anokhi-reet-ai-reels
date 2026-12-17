@@ -1,32 +1,37 @@
-// ===== Starter reel: copy this folder into reels/<date>-<name>/video and replace everything with your story =====
-// Characters: animation/cast/cast.js. Rooms, props, helpers: animation/engine/. Guide: animation/GUIDE.md.
+// ===== Almari se Kamai Before 2027: a faceless text-only reel (teammate: "only text and voice") =====
+// Dark maroon screen, the spoken words type out in the middle band (typewriterUpd, new in the library), fixed banner on
+// top and a fixed line at the bottom. No characters, no drawings. noCap: the typed text is the caption.
+const GOLD = '#F8D36A';
+const BAND = { calm: 'linear-gradient(180deg, #570000 0%, #3B0000 100%)', dim: 'linear-gradient(180deg, #2E0303 0%, #1E0202 100%)',
+  brand: 'linear-gradient(91.51deg, #9A0000 -0.55%, #5D0000 100.55%)' };
 
-// S1 hook: the strongest picture + an outlined title in the first frame
-addScene(0, 'c3', {
-  svg: homeBG('st1', { noWindow: true, noShelf: true, noClock: true }) + `<circle cx="540" cy="800" r="420" fill="url(#glow)"/>` +
-    `<g id="st1-l">${lehengaHangerSVG('st1-lh')}</g>` +
-    `<g transform="translate(790,560)"><g data-t="c2+0.3" data-swing="9">${priceTagSVG('st1-tag', '1 baar?', 0, 0, { fs: 36 })}</g></g>`,
-  html: `<div class="title" style="top:392px">Shaadi ka outfit,<br><span class="g">kitni baar?</span></div>`,
-  cam: [1, 1.05], fy: 800,
-  upd(t) { tf($('st1-l'), 540, 720 + Math.sin(t * 1.4) * 6, 1.25, noise(t, 1) * 2, 0, -80); }
-});
-
-// S2 meet the character: name pill, a wave, eyes on camera, then a look at the outfit
-addScene('c3', 'c4', {
-  svg: homeBG('st2') + stand('st2h', dress(HETAL.home, { top: C.pink, topD: C.pinkDark, pallu: '#F4B9C8' }), 560, 940, .95),
-  html: pillH(540, 352, 'c3+0.3', 'Surat, <span class="hl">Gujarat</span>'),
+addScene(0, 9999, {
+  svg: `<rect width="${W}" height="${H}" fill="#120000"/>`,
+  html: `<div style="position:absolute;left:0;top:285px;width:${W}px;text-align:center;font:800 64px Inter;color:#FFF2DF;letter-spacing:1px">EARN BEFORE 2027 🚨</div>` +
+    `<div style="position:absolute;left:0;top:372px;width:${W}px;text-align:center;font:600 32px Inter;color:#FF6B5E">watch before 31 december</div>` +
+    `<div id="tw-band" style="position:absolute;left:0;top:520px;width:${W}px;height:760px;background:${BAND.calm};box-shadow:0 20px 60px rgba(74,0,2,.35)"></div>` +
+    `<div id="tw" style="position:absolute;left:80px;top:520px;width:920px;height:760px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 68px/1.28 Inter;color:#FFFFFF"></div>` +
+    `<div id="tw-end" style="position:absolute;left:0;top:520px;width:${W}px;height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center">` +
+    `<div style="font:800 76px Inter;color:#FFF2DF">Comment</div><div style="font:900 150px Inter;color:${GOLD};letter-spacing:6px">"LIST"</div><div style="font:800 64px Inter;color:#FFF2DF">👇</div>` +
+    `<div style="margin-top:34px;font:700 44px Inter;color:#FFF2DF">Anokhi Reet app · <span style="color:${GOLD}">anokhireet.in</span></div></div>` +
+    `<div id="tw-save" style="position:absolute;left:0;top:1340px;width:${W}px;text-align:center;font:700 44px Inter;color:#FFF2DF">save karlo varna kho jayegi</div>` +
+    `<div class="follow" style="left:540px;top:1440px" data-t="${(VOICE_END + .6).toFixed(2)}"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn" id="tw-b"><span id="tw-f">Follow</span></span></div>`,
+  noCap: true,
   upd(t) {
-    const w = clamp((t - T('c3')) / .35);
-    const R = [lerp(9, WAVE(t, T('c3'))[0], E.io(w)), lerp(-14, WAVE(t, T('c3'))[1], E.io(w))];
-    life('st2h', t, { mouth: 'big', brows: 'up', R, hR: w > .5 ? 'open' : 'fist', tilt: 4, look: [0.2, 0] });
-    clockTick('st2-clk', t, 50);
+    const endT = VOICE_END + .3;
+    const i = typewriterUpd($('tw'), t, { gold: GOLD, until: endT });
+    // the band's mood: calm callout, dim while the struggle is told (c9-c24), brand maroon from "But don't worry" (c25)
+    $('tw-band').style.background = i >= 24 ? BAND.brand : (i >= 8 ? BAND.dim : BAND.calm);
+    // a soft breath of the band on every new line
+    const s = i >= 0 ? STARTS[i] : 0, pulse = 1 + .015 * Math.max(0, 1 - (t - s) / .35);
+    $('tw-band').style.transform = `scaleY(${pulse.toFixed(3)})`;
+    // "save karlo" pulses while the voice asks to save and share (c7-c8)
+    const sv = i === 6 || i === 7; $('tw-save').style.color = sv ? GOLD : '#FFF2DF';
+    $('tw-save').style.transform = `scale(${sv ? 1 + Math.abs(Math.sin(t * 4)) * .08 : 1})`;
+    // end card inside the band after the voice
+    const e = clamp((t - endT) / .5); $('tw-end').style.opacity = e; $('tw-save').style.opacity = 1 - e; $('tw-end').style.transform = `scale(${(.9 + .1 * E.out(e)).toFixed(3)})`;
+    const tp = VOICE_END + 2.0, press = t > tp && t < tp + .25 ? .92 : 1;
+    const b = $('tw-b'); b.style.transform = `scale(${press})`; b.style.display = 'inline-block';
+    const done = t > tp + .12; $('tw-f').textContent = done ? 'Following ✓' : 'Follow'; b.style.background = done ? '#E3F3EA' : '#890304'; b.style.color = done ? '#1F7A4D' : '#FFF2DF';
   }
-});
-
-// S3 follow card
-addScene('c4', 9999, {
-  svg: homeBG('st3', { noWindow: true, noShelf: true, noClock: true }) + rosettes('st3-r', 540, 780, .1, C.goldTan) + bust('st3h', HETAL.home, 540, FLOOR + 10, 1.1) + counterSVG(),
-  html: `<div class="follow" style="left:540px;top:500px" data-t="c4+0.2"><img class="seal" src="${SEAL()}"><span class="nm">Anokhi Reet</span><span class="btn">Follow</span></div>`,
-  noWm: true, tin: .3, trans: 'rise',
-  upd(t) { tf($('st3-r'), 540, 780, 1, t * 5); life('st3h', t, { pivot: 0, mouth: 'grin', brows: 'up', tilt: 4, L: CLASP, R: CLASP }); }
 });

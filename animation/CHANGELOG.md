@@ -3,6 +3,14 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+## 2026-12-17: typewriter text for text-only reels (Almari se Kamai)
+
+- **New engine helper:** `typewriterUpd(el, t, {gold, until})` types the caption chunk being spoken into an HTML
+  element, letter by letter at the pace of the voice (uses CHUNKS / STARTS / WORDS), `*gold*` words in gold, with a
+  blinking cursor. Use with `noCap: true` for faceless "text + voice only" reels.
+- **Tip:** the letters must sit in one inner block; inside a flex box each letter span becomes its own item and the
+  spaces disappear.
+
 ## 2026-12-17: bridal boutique, black-and-white flashback, tears, potli, Gandhi topi (50 Saal Baad Dulhan)
 
 - **New set:** `bridalBoutiqueBG(id, {sign})` + `bridalBoutiqueUpd` (ivory-and-gold boutique, chandelier, three arched
