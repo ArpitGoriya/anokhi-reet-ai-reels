@@ -1,7 +1,8 @@
 # Shop aur Renter (2026-12-17)
 
-- **Status:** script + storyboard written; waiting for approval
-- **Voice:** male (proposed; the reference reel uses a male voice talking to camera)
+- **Status:** script approved (2026-12-17); voice take 1 waiting for a listen
+- **Voice take 1:** `output/male-shop-aur-renter-take1.mp3` — approved: pending
+- **Voice:** male (chosen 2026-12-17)
 - **Length:** about 42 s
 - **Source:** PDF "Anokhireet Reel Script - Shop and Renters" + a WhatsApp reference video (2026-12-17, 47 s, a
   business-idea explainer: male voice, fast cuts every 1-2 s, big "Detail" pop-up at the end, "comment DETAIL").
