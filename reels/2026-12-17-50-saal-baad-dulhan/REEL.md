@@ -1,6 +1,9 @@
 # 50 Saal Baad Dulhan (2026-12-17)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-17); dialogue take 1 waiting for a listen
+- **Takes:** `output/male-50-saal-dada-take1.mp3` (22.3 s) + `output/female-50-saal-owner-take1.mp3` (19.5 s), joined by
+  `dialog_join.py` into `output/dialog-50-saal-take1.mp3` (47.8 s; 1.6 s quiet walk-in, longer gaps before the gift
+  and the closing lines) — approved: pending
 - **Voices:** dialogue reel: DADA = male voice, OWNER (young woman with glasses, the boutique owner) = female voice;
   she also says the closing lines. Two takes joined in order (same method as Pichli Shaadi). Dadi has no lines.
 - **Length:** about 40 s
