@@ -944,4 +944,4 @@ See [GUIDE.md](GUIDE.md) section 8.
 ## 2026-12-17: Husband jasoos lehenga
 
 - props: `roomDoorSVG` (half-open door to peek through).
-- cast: `NISHA_J`, `BRIDAL_J`, `KARAN_J` (reuses Aman's face from "Biwi boli sherwani bech do"), `SAAS_J` (+ `.up`).
+- cast: `NISHA_J`, `BRIDAL_J`, `KARAN_J` (own face, quiff + moustache), `SAAS_J` (+ `.up`).
