@@ -1,6 +1,6 @@
 # Shop aur Renter (2026-12-17)
 
-- **Status:** final (round 2) rendered in high quality (2026-12-17)
+- **Status:** FINAL, approved by the teammate ("Looks good", 2026-12-17)
 - **Voice take 1:** `output/male-shop-aur-renter-take1.mp3` (41.9 s) — approved: yes (2026-12-17)
 - **Voice:** male (chosen 2026-12-17)
 - **Length:** about 42 s
