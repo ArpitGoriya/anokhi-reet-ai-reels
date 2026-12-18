@@ -1,6 +1,6 @@
 # Shaadi ki shopping ka "Wedding Tax" (2026-12-18)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-18); voice take 1 (`output/male-wedding-tax-take1.mp3`) waiting for a listen
 - **Voice:** male (one narrator voice that also says Raju's and the dukandar's quoted lines, like the reference)
 - **Length:** about 60-65 s (190 words)
 - **Source:** PDF "Anokhireet Wedding Tax Reel Script" + a WhatsApp reference (2026-12-18, 59 s: flat cartoon, a
