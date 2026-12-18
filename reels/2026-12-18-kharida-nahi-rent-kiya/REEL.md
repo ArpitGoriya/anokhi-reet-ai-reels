@@ -1,6 +1,6 @@
 # Kharida nahi, Rent kiya (2026-12-18)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-18); voice take 1 (`output/female-kharida-nahi-rent-kiya-take1.mp3`) waiting for a listen
 - **Voice:** female (she tells her own story in first person, straight to camera)
 - **Length:** about 12-14 s (36 words) + a short end card
 - **Source:** PDF "Anokhireet Reel Script - Kharida nahi Rent kiya" + a WhatsApp reference (2026-12-18, 10 s,
