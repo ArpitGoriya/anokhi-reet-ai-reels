@@ -1042,3 +1042,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `boysRoomBG`, `beanBagSVG`, `kurtaRowSVG`; `listScreen` takes `look.kurta: true` (men's kurta on the listing card).
 - cast: `NIKHIL_KU`, `HARSH_KU`, `DEV_KU` (.home / .kurta), `KU_KURTA`, `KURTA_RAINBOW`.
+
+## 2026-12-19: Do behnein ek lehenga
+
+- props: `dayPlanSVG` (one day's calendar page with event rows).
+- cast: `ISHA_DB`, `RITU_DB`, `MUMMY_DB`, `RED_LEH_DB`, `PEACH_LEH_DB`.
+- fix (lib): unknown mouth names fall back to `flat` (they used to draw no mouth); new `grit` mouth. Valid mouths: smile, smirk, big, grin, o, flat, sad, worry, talk, shy, shock, norm, grit.

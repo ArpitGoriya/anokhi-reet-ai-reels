@@ -1396,3 +1396,18 @@ const WT_RAJU = { male: true, hair: '#1E140F', skin: '#C98B62', skin2: '#B07550'
 const WT_BEHEN = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F', top: '#E5A82E', topD: '#C68A1C', pallu: '#F28BB4', border: '#F28BB4', drape: { c: '#F28BB4', b: '#E0609A' }, pants: { c: '#F6E7C8', d: '#E2CFA8', hem: 150 } };
 WT_BEHEN.glam = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, necklace: true, embroidery: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F', top: '#F06AA4', topD: '#D24E88', pallu: '#F8D36A', border: C.gold, skirt: { c: '#F06AA4', d: '#D24E88', b: C.gold, w: 240 } };
 const WT_DUKANDAR = { male: true, wide: true, mustache: true, tape: true, vest: '#C9962E', hair: '#5E5852', skin: '#B97A55', skin2: '#A0663F', top: '#FBF8F2', topD: '#E2DCD0', pants: { c: '#FBF8F2', d: '#E2DCD0', hem: 150 } };
+
+// Do behnein ek lehenga (2026-12-19): Didi Isha (ISHA_DB .home blue top / .red Mummy's red lehenga), Ritu (RITU_DB
+// .home pink hoodie / .peach rented peach-gold lehenga) and Mummy (MUMMY_DB, green saree). RED_LEH_DB / PEACH_LEH_DB
+// are the two lehengas as lehengaHangerSVG looks.
+const RED_LEH_DB = { c: '#B3202A', d: '#8C1720', dupatta: '#E8B23A' };
+const PEACH_LEH_DB = { c: '#F2B48C', d: '#DE9670', dupatta: '#F6D68A' };
+const LEH_LOOK_DB = (L, b) => ({ top: L.c, topD: L.d, pallu: L.dupatta, border: b, skirt: { c: L.c, d: L.d, b, w: 220 }, pants: undefined });
+const ISHA_DB_B = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const ISHA_DB = { home: dress(ISHA_DB_B, { top: '#2F5FA8', topD: '#244A85', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  red: dress(Object.assign({}, ISHA_DB_B, { necklace: true }), LEH_LOOK_DB(RED_LEH_DB, C.gold)) };
+const RITU_DB_B = { hairStyle: 'long', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' };
+const RITU_DB = { home: dress(RITU_DB_B, { top: '#E86F8A', topD: '#C9546F', sleeveTo: .95, pants: { c: '#4A4540', d: '#36322E', hem: 20 } }),
+  peach: dress(Object.assign({}, RITU_DB_B, { necklace: true, bindi: true, bangles: true }), LEH_LOOK_DB(PEACH_LEH_DB, '#D9A52E')) };
+const MUMMY_DB = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' },
+  { top: '#2F8A4E', topD: '#22693A', pallu: '#2F8A4E', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });

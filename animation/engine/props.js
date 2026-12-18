@@ -4169,3 +4169,17 @@ function comicCaptionUpd(el, t, o = {}) {
     `<div style="display:inline-block;background:${col};border:5px solid #141110;box-shadow:10px 10px 0 #141110;border-radius:10px;padding:16px 30px;font:900 56px/1.18 Inter;color:#141110;max-width:880px">${txt}</div></div>`;
   return i;
 }
+
+// ===== Do behnein ek lehenga (2026-12-19) =====
+// dayPlanSVG(id, day, rows, w): a desk-calendar page for one day: a red band with the day, then rows of events
+// (`${id}-r0..`, hidden; pop them in) — e.g. two weddings on the same day. Centred on (0,0).
+function dayPlanSVG(id, day = 'SATURDAY', rows = [], w = 620) {
+  const h = 200 + rows.length * 110;
+  let s = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="26" fill="#fff" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M${-w / 2},${-h / 2 + 26} Q${-w / 2},${-h / 2} ${-w / 2 + 26},${-h / 2} H${w / 2 - 26} Q${w / 2},${-h / 2} ${w / 2},${-h / 2 + 26} V${-h / 2 + 120} H${-w / 2} Z" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<text y="${-h / 2 + 80}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#fff">📅 ${day}</text>`;
+  rows.forEach((r, i) => { const y = -h / 2 + 190 + i * 110;
+    s += `<g id="${id}-r${i}" opacity="0"><rect x="${-w / 2 + 30}" y="${y - 40}" width="${w - 60}" height="80" rx="40" fill="#FFF3D6" stroke="${OL}" stroke-width="4"/>` +
+      `<text x="0" y="${y + 13}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">${r}</text></g>`; });
+  return s;
+}

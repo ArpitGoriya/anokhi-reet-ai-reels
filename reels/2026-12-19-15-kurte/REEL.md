@@ -101,4 +101,7 @@ Comment RENT 👇 Us dost ko tag karo
 
 ## Feedback
 
+- 2026-12-18 (fix, no feedback yet): two laughing moments (14.4–16 s, 28–30 s) used a mouth name that does not exist,
+  so Nikhil had no mouth there; now `big`. Re-rendered → `output/2026-12-19-15-kurte-v2.mp4`.
+
 (waiting)

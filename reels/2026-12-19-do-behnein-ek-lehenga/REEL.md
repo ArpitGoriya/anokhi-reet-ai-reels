@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -23,7 +23,7 @@
 - **App only at the end:** Ritu's line "Anokhi Reet se rent kiya, didi" → "**Ek app** se rent kiya, didi"; the
   secret phone shot shows "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -60,6 +60,35 @@ Comment LEHENGA 👇 Behen ko tag karo
 ```
 
 **Pinned comment:** Apni behen ko tag karo jisse kapdon pe sabse zyada ladai hoti hai 😂👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-db-take1-tight.mp3` (46.1 s). Ending checked clean. Captions: 16, matched 133 of 141 words; starts
+  set from a transcript.
+
+## Video storyboard (video 1: `output/2026-12-19-do-behnein-ek-lehenga.mp4`, 47.4 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–4.2 s | Isha (blue top) and Ritu (pink) tug one red lehenga · "MERA hai! 😤" / "Maine PEHLE bola! 😤" · big text "2 behnein · 1 lehenga · EK din 😤" |
+| 2 | 4.2–6.9 s | Both sisters, arms crossed, glaring · "Behen ko TAG karoge 😂" |
+| 3 | 6.9–10.2 s | "📅 SATURDAY" card: "💍 Isha ki friend", "💍 Ritu ki friend" · "SAME din 😱" |
+| 4 | 10.2–18.0 s | Both point at the red lehenga ("Mummy wala LAAL lehenga ❤️") → tug-of-war with bubbles, 💢 → Mummy (green saree) drops in between · "Bas karo DONO! 😩" |
+| 5 | 18.0–22.4 s | Isha holds the lehenga up, 🏆 "Main JEET gayi" · Ritu walks off through her door |
+| 6 | 22.4–24.3 s | Isha smirks · thought cloud "Bechari… 😏" |
+| 7 | 24.3–27.7 s | "Behen se kapdon pe kitni LADAI? 👇" · "Roz 😂", "Har shaadi 😤", "Ab nahi 😎", "Mummy judge 👩‍⚖️" |
+| 8 | 27.7–30.4 s | "Ritu ka SECRET 🤫" · phone "? ? ?": Lehenga · Peach · Designer → peach-gold card ✓ Booked |
+| 9 | 30.4–40.5 s | "Agle din… ENTRY ✨": Ritu walks out in peach-gold; Isha (now in the red lehenga) stunned 😳 · "Ye KAHAN se laayi?! 😱" · Ritu: "Rent kiya, didi 😌 Lehenga tu rakh… main har shaadi mein NAYA pehnungi 😎" |
+| 10 | 40.5–42.7 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 42.7–47.4 s | Isha (red), Mummy, Ritu (peach, waving) · comment box types LEHENGA, logo · "Har shaadi naya lehenga 💃" |
+
+## Library additions
+
+- props: `dayPlanSVG(id, day, rows, w)` (one day's calendar page with event rows).
+- cast: `ISHA_DB` (.home / .red), `RITU_DB` (.home / .peach), `MUMMY_DB`, `RED_LEH_DB`, `PEACH_LEH_DB`, `LEH_LOOK_DB`.
+- fix (lib): an unknown mouth name now falls back to `flat` instead of drawing no mouth; added a `grit` mouth
+  (used by Doosri almari and Packers teen dabbe, which had no mouth in those moments).
 
 ## Teammate changes
 

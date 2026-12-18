@@ -60,7 +60,8 @@ function show(el, on) { if (el) el.style.display = on ? '' : 'none'; }
 // Local origin = waist centre. Head centre at (0,-385). Parts get ids `${id}-xxx` to animate.
 const MOUTH = {
   smile: 'M-20,-328 Q0,-312 20,-328',
-  smirk: 'M-18,-324 Q4,-318 24,-334', // a one-sided smile (Ex ki shaadi, 2026-12-09)
+  smirk: 'M-18,-324 Q4,-318 24,-334',
+  grit: 'M-24,-328 Q0,-322 24,-328', // clenched, tense (an unknown mouth name now falls back to flat instead of vanishing, 2026-12-19) // a one-sided smile (Ex ki shaadi, 2026-12-09)
   big: 'M-26,-332 Q0,-296 26,-332 Q0,-322 -26,-332 Z',
   grin: 'M-28,-334 Q0,-292 28,-334 Z',
   o: 'M-9,-326 Q0,-340 9,-326 Q12,-314 0,-310 Q-12,-314 -9,-326 Z',
@@ -373,7 +374,7 @@ function face(id, t, f = {}) {
   const lx = f.look ? f.look[0] * 10 : 0, ly = f.look ? f.look[1] * 8 : 0;
   tf($(`${id}-eyeL`), lx, ly, 1, 0, -38, -378, 1 - closed * .92);
   tf($(`${id}-eyeR`), lx, ly, 1, 0, 38, -378, 1 - (f.wink ? 1 : closed) * .92); // wink: right eye shut
-  if (f.mouth) { const m = $(`${id}-mouth`); if (m.dataset.k !== f.mouth) { m.dataset.k = f.mouth; m.setAttribute('d', MOUTH[f.mouth]); m.setAttribute('fill', /big|grin|o|talk/.test(f.mouth) ? '#6E2A22' : 'none'); } }
+  if (f.mouth) { const m = $(`${id}-mouth`); if (m.dataset.k !== f.mouth) { m.dataset.k = f.mouth; m.setAttribute('d', MOUTH[f.mouth] || MOUTH.flat); m.setAttribute('fill', /big|grin|o|talk/.test(f.mouth) ? '#6E2A22' : 'none'); } }
   if (f.brows) { const b = BROWS[f.brows]; $(`${id}-bl`).setAttribute('d', b[0]); $(`${id}-br`).setAttribute('d', b[1]); }
   op($(`${id}-blush`), f.blush || 0);
   // stars: 0..1 swaps the eyes for gold stars (dazzled, 'aankhein chamak gayi') (Shaadi hacks, 2026-12-09)

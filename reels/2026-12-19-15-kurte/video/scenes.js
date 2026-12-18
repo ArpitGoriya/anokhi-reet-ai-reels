@@ -74,7 +74,7 @@ addScene('c6', 'c7', {
   upd(t) {
     const idea = t > T('c6') + 1.6;
     popIn('s5i', t, T('c6') + 1.6); op($('s5i'), idea && t < T('c6') + 2.4 ? 1 : 0); popIn('s5tc', t, T('c6') + 2.2);
-    life('s5n', t, { mouth: idea ? 'grin' : 'laugh', brows: 'up', look: [0, -.2], closed: !idea, tilt: idea ? 0 : Math.sin(t * 9) * 4, R: idea ? [150, -150] : CLASP, hR: idea ? 'point' : 'open', L: CLASP, hL: 'open', seed: 3 });
+    life('s5n', t, { mouth: idea ? 'grin' : 'big', brows: 'up', look: [0, -.2], closed: !idea, tilt: idea ? 0 : Math.sin(t * 9) * 4, R: idea ? [150, -150] : CLASP, hR: idea ? 'point' : 'open', L: CLASP, hL: 'open', seed: 3 });
   }
 });
 
@@ -112,7 +112,7 @@ addScene('c9', 'c12', {
     life('s8h', t, { mouth: 'grin', brows: 'worry', look: [.8, 0], tilt: 6, R: WAVE(t, T('c9') + 1.2), hR: 'open', L: [9, -14], seed: 4 });
     const dk = P(t, T('c10') + .4, .5, E.out); tf($('s8dw'), lerp(120, 0, dk), 0); op($('s8dw'), t > T('c10') + .3 ? 1 : 0);
     life('s8d', t, { mouth: 'grin', brows: 'worry', look: [-.8, 0], tilt: -8, R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 6 });
-    life('s8n', t, { mouth: t > T('c11') ? 'laugh' : 'o', brows: 'up', look: [t > T('c10') + .4 ? .8 : -.8, 0], closed: t > T('c11'), R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 3 });
+    life('s8n', t, { mouth: t > T('c11') ? 'big' : 'o', brows: 'up', look: [t > T('c10') + .4 ? .8 : -.8, 0], closed: t > T('c11'), R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 3 });
   }
 });
 
