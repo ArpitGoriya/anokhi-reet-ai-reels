@@ -4062,3 +4062,16 @@ function typewriterUpd(el, t, o = {}) {
   el.innerHTML = `<div style="white-space:pre-wrap">${out}<span style="color:${o.gold || '#F8D36A'};opacity:${blink ? 1 : 0}">|</span></div>`;
   return i;
 }
+
+// ===== Mummy kitty queen (2026-12-19) =====
+// queenSashSVG(text): a satin sash worn from the right shoulder to the left hip, drawn for a standing figure at scale 1
+// with feet on (0,0) (put it in the same transform as the person: translate(x, feet) scale(sc)); text along the band.
+function queenSashSVG(text = 'Kitty Queen 👑') {
+  return `<g><path d="M48,-330 L86,-300 L-64,-150 L-96,-178 Z" fill="#F4C6D2" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<text transform="translate(-6,-236) rotate(-44)" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="${C.red}">${text}</text></g>`;
+}
+// samosaPlateSVG(): a plate with three samosas, centred on (0,0)
+function samosaPlateSVG() {
+  const sam = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-26,14 L0,-26 L26,14 Z" fill="#E6A64A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-12,6 L0,-12 L12,6" fill="none" stroke="#C9822E" stroke-width="3"/></g>`;
+  return `<ellipse rx="84" ry="26" fill="#fff" stroke="${OL}" stroke-width="5"/>` + sam(-34, -18, -8) + sam(30, -18, 10) + sam(0, -30, 0);
+}

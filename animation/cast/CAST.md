@@ -193,3 +193,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Hetal** new look (`HETAL_L`, cream kurti with open hair / red silk saree with a wide gold border) and young Dadi in the same saree (`DADI_L_YOUNG`) (Dadi laal saree, 2026-12-18).
 - **Nidhi** (`NIDHI_P`, grey t-shirt, hair tied back) and packer **Sonu bhaiya** (`SONU_P`, blue uniform and cap) (Packers teen dabbe, 2026-12-18).
 - **Krupa** (`KRUPA_MB`, teal kurti, open hair; royal-blue lehenga `BLUE_LEH_MB`), **Mummy** (`MUMMY_MB`, maroon saree, specs on a chain), **Papa** (`PAPA_MB`, white kurta), little brother **Harsh** (`HARSH_MB`, yellow t-shirt) and two renter girls (`RENTERS_MB`) (Mummy ko laga bech rahi, 2026-12-18).
+- **Krisha** (`KRISHA_K`, mustard kurti), **Mummy Jyotsnaben** (`JYOTSNA_K` .cotton plain saree / .royal purple silk with zari), **Sharda aunty** (`SHARDA_K`, pink silk, lots of jewellery) and **Meena aunty** (`MEENA_K`, green saree) (Mummy kitty queen, 2026-12-19).

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18 (to post Sat 19 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -24,7 +24,7 @@
   pe."; phone header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - No ₹ amounts in the brief; none added.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -60,6 +60,34 @@ Comment SAREE 👇 Mummy ko bhejo
 ```
 
 **Pinned comment:** Aapki Mummy ki kitty party mein kya theme hota hai? 😂👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model gemini-3.1-flash-tts-preview), take 1; pauses tightened
+  to 0.35 s → `output/female-kq-take1-tight.mp3` (44.9 s). Ending checked clean.
+- Captions: 15; the automatic timing lost track after 26 s, so all starts were set by hand from a transcript.
+
+## Video storyboard (video 1: `output/2026-12-19-mummy-kitty-queen.mp4`, 46.1 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–2.9 s | Mummy in royal purple with crown and "Kitty Queen 👑" sash · big text "Mummy ki kitty party… CROWN kisko mila? 👑" |
+| 2 | 2.9–8.2 s | Mummy (cotton saree) with her phone; the "Kitty Gang 👑" chat: "Is baar theme hai ROYAL 👑 / Best dressed = KITTY QUEEN ✨"; her face drops 😔 |
+| 3 | 8.2–12.1 s | Sharda aunty with crown and sash; "Kitty 1 👑 💎", "Kitty 2 👑 💎💎", "Kitty 3 👑 💎💎💎" · "Har baar SHARDA aunty 🙄" |
+| 4 | 12.1–16.5 s | Mummy waves it off · "Main purani saree pehen lungi… mujhe kya crown chahiye 🙂" |
+| 5 | 16.5–19.5 s | Krisha looks at Mummy · thought cloud "Chahiye tha… 💭" |
+| 6 | 19.5–25.0 s | Phone "? ? ?": Saree · Silk · Royal → purple silk card ✓ · 🤫 · "Royal PURPLE… zari wali ✨" |
+| 7 | 25.0–29.9 s | "📅 Trial day" · mirror with her reflection; Mummy in purple · "Ye… MAIN hoon? 🥹"; Krisha beside |
+| 8 | 29.9–32.9 s | "Mummy ki kitty ka THEME? 👇" · "Bollywood 🎬", "Retro 📻", "Colour theme 🎨", "Saree day 🥻" |
+| 9 | 32.9–38.1 s | Kitty party: Mummy walks in; Sharda and Meena aunty freeze 😳 (Meena holding samosas); Sharda claps 👏 |
+| 10 | 38.1–40.6 s | The crown drops onto Mummy's head, the sash appears · "Kitty QUEEN 👑"; Krisha films with her phone 🥹 |
+| 11 | 40.6–42.4 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 42.4–46.1 s | Mummy (crown, sash) and Krisha waving · comment box types SAREE, logo · "Mummy ke liye bhi saree 🥻" |
+
+## Library additions
+
+- props: `queenSashSVG(text)` (satin sash for a standing figure), `samosaPlateSVG()`.
+- cast: `KRISHA_K`, `JYOTSNA_K` (.cotton / .royal purple silk with zari), `SHARDA_K` (jewellery, pink silk), `MEENA_K`.
 
 ## Teammate changes
 

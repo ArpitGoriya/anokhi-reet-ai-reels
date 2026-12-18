@@ -1022,3 +1022,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `cashFanSVG` (plain notes, no amount), `ladleSVG`, `chipsPacketSVG`.
 - cast: `KRUPA_MB`, `MUMMY_MB`, `PAPA_MB`, `HARSH_MB`, `RENTERS_MB`, `BLUE_LEH_MB`.
 - fix: `roomDoorSVG(x, part)` (Husband jasoos) renamed `peekDoorSVG`; it had overridden the older `roomDoorSVG(id, x, y)` door.
+
+## 2026-12-19: Mummy kitty queen
+
+- props: `queenSashSVG(text)` (a "Kitty Queen" sash for a standing figure), `samosaPlateSVG()`.
+- cast: `KRISHA_K`, `JYOTSNA_K` (.cotton / .royal), `SHARDA_K`, `MEENA_K`.

@@ -1361,3 +1361,19 @@ DS_DADI.young = dress({ hairStyle: 'bun', bindi: true, bangles: true, skin: '#B9
 // The boutique owner: a young woman with glasses and long open hair, emerald kurti; kind, tears up easily.
 const DS_OWNER = dress({ hairStyle: 'long', glasses: true, earrings: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F' },
   { top: '#1F7A4D', topD: '#165C39', border: C.gold, pants: { c: '#F3E3C0', d: '#DCC8A0', hem: 150 } });
+
+// Mummy kitty queen (2026-12-19): Krisha (KRISHA_K, mustard kurti), Mummy Jyotsnaben (JYOTSNA_K .cotton simple cotton
+// saree / .royal royal purple silk saree with zari), Sharda aunty (SHARDA_K, pink silk, lots of jewellery) and Meena
+// aunty (MEENA_K, green saree).
+const KRISHA_K = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { top: '#E3A72F', topD: '#C68B1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const JYOTSNA_BASE = { hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' };
+const JYOTSNA_K = {
+  cotton: dress(JYOTSNA_BASE, { top: '#B9C9D6', topD: '#9DB0BF', pallu: '#B9C9D6', border: '#7F95A6', skirt: { c: '#B9C9D6', d: '#9DB0BF', b: '#7F95A6', w: 210, saree: true }, drape: { c: '#B9C9D6', b: '#7F95A6' } }),
+  royal: dress(Object.assign({}, JYOTSNA_BASE, { necklace: true, earrings: true }), { top: '#5B2A86', topD: '#44206A', pallu: '#5B2A86', border: C.gold,
+    skirt: { c: '#5B2A86', d: '#44206A', b: C.gold, w: 210, saree: true, pattern: 'border', pc: C.gold }, drape: { c: '#5B2A86', b: C.gold } }),
+};
+const SHARDA_K = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, necklace: true, earrings: true, glasses: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1E140F' },
+  { top: '#D63F7A', topD: '#B02C62', pallu: '#D63F7A', border: C.gold, skirt: { c: '#D63F7A', d: '#B02C62', b: C.gold, w: 210, saree: true }, drape: { c: '#D63F7A', b: C.gold } });
+const MEENA_K = dress({ hairStyle: 'bun', bindi: true, bangles: true, earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' },
+  { top: '#2F8A4E', topD: '#22693A', pallu: '#2F8A4E', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 205, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });
