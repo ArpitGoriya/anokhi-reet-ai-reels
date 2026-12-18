@@ -119,6 +119,13 @@ function person(id, o = {}) {
     `<path d="M-20,-232 V-160 M20,-232 V-160" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/><circle cx="-20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/><circle cx="20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/>` +
     `<path d="M-66,-104 L66,-104 L84,-24 L-84,-24 Z" fill="${topD}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-92,-8 H92" stroke="${topD}" stroke-width="14"/>`;
   // cape: colour, an open floor-length Indo-western cape / long jacket over the outfit, panels at both sides (Photographer influencer, 2026-12-09)
+  // fringeCape: colour, a short embroidered cape over the shoulders (high collar, scalloped edge to the ribs) with a
+  // silver fringe hanging below it, like a designer cape blouse (Kharida nahi rent kiya, 2026-12-18)
+  if (o.fringeCape) { const fc = o.fringeCape, ew = tw + 30;
+    s += [...Array(23)].map((_, i) => { const x = -ew + 10 + i * (2 * ew - 20) / 22, y0 = -150 + Math.abs(x) * .22; return `<path d="M${x.toFixed(1)},${y0.toFixed(1)} v${(70 - Math.abs(x) * .12).toFixed(1)}" stroke="#CFC8BC" stroke-width="5" stroke-linecap="round"/>`; }).join('') +
+      `<path d="M-34,-300 L-30,-262 Q${-ew},-250 ${-ew - 6},-170 Q${-ew + 30},-140 ${-ew * .6},-150 Q${-ew * .3},-120 0,-140 Q${ew * .3},-120 ${ew * .6},-150 Q${ew - 30},-140 ${ew + 6},-170 Q${ew},-250 30,-262 L34,-300 Z" fill="${fc}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+      [-1, 1].map(k => `<path d="M${k * 40},-240 q${k * 30},20 ${k * 20},50 q${k * -20},20 ${k * 10},40 M${k * 90},-230 q${k * 20},25 0,55" fill="none" stroke="#2A2A2A" stroke-width="5" stroke-linecap="round"/><circle cx="${k * 66}" cy="-200" r="9" fill="none" stroke="#2A2A2A" stroke-width="4"/><circle cx="${k * 115}" cy="-180" r="6" fill="#2A2A2A"/>`).join('') +
+      `<path d="M-30,-262 V-150 M30,-262 V-150" stroke="#2A2A2A" stroke-width="3" opacity=".5"/>`; }
   if (o.cape) s += [-1, 1].map(k => `<path d="M${k * (tw - 6)},-246 Q${k * (tw + 40)},40 ${k * (tw + 70)},300 L${k * (tw - 10)},320 Q${k * (tw - 30)},40 ${k * 40},-250 Z" fill="${o.cape}" fill-opacity=".88" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<path d="M${k * (tw + 66)},296 L${k * (tw - 8)},314" stroke="${C.gold}" stroke-width="8"/>`).join('');
   // brushBelt: a make-up artist's belt with brushes in it, at the waist (Makeup artist, 2026-12-09)
@@ -277,7 +284,7 @@ let SKIRT_N = 0;
 function skirtSVG(sk, x, y, sc) {
   const c = sk.c || C.lehenga, d = sk.d || C.lehengaDark, b = sk.b || C.gold, h = sk.h || 330, w = sk.w || 235;
   if (sk.saree) return sareeSkirtSVG(sk, x, y, sc);
-  let s = `<g transform="translate(${x},${y}) scale(${sc})">`;
+  let s = `<g transform="translate(${x},${y}) scale(${sc})">` + (sk.gid ? `<g id="${sk.gid}">` : '');
   s += `<path d="M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   for (let i = -3; i <= 3; i++) if (i) s += `<path d="M${i * 20},6 Q${i * 34},${h * .6} ${i * 62},${h + 12}" stroke="${d}" stroke-width="5" fill="none" opacity=".7"/>`;
   // skirt patterns (sk.pattern): 'polka' dots, 'leheriya' diagonal waves, 'sequin' sparkles, 'border' a heavy wide
@@ -291,12 +298,17 @@ function skirtSVG(sk, x, y, sc) {
     if (sk.pattern === 'border') g += `<path d="M-${w},${h - 110} Q0,${h - 70} ${w},${h - 110} L${w},${h + 40} L-${w},${h + 40} Z" fill="${b}"/>` + [...Array(13)].map((_, i) => { const x = (i - 6) * (w / 6.5); return `<path d="M${x},${h - 70} l14,22 l-14,22 l-14,-22 Z" fill="${pc}" stroke="${OL}" stroke-width="2"/>`; }).join('') + `<path d="M-${w},${h - 112} Q0,${h - 72} ${w},${h - 112}" stroke="${OL}" stroke-width="4" fill="none"/>`;
     s += `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><g clip-path="url(#${id})">${g}</g>`;
   }
+  // satin (sk.satin: an id): a 3D feel for a shiny satin skirt: round shading (dark sides, light middle) and two soft
+  // shine streaks in a group `${sk.satin}` that can be slid sideways (Kharida nahi rent kiya, 2026-12-18)
+  if (sk.satin) { const id = 'sat' + (SKIRT_N++), shape = `M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z`;
+    s += `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".38" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+      `<g clip-path="url(#${id})"><rect x="${-w - 10}" y="-10" width="${2 * w + 20}" height="${h + 50}" fill="url(#${id}g)"/><g id="${sk.satin}"><path d="M-40,0 Q-70,${h * .5} -120,${h + 30} L-60,${h + 30} Q-30,${h * .5} -14,0 Z" fill="url(#${id}s)"/><path d="M40,0 Q70,${h * .5} 110,${h + 30} L80,${h + 30} Q50,${h * .5} 30,0 Z" fill="url(#${id}s)" opacity=".7"/></g></g>`; }
   s += `<path d="M-${w - 8},${h - 34} Q0,${h - 2} ${w - 8},${h - 34}" stroke="${b}" stroke-width="18" fill="none"/>`;
   s += `<path d="M-${w - 2},${h - 6} Q0,${h + 26} ${w - 2},${h - 6}" stroke="${b}" stroke-width="6" fill="none" opacity=".9"/>`;
   for (let i = 0; i < 9; i++) { const k = (i - 4) / 4; s += `<circle cx="${k * (w - 60)}" cy="${h * .55 + Math.abs(k) * -14 + 20}" r="7" fill="${b}"/>`; }
   for (let i = 0; i < 6; i++) { const k = (i - 2.5) / 2.5; s += `<circle cx="${k * 120}" cy="${h * .28}" r="5.5" fill="${b}"/>`; }
   s += `<rect x="-96" y="-12" width="192" height="22" rx="8" fill="${b}" stroke="${OL}" stroke-width="4"/>`;
-  s += `</g>`;
+  s += (sk.gid ? `</g>` : '') + `</g>`;
   return s;
 }
 

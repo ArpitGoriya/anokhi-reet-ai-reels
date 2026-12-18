@@ -4,6 +4,15 @@ Every reel adds at least one improvement to the engine or library and writes it 
 See [GUIDE.md](GUIDE.md) section 8.
 
 
+
+## 2026-12-18: Kharida nahi, Rent kiya (2D with a 3D feel)
+
+- `mirrorRoomBG` / `mirrorRoomUpd`: bedroom in perspective with a tall gold mirror and a reflection layer.
+- `backView(id)` / `backSet(id, face, back, low)`: lets a person turn around (back of the head, hair down the back).
+- Skirt `satin: id` (round shading + sliding shine) and `gid: id` (flare group); look option `fringeCape`.
+- `pricePopHTML(tOld, tNew, oldP, newP, x, top, out)`: a price reveal with a strike-through.
+- Cast `KN_GIRL(p)`.
+
 ## 2026-12-18: Wedding Tax (comic pop look)
 
 - `popBG(id, col, {noEdge, noShadow, sx, sw, floor})` + `popUpd`: flat comic backdrop in one bright colour (`POP.red/pink/yellow/mint/blue/peach`), turning white burst lines, a zig-zag edge, a blue floor shadow.

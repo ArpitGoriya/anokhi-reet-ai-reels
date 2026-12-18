@@ -1433,3 +1433,12 @@ const RAMESH_RS = dress({ male: true, wide: true, hairStyle: 'short', mustache: 
   { top: '#F7F4EE', topD: '#DCD6CB', buttons: true, sleeveTo: .95, pants: { c: '#F7F4EE', d: '#DCD6CB', hem: 150 } });
 const KHUSHI_RS = dress({ hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' },
   { top: '#E86F8A', topD: '#C9546F', embroidery: true, pallu: '#F6D68A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+
+// ===== Kharida nahi, Rent kiya (2026-12-18) =====
+// The try-on girl: early 20s, open long hair, jhumkas, a maroon satin lehenga with a silver fringed cape blouse.
+// KN_GIRL(p) builds her look; p names the satin shine (`${p}-sat`) and flare group (`${p}-skirt`) so a mirror
+// reflection can be a second copy with its own ids.
+function KN_GIRL(p) {
+  return { hairStyle: 'long', earrings: true, bangles: true, necklace: true, skin: '#E0A882', skin2: '#C98D68', hair: '#2A1A14', top: '#7A1424', topD: '#5A0E1A',
+    fringeCape: '#ECE7DE', border: '#CFC8BC', skirt: { c: '#8E1B2E', d: '#5E0F1D', b: '#E8E2D6', w: 250, h: 340, satin: p + '-sat', gid: p + '-skirt' } };
+}

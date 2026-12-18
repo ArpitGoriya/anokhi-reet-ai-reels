@@ -204,3 +204,7 @@ functions, a vendor on the Anokhi Reet app.
 - **Isha** (`ISHA_DB`, blue top / red lehenga), her sister **Ritu** (`RITU_DB`, pink top / peach-gold lehenga) and **Mummy** (`MUMMY_DB`, green saree) (Do behnein ek lehenga, 2026-12-19).
 - **Tanya** (`TANYA_IR`, lilac co-ord / teal lehenga), her friend **Mahi** (`MAHI_IR`, grey hoodie) and renter **Riya** (`RIYA_IR`, in Tanya's teal lehenga) (Insta no repeat, 2026-12-19).
 - **Yash** (`YASH_RS`, grey tee / royal navy sherwani), friend **Parth** (`PARTH_RS`, orange tee, beard), the girl's father **Rameshbhai** (`RAMESH_RS`, white kurta, moustache, specs) and **Khushi** (`KHUSHI_RS`, pink suit) (Roka sherwani, 2026-12-19).
+
+## Kharida nahi, Rent kiya (2026-12-18)
+
+- **Try-on girl** (`KN_GIRL(p)`): early 20s, open long hair, jhumkas, maroon satin lehenga with a silver fringed cape blouse; `p` names her satin/flare ids so a mirror copy can have its own.

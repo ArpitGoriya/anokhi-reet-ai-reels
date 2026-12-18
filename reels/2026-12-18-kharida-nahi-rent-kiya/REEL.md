@@ -1,6 +1,6 @@
 # Kharida nahi, Rent kiya (2026-12-18)
 
-- **Status:** script approved (2026-12-18); voice take 1 (`output/female-kharida-nahi-rent-kiya-take1.mp3`) waiting for a listen
+- **Status:** voice take 1 approved; video 1 (high quality) rendered → `output/2026-12-18-kharida-nahi-rent-kiya-HQ.mp4`
 - **Voice:** female (she tells her own story in first person, straight to camera)
 - **Length:** about 12-14 s (36 words) + a short end card
 - **Source:** PDF "Anokhireet Reel Script - Kharida nahi Rent kiya" + a WhatsApp reference (2026-12-18, 10 s,
@@ -38,11 +38,22 @@
 > Ye lehenga aur bahut saare outfits yahan milenge 👉 onelink.fewtone.com/anokhireet
 > Apne paas pada lehenga hai? List karo aur kamao 💸
 
-## Added to the library (planned)
+## Added to the library
 
-- A bright bedroom with a gold-framed full-length mirror (reflection layer); a character turn (front / side / back
-  views); a satin flare skirt with shine; soft depth shading.
+- `mirrorRoomBG` / `mirrorRoomUpd`: a bright bedroom in perspective with a tall gold mirror; the reflection goes in
+  `${id}-refl`, a light glint slides across the glass.
+- `backView` / `backSet`: a back-of-head + hair-down-the-back overlay so a person can turn around (tf scaleX = cos).
+- Skirt options `satin` (round shading + sliding shine) and `gid` (a group to flare the skirt); look option
+  `fringeCape` (short embroidered cape with a fringe).
+- `pricePopHTML(tOld, tNew, …)`: old price drops in, gets struck through, new price pops below.
+- Cast `KN_GIRL(p)` (the try-on girl, ids per copy so the mirror can show a second one).
 
 ## Feedback rounds
 
 ## Lessons
+
+- A mirror makes a 2D turn read as 3D: the reflection shows her other side (back while she faces us, face while
+  she shows her back).
+- For the look over the shoulder, stop the turn at three-quarters and show the face without the back hair; hair
+  over a mirrored front body reads as a bib.
+- HTML pop-ins centre on `left`, and `data-k="stamp"` doesn't hide HTML before its time: use `pop` and numeric times.

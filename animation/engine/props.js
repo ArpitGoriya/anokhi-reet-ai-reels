@@ -4224,3 +4224,68 @@ function rokaTableSVG(w = 520) {
     `<g transform="translate(${w * .02},-4)"><ellipse cy="-36" rx="38" ry="40" fill="#7A4E2D" stroke="${OL}" stroke-width="4"/><path d="M-36,-40 Q0,-26 36,-40" fill="none" stroke="#C0262D" stroke-width="5"/><path d="M-8,-74 q8,-20 16,0" fill="#5B8A3A" stroke="${OL}" stroke-width="3"/></g>` +
     `<g transform="translate(${w * .3},-6)"><ellipse rx="70" ry="16" fill="#D9A52E" stroke="${OL}" stroke-width="4"/><circle cx="-24" cy="-8" r="8" fill="#C0262D"/><circle cx="10" cy="-8" r="10" fill="#F2C14E" stroke="${OL}" stroke-width="2"/><path d="M34,-10 q4,-16 8,0" fill="#F27A2C"/></g>`;
 }
+
+// ===== Kharida nahi, Rent kiya (2026-12-18): a "3D feel" try-on in a bedroom mirror =====
+// mirrorRoomBG(id): a bright bedroom drawn in perspective: back wall with a window and soft light rays, a door, a
+// cream bed with cushions on the left, a plant, a marble floor with perspective lines from y 1010, a round rug, and a
+// tall arched gold-framed standing mirror on the right (glass x 690-950, y 330-1240). The reflection goes in
+// `${id}-refl` (clipped to the glass); `${id}-glint` is a light streak that can slide across the glass.
+function mirrorRoomBG(id) {
+  let s = `<defs><linearGradient id="${id}-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EDE2"/><stop offset="1" stop-color="#EADBC8"/></linearGradient>` +
+    `<linearGradient id="${id}-flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E1D6"/><stop offset="1" stop-color="#D3C6B4"/></linearGradient>` +
+    `<radialGradient id="${id}-sun" cx=".25" cy=".25" r=".8"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>` +
+    `<clipPath id="${id}-glass"><path d="M690,1240 V470 Q690,330 820,330 Q950,330 950,470 V1240 Z"/></clipPath></defs>`;
+  s += `<rect width="${W}" height="${H}" fill="url(#${id}-wall)"/><rect y="1010" width="${W}" height="${H - 1010}" fill="url(#${id}-flr)"/>`;
+  // floor perspective lines toward a vanishing point at (540, 640)
+  for (let i = -6; i <= 6; i++) s += `<path d="M${540 + i * 90},1010 L${540 + i * 520},${H}" stroke="#C9BBA8" stroke-width="3"/>`;
+  [1080, 1180, 1320, 1520, 1780].forEach(y => s += `<path d="M0,${y} H${W}" stroke="#C9BBA8" stroke-width="3"/>`);
+  s += `<path d="M0,1010 H${W}" stroke="#BFAE98" stroke-width="6"/><rect y="990" width="${W}" height="22" fill="#FBF6EE" stroke="#BFAE98" stroke-width="3"/>`;
+  // window with light rays
+  s += `<rect x="60" y="250" width="300" height="420" rx="10" fill="#DDEFF7" stroke="#B9A98F" stroke-width="10"/><path d="M210,250 V670 M60,460 H360" stroke="#B9A98F" stroke-width="8"/>` +
+    `<path d="M60,250 Q120,380 80,670 L60,670 Z M360,250 Q300,380 340,670 L360,670 Z" fill="#F3D9C4"/>` +
+    `<g id="${id}-rays" opacity=".45"><path d="M120,670 L360,1400 L620,1400 L340,670 Z" fill="url(#${id}-sun)"/></g>`;
+  // door (back right, behind the mirror)
+  s += `<rect x="520" y="420" width="190" height="590" fill="#8A5A3A" stroke="#5E3B24" stroke-width="6"/><circle cx="690" cy="720" r="9" fill="${C.gold}"/>`;
+  // bed (left, in perspective) with cushions and a throw
+  s += `<path d="M-40,780 H330 L390,860 V1060 H-40 Z" fill="#F7F4EF" stroke="#BFB2A0" stroke-width="5"/><path d="M-40,700 H300 V790 H-40 Z" fill="#E4D8C8" stroke="#BFB2A0" stroke-width="5"/>` +
+    `<rect x="20" y="730" width="120" height="80" rx="24" fill="#FFFFFF" stroke="#CFC3B2" stroke-width="4"/><rect x="150" y="730" width="120" height="80" rx="24" fill="#F2D8DE" stroke="#CFC3B2" stroke-width="4"/>` +
+    `<path d="M-40,900 H360 L390,960 H-40 Z" fill="#C9A6B0" opacity=".8"/><path d="M-40,1060 H390 V1090 H-40 Z" fill="#A9896C"/>`;
+  // plant
+  s += `<g transform="translate(470,1010)"><path d="M-40,0 L-30,-90 H30 L40,0 Z" fill="#E7DED2" stroke="#BFB2A0" stroke-width="4"/>` +
+    [[-60, -230], [-10, -270], [50, -220], [-80, -160], [70, -150]].map(([x, y]) => `<path d="M0,-90 Q${x * .4},${(y - 90) / 2} ${x},${y}" stroke="#4E8B5A" stroke-width="7" fill="none"/><ellipse cx="${x}" cy="${y}" rx="26" ry="12" transform="rotate(${x / 2} ${x} ${y})" fill="#62A36E"/>`).join('') + `</g>`;
+  // rug
+  s += `<ellipse cx="460" cy="1330" rx="430" ry="120" fill="#B8A9C9" opacity=".55"/><ellipse cx="460" cy="1330" rx="380" ry="96" fill="none" stroke="#F4EEF8" stroke-width="6" stroke-dasharray="10 12" opacity=".8"/>`;
+  // the mirror: soft shadow, glass (with the reflection), glint, ornate gold frame, feet
+  s += `<ellipse cx="830" cy="1262" rx="190" ry="26" fill="#3B2418" opacity=".18"/>` +
+    `<path d="M690,1240 V470 Q690,330 820,330 Q950,330 950,470 V1240 Z" fill="#D9E6EA"/>` +
+    `<g clip-path="url(#${id}-glass)"><rect x="690" y="330" width="260" height="910" fill="#E6DCCF"/><rect x="690" y="980" width="260" height="260" fill="#D8CCBC"/><g id="${id}-refl"></g>` +
+    `<g id="${id}-glint"><path d="M700,330 L760,330 L700,1240 L640,1240 Z" fill="#fff" opacity=".35"/></g><rect x="690" y="330" width="260" height="910" fill="#BFD6DD" opacity=".18"/></g>` +
+    `<path d="M690,1240 V470 Q690,330 820,330 Q950,330 950,470 V1240 Z" fill="none" stroke="#B8862E" stroke-width="30"/><path d="M690,1240 V470 Q690,330 820,330 Q950,330 950,470 V1240 Z" fill="none" stroke="${C.gold}" stroke-width="14" stroke-dasharray="18 8"/>` +
+    `<path d="M690,1240 V470 Q690,330 820,330 Q950,330 950,470 V1240" fill="none" stroke="${OL}" stroke-width="5" transform="translate(0,0)"/>` +
+    `<circle cx="820" cy="318" r="24" fill="${C.gold}" stroke="#B8862E" stroke-width="6"/><rect x="670" y="1236" width="300" height="30" rx="10" fill="#B8862E" stroke="${OL}" stroke-width="4"/>`;
+  return s;
+}
+function mirrorRoomUpd(id, t) { tf($(id + '-glint'), ((t * 60) % 520) - 60, 0, 1); op($(id + '-rays'), .35 + .12 * Math.sin(t * 1.3)); }
+// backView(id, cover, hair): adds (once) a back-of-head overlay to a person: `${id}-bkc` covers the face with hair
+// (the back of the head) and `${id}-bkh` lets long open hair fall over the back to the waist. backSet(id, face, back)
+// shows them: face = 1 hides the face (pure back view), back = 1 shows the hair down the back (also for a look over
+// the shoulder, with face = 0). Use with a turn: tf the figure's group with scaleX = cos(angle).
+function backView(id, hair = '#2A1A14') {
+  if (!$(id + '-head') || $(id + '-bk')) return;
+  $(id + '-head').insertAdjacentHTML('beforeend', `<g id="${id}-bk"><g id="${id}-bkh"><path d="M-92,-420 Q-118,-260 -84,-90 Q0,-60 84,-90 Q118,-260 92,-420 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M-40,-300 Q-50,-200 -36,-110 M10,-300 Q14,-200 6,-100 M50,-300 Q60,-200 44,-110" stroke="#ffffff22" stroke-width="6" fill="none"/></g>` +
+    `<g id="${id}-bkl" opacity="0"><path d="M-88,-292 Q-112,-200 -84,-90 Q0,-60 84,-90 Q112,-200 88,-292 Q0,-270 -88,-292 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}"/></g>` +
+    `<g id="${id}-bkc"><ellipse cx="0" cy="-400" rx="98" ry="104" fill="${hair}" stroke="${OL}" stroke-width="${OW}"/><path d="M-60,-470 Q0,-500 60,-470" stroke="#ffffff30" stroke-width="10" fill="none"/></g></g>`);
+}
+// low = 1 shows only the hair below the chin (for a look back over the shoulder: face visible, hair down the back)
+function backSet(id, face, back, low = 0) { op($(id + '-bkc'), face); op($(id + '-bkh'), back); op($(id + '-bkl'), low); }
+// pricePopHTML(tOld, tNew, oldP, newP, x, top): a big price reveal centred on x: the old price drops in at tOld and
+// is struck through just before tNew, then the new price stamps in below with a gold glow at tNew (for prices a
+// character says about her own outfit, or real app prices)
+function pricePopHTML(tOld, tNew, oldP, newP, x = 540, top = 430, out = null) {
+  // pass times as numbers (seconds), e.g. T('c5').toFixed(2); positions are centred on x (pop-ins centre on left)
+  const o = out ? ` data-out="${out}"` : '', ts = (+tNew - .35).toFixed(2);
+  const old = (st, a, b) => `<div style="position:absolute;left:${x}px;width:800px;top:${top}px;text-align:center" data-t="${a}" data-out="${b}" data-k="${st ? 'pop' : 'drop'}"><span style="font:900 84px Inter;color:#fff;-webkit-text-stroke:3px #2b0001;text-shadow:6px 6px 0 #2b0001${st ? ';text-decoration:line-through;text-decoration-color:#E21B23;text-decoration-thickness:14px' : ''}">${oldP}</span></div>`;
+  return old(false, tOld, ts) + old(true, ts, out || 9999) +
+    `<div style="position:absolute;left:${x}px;width:800px;top:${top + 110}px;text-align:center" data-t="${tNew}"${o} data-k="pop"><span style="display:inline-block;font:900 132px Inter;color:${C.gold};-webkit-text-stroke:5px #2b0001;text-shadow:8px 8px 0 #890304, 0 0 40px #F8D36A">${newP}</span></div>`;
+}
