@@ -43,7 +43,7 @@ const S3_DAYS = ['📅 MONDAY', '📅 WEDNESDAY', '📅 FRIDAY'];
 addScene('c4', 'c6', {
   svg: HOME('s3', { noWindow: true }) + roomDoorSVG('s3d', 30, FLOOR, 240, 620) + SOFA(990) +
     RENTERS_HB.map((r, i) => `<g id="s3rw${i}" opacity="0">${stand('s3r' + i, r, 0, feet(.74), .74)}</g>`).join('') +
-    stand('s3p', PJ.home, 530, feet(.76), .76) + stand('s3k', KR, 880, feet(.78), .78) +
+    POOJA_HB_DAYS.map((o, i) => `<g id="s3pw${i}">${stand('s3p' + i, o, 530, feet(.76), .76)}</g>`).join('') + KARAN_HB_DAYS.map((o, i) => `<g id="s3kw${i}">${stand('s3k' + i, o, 880, feet(.78), .78)}</g>`).join('') +
     BAG_COLS.map((c, i) => `<g id="s3b${i}" opacity="0">${shopBagSVG(c, '🛍️', .5)}</g>`).join('') +
     BAG_COLS.map((c, i) => `<g transform="translate(${640 + i * 60},${FLOOR + 30})"><g id="s3f${i}" opacity="0">${shopBagSVG(c, '🛍️', .42)}</g></g>`).join('') +
     S3_DAYS.map((d, i) => TAG('s3t' + i, 540, 470, d)).join('') + EMO('s3e', 1010, 520, '😰', 64),
@@ -56,10 +56,11 @@ addScene('c4', 'c6', {
     S3_DAYS.forEach((_, j) => op($('s3t' + j), j === i ? 1 : 0));
     const got = u > .45;
     const R = life('s3r' + i, t, { mouth: 'smile', brows: 'up', look: [.8, 0], R: got ? [9, -14] : [95, -40], hR: 'fist', L: [9, -14], seed: 7 + i });
-    const A = life('s3p', t, { mouth: 'smile', brows: 'up', look: [-.8, 0], R: [9, -14], L: got ? [95, -40] : [9, -14], hL: 'fist', seed: 5 });
+    [0, 1, 2].forEach(j => { op($('s3pw' + j), j === i ? 1 : 0); op($('s3kw' + j), j === i ? 1 : 0); });
+    const A = life('s3p' + i, t, { mouth: 'smile', brows: 'up', look: [-.8, 0], R: [9, -14], L: got ? [95, -40] : [9, -14], hL: 'fist', seed: 5 });
     BAG_COLS.forEach((_, j) => { op($('s3b' + j), j === i && u < .9 ? 1 : 0); op($('s3f' + j), j < i || (j === i && u >= .9) ? 1 : 0); });
-    if (got) atHand('s3b' + i, 's3p', A.hl, 0, 90); else atHand('s3b' + i, 's3r' + i, R.hr, 0, 90);
-    life('s3k', t, { mouth: i === 0 ? 'o' : (i === 1 ? 'flat' : 'worry'), brows: i === 0 ? 'up' : 'worry', look: [-.8, 0], tilt: i === 2 ? Math.sin(t * 6) * 3 : 0,
+    if (got) atHand('s3b' + i, 's3p' + i, A.hl, 0, 90); else atHand('s3b' + i, 's3r' + i, R.hr, 0, 90);
+    life('s3k' + i, t, { mouth: i === 0 ? 'o' : (i === 1 ? 'flat' : 'worry'), brows: i === 0 ? 'up' : 'worry', look: [-.8, 0], tilt: i === 2 ? Math.sin(t * 6) * 3 : 0,
       R: i === 0 ? [9, -14] : CLASP, hR: 'open', L: i === 0 ? [9, -14] : CLASP, hL: 'open', seed: 4 });
     op($('s3e'), i === 2 ? 1 : 0);
   }

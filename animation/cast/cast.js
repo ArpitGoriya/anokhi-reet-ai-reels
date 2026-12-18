@@ -1457,3 +1457,11 @@ const KARAN_HB = dress({ male: true, hairStyle: 'short', skin: '#BF8661', skin2:
 const RENTERS_HB = [RENTERS_MB[0], RENTERS_MB[1],
   dress({ hairStyle: 'braid', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#2A1A12' }, { top: '#4F86C6', topD: '#3A6AA3', pants: { c: '#3F4A5A', d: '#2E3744', hem: 20 } })];
 const RENTER_WINE_HB = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' }, LEH_LOOK_DB(WINE_LEH_HB, C.gold));
+// Day-by-day home outfits for the Mon / Wed / Fri montage (Husband shopping bags, 2026-12-20)
+const POOJA_HB_DAYS = [POOJA_HB.home,
+  dress(POOJA_HB_B, { top: '#3E8E7E', topD: '#2E6E61', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  dress(POOJA_HB_B, { top: '#C9546F', topD: '#A63F59', embroidery: true, pants: { c: '#F3E3C8', d: '#E0CCAA', hem: 150 } })];
+const KARAN_HB_B = { male: true, hairStyle: 'short', skin: '#BF8661', skin2: '#A66F4C', hair: '#1E140F' };
+const KARAN_HB_DAYS = [KARAN_HB,
+  dress(KARAN_HB_B, { top: '#5B7FB5', topD: '#46669A', pants: { c: '#3F4A5A', d: '#2E3744', hem: 20 } }),
+  dress(KARAN_HB_B, { top: '#8A9A5B', topD: '#6F7E46', pants: { c: '#E8DCC8', d: '#D3C4A8', hem: 20 } })];

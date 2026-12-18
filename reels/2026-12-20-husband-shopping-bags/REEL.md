@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -107,4 +107,7 @@ Husband ko tag karo · Comment RENT 👇
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-18):** "from 9 seconds when the weekdays are said … change the outfit of the husband
+  and wife so it looks like the days are going by". → In the Mon / Wed / Fri scene Pooja and Karan now change clothes
+  each day (Mon: mustard kurti + white kurta; Wed: teal kurti + blue shirt; Fri: pink kurti + olive shirt), using
+  new `POOJA_HB_DAYS` / `KARAN_HB_DAYS`. Video 2: `output/2026-12-20-husband-shopping-bags-v2.mp4`.
