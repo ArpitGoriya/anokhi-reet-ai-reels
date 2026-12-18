@@ -1420,3 +1420,16 @@ const TANYA_IR = { home: dress(TANYA_IR_B, { top: '#B79CE0', topD: '#9B7FC9', pa
   teal: dress(Object.assign({}, TANYA_IR_B, { necklace: true, bindi: true, bangles: true }), LEH_LOOK_DB(TEAL_LEH_IR, C.gold)) };
 const MAHI_IR = dress({ hairStyle: 'bun', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, { top: '#6C8A9E', topD: '#56707F', sleeveTo: .95, pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
 const RIYA_IR = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, LEH_LOOK_DB(TEAL_LEH_IR, C.gold));
+
+// Roka sherwani (2026-12-19): Yash (YASH_RS .home grey t-shirt / .sherwani royal navy sherwani), friend Parth (PARTH_RS),
+// the girl's father Rameshbhai (RAMESH_RS, white kurta, moustache) and Khushi (KHUSHI_RS, pink suit). NAVY_SHER_RS is the
+// sherwani as a card look (arPickScreen / listScreen).
+const NAVY_SHER_RS = { sherwani: true, c: '#1F2F5C', d: '#16234A' };
+const YASH_RS_B = { male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' };
+const YASH_RS = { home: dress(YASH_RS_B, { top: '#8A9099', topD: '#6F757D', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  sherwani: dress(YASH_RS_B, { top: '#1F2F5C', topD: '#16234A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#F8EEDC', d: '#E2D3BA', hem: 250 } }) };
+const PARTH_RS = dress({ male: true, hairStyle: 'short', beard: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' }, { top: '#E8642C', topD: '#C94F1C', pants: { c: '#4A4540', d: '#36322E', hem: 20 } });
+const RAMESH_RS = dress({ male: true, wide: true, hairStyle: 'short', mustache: true, glasses: true, skin: '#B57C55', skin2: '#9C6743', hair: '#5A5550' },
+  { top: '#F7F4EE', topD: '#DCD6CB', buttons: true, sleeveTo: .95, pants: { c: '#F7F4EE', d: '#DCD6CB', hem: 150 } });
+const KHUSHI_RS = dress({ hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' },
+  { top: '#E86F8A', topD: '#C9546F', embroidery: true, pallu: '#F6D68A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });

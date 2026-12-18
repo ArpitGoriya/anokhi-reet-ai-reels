@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -23,7 +23,7 @@
 - **App only at the end:** "Parth ne Anokhi Reet khola…" → "Parth ne **ek app** khola… aur ek royal navy sherwani
   rent pe mil gayi"; phone header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -60,6 +60,36 @@ Comment LOOK 👇
 ```
 
 **Pinned comment:** Ladko, aapne sabse important din ke liye kya pehna tha? 👇
+
+## Voice
+
+- 2026-12-18: male voice (Sadachbia, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/male-rs-take1-tight.mp3` (46.6 s). Ending checked clean. Captions: 17, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-19-roka-sherwani.mp4`, 47.7 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–6.7 s | Roka room (red cloth table, mithai, coconut, marigold string): Rameshbhai squints Yash up and down, then nods with a thumbs up · "Sherwani dekho… KHANDANI lagta hai 👌" · big text "Sasur ji IMPRESSED… par sach? 😅" |
+| 2 | 6.7–9 s | Yash in the navy sherwani winks · "Sach end mein 👀" |
+| 3 | 9–12.3 s | Night: Yash opens the almari, holds up an old grey blazer, a moth flutters out · "Bas EK purana blazer 😩" |
+| 4 | 12.3–15.3 s | Parth (orange tee) laughing, pointing at the blazer · "Bhai, isme jayega? Rishta TOOT jayega 😂" |
+| 5 | 15.3–18.5 s | Dark card: Yash panics · "⏰ Time ❌" "💸 Budget ❌" 😱 |
+| 6 | 18.5–22.2 s | Parth with the phone "? ? ?": Men · Sherwani · Navy → four sherwani cards → navy picked ✓ · "Royal NAVY sherwani 🤵" |
+| 7 | 22.2–24.3 s | Morning trial at the mirror, thumbs up · "☀️ Subah trial… ekdam FIT ✅" |
+| 8 | 24.3–26.8 s | Roka: Yash, Khushi (pink suit, shy) and Rameshbhai · "Rishta PAKKA 💍" |
+| 9 | 26.8–31 s | Comments: "Haan 😎", "Interview ke liye 😂", "Abhi karunga 💪", "Shaadi pe pakka 🤵" |
+| 10 | 31–41.8 s | The confession "Uncle… sherwani RENT pe hai 😅" → "Sab CHUP 😶" 🦗, Khushi 😳 → Uncle laughs, steps in close · "SMART ladka hai… faltu kharcha nahi karta! Rishta AUR pakka! 😂" |
+| 11 | 41.8–43.6 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 43.6–47.7 s | End card: Parth, Yash, Khushi, Rameshbhai (full body) · comment box types LOOK, logo · "Important din ka look 🤵" |
+
+## Library additions
+
+- props: `oldBlazerSVG(sc)` (a tired old blazer on a hanger), `mothSVG()`, `rokaTableSVG(w)` (red-cloth table with a
+  mithai box, coconut and thali); the app pick / list screens now draw **sherwani or kurta cards** when a look has
+  `sherwani: true` or `kurta: true`.
+- cast: `YASH_RS` (.home / .sherwani), `PARTH_RS`, `RAMESH_RS`, `KHUSHI_RS`, `NAVY_SHER_RS`.
 
 ## Teammate changes
 

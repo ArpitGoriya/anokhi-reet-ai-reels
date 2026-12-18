@@ -514,6 +514,7 @@ function arMysteryHeader(y = -430) {
 // to select with chipOnAR), four outfit cards from different shops, "Rent" pills with no amounts (`${id}-r0..3`), the picked
 // card o.pick framed with a tick (`${id}-sel`) and a "Booked ✓" badge (`${id}-bk`). o.mystery hides the app name; then
 // `${id}-real` (hidden) holds the real header to flip in.
+// A look with sherwani: true or kurta: true draws a sherwani / kurta card instead of a lehenga (Roka sherwani, 2026-12-19).
 function arPickScreen(id, o = {}) {
   const chips = o.chips || ['City', 'Occasion', 'Budget'], pick = o.pick == null ? 1 : o.pick;
   const looks = o.looks || [{ c: C.pink, d: C.pinkDark, dupatta: '#F4B9C8' }, { c: '#F6A98E', d: '#E08A6F', dupatta: '#F8D8C8' }, { c: C.emerald, d: C.emeraldDark, dupatta: '#A6D3B0' }, { c: C.lehenga, d: C.lehengaDark, dupatta: '#E8C25E' }];
@@ -522,7 +523,7 @@ function arPickScreen(id, o = {}) {
   looks.forEach((lk, i) => {
     const x = i % 2 ? 125 : -125, y = i < 2 ? -90 : 260;
     s += `<g transform="translate(${x},${y})"><rect x="-112" y="-160" width="224" height="320" rx="16" fill="#fff" stroke="#E6E0D9" stroke-width="3"/><rect x="-100" y="-148" width="200" height="200" rx="10" fill="${C.cream}"/>` +
-      `<g transform="translate(0,-90)">${lehengaHangerSVG('', lk, .36)}</g>` +
+      `<g transform="translate(0,-90)">${lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .34) : lk.kurta ? kurtaHangerSVG(lk.c, .5, lk.d) : lehengaHangerSVG('', lk, .36)}</g>` +
       `<path d="M-96,76 h44 l6,16 h-56 z" fill="${C.red}" stroke="${OL}" stroke-width="2.5"/><rect x="-92" y="92" width="36" height="22" fill="#fff" stroke="${OL}" stroke-width="2.5"/><text x="-40" y="110" font-family="Inter" font-weight="700" font-size="22" fill="#655C57">Shop ${i + 1}</text>` +
       `<g transform="translate(-40,136)"><g id="${id}-r${i}" opacity="0"><rect x="-56" y="-18" width="112" height="36" rx="18" fill="${C.cream}" stroke="${C.goldTan}" stroke-width="3"/><text y="9" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="${C.red}">Rent</text></g></g>` +
       (i === pick ? `<g id="${id}-sel" opacity="0"><rect x="-118" y="-166" width="236" height="332" rx="20" fill="none" stroke="#141110" stroke-width="7"/><circle cx="84" cy="-126" r="28" fill="${C.emerald}" stroke="${OL}" stroke-width="4"/><path d="M71,-126 l9,9 17,-17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>` : '') +
@@ -4200,4 +4201,26 @@ function outfitGridSVG(id, looks, cols = 3, tile = 150) {
     return `<g transform="translate(${x},${y})"><g id="${id}-t${i}" opacity="0">${outfitTile(L.c, L.d, tile)}</g>` +
       `<g id="${id}-x${i}" opacity="0" transform="rotate(-18)"><rect x="${-tile * .46}" y="-20" width="${tile * .92}" height="40" rx="6" fill="none" stroke="${C.red}" stroke-width="5"/>` +
       `<text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${tile * .17}" fill="${C.red}">RETIRED</text></g></g>`; }).join('');
+}
+
+// ===== Roka sherwani (2026-12-19) =====
+// oldBlazerSVG(sc): a tired old blazer on a hanger (hook at (0,0)), faded with a patch on the elbow
+function oldBlazerSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,0 v14 M-44,40 L0,14 L44,40" fill="none" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-48,40 L-84,74 L-76,250 L-50,250 L-52,96 L-48,270 H48 L52,96 L50,250 L76,250 L84,74 L48,40 L0,130 Z" fill="#7D7A72" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-48,40 L0,130 L48,40" fill="none" stroke="#5E5B55" stroke-width="6"/><circle cx="0" cy="170" r="7" fill="#4A4743"/><circle cx="0" cy="205" r="7" fill="#4A4743"/>` +
+    `<rect x="-80" y="190" width="24" height="30" rx="5" fill="#9C8F78" stroke="${OL}" stroke-width="3"/></g>`;
+}
+// mothSVG(): a small grey moth, centred on (0,0) — flap it with tf(…, rotate) or scaleX
+function mothSVG() {
+  return `<path d="M0,0 Q-30,-28 -40,-6 Q-30,14 0,4 Q30,14 40,-6 Q30,-28 0,0 Z" fill="#B9B2A6" stroke="${OL}" stroke-width="3"/><ellipse rx="5" ry="14" fill="#6E675D"/>`;
+}
+// rokaTableSVG(w): a low table with a red cloth, a mithai box, a coconut with a red thread and a small thali; top at (0,0)
+function rokaTableSVG(w = 520) {
+  return `<rect x="${-w / 2}" y="0" width="${w}" height="26" rx="6" fill="#8A5A34" stroke="${OL}" stroke-width="${OW}"/><path d="M${-w / 2 + 20},26 v130 M${w / 2 - 20},26 v130" stroke="${OL}" stroke-width="16" stroke-linecap="round"/>` +
+    `<path d="M${-w / 2 - 6},-4 H${w / 2 + 6} V60 Q0,90 ${-w / 2 - 6},60 Z" fill="#C0262D" stroke="${OL}" stroke-width="4"/><path d="M${-w / 2},48 Q0,78 ${w / 2},48" fill="none" stroke="${C.gold}" stroke-width="5"/>` +
+    `<g transform="translate(${-w * .28},-4)"><rect x="-70" y="-60" width="140" height="60" rx="8" fill="#F2C14E" stroke="${OL}" stroke-width="4"/><path d="M-70,-40 H70" stroke="#C0262D" stroke-width="6"/>` +
+    [-40, 0, 40].map(x => `<circle cx="${x}" cy="-70" r="15" fill="#F7E7B4" stroke="${OL}" stroke-width="3"/>`).join('') + `</g>` +
+    `<g transform="translate(${w * .02},-4)"><ellipse cy="-36" rx="38" ry="40" fill="#7A4E2D" stroke="${OL}" stroke-width="4"/><path d="M-36,-40 Q0,-26 36,-40" fill="none" stroke="#C0262D" stroke-width="5"/><path d="M-8,-74 q8,-20 16,0" fill="#5B8A3A" stroke="${OL}" stroke-width="3"/></g>` +
+    `<g transform="translate(${w * .3},-6)"><ellipse rx="70" ry="16" fill="#D9A52E" stroke="${OL}" stroke-width="4"/><circle cx="-24" cy="-8" r="8" fill="#C0262D"/><circle cx="10" cy="-8" r="10" fill="#F2C14E" stroke="${OL}" stroke-width="2"/><path d="M34,-10 q4,-16 8,0" fill="#F27A2C"/></g>`;
 }

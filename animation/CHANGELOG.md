@@ -1053,3 +1053,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `ringLightSVG` (creator ring light with phone), `outfitGridSVG` (photo-app grid of outfit tiles with RETIRED stamps).
 - cast: `TANYA_IR` (.home / .teal), `MAHI_IR`, `RIYA_IR`, `TEAL_LEH_IR`.
+
+## 2026-12-19: Roka sherwani
+
+- props: `oldBlazerSVG`, `mothSVG`, `rokaTableSVG` (roka table with mithai, coconut, thali).
+- `arPickScreen` / `listScreen` cards draw a sherwani or kurta when the look has `sherwani: true` / `kurta: true`.
+- cast: `YASH_RS` (.home / .sherwani), `PARTH_RS`, `RAMESH_RS`, `KHUSHI_RS`, `NAVY_SHER_RS`.
