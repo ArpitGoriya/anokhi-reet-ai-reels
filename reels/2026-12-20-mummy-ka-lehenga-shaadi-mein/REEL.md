@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -26,7 +26,7 @@
 - **App only at the end:** "Pichle mahine maine use Anokhi Reet pe list kiya tha" → "…**ek app** pe rent ke liye list
   kiya tha"; phone header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,37 @@ Mummy ko bhejo · Comment RENT 👇
 ```
 
 **Pinned comment:** Aapki Mummy ka shaadi wala lehenga abhi kahan hai? 🥹👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-ml-take1-tight.mp3` (49.6 s). Ending checked clean. Captions: 17, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-20-mummy-ka-lehenga-shaadi-mein.mp4`, 50.7 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–6.6 s | Marigold wedding: Riya in the gold-red lehenga between three aunties (green, purple, orange saree) · Hetal (peach suit) at the left edge, hand on her mouth 😳 · big text "Sab tareef kar rahe the… lehenga meri MUMMY ka tha 😳" · bubbles "Kitna ROYAL hai! 😍", "Aisa kaam aajkal KAHAN? ✨" |
+| 2 | 6.6–11.4 s | Hetal, hands up, shocked · "Main dekh ke SHOCK 😱" · "Wo lehenga… MERI Mummy ka 😳" |
+| 3 | 11.4–14.5 s | Sepia photo: young Mummy as a bride in the same lehenga, a camera flash · "⏪ Mummy ki shaadi" · "25 saal pehle 💍" |
+| 4 | 14.5–18.8 s | Home: open steel trunk with the lehenga folded inside · Mummy (maroon saree, specs) · "Saalon se trunk mein 🔒" · "Ab kaun pehnega aise PURANE design? 🙄" |
+| 5 | 18.8–21.9 s | Hetal (green kurti) with the phone "? ? ?": Photo → Size → Rent → Ready, "Gold-Red Vintage Lehenga · Rent par ✓" · "📅 Pichle mahine list kiya 📲" |
+| 6 | 21.9–25.4 s | Back at the wedding: Riya glowing among the aunties · "Aaj ki shaadi ka sabse ROYAL look 👑" |
+| 7 | 25.4–29.1 s | Comments: "Haan, trunk mein 🥹", "Bahut saare 😅", "Shaadi wala ❤️", "Nani ka bhi 👵" |
+| 8 | 29.1–31.9 s | Hetal secretly clicks Riya 🤫, flash · "Sent to Mummy ❤️ ✓✓" |
+| 9 | 31.9–36.6 s | Home: Mummy laughing at her phone · a voice note plays (wave bars move) · "Kaun bolta tha PURANA design? Ab DEKHO! 😎" |
+| 10 | 36.6–40.6 s | Message "Meri 3 aur sarees bhi trunk mein hain. Sab DAAL de 😤" · Mummy opens the trunk: green, gold, purple, red sarees |
+| 11 | 40.6–42.6 s | Then and now: the sepia bride photo beside Riya with a crown · "PURANA lehenga… NAYA rutba 👑" |
+| 12 | 42.6–44.6 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 44.6–50.7 s | End card: Hetal (waving) and Mummy (thumbs up) · comment box types RENT, logo · "Mummy ko bhejo 🥹" |
+
+## Library additions
+
+- props: `voiceNoteSVG(id, w)` + `voiceNotePlay(id, t, t0, t1)` (a chat voice-note bubble whose wave bars and play head
+  move while it plays).
+- cast: `HETAL_ML` (.home / .suit), `MUMMY_ML`, `MUMMY_ML_BRIDE` (young Mummy as a bride), `RIYA_ML`, `AUNTIES_ML`,
+  `VINTAGE_LEH_ML`.
 
 ## Teammate changes
 

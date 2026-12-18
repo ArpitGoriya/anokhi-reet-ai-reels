@@ -1465,3 +1465,24 @@ const KARAN_HB_B = { male: true, hairStyle: 'short', skin: '#BF8661', skin2: '#A
 const KARAN_HB_DAYS = [KARAN_HB,
   dress(KARAN_HB_B, { top: '#5B7FB5', topD: '#46669A', pants: { c: '#3F4A5A', d: '#2E3744', hem: 20 } }),
   dress(KARAN_HB_B, { top: '#8A9A5B', topD: '#6F7E46', pants: { c: '#E8DCC8', d: '#D3C4A8', hem: 20 } })];
+
+// Mummy ka lehenga shaadi mein (2026-12-20): Hetal (HETAL_ML .home green kurti / .suit simple peach suit at the wedding),
+// Mummy Jyotsnaben (MUMMY_ML maroon saree, specs on a chain; MUMMY_ML_BRIDE young Mummy in her gold-red wedding lehenga),
+// Riya the bride's sister (RIYA_ML, the same lehenga), aunties (AUNTIES_ML). VINTAGE_LEH_ML = the lehenga as a hanger look.
+const VINTAGE_LEH_ML = { c: '#A8192A', d: '#7E1220', dupatta: '#E3B341' };
+const HETAL_ML_B = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const HETAL_ML = { home: dress(HETAL_ML_B, { top: '#3E8E5E', topD: '#2E6E48', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  suit: dress(HETAL_ML_B, { top: '#F3B79A', topD: '#D9977A', pallu: '#F6D68A', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }) };
+const MUMMY_ML = dress({ hairStyle: 'bun', glasses: true, glassesChain: C.gold, wide: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' },
+  { top: '#7E1E2E', topD: '#601522', pallu: '#7E1E2E', border: C.gold, skirt: { c: '#7E1E2E', d: '#601522', b: C.gold, w: 210, saree: true }, drape: { c: '#7E1E2E', b: C.gold } });
+const MUMMY_ML_BRIDE = dress({ hairStyle: 'bun', bindi: true, bangles: true, necklace: true, sindoor: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' },
+  Object.assign(LEH_LOOK_DB(VINTAGE_LEH_ML, C.gold), { embroidery: true }));
+const RIYA_ML = dress({ hairStyle: 'braid', bindi: true, bangles: true, necklace: true, earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' },
+  Object.assign(LEH_LOOK_DB(VINTAGE_LEH_ML, C.gold), { embroidery: true }));
+const AUNTIES_ML = [
+  dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, skin: '#B57C55', skin2: '#9C6743', hair: '#4A4540' },
+    { top: '#2F8A4E', topD: '#22693A', pallu: '#2F8A4E', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } }),
+  dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A12' },
+    { top: '#7A4FA0', topD: '#5D3A7E', pallu: '#7A4FA0', border: C.gold, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold, w: 210, saree: true }, drape: { c: '#7A4FA0', b: C.gold } }),
+  dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#3A2A20' },
+    { top: '#E07A2E', topD: '#C0611A', pallu: '#E07A2E', border: C.gold, skirt: { c: '#E07A2E', d: '#C0611A', b: C.gold, w: 210, saree: true }, drape: { c: '#E07A2E', b: C.gold } })];

@@ -4322,3 +4322,27 @@ function bagPileSVG(cols = [C.pink, '#4F86C6', C.marigold, C.emerald, '#7A4FA0']
   const at = [[-120, 0, -8], [10, 0, 4], [130, 0, 10], [-60, -120, -4], [70, -110, 8]];
   return cols.slice(0, 5).map((c, i) => `<g transform="translate(${at[i][0]},${at[i][1]}) rotate(${at[i][2]})">${shopBagSVG(c, '🛍️', .72)}</g>`).join('');
 }
+
+// ===== Mummy ka lehenga shaadi mein (2026-12-20) =====
+// voiceNoteSVG(id, w): a chat-style voice note bubble centred on (0,0): play button, 18 wave bars `${id}-b${i}`, a time
+// label and a small face sticker slot `${id}-av` (fill it yourself). voiceNotePlay(id, t, t0, t1) animates the bars
+// and a play head while it plays (t0…t1).
+function voiceNoteSVG(id, w = 620) {
+  let s = `<g id="${id}"><rect x="${-w / 2 + 6}" y="-56" width="${w}" height="120" rx="60" fill="${OL}" opacity=".18"/>` +
+    `<rect x="${-w / 2}" y="-60" width="${w}" height="120" rx="60" fill="#fff" stroke="${OL}" stroke-width="5"/>` +
+    `<circle cx="${-w / 2 + 64}" cy="0" r="38" fill="${C.tealDark}"/><path d="M${-w / 2 + 54},-18 L${-w / 2 + 82},0 L${-w / 2 + 54},18 Z" fill="#fff"/>`;
+  const x0 = -w / 2 + 128, gap = (w - 250) / 18;
+  for (let i = 0; i < 18; i++) s += `<rect id="${id}-b${i}" x="${(x0 + i * gap).toFixed(1)}" y="-10" width="${(gap * .55).toFixed(1)}" height="20" rx="4" fill="#9FB7B1"/>`;
+  s += `<circle id="${id}-ph" cx="${x0}" cy="0" r="10" fill="${C.tealDark}"/><text x="${w / 2 - 40}" y="40" text-anchor="end" font-family="Inter" font-weight="700" font-size="22" fill="#7A746C">0:06</text>` +
+    `<g id="${id}-av" transform="translate(${w / 2 - 64},-8)"></g></g>`;
+  return s;
+}
+function voiceNotePlay(id, t, t0, t1) {
+  const w = 620, x0 = -w / 2 + 128, gap = (w - 250) / 18, k = clamp((t - t0) / (t1 - t0));
+  for (let i = 0; i < 18; i++) {
+    const el = $(`${id}-b${i}`); if (!el) continue;
+    const h = 16 + Math.abs(Math.sin(i * 1.7 + 1)) * 44 * (t > t0 && t < t1 ? (.55 + .45 * Math.abs(Math.sin(t * 9 + i))) : .7);
+    el.setAttribute('y', (-h / 2).toFixed(1)); el.setAttribute('height', h.toFixed(1)); el.setAttribute('fill', i / 18 < k ? C.tealDark : '#9FB7B1');
+  }
+  const ph = $(`${id}-ph`); if (ph) ph.setAttribute('cx', (x0 + k * gap * 17.5).toFixed(1));
+}

@@ -1073,3 +1073,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `statementScreen` (credit card statement phone screen, no bank name), `returnsScreen` (own outfits with "Rent ✓" / "Wapas aaya ✓"), `bagPileSVG`.
 - cast: `POOJA_HB` (.home / .wine), `KARAN_HB`, `RENTERS_HB`, `RENTER_WINE_HB`, lehenga looks `WINE_LEH_HB`, `PEACH_LEH_HB`, `EMERALD_LEH_HB`.
+
+## 2026-12-20: Mummy ka lehenga shaadi mein
+
+- props: `voiceNoteSVG` + `voiceNotePlay` (chat voice-note bubble with moving wave bars and play head).
+- cast: `HETAL_ML` (.home / .suit), `MUMMY_ML`, `MUMMY_ML_BRIDE`, `RIYA_ML`, `AUNTIES_ML`, `VINTAGE_LEH_ML`.
+- Note: `brows` must be one of the real shapes (e.g. up, worry, angry); an unknown name like 'flat' stops the scene drawing.
