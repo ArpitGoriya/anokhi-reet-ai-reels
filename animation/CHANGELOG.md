@@ -1090,3 +1090,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `haldiSplashSVG`, `matchingRailSVG` (matching kurtas on an almari rail), `outfitSetScreen` (n same outfits as tiles under one title).
 - cast: `FAMILY_FM` (8 in matching haldi outfits), `MEERA_FM`, `PAPA_FM`, `MUMMY_FM`, `RENT_FAM_FM`, `HALDI_KURTA_FM`.
+
+## 2026-12-21: Boss ki beti, mera lehenga
+
+- engine: look option `lanyard` (office ID card on a lanyard).
+- cast: `NIDHI_BB`, `DESAI_BB`, `RIYA_BB`, `GUESTS_BB`, `PEACH_GOTA_BB` / `PEACH_GOTA_DRESS_BB` (one lehenga for hangers, app cards and wearing, so it reads as the same outfit everywhere).

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -32,7 +32,7 @@
   pickup.) No app feature is claimed.
 - **Same lehenga everywhere:** one peach-with-gold-gota look is used for the flashback, the listing and Riya.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -73,6 +73,40 @@ Office wale dost ko tag karo · Comment RENT 👇
 ```
 
 **Pinned comment:** Aapke saath sabse awkward office moment kya hua hai? 😂👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-bb-take1-tight.mp3` (61.4 s). Ending checked clean. Captions: 21, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-21-boss-ki-beti-mera-lehenga.mp4`, 62.7 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–3.8 s | Engagement venue (flower arch, fairy lights, chandelier): Mr. Desai (charcoal bandhgala) beaming, pointing at Riya in the peach gota lehenga · Nidhi (lavender suit), hand to mouth 😳 · big text "Boss ki beti ka lehenga… MERA tha 😳" |
+| 2 | 3.8–6.5 s | Boss: "Dekho meri beti ka lehenga… kitna SUNDAR hai! 😍" · two guests nodding 👏 · Riya shy |
+| 3 | 6.5–9.9 s | Nidhi, mouth open · "Wo lehenga… MERA tha 😳" |
+| 4 | 9.9–12.1 s | Flashback: Nidhi in the same peach lehenga at her cousin's wedding · "📅 Pichle saal · cousin ki shaadi 💃" |
+| 5 | 12.1–14 s | Home: the lehenga in the almari, doors close · "Ek baar pehna ✓ · phir ALMARI 🔒" |
+| 6 | 14–17.1 s | Phone "? ? ?": Photo → Size → Rent → Ready, card "Peach Gota Lehenga · Rent par ✓" · "📅 2 mahine pehle LIST kiya 📲" |
+| 7 | 17.1–21.8 s | Engagement: Riya twirls, Kunal, Priya and Nidhi watch · "Poore OFFICE ke saamne 😬" |
+| 8 | 21.8–27 s | Kunal leans in: "Ye TERA wala nahi hai? 👀" · Nidhi: "CHUP! Boss ko pata nahi chalna chahiye 🤫" |
+| 9 | 27–30.4 s | Comments: "Haan 😭", "Isse bhi bura 🙈", "Abhi tak nahi 😂", "Boss ke saath? 😳" |
+| 10 | 30.4–34 s | Office next morning: "☀️ Agle din, office" · Boss: "Nidhi, ZARA andar aana 🧐" · Nidhi (rust kurti, ID card on a lanyard) 😰 |
+| 11 | 34–40.3 s | Cabin: "Riya boli… wo hamare office ki NIDHI hai 👀" → "Toh ye TUMHARA lehenga tha? 🤨" |
+| 12 | 40.3–42.4 s | Nidhi, shy: "Haan sir… 🙈" |
+| 13 | 42.4–46.5 s | Boss bursts out laughing 😂 · "ASLI tareef toh tumhari thi! 😄" |
+| 14 | 46.5–51.7 s | Boss, a bit shy, hands together: "Meri wife ki 10 SAREES almari mein… list karna sikha dogi? 🙏" |
+| 15 | 51.7–53.6 s | "Naya client: MERA BOSS 😂" · both thumbs up |
+| 16 | 53.6–55.6 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 17 | 55.6–62.7 s | End card: Nidhi and Mr. Desai · comment box types RENT, logo · "Office wale dost ko tag karo 😂" |
+
+## Library additions
+
+- engine: look option `lanyard` (an office ID card on a lanyard; `true` or a colour).
+- cast: `NIDHI_BB` (.office / .home / .suit / .leh), `DESAI_BB`, `RIYA_BB`, `GUESTS_BB`, `PEACH_GOTA_BB` (hanger/app look)
+  and `PEACH_GOTA_DRESS_BB` (the same lehenga to wear).
 
 ## Teammate changes
 

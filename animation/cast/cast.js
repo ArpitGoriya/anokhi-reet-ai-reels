@@ -1527,3 +1527,22 @@ const RENT_FAM_FM = [
   { male: true, hairStyle: 'quiff', skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' },
   { hairStyle: 'bun', earrings: true, bindi: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#1A120D' }].map(b => dress(b, b.male ? HALDI_M_FM : HALDI_F_FM));
 const HALDI_KURTA_FM = { kurta: true, c: '#F2C94C', d: '#D9A92E' };
+
+// Boss ki beti, mera lehenga (2026-12-21): Nidhi (NIDHI_BB .office rust kurti + ID card on a lanyard, .home, .suit
+// pastel lavender suit, .leh her peach lehenga with gold gota), boss Mr. Desai (DESAI_BB charcoal bandhgala, glasses,
+// proud dad), his daughter Riya (RIYA_BB in Nidhi's peach lehenga), guests GUESTS_BB. Office friends reuse KUNAL_S
+// and PRIYA_OS. PEACH_GOTA_BB = the same lehenga for hangers and app cards.
+const NIDHI_BB_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' };
+const PEACH_GOTA_BB = { c: '#F3A98A', d: '#D98868', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8D9A8' };
+const PEACH_GOTA_DRESS_BB = { necklace: true, top: '#F3A98A', topD: '#D98868', pallu: '#F8D9A8', border: C.gold, embroidery: true, skirt: { c: '#F3A98A', d: '#D98868', b: C.gold, w: 230, pattern: 'border', pc: '#F2D27A' } };
+const NIDHI_BB = {
+  office: dress(Object.assign({ lanyard: true }, NIDHI_BB_BASE), { top: '#B5532A', topD: '#93401E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  home: dress(NIDHI_BB_BASE, { top: '#B5532A', topD: '#93401E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  suit: dress(NIDHI_BB_BASE, { top: '#C9B6E4', topD: '#AD98CF', embroidery: true, pallu: '#EDE4F7', pants: { c: '#EDE4F7', d: '#D9CDEB', hem: 150 } }),
+  leh: dress(NIDHI_BB_BASE, PEACH_GOTA_DRESS_BB),
+};
+const DESAI_BB = dress({ male: true, wide: true, hairStyle: 'short', glasses: true, mustache: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#BDBDBD' }, { top: '#4A4F5A', topD: '#363A43', buttons: true, sleeveTo: .95, pants: { c: '#4A4F5A', d: '#363A43', hem: 40 } });
+const RIYA_BB = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, PEACH_GOTA_DRESS_BB);
+const GUESTS_BB = [
+  dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, glasses: true, skin: '#C08460', skin2: '#A86E4E', hair: '#4A4540' }, { top: '#2E7D6B', topD: '#215C4F', pallu: '#2E7D6B', border: C.gold, skirt: { c: '#2E7D6B', d: '#215C4F', b: C.gold, w: 210, saree: true }, drape: { c: '#2E7D6B', b: C.gold } }),
+  dress({ male: true, hairStyle: 'short', beard: true, skin: '#D19A72', skin2: '#BD8460', hair: '#2A1A12' }, { top: '#E8D9B0', topD: '#CDBB8E', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } })];

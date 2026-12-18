@@ -157,6 +157,9 @@ function person(id, o = {}) {
   if (o.collar) s += `<path d="M-34,-266 L-70,-236 L-20,-214 L0,-250 Z M34,-266 L70,-236 L20,-214 L0,-250 Z" fill="${o.collar}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M0,-250 V-60" stroke="${OL}" stroke-width="3" opacity=".5"/>` + [-200, -150, -100].map(y => `<circle cx="8" cy="${y}" r="5" fill="#fff" stroke="${OL}" stroke-width="2"/>`).join('');
   if (o.mangalsutra) s += `<path d="M-30,-262 Q0,-200 30,-262" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="4 4"/><path d="M-8,-224 L8,-224 L0,-206 Z" fill="${C.gold}" stroke="${OL}" stroke-width="2"/>`;
   if (o.necklace) s += `<path d="M-30,-262 Q0,-226 30,-262" fill="none" stroke="${C.gold}" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="-238" r="8" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+  // an office ID card on a lanyard (look option lanyard: true, or a colour)
+  if (o.lanyard) s += `<path d="M-28,-262 L-10,-178 M28,-262 L10,-178" fill="none" stroke="${o.lanyard === true ? '#2F6290' : o.lanyard}" stroke-width="6" stroke-linecap="round"/>` +
+    `<rect x="-22" y="-182" width="44" height="58" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="-22" y="-182" width="44" height="14" rx="4" fill="${o.lanyard === true ? '#2F6290' : o.lanyard}"/><circle cx="0" cy="-152" r="9" fill="#C9B8A6"/><path d="M-12,-134 H12" stroke="#9AA3AD" stroke-width="4"/>`;
   // a police uniform's body parts (look option police: true): shoulder straps with stars, two pocket flaps, a name
   // badge and a brown belt with a gold buckle; give the look a khaki top (Chori ho gayi, 2026-12-02)
   if (o.police) {
