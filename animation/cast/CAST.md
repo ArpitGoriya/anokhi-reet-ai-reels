@@ -208,3 +208,4 @@ functions, a vendor on the Anokhi Reet app.
 ## Kharida nahi, Rent kiya (2026-12-18)
 
 - **Try-on girl** (`KN_GIRL(p)`): early 20s, open long hair, jhumkas, maroon satin lehenga with a silver fringed cape blouse; `p` names her satin/flare ids so a mirror copy can have its own.
+- **Pooja** (`POOJA_HB`, mustard kurti / wine wedding lehenga) and her husband **Karan** (`KARAN_HB`, white kurta, normal height); renters at the door `RENTERS_HB` (Husband shopping bags, 2026-12-20).

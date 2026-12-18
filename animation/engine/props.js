@@ -4289,3 +4289,36 @@ function pricePopHTML(tOld, tNew, oldP, newP, x = 540, top = 430, out = null) {
   return old(false, tOld, ts) + old(true, ts, out || 9999) +
     `<div style="position:absolute;left:${x}px;width:800px;top:${top + 110}px;text-align:center" data-t="${tNew}"${o} data-k="pop"><span style="display:inline-block;font:900 132px Inter;color:${C.gold};-webkit-text-stroke:5px #2b0001;text-shadow:8px 8px 0 #890304, 0 0 40px #F8D36A">${newP}</span></div>`;
 }
+
+// ===== Husband shopping bags (2026-12-20) =====
+// statementScreen(id): a bank-style phone screen (no bank name): a credit card, "Statement" and four dim rows; `${id}-q`
+// (hidden) is a big red "?" over the rows; `${id}-scan` a highlight bar to slide down the rows (set its y). Screen 528 x 968.
+function statementScreen(id) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#F4F6FA"/><rect x="-264" y="-484" width="528" height="110" rx="42" fill="#2B3A67"/>` +
+    `<text x="0" y="-412" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#fff">Credit Card</text>` +
+    `<g transform="translate(0,-230)"><rect x="-210" y="-120" width="420" height="250" rx="26" fill="#3C4E86" stroke="${OL}" stroke-width="4"/><rect x="-170" y="-60" width="70" height="52" rx="10" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>` +
+    `<text x="-170" y="60" font-family="Inter" font-weight="800" font-size="30" fill="#DDE4F6" letter-spacing="4">•••• •••• ••••</text><circle cx="140" cy="80" r="26" fill="#E8642C" opacity=".9"/><circle cx="172" cy="80" r="26" fill="${C.gold}" opacity=".85"/></g>` +
+    `<text x="-220" y="-40" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">Statement</text>` +
+    `<rect id="${id}-scan" x="-240" y="0" width="480" height="84" rx="18" fill="#FFE7A8"/>`;
+  ['🛍️', '🛍️', '🛍️', '🛍️'].forEach((e, i) => { const y = 0 + i * 96;
+    s += `<g><rect x="-230" y="${y + 4}" width="460" height="76" rx="18" fill="#fff" stroke="#D6DCE8" stroke-width="3"/><text x="-206" y="${y + 56}" font-size="36">${e}</text>` +
+      `<rect x="-140" y="${y + 26}" width="200" height="16" rx="8" fill="#C9D0DE"/><rect x="-140" y="${y + 50}" width="130" height="12" rx="6" fill="#E1E5EE"/><rect x="120" y="${y + 30}" width="90" height="22" rx="11" fill="#C9D0DE"/></g>`; });
+  return s + `<g id="${id}-q" opacity="0"><circle cx="0" cy="190" r="110" fill="${C.red}" stroke="${OL}" stroke-width="6"/><text x="0" y="232" text-anchor="middle" font-family="Inter" font-weight="900" font-size="140" fill="#fff">?</text></g>`;
+}
+// returnsScreen(id, looks, names): app list of your own outfits, each card `${id}-r${i}` with "Rent ✓" and a
+// "Wapas aaya ✓" chip `${id}-w${i}` (both hidden; show them in turn). Mystery header with `${id}-real` to flip in.
+function returnsScreen(id, looks, names) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">Mere outfits 👗</text>`;
+  looks.forEach((lk, i) => { const y = -270 + i * 250;
+    s += `<g id="${id}-r${i}" opacity="0"><rect x="-230" y="${y}" width="460" height="224" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-214" y="${y + 14}" width="140" height="196" rx="14" fill="#F7E3D3"/>` +
+      `<g transform="translate(-144,${y + 40})">${lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
+      `<g transform="translate(10,${y + 112})"><rect x="-66" y="-26" width="132" height="52" rx="26" fill="${C.emerald}"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g>` +
+      `<g id="${id}-w${i}" opacity="0" transform="translate(70,${y + 176})"><rect x="-136" y="-26" width="272" height="52" rx="26" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="${C.text}">↩️ Wapas aaya ✓</text></g></g>`; });
+  return s;
+}
+// bagPileSVG(cols): a heap of shopping bags by the door, base on (0,0)
+function bagPileSVG(cols = [C.pink, '#4F86C6', C.marigold, C.emerald, '#7A4FA0']) {
+  const at = [[-120, 0, -8], [10, 0, 4], [130, 0, 10], [-60, -120, -4], [70, -110, 8]];
+  return cols.slice(0, 5).map((c, i) => `<g transform="translate(${at[i][0]},${at[i][1]}) rotate(${at[i][2]})">${shopBagSVG(c, '🛍️', .72)}</g>`).join('');
+}

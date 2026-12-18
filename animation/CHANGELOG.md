@@ -1068,3 +1068,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `oldBlazerSVG`, `mothSVG`, `rokaTableSVG` (roka table with mithai, coconut, thali).
 - `arPickScreen` / `listScreen` cards draw a sherwani or kurta when the look has `sherwani: true` / `kurta: true`.
 - cast: `YASH_RS` (.home / .sherwani), `PARTH_RS`, `RAMESH_RS`, `KHUSHI_RS`, `NAVY_SHER_RS`.
+
+## 2026-12-20: Husband shopping bags
+
+- props: `statementScreen` (credit card statement phone screen, no bank name), `returnsScreen` (own outfits with "Rent ✓" / "Wapas aaya ✓"), `bagPileSVG`.
+- cast: `POOJA_HB` (.home / .wine), `KARAN_HB`, `RENTERS_HB`, `RENTER_WINE_HB`, lehenga looks `WINE_LEH_HB`, `PEACH_LEH_HB`, `EMERALD_LEH_HB`.

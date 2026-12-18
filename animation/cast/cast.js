@@ -1442,3 +1442,18 @@ function KN_GIRL(p) {
   return { hairStyle: 'long', earrings: true, bangles: true, necklace: true, skin: '#E0A882', skin2: '#C98D68', hair: '#2A1A14', top: '#7A1424', topD: '#5A0E1A',
     fringeCape: '#ECE7DE', border: '#CFC8BC', skirt: { c: '#8E1B2E', d: '#5E0F1D', b: '#E8E2D6', w: 250, h: 340, satin: p + '-sat', gid: p + '-skirt' } };
 }
+
+// Husband shopping bags (2026-12-20): Pooja (POOJA_HB .home mustard kurti, open hair / .wine her wine wedding lehenga),
+// husband Karan (KARAN_HB, white kurta, normal height), renters RENTERS_HB (3 girls, one in Pooja's wine lehenga).
+// WINE_LEH_HB / PEACH_LEH_HB / EMERALD_LEH_HB are the lehengas as hanger looks.
+const WINE_LEH_HB = { c: '#7A1F3D', d: '#5C162E', dupatta: '#E8B23A' };
+const PEACH_LEH_HB = { c: '#F3A98A', d: '#D98868', dupatta: '#F6D68A' };
+const EMERALD_LEH_HB = { c: '#1F7A55', d: '#165C40', dupatta: '#E8B23A' };
+const POOJA_HB_B = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, sindoor: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const POOJA_HB = { home: dress(POOJA_HB_B, { top: '#E0A526', topD: '#C08A16', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  wine: dress(POOJA_HB_B, LEH_LOOK_DB(WINE_LEH_HB, C.gold)) };
+const KARAN_HB = dress({ male: true, hairStyle: 'short', skin: '#BF8661', skin2: '#A66F4C', hair: '#1E140F' },
+  { top: '#F7F4EE', topD: '#DCD6CB', buttons: true, sleeveTo: .95, pants: { c: '#F7F4EE', d: '#DCD6CB', hem: 150 } });
+const RENTERS_HB = [RENTERS_MB[0], RENTERS_MB[1],
+  dress({ hairStyle: 'braid', earrings: true, skin: '#D19A72', skin2: '#BD8460', hair: '#2A1A12' }, { top: '#4F86C6', topD: '#3A6AA3', pants: { c: '#3F4A5A', d: '#2E3744', hem: 20 } })];
+const RENTER_WINE_HB = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' }, LEH_LOOK_DB(WINE_LEH_HB, C.gold));

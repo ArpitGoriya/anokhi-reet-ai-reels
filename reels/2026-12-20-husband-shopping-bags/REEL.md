@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
 - **Last line, tightened:** "mujhe bhi bag wala darr dusron ko dena hai" → "Toh mera kurta bhi daal de… ab doosron ke
   husband darein!"
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -65,6 +65,39 @@ Husband ko tag karo · Comment RENT 👇
 ```
 
 **Pinned comment:** Husband ko tag karo jo har shopping bag dekh ke darr jaata hai 😂👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-hb-take1-tight.mp3` (56.3 s). Ending checked clean. Captions: 19, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-20-husband-shopping-bags.mp4`, 57.5 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–6.2 s | Home: Karan (white kurta) next to a pile of shopping bags by the door, phone showing a credit card with a red "?", 😰 · big text "Husband ko laga main roz lehenge KHAREED rahi hoon 😰" |
+| 2 | 6.2–8.5 s | Pooja (mustard kurti) winks · "Sach kya tha? End tak dekho 👀" |
+| 3 | 8.5–14.2 s | Door opens three times, tags "MONDAY / WEDNESDAY / FRIDAY": a different girl hands Pooja a bag each time; bags pile up at her feet · Karan on the sofa side: surprised → arms crossed → worried 😰 · "Har bag mein EK lehenga 👗" |
+| 4 | 14.2–17.1 s | Karan with a big phone: credit card statement, a highlight runs down the rows twice, then a big "?" · "Statement… DO baar check kiya 😰" |
+| 5 | 17.1–20.7 s | Kitchen: Karan whispers to Mummy ji (green saree) · "Mummy, ghar ka BUDGET doob jayega 😭" |
+| 6 | 20.7–25 s | Night: "🌙 Ek raat…" · Karan to Pooja: "Pooja… ye sab KITNE ka hai? 😬" |
+| 7 | 25–28.6 s | Comments: "Husband 😂", "Papa 😅", "Main khud 🙈", "Ghar mein sab 😭" |
+| 8 | 28.6–32.9 s | Pooja lifts her wine wedding lehenga out of a bag · "Mera HI lehenga 😎" · Karan 😳 |
+| 9 | 32.9–39.2 s | Phone "? ? ?" "Mere outfits": wine, peach, emerald lehengas, each "Rent ✓", then "↩️ Wapas aaya ✓" · "Khareede NAHI… WAPAS aa rahe the 😂" |
+| 10 | 39.2–42.3 s | Marigold wedding: a girl in Pooja's wine lehenga · a coin jar fills (no number) · "Shaadi kisi aur ki… kamaai meri 💰" |
+| 11 | 42.3–45.9 s | Karan lowers his phone into his pocket, eyes closed, long sigh 😮‍💨 |
+| 12 | 45.9–49.9 s | Karan holds up his blue kurta, Pooja laughs · "Toh mera KURTA bhi daal de… ab doosron ke husband darein! 😂" |
+| 13 | 49.9–51.8 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 51.8–57.5 s | End card: Pooja (wine lehenga, waving) and Karan (thumbs up) · comment box types RENT, logo · "Husband ko tag karo 😂" |
+
+## Library additions
+
+- props: `statementScreen(id)` (a bank-style credit card statement screen, no bank name, with a scan bar and a big
+  "?"), `returnsScreen(id, looks, names)` (app list of your own outfits with "Rent ✓" and "Wapas aaya ✓"),
+  `bagPileSVG(cols)` (a heap of shopping bags).
+- cast: `POOJA_HB` (.home / .wine), `KARAN_HB`, `RENTERS_HB`, `RENTER_WINE_HB`, `WINE_LEH_HB`, `PEACH_LEH_HB`,
+  `EMERALD_LEH_HB`.
 
 ## Teammate changes
 
