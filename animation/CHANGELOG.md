@@ -1048,3 +1048,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `dayPlanSVG` (one day's calendar page with event rows).
 - cast: `ISHA_DB`, `RITU_DB`, `MUMMY_DB`, `RED_LEH_DB`, `PEACH_LEH_DB`.
 - fix (lib): unknown mouth names fall back to `flat` (they used to draw no mouth); new `grit` mouth. Valid mouths: smile, smirk, big, grin, o, flat, sad, worry, talk, shy, shock, norm, grit.
+
+## 2026-12-19: Insta no repeat
+
+- props: `ringLightSVG` (creator ring light with phone), `outfitGridSVG` (photo-app grid of outfit tiles with RETIRED stamps).
+- cast: `TANYA_IR` (.home / .teal), `MAHI_IR`, `RIYA_IR`, `TEAL_LEH_IR`.

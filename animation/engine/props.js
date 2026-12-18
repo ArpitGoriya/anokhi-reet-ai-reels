@@ -4183,3 +4183,21 @@ function dayPlanSVG(id, day = 'SATURDAY', rows = [], w = 620) {
       `<text x="0" y="${y + 13}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">${r}</text></g>`; });
   return s;
 }
+
+// ===== Insta no repeat (2026-12-19) =====
+// ringLightSVG(sc): a creator's ring light on a tall stand with a phone clipped in the middle; base at (0,0)
+function ringLightSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,0 V-640 M-90,0 L0,-160 L90,0" stroke="#3A3A3A" stroke-width="10" stroke-linecap="round" fill="none"/>` +
+    `<circle cx="0" cy="-780" r="150" fill="none" stroke="#FFF8D8" stroke-width="44"/><circle cx="0" cy="-780" r="150" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<circle cx="0" cy="-780" r="172" fill="none" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-780" r="128" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<rect x="-34" y="-840" width="68" height="120" rx="12" fill="#22262B" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-820" r="8" fill="#5A6470"/></g>`;
+}
+// outfitGridSVG(id, looks, cols, tile): a photo-app profile grid of outfit tiles (looks: [{c, d}]), centred on (0,0);
+// tile `${id}-t${i}` (hidden; pop in) and a red "RETIRED" stamp over it `${id}-x${i}` (hidden).
+function outfitGridSVG(id, looks, cols = 3, tile = 150) {
+  const g = 8, rows = Math.ceil(looks.length / cols), w = cols * tile + (cols - 1) * g, h = rows * tile + (rows - 1) * g;
+  return looks.map((L, i) => { const x = -w / 2 + (i % cols) * (tile + g) + tile / 2, y = -h / 2 + Math.floor(i / cols) * (tile + g) + tile / 2;
+    return `<g transform="translate(${x},${y})"><g id="${id}-t${i}" opacity="0">${outfitTile(L.c, L.d, tile)}</g>` +
+      `<g id="${id}-x${i}" opacity="0" transform="rotate(-18)"><rect x="${-tile * .46}" y="-20" width="${tile * .92}" height="40" rx="6" fill="none" stroke="${C.red}" stroke-width="5"/>` +
+      `<text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${tile * .17}" fill="${C.red}">RETIRED</text></g></g>`; }).join('');
+}

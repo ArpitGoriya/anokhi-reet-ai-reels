@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
 - **Generic app UI:** no Instagram logo or look. The tag notification shows a first name only ("Riya tagged you"),
   not a made-up @handle that could belong to a real account.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -63,6 +63,35 @@ Comment RENT 👇
 ```
 
 **Pinned comment:** Aap koi outfit dobara isliye nahi pehente kyunki photo pehle daal di? 😂👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-ir-take1-tight.mp3` (41.6 s). Ending checked clean. Captions: 15, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-19-insta-no-repeat.mp4`, 42.8 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–6.2 s | Tanya (lilac co-ord) posing at her ring light, camera flashes · the almari behind bursts open "👗 40 outfits 😱" · big text "1 outfit · 1 POST · phir RETIRE 😩" |
+| 2 | 6.2–10.3 s | Her phone grid ("tanya ✨ · 40 posts · 0 repeat") fills tile by tile · "Har shaadi = EK post 📸" → every tile stamped RETIRED · "Post ho gaya? Outfit RETIRE 🏷️" |
+| 3 | 10.3–12.8 s | Comments pop round her: "Ye toh pehle bhi dekha hai 👀", "Repeat? 😏", "Phir se wahi? 🙄" · Tanya cringes 😬 |
+| 4 | 12.8–17.0 s | Mahi (grey hoodie) · "Tere grid pe ek baar… par kisi aur ki shaadi mein toh NAYA hai 😌" |
+| 5 | 17.0–17.9 s | 💡 "Baat SAHI thi 💯" |
+| 6 | 17.9–22.1 s | Phone "? ? ?": Photo → Size → Rent → Ready, "Teal Lehenga · 1 baar post ✓" · "✅ Saare posted outfits list" |
+| 7 | 22.1–25.2 s | Split: Tanya's post in the teal lehenga "1 post ✅" · Riya in the same lehenga at a wedding · "Phir kisi aur ki SHAADI mein 💃" |
+| 8 | 25.2–29.7 s | "Photo daal di toh dobara nahi pehenti? 👇" · "Bilkul 😭", "Kabhi kabhi 🙈", "Main repeat karti hoon 😎", "Archive kar deti hoon 😂" |
+| 9 | 29.7–31.1 s | "Sabse MAZEDAAR baat 👇" |
+| 10 | 31.1–36.7 s | Riya's post (riya ✨) in Tanya's teal lehenga · big notification "Riya tagged you · Outfit credit: Tanya ✨" · Tanya squeals 😍 |
+| 11 | 36.7–38.7 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 38.7–42.8 s | Tanya (teal lehenga, waving) and Mahi (thumbs up) · comment box types RENT, logo · "Apne outfits rent par do, aur kamao ✨" |
+
+## Library additions
+
+- props: `ringLightSVG(sc)` (ring light on a stand with a phone), `outfitGridSVG(id, looks, cols, tile)` (a
+  photo-app profile grid with "RETIRED" stamps).
+- cast: `TANYA_IR` (.home lilac co-ord / .teal lehenga), `MAHI_IR`, `RIYA_IR`, `TEAL_LEH_IR`.
 
 ## Teammate changes
 

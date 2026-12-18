@@ -1411,3 +1411,12 @@ const RITU_DB = { home: dress(RITU_DB_B, { top: '#E86F8A', topD: '#C9546F', slee
   peach: dress(Object.assign({}, RITU_DB_B, { necklace: true, bindi: true, bangles: true }), LEH_LOOK_DB(PEACH_LEH_DB, '#D9A52E')) };
 const MUMMY_DB = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' },
   { top: '#2F8A4E', topD: '#22693A', pallu: '#2F8A4E', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 210, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });
+
+// Insta no repeat (2026-12-19): creator Tanya (TANYA_IR .home lilac co-ord set / .teal her posted teal lehenga), friend
+// Mahi (MAHI_IR, hoodie) and renter Riya (RIYA_IR, wearing Tanya's teal lehenga). TEAL_LEH_IR as a lehengaHangerSVG look.
+const TEAL_LEH_IR = { c: '#1E8C8A', d: '#156E6C', dupatta: '#F2C14E' };
+const TANYA_IR_B = { hairStyle: 'long', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' };
+const TANYA_IR = { home: dress(TANYA_IR_B, { top: '#B79CE0', topD: '#9B7FC9', pants: { c: '#B79CE0', d: '#9B7FC9', hem: 20 } }),
+  teal: dress(Object.assign({}, TANYA_IR_B, { necklace: true, bindi: true, bangles: true }), LEH_LOOK_DB(TEAL_LEH_IR, C.gold)) };
+const MAHI_IR = dress({ hairStyle: 'bun', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, { top: '#6C8A9E', topD: '#56707F', sleeveTo: .95, pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
+const RIYA_IR = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, LEH_LOOK_DB(TEAL_LEH_IR, C.gold));

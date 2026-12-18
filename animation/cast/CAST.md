@@ -202,3 +202,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Behen** (`WT_BEHEN`, `.glam` pink lehenga): Raju's sister, mustard kurti, pink dupatta, braid.
 - **Dukandar** (`WT_DUKANDAR`): 50s lehenga-shop owner, mustard Nehru waistcoat (`vest`), white kurta, moustache, measuring tape.
 - **Isha** (`ISHA_DB`, blue top / red lehenga), her sister **Ritu** (`RITU_DB`, pink top / peach-gold lehenga) and **Mummy** (`MUMMY_DB`, green saree) (Do behnein ek lehenga, 2026-12-19).
+- **Tanya** (`TANYA_IR`, lilac co-ord / teal lehenga), her friend **Mahi** (`MAHI_IR`, grey hoodie) and renter **Riya** (`RIYA_IR`, in Tanya's teal lehenga) (Insta no repeat, 2026-12-19).
