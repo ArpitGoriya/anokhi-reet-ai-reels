@@ -110,6 +110,9 @@ function person(id, o = {}) {
     [...Array(6)].map((_, i) => { const y = -236 + i * 42, w = tw - (wb - 14) * (y + 236) / 236 - 10; return `<path d="M${-w},${y} H${w}" stroke="${o.checks}" stroke-width="7" opacity=".55"/>`; }).join('');
   if (o.wide) s += `<path d="M-60,-120 Q0,-60 60,-120 Q70,-40 0,-20 Q-70,-40 -60,-120 Z" fill="${topD}" opacity=".35"/>`;
   if (o.apron) s += `<path d="M-62,-200 L62,-200 L72,0 L-72,0 Z" fill="${o.apron}" stroke="${OL}" stroke-width="${OW}"/>`;
+  // vest: colour, a sleeveless Nehru-style waistcoat over the kurta, open in a V with gold buttons (Wedding tax, 2026-12-18)
+  if (o.vest) s += [-1, 1].map(k => `<path d="M${k * (tw - 16)},-214 Q${k * (tw - 14)},-252 ${k * 52},-258 L${k * 12},-150 L${k * 10},4 L${k * (tw - wb - 4)},4 Z" fill="${o.vest}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`).join('') +
+    [-120, -80, -40].map(y => `<circle cx="-18" cy="${y}" r="6" fill="${C.gold}" stroke="${OL}" stroke-width="2"/>`).join('') + `<path d="M${-tw + 40},-60 h40 M${tw - 80},-60 h40" stroke="${OL}" stroke-width="4" opacity=".5"/>`;
   // hoodie: an oversized hoodie: hood round the neck, drawstrings, a front pocket; use with sleeveTo: 1 (Ex ki shaadi, 2026-12-09)
   if (o.hoodie) s += `<path d="M-96,-250 Q-100,-300 -40,-296 L40,-296 Q100,-300 96,-250 Q50,-226 0,-226 Q-50,-226 -96,-250 Z" fill="${topD}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<path d="M-20,-232 V-160 M20,-232 V-160" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/><circle cx="-20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/><circle cx="20" cy="-156" r="6" fill="#FFFDF7" stroke="${OL}" stroke-width="2"/>` +
