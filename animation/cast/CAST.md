@@ -195,3 +195,9 @@ functions, a vendor on the Anokhi Reet app.
 - **Krupa** (`KRUPA_MB`, teal kurti, open hair; royal-blue lehenga `BLUE_LEH_MB`), **Mummy** (`MUMMY_MB`, maroon saree, specs on a chain), **Papa** (`PAPA_MB`, white kurta), little brother **Harsh** (`HARSH_MB`, yellow t-shirt) and two renter girls (`RENTERS_MB`) (Mummy ko laga bech rahi, 2026-12-18).
 - **Krisha** (`KRISHA_K`, mustard kurti), **Mummy Jyotsnaben** (`JYOTSNA_K` .cotton plain saree / .royal purple silk with zari), **Sharda aunty** (`SHARDA_K`, pink silk, lots of jewellery) and **Meena aunty** (`MEENA_K`, green saree) (Mummy kitty queen, 2026-12-19).
 - **Nikhil** (`NIKHIL_KU`, black t-shirt / teal kurta, beard), friends **Harsh** (`HARSH_KU`, red t-shirt / yellow kurta, mustache) and **Dev** (`DEV_KU`, green t-shirt / purple kurta, specs) (15 kurte, 2026-12-19).
+
+## Wedding Tax (2026-12-18)
+
+- **Raju** (`WT_RAJU`): mid-20s, teal T-shirt, jeans; cheeky and smart.
+- **Behen** (`WT_BEHEN`, `.glam` pink lehenga): Raju's sister, mustard kurti, pink dupatta, braid.
+- **Dukandar** (`WT_DUKANDAR`): 50s lehenga-shop owner, mustard Nehru waistcoat (`vest`), white kurta, moustache, measuring tape.

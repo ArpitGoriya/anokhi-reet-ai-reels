@@ -1388,3 +1388,11 @@ const HARSH_KU = { home: dress(HARSH_KU_B, { top: '#D9473F', topD: '#B5362F', pa
 const DEV_KU_B = { male: true, hairStyle: 'quiff', glasses: true, skin: '#B57C55', skin2: '#9C6743', hair: '#1A120D' };
 const DEV_KU = { home: dress(DEV_KU_B, { top: '#3E9A5E', topD: '#2E7A48', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }), kurta: dress(DEV_KU_B, KU_KURTA('#7C5CC4', '#6247A3')) };
 const KURTA_RAINBOW = ['#C0262D', '#E8642C', '#E3A72F', '#F2C14E', '#3E9A5E', '#1E8C8A', '#1F6F8B', '#2F5FA8', '#5B2A86', '#7C5CC4', '#D63F7A', '#E86F8A', '#8C1F2E', '#FBFBF6', '#222428'];
+
+// ===== Wedding Tax (2026-12-18) =====
+// Raju: mid-20s, teal T-shirt and jeans, smart and a bit cheeky. Behen: his sister, mustard kurti, pink dupatta, braid.
+// The dukandar: 50s lehenga-shop owner, mustard Nehru waistcoat over a white kurta, moustache, measuring tape.
+const WT_RAJU = { male: true, hair: '#1E140F', skin: '#C98B62', skin2: '#B07550', top: '#1FA3A0', topD: '#16807D', pants: { c: '#3E64A8', d: '#2E4E88', hem: 30 } };
+const WT_BEHEN = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F', top: '#E5A82E', topD: '#C68A1C', pallu: '#F28BB4', border: '#F28BB4', drape: { c: '#F28BB4', b: '#E0609A' }, pants: { c: '#F6E7C8', d: '#E2CFA8', hem: 150 } };
+WT_BEHEN.glam = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, necklace: true, embroidery: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F', top: '#F06AA4', topD: '#D24E88', pallu: '#F8D36A', border: C.gold, skirt: { c: '#F06AA4', d: '#D24E88', b: C.gold, w: 240 } };
+const WT_DUKANDAR = { male: true, wide: true, mustache: true, tape: true, vest: '#C9962E', hair: '#5E5852', skin: '#B97A55', skin2: '#A0663F', top: '#FBF8F2', topD: '#E2DCD0', pants: { c: '#FBF8F2', d: '#E2DCD0', hem: 150 } };

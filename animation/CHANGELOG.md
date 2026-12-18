@@ -3,6 +3,16 @@
 Every reel adds at least one improvement to the engine or library and writes it here (newest first).
 See [GUIDE.md](GUIDE.md) section 8.
 
+
+## 2026-12-18: Wedding Tax (comic pop look)
+
+- `popBG(id, col, {noEdge, noShadow, sx, sw, floor})` + `popUpd`: flat comic backdrop in one bright colour (`POP.red/pink/yellow/mint/blue/peach`), turning white burst lines, a zig-zag edge, a blue floor shadow.
+- `lehengaGaliBG` / `lehengaGaliUpd`: a lehenga market lane with lehengas on rods, two rows of swaying bunting, SALE / NEW boards.
+- `cubbyShopBG(id, {sign})`: a lehenga shop's wall of cubbies with folded lehengas; `woodCounterSVG(y)`: a chunky shop counter.
+- `flipTagSVG(id, a, b)` + `tagFlip(id, k)`: a price tag that flips from one price to another.
+- `comicCaptionUpd(el, t, {tags, colors})`: the spoken line in a comic box (yellow / pink / blue, hard shadow) with a speaker tag; use with `noCap`.
+- Look option `vest` (Nehru waistcoat). Cast: WT_RAJU, WT_BEHEN (+.glam), WT_DUKANDAR.
+
 ## 2026-12-17: typewriter text for text-only reels (Almari se Kamai)
 
 - **New engine helper:** `typewriterUpd(el, t, {gold, until})` types the caption chunk being spoken into an HTML

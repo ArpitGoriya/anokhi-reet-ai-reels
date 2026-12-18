@@ -4094,3 +4094,78 @@ function kurtaRowSVG(id, cols, w = 560, sc = .5) {
   const n = cols.length; return `<path d="M${-w / 2},0 H${w / 2}" stroke="${C.woodDark}" stroke-width="8" stroke-linecap="round"/>` +
     cols.map((c, i) => `<g transform="translate(${-w / 2 + (i + .5) * w / n},0)"><g id="${id}-h${i}">${kurtaHangerSVG(c, sc, 'rgba(0,0,0,.25)')}</g></g>`).join('');
 }
+
+// ===== Wedding Tax (2026-12-18): comic pop look, lehenga market lane, cubby shop, comic caption box =====
+// popBG(id, col): a flat comic backdrop: one bright colour, white burst lines from (540, 900) (`${id}-burst` turns),
+// a black-and-white zig-zag edge on top (o.noEdge hides it), a light floor from y 1190 and a blue floor shadow ellipse under (540, 1190).
+const POP = { red: '#E2574C', pink: '#F7B6C2', yellow: '#F9D976', mint: '#A8E6C4', blue: '#A9D6F5', peach: '#FBD3B0' };
+function popBG(id, col = POP.yellow, o = {}) {
+  let s = `<rect y="-400" width="${W}" height="${H + 400}" fill="${col}"/><g id="${id}-burst" opacity=".28">` +
+    [...Array(24)].map((_, i) => { const a = i / 24 * Math.PI * 2, b = a + .07; return `<path d="M540,900 L${540 + Math.cos(a) * 1500},${900 + Math.sin(a) * 1500} L${540 + Math.cos(b) * 1500},${900 + Math.sin(b) * 1500} Z" fill="#fff"/>`; }).join('') + `</g>`;
+  s += `<rect y="1190" width="${W}" height="${H - 1190}" fill="${o.floor || '#D9D4CC'}"/><path d="M0,1190 H${W}" stroke="${OL}" stroke-width="6"/>`;
+  if (!o.noShadow) s += `<ellipse cx="${o.sx || 540}" cy="1196" rx="${o.sw || 300}" ry="34" fill="#1F3FD1"/>`;
+  if (!o.noEdge) s += `<rect width="${W}" height="36" fill="#141110"/>` + [...Array(28)].map((_, i) => `<path d="M${i * 40},36 l20,-20 l20,20 Z" fill="#fff"/>`).join('');
+  return s;
+}
+function popUpd(id, t) { tf($(id + '-burst'), 540, 900, 1, t * 6, 0, 0); }
+// lehengaGaliBG(id): a narrow lehenga market lane: shop fronts on both sides with bright lehengas hanging on rods,
+// colourful bunting across, round shop boards, a paved lane narrowing to a sunny end; `${id}-bunt` sways.
+function lehengaGaliBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#FCE9C8"/><path d="M380,400 H700 V1000 H380 Z" fill="#FFF6DE"/><circle cx="540" cy="560" r="120" fill="#FFE29A" opacity=".8"/>`;
+  s += `<path d="M0,1000 L380,1000 L700,1000 L${W},1000 L${W},${H} L0,${H} Z" fill="#D8C7AE"/><path d="M380,1000 L0,${H} M700,1000 L${W},${H} M540,1000 V${H}" stroke="#C4B08F" stroke-width="5"/>` +
+    [1080, 1200, 1360, 1560].map(y => `<path d="M0,${y} H${W}" stroke="#C4B08F" stroke-width="4"/>`).join('');
+  const cols = [['#E23D5A', '#B82540'], ['#F06AA4', '#D24E88'], ['#2E9E6A', '#1F7A4D'], ['#F2A93B', '#C9821E'], ['#7A4FA0', '#5D3A7E'], ['#1FA3A0', '#16807D'], ['#D9363E', '#A82028']];
+  [-1, 1].forEach(sd => {
+    const x0 = sd < 0 ? 0 : W, xi = sd < 0 ? 380 : 700;
+    s += `<path d="M${x0},120 L${xi},400 L${xi},1000 L${x0},1180 Z" fill="${sd < 0 ? '#E9B55A' : '#E08A5E'}" stroke="${OL}" stroke-width="${OW}"/>`;
+    s += `<path d="M${x0},230 L${xi},460" stroke="${OL}" stroke-width="10"/>`;
+    [0, 1, 2, 3].forEach(i => { const f = .12 + i * .21, x = x0 + (xi - x0) * f, y = 230 + (460 - 230) * f, sc = 1 - f * .55, c = cols[(i + (sd > 0 ? 3 : 0)) % cols.length];
+      s += `<g transform="translate(${x},${y + 40 * sc}) scale(${(sc * .62).toFixed(2)})">${lehengaHangerSVG('', { c: c[0], d: c[1], b: C.gold }, 1)}</g>`; });
+    s += `<g transform="translate(${x0 + (xi - x0) * .5},${sd < 0 ? 640 : 620})"><circle r="56" fill="#fff" stroke="${OL}" stroke-width="5"/><text y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${C.red}">${sd < 0 ? 'SALE' : 'NEW'}</text></g>`;
+  });
+  s += `<g id="${id}-bunt">` + [300, 360].map((y, j) => `<path d="M0,${y} Q540,${y + 90} ${W},${y}" fill="none" stroke="${OL}" stroke-width="3"/>` +
+    [...Array(14)].map((_, i) => { const x = 40 + i * 76, yy = y + 90 * (1 - Math.pow((x - 540) / 540, 2)) * .98; return `<path d="M${x - 22},${yy} L${x + 22},${yy} L${x},${yy + 40} Z" fill="${['#E23D5A', '#F9D976', '#1FA3A0', '#F06AA4', '#2E9E6A'][(i + j) % 5]}" stroke="${OL}" stroke-width="2"/>`; }).join('')).join('') + `</g>`;
+  return s;
+}
+function lehengaGaliUpd(id, t) { tf($(id + '-bunt'), 0, Math.sin(t * 2) * 4, 1); }
+// cubbyShopBG(id): a lehenga shop from inside: a warm yellow wall of wooden cubbies stacked with folded lehengas in
+// bright colours, a shop board on top (o.sign; false hides it), hanging tube lights, and a long wooden counter front from y 1060.
+function cubbyShopBG(id, o = {}) {
+  const cols = ['#E23D5A', '#F06AA4', '#2E9E6A', '#F2A93B', '#7A4FA0', '#1FA3A0', '#D9363E', '#F9D976', '#3E64A8'];
+  let s = `<rect width="${W}" height="${H}" fill="#F7D37C"/><rect x="40" y="300" width="1000" height="720" rx="10" fill="#9A6234" stroke="${OL}" stroke-width="${OW}"/>`;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+    const x = 60 + c * 196, y = 320 + r * 172;
+    s += `<rect x="${x}" y="${y}" width="180" height="156" rx="6" fill="#6E4223" stroke="${OL}" stroke-width="4"/>`;
+    for (let k = 0; k < 3; k++) { const col = cols[(r * 5 + c + k * 2) % cols.length]; s += `<rect x="${x + 16}" y="${y + 104 - k * 40}" width="148" height="38" rx="8" fill="${col}" stroke="${OL}" stroke-width="3"/><path d="M${x + 22},${y + 116 - k * 40} H${x + 158}" stroke="${C.gold}" stroke-width="4"/>`; }
+  }
+  if (o.sign !== false) s += `<g transform="translate(540,215)"><rect x="-330" y="-60" width="660" height="120" rx="16" fill="${C.red}" stroke="${OL}" stroke-width="${OW}"/><text y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="#FFF2DF">${o.sign || 'LEHENGA HOUSE'}</text></g>`;
+  s += [240, 840].map(x => `<rect x="${x - 80}" y="70" width="160" height="18" rx="9" fill="#fff" stroke="${OL}" stroke-width="3"/>`).join('');
+  return s;
+}
+// woodCounterSVG(y): a chunky wooden shop counter across the frame from y down (front panel with two inset boxes)
+function woodCounterSVG(y = 1060) {
+  return `<rect x="-20" y="${y}" width="${W + 40}" height="${H - y}" fill="#B9773E" stroke="${OL}" stroke-width="${OW}"/><rect x="-20" y="${y - 22}" width="${W + 40}" height="30" fill="#D9934E" stroke="${OL}" stroke-width="${OW}"/>` +
+    [60, 580].map(x => `<rect x="${x}" y="${y + 50}" width="440" height="200" rx="10" fill="none" stroke="#7E4A22" stroke-width="7"/>`).join('');
+}
+// flipTagSVG(id, a, b): a big swinging price tag on a string; tagFlip(id, k) flips it from text a to text b (k 0…1)
+function flipTagSVG(id, a, b) {
+  const face = (txt, col, k) => `<g id="${id}-${k}"><path d="M-130,-80 L90,-80 L150,0 L90,80 L-130,80 Z" fill="#fff" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><circle cx="92" cy="0" r="12" fill="${POP.yellow}" stroke="${OL}" stroke-width="4"/><text x="-26" y="22" text-anchor="middle" font-family="Inter" font-weight="900" font-size="62" fill="${col}">${txt}</text></g>`;
+  return `<g id="${id}"><path d="M104,0 Q180,-120 120,-260" fill="none" stroke="${OL}" stroke-width="4"/>${face(a, '#141110', 'a')}${face(b, C.red, 'b')}</g>`;
+}
+function tagFlip(id, k) { const e = clamp(k); tf($(id + '-a'), 0, 0, 1, 0, 0, 0, Math.max(.01, 1 - e * 2)); op($(id + '-a'), e < .5 ? 1 : 0); tf($(id + '-b'), 0, 0, 1, 0, 0, 0, Math.max(.01, e * 2 - 1)); op($(id + '-b'), e >= .5 ? 1 : 0); }
+// comicCaptionUpd(el, t, o): shows the caption chunk being spoken in a comic box (yellow / pink / blue in turn,
+// thick outline, hard dark shadow) with an optional small black speaker tag: o.tags = { c5: 'Raju', … },
+// o.colors = { c3: 'pink', … }. Words in *stars* are drawn red. Use with noCap: true.
+function comicCaptionUpd(el, t, o = {}) {
+  if (!el) return -1; let i = -1;
+  for (let k = 0; k < STARTS.length; k++) if (t >= STARTS[k]) i = k;
+  if (i < 0 || (o.until && t > o.until)) { el.innerHTML = ''; return -1; }
+  const id = CHUNKS[i][0], pal = { yellow: '#F9E15C', pink: '#F9B8D0', blue: '#9FD3F7' };
+  const col = pal[(o.colors && o.colors[id]) || ['yellow', 'pink', 'blue'][i % 3]], tag = o.tags && o.tags[id];
+  const k = clamp((t - STARTS[i]) / .22), sc = .6 + .4 * E.back(k);
+  const txt = CHUNKS[i][1].replace(/\*([^*]+)\*/g, `<span style="color:#C8102E">$1</span>`);
+  el.innerHTML = `<div style="display:inline-block;transform:scale(${sc.toFixed(3)}) rotate(${i % 2 ? 1.5 : -1.5}deg);transform-origin:50% 100%">` +
+    (tag ? `<div style="display:inline-block;background:#141110;color:#fff;font:800 30px Inter;padding:4px 16px;border-radius:8px;margin-bottom:8px">${tag}</div><br>` : '') +
+    `<div style="display:inline-block;background:${col};border:5px solid #141110;box-shadow:10px 10px 0 #141110;border-radius:10px;padding:16px 30px;font:900 56px/1.18 Inter;color:#141110;max-width:880px">${txt}</div></div>`;
+  return i;
+}

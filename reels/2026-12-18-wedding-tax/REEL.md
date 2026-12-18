@@ -1,6 +1,6 @@
 # Shaadi ki shopping ka "Wedding Tax" (2026-12-18)
 
-- **Status:** script approved (2026-12-18); voice take 1 (`output/male-wedding-tax-take1.mp3`) waiting for a listen
+- **Status:** voice take 1 approved; video 1 (high quality) rendered → `output/2026-12-18-wedding-tax-HQ.mp4`
 - **Voice:** male (one narrator voice that also says Raju's and the dukandar's quoted lines, like the reference)
 - **Length:** about 60-65 s (190 words)
 - **Source:** PDF "Anokhireet Wedding Tax Reel Script" + a WhatsApp reference (2026-12-18, 59 s: flat cartoon, a
@@ -43,12 +43,20 @@
 | 14 | Jiski shaadi aane wali hai, use abhi bhejo! Anokhi Reet app download karo... link bio mein. | Wedding venue at night, fairy lights: behen in a pink lehenga, Raju shows his phone with a thumbs up | CTA |
 | 15 | Aur jinki almari mein purana lehenga pada hai? List karo, kamao! Rent. Earn. Repeat. | Behen holds her old lehenga, coins rain from her phone; end card + follow card | Rent. Earn. Repeat. |
 
-## Added to the library (planned)
+## Added to the library
 
 - New sets: a lehenga market lane, a lehenga shop with a wall of cubbies, a comic "pop" backdrop (flat colour, burst
   lines, hazard edge, blue floor shadow). A comic caption box (yellow / pink / blue, dark shadow, speaker tag) that
   shows the line being spoken. Look option `vest` (Nehru waistcoat, added). New cast: Raju, behen, dukandar.
+  Names: `popBG/popUpd`, `lehengaGaliBG/lehengaGaliUpd`, `cubbyShopBG` (sign: false hides the board), `woodCounterSVG`,
+  `flipTagSVG/tagFlip`, `comicCaptionUpd`, cast `WT_RAJU`, `WT_BEHEN` (+`.glam`), `WT_DUKANDAR`.
+- Clearer picture: every scene is drawn 1.2x with the floor moved down to y 1500 (no caption bar at the bottom,
+  the comic box sits on top), so characters are bigger and the bottom isn't empty.
 
 ## Feedback rounds
 
 ## Lessons
+
+- With the caption in a box at the top, the usual floor at y 1190 left the bottom 40% empty: scale the scene
+  1.2x around the floor and move it to y 1500.
+- Big stickers and price tags at x > 760 get cut off once scaled: keep them within x 150-850.
