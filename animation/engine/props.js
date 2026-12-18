@@ -4312,7 +4312,7 @@ function returnsScreen(id, looks, names) {
     `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">Mere outfits 👗</text>`;
   looks.forEach((lk, i) => { const y = -270 + i * 250;
     s += `<g id="${id}-r${i}" opacity="0"><rect x="-230" y="${y}" width="460" height="224" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-214" y="${y + 14}" width="140" height="196" rx="14" fill="#F7E3D3"/>` +
-      `<g transform="translate(-144,${y + 40})">${lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
+      `<g transform="translate(-144,${y + 40})">${lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
       `<g transform="translate(10,${y + 112})"><rect x="-66" y="-26" width="132" height="52" rx="26" fill="${C.emerald}"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g>` +
       `<g id="${id}-w${i}" opacity="0" transform="translate(70,${y + 176})"><rect x="-136" y="-26" width="272" height="52" rx="26" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="${C.text}">↩️ Wapas aaya ✓</text></g></g>`; });
   return s;
@@ -4345,4 +4345,27 @@ function voiceNotePlay(id, t, t0, t1) {
     el.setAttribute('y', (-h / 2).toFixed(1)); el.setAttribute('height', h.toFixed(1)); el.setAttribute('fill', i / 18 < k ? C.tealDark : '#9FB7B1');
   }
   const ph = $(`${id}-ph`); if (ph) ph.setAttribute('cx', (x0 + k * gap * 17.5).toFixed(1));
+}
+
+// ===== Padosan aunty roz shaadi (2026-12-20) =====
+// societyCorridorBG(id, o): a housing-society corridor seen from the front: two flat doors side by side (roomDoorSVG,
+// ids `${id}-dA` left at x 90 and `${id}-dB` right at x 730, open them with doorOpen), a nameplate over each
+// (o.names = ['Shah', 'Kokila']), a marigold toran on each door, a window to the sky between them, a shoe rack and a
+// plant, a tiled floor at FLOOR. o.night dims the sky.
+function societyCorridorBG(id, o = {}) {
+  const names = o.names || ['Shah', 'Patel'];
+  let s = wallSVG('#EFE3CF', '#E2D2B8') + floorSVG('#B9A58A');
+  for (let c = 0; c < 10; c++) s += `<path d="M${c * 120},${FLOOR + 40} L${c * 120 - 60},${H}" stroke="#A8957A" stroke-width="3"/>`;
+  s += `<g transform="translate(540,470)"><rect x="-110" y="-120" width="220" height="240" rx="10" fill="${o.night ? '#2B3A67' : '#BFE3F2'}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<path d="M0,-120 V120 M-110,0 H110" stroke="${OL}" stroke-width="6"/><circle cx="50" cy="-60" r="${o.night ? 22 : 30}" fill="${o.night ? '#F2E3B0' : '#FFE08A'}"/></g>`;
+  [[90, 'dA', names[0]], [730, 'dB', names[1]]].forEach(([x, k, nm]) => {
+    s += roomDoorSVG(`${id}-${k}`, x, FLOOR, 260, 620) +
+      `<g transform="translate(${x + 130},${FLOOR - 680})"><rect x="-90" y="-26" width="180" height="52" rx="10" fill="#fff" stroke="${OL}" stroke-width="4"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${nm}</text></g>` +
+      `<g transform="translate(${x - 14},${FLOOR - 634})">` + [...Array(9)].map((_, i) => `<circle cx="${i * 36}" cy="${8 + Math.sin(i * 1.3) * 4}" r="14" fill="${i % 2 ? C.marigold : '#F27A2C'}" stroke="${OL}" stroke-width="2"/>`).join('') + `</g>`;
+  });
+  s += `<g transform="translate(480,${FLOOR + 20})"><rect x="-70" y="-90" width="140" height="90" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="4"/><path d="M-70,-45 H70" stroke="${OL}" stroke-width="3"/>` +
+    `<ellipse cx="-30" cy="-60" rx="24" ry="10" fill="#7A4E2D"/><ellipse cx="25" cy="-14" rx="24" ry="10" fill="#C0262D"/></g>` +
+    `<g transform="translate(640,${FLOOR + 20})"><path d="M-36,0 L-28,-70 H28 L36,0 Z" fill="#C46A3B" stroke="${OL}" stroke-width="4"/>` +
+    [-40, -10, 20, 45].map(a => `<path d="M0,-70 Q${a},-150 ${a * 1.6},-200" fill="none" stroke="#3E8E5E" stroke-width="12" stroke-linecap="round"/>`).join('') + `</g>`;
+  return s;
 }

@@ -1486,3 +1486,15 @@ const AUNTIES_ML = [
     { top: '#7A4FA0', topD: '#5D3A7E', pallu: '#7A4FA0', border: C.gold, skirt: { c: '#7A4FA0', d: '#5D3A7E', b: C.gold, w: 210, saree: true }, drape: { c: '#7A4FA0', b: C.gold } }),
   dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#3A2A20' },
     { top: '#E07A2E', topD: '#C0611A', pallu: '#E07A2E', border: C.gold, skirt: { c: '#E07A2E', d: '#C0611A', b: C.gold, w: 210, saree: true }, drape: { c: '#E07A2E', b: C.gold } })];
+
+// Padosan aunty roz shaadi (2026-12-20): Krisha (KRISHA_PA, rust kurti, open hair), neighbour Kokila aunty (KOKILA_PA,
+// purple saree, big bindi, phone), renters RENTERS_PA (a girl, a boy, an aunty). Krisha's Mummy reuses MUMMY_DB.
+const KRISHA_PA = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },
+  { top: '#B5532A', topD: '#94411E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const KOKILA_PA = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, necklace: true, earrings: true, sindoor: true, skin: '#B57C55', skin2: '#9C6743', hair: '#2A1A12' },
+  { top: '#6B3FA0', topD: '#522E7E', pallu: '#6B3FA0', border: C.gold, skirt: { c: '#6B3FA0', d: '#522E7E', b: C.gold, w: 215, saree: true }, drape: { c: '#6B3FA0', b: C.gold } });
+const RENTERS_PA = [RENTERS_MB[0],
+  dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, { top: '#3F7FBF', topD: '#2F66A0', pants: { c: '#3F4A5A', d: '#2E3744', hem: 20 } }),
+  dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#4A4540' },
+    { top: '#E0A526', topD: '#C08A16', pallu: '#E0A526', border: C.red, skirt: { c: '#E0A526', d: '#C08A16', b: C.red, w: 210, saree: true }, drape: { c: '#E0A526', b: C.red } })];
+const SHER_PA = { sherwani: true, c: '#F2E2C4', d: '#C9A24A' };

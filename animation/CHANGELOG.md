@@ -1079,3 +1079,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `voiceNoteSVG` + `voiceNotePlay` (chat voice-note bubble with moving wave bars and play head).
 - cast: `HETAL_ML` (.home / .suit), `MUMMY_ML`, `MUMMY_ML_BRIDE`, `RIYA_ML`, `AUNTIES_ML`, `VINTAGE_LEH_ML`.
 - Note: `brows` must be one of the real shapes (e.g. up, worry, angry); an unknown name like 'flat' stops the scene drawing.
+
+## 2026-12-20: Padosan aunty roz shaadi
+
+- props: `societyCorridorBG` (two flat doors with nameplates and torans, window, shoe rack, plant); `returnsScreen` draws sherwani / kurta cards.
+- cast: `KRISHA_PA`, `KOKILA_PA`, `RENTERS_PA`, `SHER_PA`.
+- Note: when a character walks inside a moving group, add the group's x to `atHand` (toScene ignores the parent offset), or held props stay behind.

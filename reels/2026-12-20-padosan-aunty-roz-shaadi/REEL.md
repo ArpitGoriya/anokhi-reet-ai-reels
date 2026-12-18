@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
   outfits… rent pe."; aunty's group message "Main bhi Anokhi Reet pe hoon!" → "Main bhi **us app** pe hoon! 😎";
   phone header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -63,6 +63,35 @@ Padosan ko tag karo · Comment RENT 👇
 ```
 
 **Pinned comment:** Apni society ki "Kokila aunty" ko tag karo 😂👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-pa-take1-tight.mp3` (53.2 s). Ending checked clean. Captions: 19, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-20-padosan-aunty-roz-shaadi.mp4`, 54.4 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–7.1 s | Society corridor, two doors ("Shah", "Kokila") with torans: a girl walks out of Krisha's door with a lehenga bag · Kokila aunty (purple saree) at her door, phone up, 😳 · big text "Padosan aunty ko laga hamare ghar ROZ shaadi hai 😂" |
+| 2 | 7.1–10.2 s | Krisha (rust kurti) winks · "Aunty ne kya kiya? End tak dekho 😂" |
+| 3 | 10.2–16.5 s | Tags "SOMVAAR / BUDHVAAR / SHUKRAVAAR": a girl (👗 bag), a boy (🤵 bag), an aunty in a yellow saree (🥻 bag) walk out of Krisha's door · Kokila aunty leans out of her door each time 👀 |
+| 4 | 16.5–22.9 s | Phone: group "🏢 Shanti Nagar Society": Kokila aunty "Inke ghar kuch toh chal raha hai! ROZ shaadi ka saamaan ja raha hai! 👀" · replies "😳", "Kya baat hai!", "Pata karo! 🕵️‍♀️" |
+| 5 | 22.9–25.8 s | Comments: "Haan, 2-3 😂", "Main hi hoon 🙈", "Har society mein 😭", "Mere saamne wali 👀" |
+| 6 | 25.8–29.8 s | "Agle din…": Kokila aunty at Krisha's door, arms crossed · "Sach batao… KISKI shaadi hai? 🧐" · Mummy (green saree) peeks behind Krisha |
+| 7 | 29.8–34.3 s | Krisha with the phone "? ? ?" "Mere outfits": Pink Lehenga, Cream Sherwani, Silk Saree, each "Rent ✓" · "Ghar ke saare outfits… RENT pe 📲" |
+| 8 | 34.3–36.7 s | Corridor: coin jar fills between them (no number), Kokila aunty 😮 · "Koi SHAADI nahi… bas KAMAAI 😎" |
+| 9 | 36.7–42.7 s | "Aunty… chup 😶" → Kokila aunty, shy · "Beta… mere paas bhi 10 SAREES hain. Kal photo kheenchne aa jaana 🙈" |
+| 10 | 42.7–46.7 s | Society group next day: Kokila aunty "🥻🥻🥻 Main bhi us APP pe hoon! 😎" · replies "😂😂", "Mujhe bhi batao!" |
+| 11 | 46.7–48.5 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 48.5–54.4 s | End card: Krisha (waving) and Kokila aunty (thumbs up) · comment box types RENT, logo · "Padosan ko tag karo 😂" |
+
+## Library additions
+
+- props: `societyCorridorBG(id, o)` (a society corridor with two flat doors, nameplates, torans, a window, shoe rack
+  and plant); `returnsScreen` cards now draw sherwanis and kurtas too.
+- cast: `KRISHA_PA`, `KOKILA_PA`, `RENTERS_PA`, `SHER_PA`.
 
 ## Teammate changes
 
