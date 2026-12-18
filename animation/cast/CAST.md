@@ -211,3 +211,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Pooja** (`POOJA_HB`, mustard kurti / wine wedding lehenga) and her husband **Karan** (`KARAN_HB`, white kurta, normal height); renters at the door `RENTERS_HB` (Husband shopping bags, 2026-12-20).
 - **Hetal** (`HETAL_ML`, green kurti / peach suit), her **Mummy** (`MUMMY_ML`, maroon saree, specs on a chain; `MUMMY_ML_BRIDE` as a young bride), **Riya** (`RIYA_ML`, vintage gold-red lehenga) and three aunties (`AUNTIES_ML`) (Mummy ka lehenga shaadi mein, 2026-12-20).
 - **Krisha** (`KRISHA_PA`, rust kurti), neighbour **Kokila aunty** (`KOKILA_PA`, purple saree, big bindi) and renters at the door (`RENTERS_PA`) (Padosan aunty roz shaadi, 2026-12-20).
+- **Meera** (`MEERA_FM`, sky-blue kurti) and her family of 8 in matching yellow-and-white haldi outfits (`FAMILY_FM`; Papa `PAPA_FM`, Mummy `MUMMY_FM` also have home clothes), plus a second family of 8 (`RENT_FAM_FM`) (Family matching haldi, 2026-12-20).

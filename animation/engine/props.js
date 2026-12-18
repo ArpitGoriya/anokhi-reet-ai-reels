@@ -4369,3 +4369,29 @@ function societyCorridorBG(id, o = {}) {
     [-40, -10, 20, 45].map(a => `<path d="M0,-70 Q${a},-150 ${a * 1.6},-200" fill="none" stroke="#3E8E5E" stroke-width="12" stroke-linecap="round"/>`).join('') + `</g>`;
   return s;
 }
+
+// ===== Family matching haldi (2026-12-20) =====
+// haldiSplashSVG(sc, col): a yellow haldi splash blob centred on (0,0) — pop it in with popIn
+function haldiSplashSVG(sc = 1, col = '#F6C64A') {
+  return `<g transform="scale(${sc})"><path d="M0,-60 Q30,-70 34,-38 Q66,-44 56,-10 Q86,6 56,28 Q66,60 30,52 Q14,82 -6,56 Q-36,78 -44,44 Q-80,40 -60,10 Q-86,-14 -54,-28 Q-62,-64 -26,-50 Q-20,-74 0,-60 Z" fill="${col}" opacity=".92"/>` +
+    [[70, -60, 10], [-84, -50, 8], [88, 50, 9], [-70, 70, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`).join('') + `</g>`;
+}
+// matchingRailSVG(n, col, col2): n matching kurtas on hangers in a row (for an almirahSVG's `${id}-inside`, 300 wide)
+function matchingRailSVG(n = 8, col = '#F2C94C', col2 = '#D9A92E') {
+  return `<path d="M-140,-470 H140" stroke="#C9A24A" stroke-width="8"/>` +
+    [...Array(n)].map((_, i) => `<g transform="translate(${-120 + i * (240 / (n - 1))},-470)">${kurtaHangerSVG(i % 2 ? '#FFF8EC' : col, .46, i % 2 ? '#E8DCC8' : col2)}</g>`).join('');
+}
+
+// outfitSetScreen(id, look, n, title): app screen listing n same outfits as tiles (2 per row) under one title, each
+// tile `${id}-t${i}` (hidden; show them in turn) with "Rent ✓". Mystery header with `${id}-real` to flip in. For kurtas
+// pass a look with kurta: true (or sherwani: true), else a lehenga look.
+function outfitSetScreen(id, look, n = 8, title = 'Family Haldi Set') {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="34" fill="${C.text}">${title} (${n}) ✨</text>`;
+  for (let i = 0; i < n; i++) { const x = -116 + (i % 2) * 232, y = -230 + (i / 2 | 0) * 172;
+    s += `<g id="${id}-t${i}" opacity="0"><rect x="${x - 108}" y="${y - 74}" width="216" height="160" rx="16" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<rect x="${x - 98}" y="${y - 64}" width="90" height="140" rx="10" fill="#FFF3D6"/><g transform="translate(${x - 53},${y - 56})">${look.kurta ? kurtaHangerSVG(i % 2 ? '#FFF8EC' : look.c, .4, i % 2 ? '#E8DCC8' : look.d) : look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .25) : lehengaHangerSVG('', look, .26)}</g>` +
+      `<g transform="translate(${x + 48},${y + 34})"><rect x="-50" y="-20" width="100" height="40" rx="20" fill="${C.emerald}"/><text y="8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#fff">Rent ✓</text></g>` +
+      `<text x="${x + 2}" y="${y - 24}" font-family="Inter" font-weight="800" font-size="20" fill="${C.text}">${i + 1}/${n}</text></g>`; }
+  return s;
+}

@@ -1085,3 +1085,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `societyCorridorBG` (two flat doors with nameplates and torans, window, shoe rack, plant); `returnsScreen` draws sherwani / kurta cards.
 - cast: `KRISHA_PA`, `KOKILA_PA`, `RENTERS_PA`, `SHER_PA`.
 - Note: when a character walks inside a moving group, add the group's x to `atHand` (toScene ignores the parent offset), or held props stay behind.
+
+## 2026-12-20: Family matching haldi
+
+- props: `haldiSplashSVG`, `matchingRailSVG` (matching kurtas on an almari rail), `outfitSetScreen` (n same outfits as tiles under one title).
+- cast: `FAMILY_FM` (8 in matching haldi outfits), `MEERA_FM`, `PAPA_FM`, `MUMMY_FM`, `RENT_FAM_FM`, `HALDI_KURTA_FM`.

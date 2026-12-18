@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
   the eight are listed and the **title** says "Family Haldi Set". On the phone they show as eight cards with that title.
   If the app does have sets, we can say "ek set mein" instead.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -65,6 +65,37 @@ Comment RENT 👇
 ```
 
 **Pinned comment:** Aapke ghar mein kis function mein sabne matching pehna tha? 👇
+
+## Voice
+
+- 2026-12-18: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-fm-take1-tight.mp3` (48.5 s). Ending checked clean. Captions: 17, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-20-family-matching-haldi.mp4`, 49.7 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–3.5 s | Haldi under a marigold arch: the family of 8 in matching yellow-and-white in one row, haldi splashes, a camera flash · big text "Poori family MATCHING… ab? 😂" |
+| 2 | 3.5–7.2 s | The photo freezes into a white frame · "8 log · 8 PEELE outfits 💛" |
+| 3 | 7.2–9.7 s | Home: the almari opens on a rail of 8 matching yellow-and-white kurtas · Meera (sky-blue kurti) · "8 matching… ALMARI mein 😂" |
+| 4 | 9.7–13.5 s | Meera holds up one yellow kurta · "Saath pehno? AJEEB 🙈" → "Akele pehno? 'HALDI wala' 😂" |
+| 5 | 13.5–17.8 s | Papa (olive shirt): "Inka karna KYA hai? 🤔" · Mummy (red saree): "Rakh do, kabhi kaam aayenge 🙂" |
+| 6 | 17.8–20.6 s | Meera, shrugging 🤷‍♀️ · "Kabhi… KAB? 🤔" |
+| 7 | 20.6–24.5 s | 💡 a panel shows another family in matching yellow at their haldi · "Har family ko MATCHING chahiye 💛" |
+| 8 | 24.5–30 s | Phone "? ? ?": "Family Haldi Set (8)", 8 kurta tiles appear one by one, each "Rent ✓" |
+| 9 | 30–33.8 s | Comments: "Haan, haldi mein 💛", "Sangeet mein 💃", "Kabhi nahi 😂", "Har function mein 🙈" |
+| 10 | 33.8–37.9 s | Notification "🔔 Booking ✓ · Family Haldi Set (8)" · a new family of 8 at their haldi in the same outfits, laughing, haldi splashes |
+| 11 | 37.9–43.1 s | Papa looks at their photo on his phone, Mummy laughs · "Hamare kurte… UNKI family photo mein. Wah! 😂" |
+| 12 | 43.1–45.2 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 45.2–49.7 s | End card: Papa, Meera and Mummy in the haldi outfits · comment box types RENT, logo |
+
+## Library additions
+
+- props: `haldiSplashSVG(sc, col)` (a yellow haldi splash), `matchingRailSVG(n)` (n matching kurtas on a rail for an
+  almari), `outfitSetScreen(id, look, n, title)` (app screen with n same outfits as tiles under one title).
+- cast: `FAMILY_FM` (8 in matching haldi outfits), `MEERA_FM`, `PAPA_FM`, `MUMMY_FM` (.haldi / .home), `RENT_FAM_FM`,
+  `HALDI_KURTA_FM`.
 
 ## Teammate changes
 

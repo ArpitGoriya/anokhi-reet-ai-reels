@@ -1498,3 +1498,32 @@ const RENTERS_PA = [RENTERS_MB[0],
   dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#4A4540' },
     { top: '#E0A526', topD: '#C08A16', pallu: '#E0A526', border: C.red, skirt: { c: '#E0A526', d: '#C08A16', b: C.red, w: 210, saree: true }, drape: { c: '#E0A526', b: C.red } })];
 const SHER_PA = { sherwani: true, c: '#F2E2C4', d: '#C9A24A' };
+
+// Family matching haldi (2026-12-20): Meera (MEERA_FM .home sky-blue kurti / .haldi), and the family in matching
+// yellow-and-white haldi outfits FAMILY_FM (8: Papa, Mummy, Chacha, Chachi, Meera, Bhai, cousin boy, cousin girl —
+// PAPA_FM, MUMMY_FM are .haldi / .home), and a second family RENT_FAM_FM (8) in the same outfits.
+const HALDI_M_FM = { top: '#F2C94C', topD: '#D9A92E', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+const HALDI_F_FM = { top: '#F2C94C', topD: '#D9A92E', embroidery: true, pallu: '#FFF8EC', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } };
+const FM_BASES = [
+  { male: true, wide: true, hairStyle: 'short', glasses: true, mustache: true, skin: '#B57C55', skin2: '#9C6743', hair: '#4A4540' },   // Papa
+  { hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' },        // Mummy
+  { male: true, hairStyle: 'short', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A12' },                                   // Chacha
+  { hairStyle: 'bun', bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },   // Chachi
+  { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' },                  // Meera
+  { male: true, hairStyle: 'quiff', skin: '#BF8661', skin2: '#A66F4C', hair: '#140D09' },                                                // Bhai
+  { male: true, hairStyle: 'short', skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' },                                                // cousin boy
+  { hairStyle: 'braid', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }];                                           // cousin girl
+const FAMILY_FM = FM_BASES.map(b => dress(b, b.male ? HALDI_M_FM : HALDI_F_FM));
+const MEERA_FM = { home: dress(FM_BASES[4], { top: '#7FB8E0', topD: '#5E9CC6', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }), haldi: FAMILY_FM[4] };
+const PAPA_FM = { haldi: FAMILY_FM[0], home: dress(FM_BASES[0], { top: '#8A9A5B', topD: '#6F7E46', buttons: true, pants: { c: '#E8DCC8', d: '#D3C4A8', hem: 20 } }) };
+const MUMMY_FM = { haldi: FAMILY_FM[1], home: dress(FM_BASES[1], { top: '#C0262D', topD: '#97151B', pallu: '#C0262D', border: C.gold, skirt: { c: '#C0262D', d: '#97151B', b: C.gold, w: 210, saree: true }, drape: { c: '#C0262D', b: C.gold } }) };
+const RENT_FAM_FM = [
+  { male: true, wide: true, hairStyle: 'short', mustache: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#3A2A20' },
+  { hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, skin: '#C08460', skin2: '#A86E4E', hair: '#4A4540' },
+  { male: true, hairStyle: 'quiff', beard: true, skin: '#D19A72', skin2: '#BD8460', hair: '#140D09' },
+  { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' },
+  { hairStyle: 'braid', earrings: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A12' },
+  { male: true, hairStyle: 'short', glasses: true, skin: '#BF8661', skin2: '#A66F4C', hair: '#1E140F' },
+  { male: true, hairStyle: 'quiff', skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' },
+  { hairStyle: 'bun', earrings: true, bindi: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#1A120D' }].map(b => dress(b, b.male ? HALDI_M_FM : HALDI_F_FM));
+const HALDI_KURTA_FM = { kurta: true, c: '#F2C94C', d: '#D9A92E' };
