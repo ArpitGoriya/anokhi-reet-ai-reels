@@ -2528,7 +2528,7 @@ function photoChatScreen(id, photo, name, msg = [], o = {}) {
 function photoOpen(id, k) { const m = $(`${id}-phm`); if (m) m.setAttribute('height', Math.max(.01, 536 * k)); }
 // listScreen(id, look, title): the app's "list your outfit" screen for phoneSVG(…, 560, 1000, inner): "? ? ?" header
 // (`${id}-real` hidden real header to flip in), four steps Photo/Size/Rent/Ready (`${id}-s0..3`, hidden) and a listing
-// card (`${id}-card`, hidden) with the lehenga (`look` as for lehengaHangerSVG), two title lines and "Rent par ✓"; look.sherwani: true draws a sherwani (look.c / look.d) instead.
+// card (`${id}-card`, hidden) with the lehenga (`look` as for lehengaHangerSVG), two title lines and "Rent par ✓"; look.sherwani: true draws a sherwani (look.c / look.d) instead; look.kurta: true draws a men's kurta (15 kurte, 2026-12-19).
 function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
   const steps = [['📷', 'Photo'], ['📏', 'Size'], ['🏷️', 'Rent'], ['✅', 'Ready']];
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
@@ -2538,7 +2538,7 @@ function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
       `<text x="-202" y="${y + 12}" font-size="34">${e}</text><text x="-144" y="${y + 12}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${l}</text>` +
       `<circle cx="192" cy="${y}" r="21" fill="${C.emerald}"/><path d="M181,${y} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
   s += `<g id="${id}-card" opacity="0"><rect x="-230" y="86" width="460" height="340" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
-    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4) : lehengaHangerSVG('', look, .42)}</g>` +
+    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.kurta ? kurtaHangerSVG(look.c, .62, look.d) : look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4) : lehengaHangerSVG('', look, .42)}</g>` +
     `<text x="-12" y="180" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[0]}</text><text x="-12" y="222" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[1]}</text>` +
     `<g transform="translate(98,340)"><rect x="-100" y="-32" width="200" height="64" rx="32" fill="${C.emerald}"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">Rent par ✓</text></g></g>`;
   return s;
@@ -4074,4 +4074,23 @@ function queenSashSVG(text = 'Kitty Queen 👑') {
 function samosaPlateSVG() {
   const sam = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-26,14 L0,-26 L26,14 Z" fill="#E6A64A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-12,6 L0,-12 L12,6" fill="none" stroke="#C9822E" stroke-width="3"/></g>`;
   return `<ellipse rx="84" ry="26" fill="#fff" stroke="${OL}" stroke-width="5"/>` + sam(-34, -18, -8) + sam(30, -18, 10) + sam(0, -30, 0);
+}
+
+// ===== 15 kurte (2026-12-19) =====
+// beanBagSVG(col, sc): a slouchy bean bag, bottom centre at (0,0)
+function beanBagSVG(col = '#E8642C', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-150,0 Q-180,-120 -90,-170 Q0,-210 90,-170 Q180,-120 150,0 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-90,-60 Q0,-110 90,-60" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="8" stroke-linecap="round"/></g>`;
+}
+// boysRoomBG(id): homeBG plus a posters wall (made-up abstract posters, no names) and a bean bag at the right
+function boysRoomBG(id) {
+  const poster = (x, y, w, h, bg, fg, r) => `<g transform="translate(${x},${y}) rotate(${r})"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="${bg}" stroke="${OL}" stroke-width="5"/>` +
+    `<circle cy="${-h * .1}" r="${w * .24}" fill="${fg}"/><rect x="${-w * .32}" y="${h * .22}" width="${w * .64}" height="14" rx="7" fill="${fg}"/></g>`;
+  return homeBG(id, { noShelf: true, noClock: true }) + poster(520, 520, 150, 200, '#22313F', '#F2C14E', -3) + poster(720, 500, 130, 170, '#C0262D', '#FBFBF6', 4) +
+    poster(900, 540, 150, 190, '#1E8C8A', '#E8642C', -2) + `<g transform="translate(900,${FLOOR + 30})">${beanBagSVG('#E8642C', .9)}</g>`;
+}
+// kurtaRowSVG(cols, w, sc): a rail of kurtas on hangers spread over width w, rail centred at (0,0); `${id}-h${i}` per kurta
+function kurtaRowSVG(id, cols, w = 560, sc = .5) {
+  const n = cols.length; return `<path d="M${-w / 2},0 H${w / 2}" stroke="${C.woodDark}" stroke-width="8" stroke-linecap="round"/>` +
+    cols.map((c, i) => `<g transform="translate(${-w / 2 + (i + .5) * w / n},0)"><g id="${id}-h${i}">${kurtaHangerSVG(c, sc, 'rgba(0,0,0,.25)')}</g></g>`).join('');
 }

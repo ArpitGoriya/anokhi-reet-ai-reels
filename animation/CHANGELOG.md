@@ -1027,3 +1027,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `queenSashSVG(text)` (a "Kitty Queen" sash for a standing figure), `samosaPlateSVG()`.
 - cast: `KRISHA_K`, `JYOTSNA_K` (.cotton / .royal), `SHARDA_K`, `MEENA_K`.
+
+## 2026-12-19: 15 kurte
+
+- props: `boysRoomBG`, `beanBagSVG`, `kurtaRowSVG`; `listScreen` takes `look.kurta: true` (men's kurta on the listing card).
+- cast: `NIKHIL_KU`, `HARSH_KU`, `DEV_KU` (.home / .kurta), `KU_KURTA`, `KURTA_RAINBOW`.

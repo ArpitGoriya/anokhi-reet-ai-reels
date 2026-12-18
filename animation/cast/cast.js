@@ -1377,3 +1377,14 @@ const SHARDA_K = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: tru
   { top: '#D63F7A', topD: '#B02C62', pallu: '#D63F7A', border: C.gold, skirt: { c: '#D63F7A', d: '#B02C62', b: C.gold, w: 210, saree: true }, drape: { c: '#D63F7A', b: C.gold } });
 const MEENA_K = dress({ hairStyle: 'bun', bindi: true, bangles: true, earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' },
   { top: '#2F8A4E', topD: '#22693A', pallu: '#2F8A4E', border: C.gold, skirt: { c: '#2F8A4E', d: '#22693A', b: C.gold, w: 205, saree: true }, drape: { c: '#2F8A4E', b: C.gold } });
+
+// 15 kurte (2026-12-19): narrator Nikhil (NIKHIL_KU .home black t-shirt / .kurta), friends Harsh (HARSH_KU) and Dev (DEV_KU),
+// each with .home (t-shirt) and .kurta (a kurta from Nikhil's rainbow almari) looks.
+const KU_KURTA = (c, d) => ({ top: c, topD: d, embroidery: true, buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const NIKHIL_KU_B = { male: true, hairStyle: 'quiff', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' };
+const NIKHIL_KU = { home: dress(NIKHIL_KU_B, { top: '#222428', topD: '#111214', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }), kurta: dress(NIKHIL_KU_B, KU_KURTA('#1F6F8B', '#165870')) };
+const HARSH_KU_B = { male: true, hairStyle: 'short', mustache: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const HARSH_KU = { home: dress(HARSH_KU_B, { top: '#D9473F', topD: '#B5362F', pants: { c: '#4A4540', d: '#36322E', hem: 20 } }), kurta: dress(HARSH_KU_B, KU_KURTA('#E3A72F', '#C68B1C')) };
+const DEV_KU_B = { male: true, hairStyle: 'quiff', glasses: true, skin: '#B57C55', skin2: '#9C6743', hair: '#1A120D' };
+const DEV_KU = { home: dress(DEV_KU_B, { top: '#3E9A5E', topD: '#2E7A48', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }), kurta: dress(DEV_KU_B, KU_KURTA('#7C5CC4', '#6247A3')) };
+const KURTA_RAINBOW = ['#C0262D', '#E8642C', '#E3A72F', '#F2C14E', '#3E9A5E', '#1E8C8A', '#1F6F8B', '#2F5FA8', '#5B2A86', '#7C5CC4', '#D63F7A', '#E86F8A', '#8C1F2E', '#FBFBF6', '#222428'];

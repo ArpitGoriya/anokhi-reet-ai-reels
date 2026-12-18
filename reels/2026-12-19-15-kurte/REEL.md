@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-18
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -26,7 +26,7 @@
   header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - **No ₹ amount:** "₹7,500 · Udaharan" dropped; the scene shows 🔔 bookings and a happy wallet instead.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-18)
 
 Script: [script.txt](script.txt)
 
@@ -62,6 +62,36 @@ Comment RENT 👇 Us dost ko tag karo
 ```
 
 **Pinned comment:** Bhai log, aapke paas kitne kurte hain jo sirf ek shaadi mein pehne? 😂👇
+
+## Voice
+
+- 2026-12-18: male voice (Sadachbia, first-choice model gemini-3.1-flash-tts-preview), take 1; pauses tightened to
+  0.35 s → `output/male-15k-take1-tight.mp3` (43.1 s). Ending checked clean.
+- Captions: 16; automatic timing matched 77 of 136 words, so all starts were set by hand from the pauses and a
+  transcript.
+
+## Video storyboard (video 1: `output/2026-12-19-15-kurte.mp4`, 44.4 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–4.6 s | Boys' room (posters, bean bag): Nikhil (black t-shirt) by an open wardrobe with a rainbow rail of 15 kurtas · "👕 15 KURTE 😅" · big text "Har shaadi naya KURTA… ab 15 😅" |
+| 2 | 4.6–9.1 s | Three quick weddings (marigold, pink, blue), a new kurta each time (red, green, yellow) · "Dost ki 🤵", "Cousin ki 👨‍👩‍👧", "Office wale ki 💼" → "Har baar NAYA kurta 😅" |
+| 3 | 9.1–11.4 s | A "📸 Photos" group photo on the phone · 🙈 · "Pichla wala sabne DEKH liya 📸" |
+| 4 | 11.4–14.4 s | Harsh (red t-shirt) by the bean bag · "Bhai, tu toh KURTA SHOP khol le 😂" |
+| 5 | 14.4–18.7 s | Nikhil laughs, 💡 · thought cloud "Shop nahi… RENT 😎" |
+| 6 | 18.7–22.6 s | A small cupboard with 3 kurtas "3 rakho 🖤" · phone "? ? ?": Photo → Size → Rent → Ready, the kurta card "Rent par ✓" · "✅ 12 kurte list" |
+| 7 | 22.6–24.8 s | "Aur phir MAZEDAAR cheez hui 😂" |
+| 8 | 24.8–29.9 s | "🔔 Booking ✓ · Harsh" — Harsh walks in waving sheepishly · "🔔 Booking ✓ · Dev" — Dev (green t-shirt, specs) peeks in at the door · "Dost hi CUSTOMER 😂" |
+| 9 | 29.9–34.7 s | "Bhai log, kitne kurte 1 baar pehne? 👇" · "10+ 😅", "Har shaadi ka 1 🙈", "Bas 2 😎", "Gin nahi sakta 😂" |
+| 10 | 34.7–38.0 s | Pink wedding: Harsh (yellow), Nikhil (teal) and Dev (purple) in Nikhil's kurtas, thumbs up · "Mere kurte… doston ki SHAADIYON mein 🤵" → "Kamaai… meri JEB mein 😎" |
+| 11 | 38.0–40.0 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ (the kurta listing) |
+| 12 | 40.0–44.4 s | The three friends in kurtas, Nikhil waving · comment box types RENT, logo · "Ladke bhi apne kurte rent pe do 🤵" |
+
+## Library additions
+
+- props: `boysRoomBG(id)` (made-up posters, bean bag), `beanBagSVG(col, sc)`, `kurtaRowSVG(id, cols, w, sc)` (a
+  swinging rail of kurtas); `listScreen` now takes `look.kurta: true` to show a men's kurta on the listing card.
+- cast: `NIKHIL_KU`, `HARSH_KU`, `DEV_KU` (each .home / .kurta), `KU_KURTA(c, d)`, `KURTA_RAINBOW` (15 colours).
 
 ## Teammate changes
 
