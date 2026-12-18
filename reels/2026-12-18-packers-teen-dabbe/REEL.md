@@ -95,4 +95,6 @@ Comment RENT 👇
 
 ## Feedback
 
+- 2026-12-18 (fix): the tense 'grit' mouth didn't exist, so there was no mouth during Nidhi's embarrassed moments in the opening and when she hides her face; the library now has it. Re-rendered → `output/2026-12-18-packers-teen-dabbe-v2.mp4`.
+
 (waiting)

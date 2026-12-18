@@ -100,4 +100,6 @@ Comment RENT 👇
 
 ## Feedback
 
+- 2026-12-18 (fix): the tense 'grit' mouth didn't exist, so there was no mouth during the almari-door push at the start and Pooja pushing the door shut; the library now has it. Re-rendered → `output/2026-12-18-doosri-almari-v2.mp4`.
+
 (waiting)
