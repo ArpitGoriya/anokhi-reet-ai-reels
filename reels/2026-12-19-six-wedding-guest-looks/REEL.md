@@ -1,8 +1,8 @@
 # 6 Wedding Guest Looks: sab RENT par! (2026-12-19)
 
 - **Status:** video 1 (high quality) rendered → `output/2026-12-19-six-wedding-guest-looks-HQ.mp4`
-- **Voice:** none; the music from the teammate's own video (`output/six-wedding-guest-looks-music.mp3`, taken from
-  their `lehenga.mp4`)
+- **Voice:** female (round 1: "i want voice as per our reference video"); video 1 used only the music from the
+  teammate's own video
 - **Length:** 29 s, same cuts as the teammate's video
 - **Source:** the teammate's video `lehenga.mp4` (6 real looks: title, one look per beat with "Available on Rent", a
   numbered grid, a "Follow & Comment LOOK" end card) + a WhatsApp reference (2026-12-19 12.24: the same kind of
@@ -40,6 +40,11 @@ Each look: the girl slides in from the right, poses and sways; ✦ sparkles twin
 - cast.js: `WG_BASE` + `WG_LOOKS[0..5]` (the six looks).
 
 ## Feedback rounds
+
+- **Round 1 (2026-12-19): "great but i want voice as per our referance video".** The reference has a casual female
+  voice naming each outfit ("…ise kehte hain Wine Cape Lehenga Set… aur ye hai…") and ending "follow karke comment
+  karo". New script (`script.txt`, female, ~70 words): one line per beat, the same pattern; the beats retime to the
+  voice. Waiting for approval.
 
 ## Lessons
 
