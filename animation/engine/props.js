@@ -4489,3 +4489,42 @@ function matchCardSVG(av1, av2, label = 'PERFECT MATCH', head = 'NEW MATCH') {
     `<path transform="translate(0,4) scale(.9)" d="M0,30 C-20,14 -46,0 -46,-22 C-46,-40 -28,-48 -16,-44 C-8,-41 -3,-36 0,-30 C3,-36 8,-41 16,-44 C28,-48 46,-40 46,-22 C46,0 20,14 0,30 Z" fill="#E0182E"/>` +
     `<rect x="-170" y="98" width="340" height="56" rx="28" fill="#F9C93A"/><text y="136" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#141110">${label}</text>`;
 }
+
+// ===== 6 Wedding Guest Looks (2026-12-19): illustrated lookbook on cream with lotus flowers =====
+// lotusSVG(sc, open): one pink lotus flower (petals in two pinks, a gold centre); lotusCornerSVG(id, flip): a cluster of
+// lotuses with long thin stems and buds for a corner (flip = -1 mirrors it); the group `${id}` can be swayed.
+function lotusSVG(sc = 1, open = 1) {
+  const pet = (r, c, len, wd) => `<path transform="rotate(${r})" d="M0,0 Q${-wd},${-len * .55} 0,${-len} Q${wd},${-len * .55} 0,0 Z" fill="${c}" stroke="#D9668F" stroke-width="2"/>`;
+  return `<g transform="scale(${sc})">` + [-62, 62].map(r => pet(r * open, '#F7B7CC', 70, 26)).join('') + [-34, 34].map(r => pet(r * open, '#F49AB8', 82, 28)).join('') + pet(0, '#F7B7CC', 92, 30) +
+    `<path d="M-30,-6 Q0,10 30,-6" stroke="#E68AA8" stroke-width="3" fill="none"/><ellipse cy="-14" rx="12" ry="7" fill="#F2C14E"/></g>`;
+}
+function lotusCornerSVG(id, flip = 1) {
+  const stem = (x1, y1, x2, y2) => `<path d="M${x1},${y1} Q${(x1 + x2) / 2 + 30},${(y1 + y2) / 2} ${x2},${y2}" stroke="#7FA05A" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const bud = `<path d="M0,0 Q-16,-26 0,-50 Q16,-26 0,0 Z" fill="#F49AB8" stroke="#D9668F" stroke-width="2"/>`;
+  return `<g id="${id}" transform="scale(${flip},1)">` + stem(0, 0, 120, -250) + stem(30, 0, 220, -150) + stem(-10, 0, 40, -330) + stem(60, 0, 300, -60) +
+    `<g transform="translate(120,-250) rotate(-10)">${lotusSVG(1.1)}</g><g transform="translate(220,-150) rotate(15)">${lotusSVG(.8, .8)}</g>` +
+    `<g transform="translate(40,-330) rotate(-6)">${bud}</g><g transform="translate(300,-60) rotate(30) scale(.8)">${bud}</g></g>`;
+}
+// lookBookBG(id): the cream page with lotus corners (top-left hanging down, bottom-right growing up) and a soft glow
+// behind the figure; lookBookUpd(id, t) sways the flowers gently
+function lookBookBG(id) {
+  return `<rect width="${W}" height="${H}" fill="#FBF1EA"/><radialGradient id="${id}-g"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><ellipse cx="540" cy="1000" rx="520" ry="700" fill="url(#${id}-g)"/>` +
+    `<g transform="translate(-60,330) rotate(12) scale(.8)">${lotusCornerSVG(id + '-tl')}</g>` +
+    `<g transform="translate(1110,1920)">${lotusCornerSVG(id + '-br', -1)}</g>`;
+}
+function lookBookUpd(id, t) { tf($(id + '-tl'), 0, 0, 1, Math.sin(t * 1.3) * 2.5); const br = $(id + '-br'); if (br) br.setAttribute('transform', `scale(-1,1) rotate(${Math.sin(t * 1.1 + 1) * 2.5})`); }
+// lookTitleHTML(n, l1, l2, t0, top): "— LOOK 0n —" small label + a two-line maroon title (Inter bold italic) with
+// twinkling ✦ sparkles, popping in at t0 (seconds)
+function lookTitleHTML(n, l1, l2, t0, top = 250) {
+  return `<div style="position:absolute;left:540px;top:${top}px;width:900px;text-align:center" data-t="${(+t0).toFixed(2)}" data-k="drop">` +
+    (n ? `<div style="font:600 24px Inter;letter-spacing:6px;color:#B08A55">——  LOOK 0${n}  ——</div>` : '') +
+    `<div style="font:italic 700 66px/1.08 Inter;color:#7A0E1E;margin-top:6px"><span style="color:#D6A23A;font-size:40px;vertical-align:middle">✦ </span>${l1}<span style="color:#D6A23A;font-size:40px;vertical-align:middle"> ✦</span><br>${l2}</div></div>`;
+}
+// rentPillHTML(t0, top, text): the maroon "+ Available on Rent" pill
+function rentPillHTML(t0, top = 1640, text = 'Available on Rent') {
+  return `<div style="position:absolute;left:540px;top:${top}px" data-t="${(+t0).toFixed(2)}" data-k="pop"><span style="display:inline-block;white-space:nowrap;background:#890304;color:#FFF2DF;font:700 34px Inter;padding:14px 40px;border-radius:40px;box-shadow:0 6px 16px #89030440">✦ ${text}</span></div>`;
+}
+// archFrameSVG(w, h, fill): a soft arch frame (rounded top) with a thin gold line, for small look cards
+function archFrameSVG(w, h, fill = '#FFFFFF') {
+  const r = w / 2; return `<path d="M${-r},${h / 2} V${-h / 2 + r} A${r},${r} 0 0 1 ${r},${-h / 2 + r} V${h / 2} Z" fill="${fill}" stroke="#D6B47A" stroke-width="4"/>`;
+}

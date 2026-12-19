@@ -1560,3 +1560,20 @@ const PR_DIDI = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B
 // a gajra, a bindi and jhumkas. AK_MASCOT.glam: the dream lehenga look (pink with gold).
 const AK_MASCOT = { hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#E0A882', skin2: '#C98D68', hair: '#24160F', top: '#890304', topD: '#5E0203', pallu: '#F8D36A', border: '#F8D36A', drape: { c: '#F8D36A', b: '#D6A23A' }, skirt: { c: '#890304', d: '#5E0203', b: '#F8D36A', w: 240, pattern: 'polka', pc: '#F8D36A' } };
 AK_MASCOT.glam = Object.assign({}, AK_MASCOT, { top: '#F06AA4', topD: '#D24E88', drape: { c: '#F9C2DA', b: C.gold }, skirt: { c: '#F06AA4', d: '#D24E88', b: C.gold, w: 250, pattern: 'sequin', pc: '#FFE7A8' } });
+
+// ===== 6 Wedding Guest Looks (2026-12-19): one illustrated girl (long wavy open hair) in six Anokhi Reet looks =====
+const WG_BASE = { hairStyle: 'wavy', earrings: true, bangles: true, necklace: true, bindi: true, skin: '#E8B48F', skin2: '#D39B76', hair: '#3A2418' };
+const WG_LOOKS = [
+  // 1 Sunset Bandhani Lehenga: orange-to-pink bandhani skirt, red blouse, bandhani dupatta
+  Object.assign({}, WG_BASE, { top: '#C8102E', topD: '#9A0C22', sleeveTo: 1, drape: { c: '#F07A2A', b: C.gold }, skirt: { c: '#F5901E', ombre: '#D81B4A', d: '#C2581A', b: C.gold, w: 245, pattern: 'bandhani', pc: '#FFE9C9' } }),
+  // 2 Lemon Chikankari Lehenga: pale lemon with white chikan sprigs, sheer dupatta
+  Object.assign({}, WG_BASE, { top: '#F4EBBE', topD: '#E2D498', sleeveTo: .5, drape: { c: '#FBF5D2', b: '#E2C46A' }, skirt: { c: '#F7F0C8', ombre: '#EEE1A4', d: '#DCCB8A', b: '#E2C46A', w: 250, pattern: 'chikan', pc: '#FFFFFF' } }),
+  // 3 Blush Peplum Lehenga Set: embroidered blush peplum over a peach net skirt
+  Object.assign({}, WG_BASE, { hair: '#24160F', top: '#F2C4B8', topD: '#DFA89A', skirt: { c: '#EDA595', d: '#D88979', b: '#E8C9A0', w: 235, pattern: 'net', pc: '#FFFFFF', peplum: { c: '#F5D0C5', d: '#E0A797', pc: '#C9A66B' } } }),
+  // 4 Mehendi Green Lehenga: purple blouse and dupatta over a mehendi-green skirt with gold lines
+  Object.assign({}, WG_BASE, { top: '#5B2A6E', topD: '#43205A', drape: { c: '#6A3480', b: C.gold }, skirt: { c: '#6E8B2E', d: '#D6A23A', b: C.gold, w: 250 } }),
+  // 5 Royal Blue Anarkali Set: floor-length royal blue anarkali with a gold border, long sleeves
+  Object.assign({}, WG_BASE, { hair: '#24160F', top: '#1E3FA8', topD: '#162F80', sleeveTo: 1, drape: { c: '#2347B5', b: '#C9A35A' }, skirt: { c: '#1E3FA8', d: '#162F80', b: '#C9A35A', w: 215, pattern: 'border', pc: '#C9A35A' } }),
+  // 6 Ivory Jacket Anarkali: ivory anarkali with a navy embroidered jacket
+  Object.assign({}, WG_BASE, { top: '#F4EEDF', topD: '#E2D8C0', sleeveTo: 1, vest: '#1F2F7A', drape: { c: '#F8F3E6', b: '#C9A35A' }, skirt: { c: '#F4EEDF', d: '#E2D8C0', b: '#C9A35A', w: 230, pattern: 'border', pc: '#1F2F7A' } }),
+];

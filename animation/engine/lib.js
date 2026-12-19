@@ -95,6 +95,8 @@ function person(id, o = {}) {
   // a saree's long pallu hanging behind from the shoulder to the floor (look option drape: { c, b }) (Viral cousin)
   if (o.drape) s += `<path d="M70,-250 Q150,-60 170,372 L80,380 Q90,60 40,-250 Z" fill="${o.drape.c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M70,-250 Q150,-60 168,366" fill="none" stroke="${o.drape.b || C.gold}" stroke-width="9"/>`;
   // back hair
+  // 'wavy': long open wavy hair past the shoulders, with front locks over each shoulder (6 Wedding Guest Looks, 2026-12-19)
+  if (style === 'wavy') s += `<path d="M-94,-430 Q-132,-330 -112,-250 Q-136,-200 -112,-150 Q-128,-110 -100,-80 L100,-80 Q128,-110 112,-150 Q136,-200 112,-250 Q132,-330 94,-430 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   if (style === 'long' || style === 'braid') s += `<path d="M-92,-420 Q-120,-300 -96,-215 L96,-215 Q120,-300 92,-420 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}"/>`;
   if (style === 'braid') s += `<path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${hair}" stroke-width="24" stroke-linecap="round"/>`;
   // torso
@@ -173,6 +175,7 @@ function person(id, o = {}) {
   s += `<g id="${id}-head">`;
   if (style === 'bun' || style === 'greybun') s += `<circle cx="0" cy="-498" r="44" fill="${style === 'greybun' ? '#8F8A84' : hair}" stroke="${OL}" stroke-width="${OW}"/>`;
   if (style === 'bun' && o.gajra) s += `<path d="M-40,-520 Q0,-560 40,-520" fill="none" stroke="#FFF8EC" stroke-width="12" stroke-dasharray="2 11" stroke-linecap="round"/>`;
+  if (style === 'wavy') s += [-1, 1].map(k => `<path d="M${k * 78},-420 Q${k * 112},-360 ${k * 96},-300 Q${k * 82},-260 ${k * 102},-215 Q${k * 118},-175 ${k * 96},-130 L${k * 72},-136 Q${k * 92},-178 ${k * 78},-215 Q${k * 62},-262 ${k * 76},-305 Q${k * 90},-360 ${k * 62},-410 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW * .8}" stroke-linejoin="round"/>`).join('');
   if (style === 'pony') s += `<path d="M60,-470 Q130,-430 110,-330" fill="none" stroke="${OL}" stroke-width="44" stroke-linecap="round"/><path d="M60,-470 Q130,-430 110,-330" fill="none" stroke="${hair}" stroke-width="34" stroke-linecap="round"/>`;
   // ears
   for (const sx of [-1, 1]) {
@@ -288,13 +291,19 @@ function skirtSVG(sk, x, y, sc) {
   const c = sk.c || C.lehenga, d = sk.d || C.lehengaDark, b = sk.b || C.gold, h = sk.h || 330, w = sk.w || 235;
   if (sk.saree) return sareeSkirtSVG(sk, x, y, sc);
   let s = `<g transform="translate(${x},${y}) scale(${sc})">` + (sk.gid ? `<g id="${sk.gid}">` : '');
-  s += `<path d="M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
+  // sk.ombre: a second colour; the skirt fades from c (waist) to ombre (hem) (6 Wedding Guest Looks, 2026-12-19)
+  let fc = c; if (sk.ombre) { const gid = 'omb' + (SKIRT_N++); s += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="${c}"/><stop offset=".85" stop-color="${sk.ombre}"/></linearGradient></defs>`; fc = `url(#${gid})`; }
+  s += `<path d="M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z" fill="${fc}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   for (let i = -3; i <= 3; i++) if (i) s += `<path d="M${i * 20},6 Q${i * 34},${h * .6} ${i * 62},${h + 12}" stroke="${d}" stroke-width="5" fill="none" opacity=".7"/>`;
   // skirt patterns (sk.pattern): 'polka' dots, 'leheriya' diagonal waves, 'sequin' sparkles, 'border' a heavy wide
   // border band (Sangeet ka matching drama, 2026-12-01); sk.pc = pattern colour
   if (sk.pattern) {
     const id = 'skp' + (SKIRT_N++), pc = sk.pc || '#fff', shape = `M-92,0 C-140,${h * .45} -${w - 20},${h * .8} -${w},${h} Q0,${h + 34} ${w},${h} C${w - 20},${h * .8} 140,${h * .45} 92,0 Z`;
     let g = '';
+    // 'bandhani' tiny tie-dye dot clusters, 'chikan' white floral sprigs, 'net' soft tulle lines with tiny sparkles (2026-12-19)
+    if (sk.pattern === 'bandhani') for (let r = 0; r < 11; r++) for (let q = -9; q <= 9; q++) { const x = q * 28 + (r % 2) * 14, y = 18 + r * 30; g += `<g fill="${pc}"><circle cx="${x}" cy="${y}" r="3.2"/><circle cx="${x + 6}" cy="${y + 5}" r="2.4"/><circle cx="${x - 6}" cy="${y + 5}" r="2.4"/></g>`; }
+    if (sk.pattern === 'chikan') for (let r = 0; r < 6; r++) for (let q = -5; q <= 5; q++) { const x = q * 46 + (r % 2) * 23, y = 34 + r * 54; g += `<g transform="translate(${x},${y})" fill="none" stroke="${pc}" stroke-width="3" stroke-linecap="round"><path d="M0,10 V-6"/><ellipse cx="-6" cy="-8" rx="5" ry="3" transform="rotate(-30 -6 -8)"/><ellipse cx="6" cy="-8" rx="5" ry="3" transform="rotate(30 6 -8)"/><circle cy="-14" r="3"/></g>`; }
+    if (sk.pattern === 'net') { for (let k = -12; k <= 12; k++) g += `<path d="M${k * 8},0 Q${k * 16},${h * .6} ${k * 22},${h + 20}" stroke="${pc}" stroke-width="2.5" fill="none" opacity=".45"/>`; for (let i = 0; i < 40; i++) g += `<circle cx="${((i * 61) % 420) - 210}" cy="${30 + (i * 83) % (h - 40)}" r="3" fill="#fff" opacity=".8"/>`; }
     if (sk.pattern === 'polka') for (let r = 0; r < 7; r++) for (let q = -6; q <= 6; q++) g += `<circle cx="${q * 42 + (r % 2) * 21}" cy="${30 + r * 46}" r="9" fill="${pc}"/>`;
     if (sk.pattern === 'leheriya') for (let k = -8; k <= 8; k++) g += `<path d="M${k * 44 - 140},0 q30,${h * .25} 0,${h * .5} t0,${h * .5} t0,${h * .5}" transform="rotate(-28 ${k * 44} 0)" stroke="${pc}" stroke-width="12" fill="none" opacity=".85"/>`;
     if (sk.pattern === 'sequin') for (let i = 0; i < 70; i++) { const x = ((i * 53) % 440) - 220, y = 20 + ((i * 71) % (h - 30)); g += `<path d="M${x},${y - 7} L${x + 6},${y} L${x},${y + 7} L${x - 6},${y} Z" fill="${pc}" opacity="${.6 + (i % 3) * .15}"/>`; }
@@ -307,6 +316,10 @@ function skirtSVG(sk, x, y, sc) {
     s += `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".38" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
       `<g clip-path="url(#${id})"><rect x="${-w - 10}" y="-10" width="${2 * w + 20}" height="${h + 50}" fill="url(#${id}g)"/><g id="${sk.satin}"><path d="M-40,0 Q-70,${h * .5} -120,${h + 30} L-60,${h + 30} Q-30,${h * .5} -14,0 Z" fill="url(#${id}s)"/><path d="M40,0 Q70,${h * .5} 110,${h + 30} L80,${h + 30} Q50,${h * .5} 30,0 Z" fill="url(#${id}s)" opacity=".7"/></g></g>`; }
   s += `<path d="M-${w - 8},${h - 34} Q0,${h - 2} ${w - 8},${h - 34}" stroke="${b}" stroke-width="18" fill="none"/>`;
+  // sk.peplum: {c, d, pc}: a short flared peplum top over the skirt, embroidered dots in pc (2026-12-19)
+  if (sk.peplum) { const pp = sk.peplum, ph = h * .34; s += `<path d="M-90,-4 C-120,${ph * .5} -150,${ph * .8} -170,${ph} Q-110,${ph + 22} -56,${ph - 4} Q0,${ph + 26} 56,${ph - 4} Q110,${ph + 22} 170,${ph} C150,${ph * .8} 120,${ph * .5} 90,-4 Z" fill="${pp.c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    [-2, -1, 0, 1, 2].map(i => `<path d="M${i * 24},4 Q${i * 40},${ph * .6} ${i * 62},${ph + 6}" stroke="${pp.d || pp.c}" stroke-width="4" fill="none" opacity=".7"/>`).join('') +
+    [...Array(14)].map((_, i) => `<circle cx="${((i * 47) % 260) - 130}" cy="${16 + ((i * 29) % (ph - 20))}" r="4" fill="${pp.pc || C.gold}"/>`).join(''); }
   s += `<path d="M-${w - 2},${h - 6} Q0,${h + 26} ${w - 2},${h - 6}" stroke="${b}" stroke-width="6" fill="none" opacity=".9"/>`;
   for (let i = 0; i < 9; i++) { const k = (i - 4) / 4; s += `<circle cx="${k * (w - 60)}" cy="${h * .55 + Math.abs(k) * -14 + 20}" r="7" fill="${b}"/>`; }
   for (let i = 0; i < 6; i++) { const k = (i - 2.5) / 2.5; s += `<circle cx="${k * 120}" cy="${h * .28}" r="5.5" fill="${b}"/>`; }

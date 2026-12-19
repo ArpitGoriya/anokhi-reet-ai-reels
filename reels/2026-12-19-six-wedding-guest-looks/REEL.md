@@ -1,0 +1,47 @@
+# 6 Wedding Guest Looks: sab RENT par! (2026-12-19)
+
+- **Status:** video 1 (high quality) rendered → `output/2026-12-19-six-wedding-guest-looks-HQ.mp4`
+- **Voice:** none; the music from the teammate's own video (`output/six-wedding-guest-looks-music.mp3`, taken from
+  their `lehenga.mp4`)
+- **Length:** 29 s, same cuts as the teammate's video
+- **Source:** the teammate's video `lehenga.mp4` (6 real looks: title, one look per beat with "Available on Rent", a
+  numbered grid, a "Follow & Comment LOOK" end card) + a WhatsApp reference (2026-12-19 12.24: the same kind of
+  lookbook, but each outfit drawn as an illustrated girl on a cream page with pink lotus corners, a script title
+  with ✦ sparkles popping in above her, a grid of all looks, a cute "Follow & Comment" sticker).
+
+## Teammate changes
+
+- "As per the reference, make the final video": each of their 6 looks redrawn as our illustrated girl (long wavy open
+  hair) on a cream page with lotus flowers; the look's name pops in above her; their text kept word for word
+  (including the Gujarati line "તમે કયો look rent કરશો? 1–6 comment કરો"), their timing and their music.
+- Titles in Inter bold italic (brand: Inter only), not the reference's script font.
+
+## Storyboard
+
+| Time | On screen |
+|---|---|
+| 0-2 s | "6 ✦ Wedding Guest Looks / sab RENT par!" + three arch cards with girls fanning in |
+| 2-6 s | Look 01 Sunset Bandhani Lehenga (orange-to-pink bandhani, red blouse) |
+| 6-9 s | Look 02 Lemon Chikankari Lehenga (lemon with white chikan sprigs) |
+| 9-13 s | Look 03 Blush Peplum Lehenga Set (peplum over a peach net skirt) |
+| 13-16 s | Look 04 Mehendi Green Lehenga (purple blouse and dupatta) |
+| 16-20 s | Look 05 Royal Blue Anarkali Set |
+| 20-24 s | Look 06 Ivory Jacket Anarkali (navy jacket) |
+| 24-26 s | Grid of all six with numbers 1-6: "તમે કયો look rent કરશો? 1–6 comment કરો 👇" |
+| 26-29 s | Logo + "Follow & Comment "LOOK"" sticker with bows, "App link in bio · anokhireet.in", a bag bouncing |
+
+Each look: the girl slides in from the right, poses and sways; ✦ sparkles twinkle; "✦ Available on Rent" pill below.
+
+## Added to the library
+
+- lib.js: `hairStyle: 'wavy'` (long open wavy hair with front locks); skirt `ombre` (fade to a second colour);
+  skirt patterns `bandhani`, `chikan`, `net`; skirt `peplum` ({c, d, pc}).
+- props.js: `lotusSVG`, `lotusCornerSVG`, `lookBookBG`/`lookBookUpd`, `lookTitleHTML`, `rentPillHTML`, `archFrameSVG`.
+- cast.js: `WG_BASE` + `WG_LOOKS[0..5]` (the six looks).
+
+## Feedback rounds
+
+## Lessons
+
+- A lookbook reel can follow the teammate's own video cut for cut: set STARTS by hand (no voice), use their music
+  as the "voice" file.

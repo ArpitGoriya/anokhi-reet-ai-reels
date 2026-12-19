@@ -7,6 +7,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+
+## 2026-12-19: 6 Wedding Guest Looks (illustrated lookbook)
+
+- lib.js: `hairStyle: 'wavy'`; skirt `ombre`, patterns `bandhani` / `chikan` / `net`, `peplum`.
+- props.js: `lotusSVG`, `lotusCornerSVG`, `lookBookBG` / `lookBookUpd`, `lookTitleHTML`, `rentPillHTML`, `archFrameSVG`.
+- Cast `WG_BASE` + `WG_LOOKS` (six outfits).
+
 ## 2026-12-19: Aaj Koi Bina Outfit Nahi Jayega (mascot comment reel)
 
 - `sunburstBG` / `sunburstUpd`, `devCapHTML` (Devanagari caption box), `commentRowsHTML`, `yellowPillHTML`, `avatarSVG`, `matchCardSVG`.

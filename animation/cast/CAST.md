@@ -222,3 +222,7 @@ functions, a vendor on the Anokhi Reet app.
 ## Aaj Koi Bina Outfit Nahi Jayega (2026-12-19)
 
 - **Mascot girl** (`AK_MASCOT`, `.glam` pink lehenga): maroon-and-gold chaniya choli with gold dots, gold dupatta, bun with gajra.
+
+## 6 Wedding Guest Looks (2026-12-19)
+
+- **Lookbook girl** (`WG_LOOKS[0..5]` on `WG_BASE`): long wavy open hair; Sunset Bandhani, Lemon Chikankari, Blush Peplum, Mehendi Green lehengas, Royal Blue and Ivory Jacket anarkalis.
