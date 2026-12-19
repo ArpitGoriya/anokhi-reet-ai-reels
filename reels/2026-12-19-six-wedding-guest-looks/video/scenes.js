@@ -31,11 +31,11 @@ NAMES.forEach(([l1, l2], i) => {
   const a = 'c' + (i + 2), e = 'c' + (i + 3), id = 'g' + i, p = POSES[i];
   page(a, e, {
     svg: shadow(540, 1600, 260) + stand(id, WG_LOOKS[i], 540, GY, GS) + `<g id="sp${i}">${[[-330, 520], [320, 640], [-300, 1180], [330, 1080]].map(([x, y], j) => `<g transform="translate(${540 + x},${y})"><g id="sp${i}-${j}">${sparkleSVG(18 + (j % 2) * 8, '#E2B65A')}</g></g>`).join('')}</g>`,
-    html: lookTitleHTML(i + 1, l1, l2, T(a) + .7) + rentPillHTML(T(a) + 1.0),
+    html: lookTitleHTML(i + 1, l1, l2, T(a) + .4) + rentPillHTML(T(a) + .8),
     upd(t) { const k = E.out(clamp((t - T(a)) / .55)), x = lerp(1250, 540, k);
       toScene(id, { x: x, y: GY + Math.sin(t * 2.2) * 4, sc: GS });
       life(id, t, { mouth: 'smile', brows: 'norm', look: [Math.sin(t * .9) * .25, 0], L: p[0], R: p[1], hL: p[2], hR: p[3], tilt: p[4] + Math.sin(t * 1.6) * 2.5, sway: 1, seed: i });
-      for (let j = 0; j < 4; j++) { const q = (Math.sin(t * 3 + j * 1.7) + 1) / 2; op($('sp' + i + '-' + j), t > T(a) + .6 ? q : 0); tf($('sp' + i + '-' + j), 0, 0, .6 + q * .5, t * 40); } }
+      for (let j = 0; j < 4; j++) { const q = (Math.sin(t * 3 + j * 1.7) + 1) / 2; op($('sp' + i + '-' + j), t > T(a) + .4 ? q : 0); tf($('sp' + i + '-' + j), 0, 0, .6 + q * .5, t * 40); } }
   });
 });
 // grid: all six with numbers
