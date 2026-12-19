@@ -6,6 +6,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+
+## 2026-12-19: Aaj Koi Bina Outfit Nahi Jayega (mascot comment reel)
+
+- `sunburstBG` / `sunburstUpd`, `devCapHTML` (Devanagari caption box), `commentRowsHTML`, `yellowPillHTML`, `avatarSVG`, `matchCardSVG`.
+- Cast `AK_MASCOT` (+`.glam`).
+
 ## 2026-12-19: Pin Pe Lehenga Dikha (paper-texture explainer)
 
 - `paperBG(id, dark)`, `paperHeadHTML` + `paperHeadUpd` (FIG strip, small black + big red fill-in headline), `paperTagHTML`.

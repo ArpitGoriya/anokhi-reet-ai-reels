@@ -1554,3 +1554,9 @@ const PR_RIYA = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true
 PR_RIYA.glam = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, necklace: true, tikka: true, embroidery: true, skin: '#D99A72', skin2: '#BF7F58', hair: '#24160F', top: '#F06AA4', topD: '#D24E88', pallu: '#F8D36A', border: C.gold, drape: { c: '#F9C2DA', b: C.gold }, skirt: { c: '#F06AA4', d: '#D24E88', b: C.gold, w: 245, pattern: 'sequin', pc: '#FFE7A8' } };
 PR_RIYA.loose = Object.assign({}, PR_RIYA.glam, { top: '#C9405F', topD: '#A82E4A', drape: null, skirt: { c: '#C9405F', d: '#A82E4A', b: C.gold, w: 270 } });
 const PR_DIDI = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F', top: '#1FA3A0', topD: '#16807D', pants: { c: '#F6E7C8', d: '#E2CFA8', hem: 150 } };
+
+// ===== Aaj Koi Bina Outfit Nahi Jayega (2026-12-19) =====
+// AK_MASCOT: the Anokhi Reet mascot girl: maroon-and-gold chaniya choli with mirror dots, a gold dupatta, a bun with
+// a gajra, a bindi and jhumkas. AK_MASCOT.glam: the dream lehenga look (pink with gold).
+const AK_MASCOT = { hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#E0A882', skin2: '#C98D68', hair: '#24160F', top: '#890304', topD: '#5E0203', pallu: '#F8D36A', border: '#F8D36A', drape: { c: '#F8D36A', b: '#D6A23A' }, skirt: { c: '#890304', d: '#5E0203', b: '#F8D36A', w: 240, pattern: 'polka', pc: '#F8D36A' } };
+AK_MASCOT.glam = Object.assign({}, AK_MASCOT, { top: '#F06AA4', topD: '#D24E88', drape: { c: '#F9C2DA', b: C.gold }, skirt: { c: '#F06AA4', d: '#D24E88', b: C.gold, w: 250, pattern: 'sequin', pc: '#FFE7A8' } });

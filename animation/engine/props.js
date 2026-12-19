@@ -4446,3 +4446,46 @@ function measureTapeSVG(sc = 1) {
   return `<g transform="scale(${sc})"><path d="M30,10 H190 V40 H30 Z" fill="#F2D23A" stroke="${OL}" stroke-width="4"/>${[...Array(8)].map((_, i) => `<path d="M${50 + i * 18},10 v${i % 2 ? 10 : 16}" stroke="${OL}" stroke-width="3"/>`).join('')}` +
     `<circle r="56" fill="#F2D23A" stroke="${OL}" stroke-width="5"/><circle r="30" fill="#FFF6C8" stroke="${OL}" stroke-width="4"/><circle r="10" fill="${OL}"/></g>`;
 }
+
+// ===== Aaj Koi Bina Outfit Nahi Jayega (2026-12-19): mascot comment reel on sunburst backdrops =====
+// sunburstBG(id, c1, c2, hill): bright rays from (540, 980) in two shades (`${id}-rays` turns slowly) and a dark
+// curved hill from y ~1240 (colour hill). sunburstUpd(id, t) turns the rays.
+function sunburstBG(id, c1, c2, hill = '#7A1E32') {
+  let s = `<rect width="${W}" height="${H}" fill="${c1}"/><g id="${id}-rays">` + [...Array(18)].map((_, i) => { const a = i / 18 * Math.PI * 2, b = a + Math.PI / 18; return `<path d="M0,0 L${Math.cos(a) * 1700},${Math.sin(a) * 1700} L${Math.cos(b) * 1700},${Math.sin(b) * 1700} Z" fill="${c2}"/>`; }).join('') + `</g>`;
+  s += `<radialGradient id="${id}-gl"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><circle cx="540" cy="980" r="520" fill="url(#${id}-gl)"/>`;
+  return s + `<path d="M-60,1270 Q540,1150 1140,1270 L1140,${H} L-60,${H} Z" fill="${hill}"/><path d="M-60,1270 Q540,1150 1140,1270" fill="none" stroke="#00000030" stroke-width="10"/>`;
+}
+function sunburstUpd(id, t) { tf($(id + '-rays'), 540, 980, 1, t * 8); }
+// avatarSVG(o): a round face avatar: o.bg circle, o.skin, o.hair, o.girl (longer hair + bindi), o.r radius
+function avatarSVG(o = {}) {
+  const r = o.r || 46, sk = o.skin || '#E0A882', h = o.hair || '#24160F';
+  return `<circle r="${r}" fill="${o.bg || '#F9C93A'}" stroke="#141110" stroke-width="5"/><g transform="scale(${r / 46})">` +
+    (o.girl ? `<path d="M-30,-6 Q-34,30 -24,34 L24,34 Q34,30 30,-6 Z" fill="${h}"/>` : '') +
+    `<circle cy="2" r="24" fill="${sk}" stroke="#141110" stroke-width="3"/><path d="M-25,-4 Q-22,-30 0,-30 Q22,-30 25,-4 Q10,-16 -25,-4 Z" fill="${h}"/>` +
+    `<circle cx="-9" cy="4" r="3.5" fill="#141110"/><circle cx="9" cy="4" r="3.5" fill="#141110"/><path d="M-7,13 Q0,19 7,13" stroke="#141110" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+    (o.girl ? `<circle cy="-7" r="2.6" fill="#C8102E"/>` : '') + `</g>`;
+}
+// commentRowsHTML(rows, x, top, tag, col, t0, gap): a stack of white comment pills [[handle, avatarOpts], ...] that
+// pop in one by one (gap s apart) from t0 (seconds), each with a coloured keyword chip (tag, col) on the right
+function commentRowsHTML(rows, x, top, tag, col, t0, gap = .45) {
+  return rows.map(([h, av], i) => `<div style="position:absolute;left:${x}px;top:${top + i * 96}px" data-t="${(+t0 + i * gap).toFixed(2)}" data-k="pop">` +
+    `<div style="display:flex;align-items:center;gap:16px;width:640px;background:#fff;border:5px solid #141110;border-radius:44px;padding:8px 12px 8px 10px;box-shadow:0 6px 0 #0003;font-family:Inter">` +
+    `<svg width="62" height="62" viewBox="-50 -50 100 100">${avatarSVG(av)}</svg><span style="flex:1;font:800 32px Inter;color:#141110;text-align:left">${h}</span>` +
+    `<span style="background:${col};color:#fff;font:900 28px Inter;padding:8px 24px;border-radius:30px;border:3px solid #141110">${tag}</span></div></div>`).join('');
+}
+// yellowPillHTML(text, top): the reference-style top pill (yellow, dark outline, bold caps)
+function yellowPillHTML(text, top = 300) {
+  return `<div style="position:absolute;left:0;width:${W}px;top:${top}px;text-align:center"><span style="display:inline-block;background:#F9C93A;border:5px solid #141110;border-radius:44px;padding:12px 40px;font:900 38px Inter;letter-spacing:.5px;color:#141110;box-shadow:0 7px 0 #00000040">${text}</span></div>`;
+}
+// devCapHTML(text, top): a dark rounded caption box with a Devanagari line (Arya); *words* are drawn yellow
+// attrs: extra attributes for the outer div (e.g. data-t / data-out; timed elements centre on left, so left is 540)
+function devCapHTML(text, top = 1300, attrs = '') {
+  return `<div style="position:absolute;left:540px;width:960px;top:${top}px;text-align:center" ${attrs}><span style="display:inline-block;max-width:900px;background:#1B1420;border:5px solid #F9C93A;border-radius:26px;padding:18px 34px;font:700 50px/1.3 Arya, serif;color:#fff;box-shadow:0 8px 0 #00000050">${text.replace(/\*([^*]+)\*/g, '<span style="color:#F9C93A">$1</span>')}</span></div>`;
+}
+// matchCardSVG(av1, av2, label): a dark rounded card with two avatars, a red heart between and a yellow label
+function matchCardSVG(av1, av2, label = 'PERFECT MATCH', head = 'NEW MATCH') {
+  return `<rect x="-300" y="-170" width="600" height="340" rx="36" fill="#1B1420" stroke="#F9C93A" stroke-width="6"/><text y="-108" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#F2EAD8" letter-spacing="3">${head}</text>` +
+    `<g transform="translate(-160,0)">${avatarSVG(Object.assign({ r: 70 }, av1))}</g><g transform="translate(160,0)">${avatarSVG(Object.assign({ r: 70 }, av2))}</g>` +
+    `<path transform="translate(0,4) scale(.9)" d="M0,30 C-20,14 -46,0 -46,-22 C-46,-40 -28,-48 -16,-44 C-8,-41 -3,-36 0,-30 C3,-36 8,-41 16,-44 C28,-48 46,-40 46,-22 C46,0 20,14 0,30 Z" fill="#E0182E"/>` +
+    `<rect x="-170" y="98" width="340" height="56" rx="28" fill="#F9C93A"/><text y="136" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#141110">${label}</text>`;
+}

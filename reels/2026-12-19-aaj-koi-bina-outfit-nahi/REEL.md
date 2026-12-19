@@ -1,6 +1,6 @@
 # Aaj Koi Bina Outfit Nahi Jayega! (2026-12-19)
 
-- **Status:** script approved (2026-12-19); voice take 1 (`output/female-aaj-koi-bina-outfit-nahi-take1.mp3`) waiting for a listen
+- **Status:** voice take 1 approved; video 1 (high quality) rendered → `output/2026-12-19-aaj-koi-bina-outfit-nahi-HQ.mp4`
 - **Voice:** female
 - **Length:** about 28-30 s (85 words)
 - **Source:** PDF "Anokhireet Reel Script - Aaj Koi Bina Outfit Nahi Jayega" + a WhatsApp reference (2026-12-19,
@@ -37,11 +37,17 @@
 | 9 | बस याद रखना... follow करके ही comment करना है! | Yellow | A cursor taps "+ FOLLOW" → green "FOLLOWED ✓" | BAS YAAD RAHE! |
 | 10 | इसलिए पहले follow कर लेना! | Pink | "LEHENGA" and "EARN" bubbles with a ❤ between them, then the Anokhi Reet logo; "Anokhi Reet app · link in bio" | FOLLOW KARKE COMMENT! |
 
-## Added to the library (planned)
+## Added to the library
 
-- A sunburst backdrop with a dark curved hill (any colour), a dark Devanagari caption box (keywords in yellow),
-  a comment-list card that fills row by row, a "match" card, the mascot.
+- `sunburstBG(id, c1, c2, hill)` / `sunburstUpd`: turning sunburst rays with a dark curved hill.
+- `devCapHTML(text, top, attrs)`: dark caption box with a Devanagari line in Arya, *keywords* yellow.
+- `commentRowsHTML(rows, x, top, tag, col, t0)`: comment pills that pop in one by one with a keyword chip.
+- `yellowPillHTML`, `avatarSVG(o)` (round face avatar), `matchCardSVG(av1, av2, label, head)`.
+- Cast `AK_MASCOT` (+`.glam`).
 
 ## Feedback rounds
 
 ## Lessons
+
+- With content at the top and a caption box on the hill, keep the mascot small (scale ~.58) so lists and cards never cover her face.
+- Anything with data-t / data-out is centred on its left: give such wrappers left 540 and a width.

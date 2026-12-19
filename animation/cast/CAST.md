@@ -218,3 +218,7 @@ functions, a vendor on the Anokhi Reet app.
 
 - **Riya** (`PR_RIYA`, `.glam` pink sequin lehenga, `.loose` an ill-fitting one): mid-20s, lavender kurti, mustard dupatta, braid.
 - **Didi** (`PR_DIDI`): the friend who lists her old lehenga; teal kurti, open hair.
+
+## Aaj Koi Bina Outfit Nahi Jayega (2026-12-19)
+
+- **Mascot girl** (`AK_MASCOT`, `.glam` pink lehenga): maroon-and-gold chaniya choli with gold dots, gold dupatta, bun with gajra.
