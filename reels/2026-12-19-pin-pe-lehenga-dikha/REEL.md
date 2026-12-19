@@ -1,6 +1,6 @@
 # Pin Pe Lehenga Dikha (2026-12-19)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-19); voice take 1 (`output/female-pin-pe-lehenga-dikha-take1.mp3`) waiting for a listen
 - **Voice:** female narrator (talks to the viewer: "socho…", "app kholo…")
 - **Length:** about 60-65 s (188 words)
 - **Source:** PDF "Anokhireet Reel Script - Pin Pe Lehenga Dikha" + a WhatsApp reference (2026-12-19, 55 s: a
