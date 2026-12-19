@@ -1,6 +1,6 @@
 # Pin Pe Lehenga Dikha (2026-12-19)
 
-- **Status:** script approved (2026-12-19); voice take 1 (`output/female-pin-pe-lehenga-dikha-take1.mp3`) waiting for a listen
+- **Status:** voice take 1 approved; video 1 (high quality) rendered → `output/2026-12-19-pin-pe-lehenga-dikha-HQ.mp4`
 - **Voice:** female narrator (talks to the viewer: "socho…", "app kholo…")
 - **Length:** about 60-65 s (188 words)
 - **Source:** PDF "Anokhireet Reel Script - Pin Pe Lehenga Dikha" + a WhatsApp reference (2026-12-19, 55 s: a
@@ -48,12 +48,17 @@
 | 19 | 19 | Is video ko save kar lo... | A big bookmark icon fills red | IS VIDEO KO… / SAVE KAR LO |
 | 20 | 20 | ...aur agli shaadi se pehle, Anokhi Reet app download karo! | An app card: a cursor taps DOWNLOAD → "INSTALLED ✓" + confetti; end card "anokhireet.in · Link in bio" + follow card | AGLI SHAADI SE PEHLE… / ANOKHI REET DOWNLOAD KARO |
 
-## Added to the library (planned)
+## Added to the library
 
-- A paper-texture backdrop (light and dark smoky versions, fold lines, FIG label strip), a two-line "fill-in"
-  headline (small black + big red, grey → red as it's said), paper-tag labels, a glossy 3D-look heart, a pin-grid
-  phone screen, a bookmark icon that fills, an install card. New cast: Riya.
+- `paperBG(id, dark)`: crumpled paper (noise texture, fold lines, vignette), light beige or dark smoky.
+- `paperHeadHTML(n, small, big, dark)` + `paperHeadUpd(el, t, t0)`: FIG strip + small black line + big red line that fills in.
+- `paperTagHTML(x, y, t0, text)`: a little paper label (centred on x).
+- `glossyHeartSVG`, `bookmarkSVG`/`bookmarkFill`, `weddingCardSVG(line1, line2)`, `measureTapeSVG`.
+- Cast `PR_RIYA` (+`.glam` pink lehenga, `.loose` ill-fitting one) and `PR_DIDI`.
 
 ## Feedback rounds
 
 ## Lessons
+
+- With the headline on top and no caption bar, the picture can use y 560-1560; keep tags centred within x 200-880.
+- One caption chunk per beat keeps 20 scenes in sync with the voice; set beat starts by hand from the pauses.

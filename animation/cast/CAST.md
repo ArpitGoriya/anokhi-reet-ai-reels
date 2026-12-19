@@ -213,3 +213,8 @@ functions, a vendor on the Anokhi Reet app.
 - **Krisha** (`KRISHA_PA`, rust kurti), neighbour **Kokila aunty** (`KOKILA_PA`, purple saree, big bindi) and renters at the door (`RENTERS_PA`) (Padosan aunty roz shaadi, 2026-12-20).
 - **Meera** (`MEERA_FM`, sky-blue kurti) and her family of 8 in matching yellow-and-white haldi outfits (`FAMILY_FM`; Papa `PAPA_FM`, Mummy `MUMMY_FM` also have home clothes), plus a second family of 8 (`RENT_FAM_FM`) (Family matching haldi, 2026-12-20).
 - **Nidhi** (`NIDHI_BB`, rust kurti with an office ID card; lavender suit; peach gota lehenga), boss **Mr. Desai** (`DESAI_BB`, charcoal bandhgala, glasses) and his daughter **Riya** (`RIYA_BB`, in Nidhi's peach lehenga) (Boss ki beti, mera lehenga, 2026-12-21).
+
+## Pin Pe Lehenga Dikha (2026-12-19)
+
+- **Riya** (`PR_RIYA`, `.glam` pink sequin lehenga, `.loose` an ill-fitting one): mid-20s, lavender kurti, mustard dupatta, braid.
+- **Didi** (`PR_DIDI`): the friend who lists her old lehenga; teal kurti, open hair.

@@ -4395,3 +4395,54 @@ function outfitSetScreen(id, look, n = 8, title = 'Family Haldi Set') {
       `<text x="${x + 2}" y="${y - 24}" font-family="Inter" font-weight="800" font-size="20" fill="${C.text}">${i + 1}/${n}</text></g>`; }
   return s;
 }
+
+// ===== Pin Pe Lehenga Dikha (2026-12-19): paper-texture explainer look =====
+// paperBG(id, dark): a crumpled paper sheet: beige (or dark smoky grey when dark) with a soft noise texture, a few
+// fold lines and a vignette. Fills the frame.
+function paperBG(id, dark = false) {
+  const base = dark ? '#2B2826' : '#E6D9BF', fold = dark ? '#ffffff10' : '#00000012', hi = dark ? '#ffffff08' : '#ffffff40';
+  return `<defs><filter id="${id}-tx" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${dark ? '.006' : '.9'}" numOctaves="${dark ? 3 : 2}" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="${dark ? '.55' : '.16'}"/></feComponentTransfer><feComposite operator="in" in2="SourceGraphic"/></filter>` +
+    `<radialGradient id="${id}-vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${dark ? '.55' : '.22'}"/></radialGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="${base}"/><rect width="${W}" height="${H}" fill="${dark ? '#000' : '#7A6A50'}" filter="url(#${id}-tx)"/>` +
+    [[250, 0, 230, H], [720, 0, 760, H], [0, 760, W, 700], [0, 1420, W, 1460]].map(([a, b, c, d]) => `<path d="M${a},${b} L${c},${d}" stroke="${fold}" stroke-width="10"/><path d="M${a + 6},${b} L${c + 6},${d}" stroke="${hi}" stroke-width="3"/>`).join('') +
+    `<rect width="${W}" height="${H}" fill="url(#${id}-vg)"/>`;
+}
+// paperHeadHTML(fig, small, big, t0, dark): the reference-style headline, top-left under the safe zone: a tiny label
+// strip ("SMALL … FIG. n" with a thin rule), a small black line and a big red line. The big line is drawn grey and
+// fills to red from left to right over ~1.1 s after t0 (paperHeadUpd).
+function paperHeadHTML(n, small, big, dark = false) {
+  const ink = dark ? '#F2EAD8' : '#141110', grey = dark ? '#6B6460' : '#B8AC97';
+  return `<div style="position:absolute;left:56px;top:262px;width:968px;font-family:Inter">` +
+    `<div style="display:flex;justify-content:space-between;font:700 18px Inter;letter-spacing:2px;color:${ink};opacity:.6;border-bottom:2px solid ${ink}33;padding-bottom:6px"><span>${small.replace(/…$/, '').slice(0, 26)}</span><span>FIG. ${n}</span></div>` +
+    `<div style="font:900 40px/1.1 Inter;letter-spacing:-1px;color:${ink};margin-top:14px">${small}</div>` +
+    `<div style="position:relative;font:900 86px/1.02 Inter;letter-spacing:-3px;margin-top:4px"><div style="color:${grey}">${big}</div>` +
+    `<div class="ph-fill" style="position:absolute;left:0;top:0;color:#C8102E;clip-path:inset(0 100% 0 0)">${big}</div></div></div>`;
+}
+function paperHeadUpd(el, t, t0) { const f = el && el.querySelector('.ph-fill'); if (f) f.style.clipPath = `inset(0 ${(100 - 100 * E.out(clamp((t - t0 - .25) / 1.1))).toFixed(1)}% 0 0)`; }
+// paperTagHTML(x, y, t0, text, r): a small white paper label with a red dot, slightly rotated (pops in at t0)
+function paperTagHTML(x, y, t0, text, r = -3, out = null) {
+  return `<div style="position:absolute;left:${x}px;top:${y}px" data-t="${t0}"${out ? ` data-out="${out}"` : ''} data-k="pop"><div style="transform:rotate(${r}deg);background:#FBF7EE;border:2px solid #D9CDB5;box-shadow:3px 4px 0 #0002;padding:8px 18px;font:800 26px Inter;letter-spacing:2px;color:#C8102E;white-space:nowrap">• ${text}</div></div>`;
+}
+// glossyHeartSVG(id, sc): a shiny red 3D-look heart (gradient body, white highlight), centred on (0,0)
+function glossyHeartSVG(id, sc = 1) {
+  return `<g id="${id}"><defs><radialGradient id="${id}-g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF6B78"/><stop offset=".55" stop-color="#E0182E"/><stop offset="1" stop-color="#8E0A18"/></radialGradient></defs>` +
+    `<g transform="scale(${sc})"><path d="M0,120 C-60,70 -170,10 -170,-70 C-170,-140 -110,-175 -60,-160 C-30,-152 -10,-130 0,-110 C10,-130 30,-152 60,-160 C110,-175 170,-140 170,-70 C170,10 60,70 0,120 Z" fill="url(#${id}-g)"/>` +
+    `<path d="M-120,-100 Q-110,-140 -70,-140" stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none" opacity=".75"/><ellipse cx="-50" cy="-110" rx="14" ry="9" fill="#fff" opacity=".6"/></g></g>`;
+}
+// bookmarkSVG(id): a big bookmark outline; bookmarkFill(id, k) fills it red from the bottom (k 0…1)
+function bookmarkSVG(id) {
+  const p = 'M-110,-160 H110 V170 L0,90 L-110,170 Z';
+  return `<g id="${id}"><defs><clipPath id="${id}-c"><path d="${p}"/></clipPath></defs><path d="${p}" fill="#FBF7EE"/><g clip-path="url(#${id}-c)"><rect id="${id}-f" x="-120" y="180" width="240" height="0" fill="#C8102E"/></g><path d="${p}" fill="none" stroke="#141110" stroke-width="12" stroke-linejoin="round"/></g>`;
+}
+function bookmarkFill(id, k) { const h = 350 * clamp(k); const r = $(id + '-f'); if (r) { r.setAttribute('y', 180 - h); r.setAttribute('height', h); } }
+// weddingCardSVG(line1, line2): a cream wedding card with a maroon border, a gold motif and two lines of text
+function weddingCardSVG(line1, line2) {
+  return `<rect x="-210" y="-140" width="420" height="280" rx="12" fill="#FFF8EA" stroke="${OL}" stroke-width="${OW}"/><rect x="-190" y="-120" width="380" height="240" rx="8" fill="none" stroke="#890304" stroke-width="5"/>` +
+    `<path d="M0,-96 q20,20 0,40 q-20,-20 0,-40 Z" fill="${C.gold}" stroke="${OL}" stroke-width="3"/><text y="0" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#890304">${line1}</text>` +
+    `<text y="56" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="#141110">${line2}</text>`;
+}
+// measureTapeSVG(sc): a yellow measuring tape roll with a strip pulled out to the right
+function measureTapeSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M30,10 H190 V40 H30 Z" fill="#F2D23A" stroke="${OL}" stroke-width="4"/>${[...Array(8)].map((_, i) => `<path d="M${50 + i * 18},10 v${i % 2 ? 10 : 16}" stroke="${OL}" stroke-width="3"/>`).join('')}` +
+    `<circle r="56" fill="#F2D23A" stroke="${OL}" stroke-width="5"/><circle r="30" fill="#FFF6C8" stroke="${OL}" stroke-width="4"/><circle r="10" fill="${OL}"/></g>`;
+}

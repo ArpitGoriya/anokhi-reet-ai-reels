@@ -1546,3 +1546,11 @@ const RIYA_BB = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: 
 const GUESTS_BB = [
   dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, glasses: true, skin: '#C08460', skin2: '#A86E4E', hair: '#4A4540' }, { top: '#2E7D6B', topD: '#215C4F', pallu: '#2E7D6B', border: C.gold, skirt: { c: '#2E7D6B', d: '#215C4F', b: C.gold, w: 210, saree: true }, drape: { c: '#2E7D6B', b: C.gold } }),
   dress({ male: true, hairStyle: 'short', beard: true, skin: '#D19A72', skin2: '#BD8460', hair: '#2A1A12' }, { top: '#E8D9B0', topD: '#CDBB8E', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } })];
+
+// ===== Pin Pe Lehenga Dikha (2026-12-19) =====
+// Riya: mid-20s, lavender kurti with a mustard dupatta, cream pants, a braid; `.glam` the pink pin lehenga she rents.
+// PR_DIDI: the friend who lists her old lehenga (teal kurti, open hair).
+const PR_RIYA = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#D99A72', skin2: '#BF7F58', hair: '#24160F', top: '#8C6BC8', topD: '#6E50A8', pallu: '#E5A82E', border: '#E5A82E', drape: { c: '#E5A82E', b: '#C9821E' }, pants: { c: '#F4E9D2', d: '#E0D0B0', hem: 150 } };
+PR_RIYA.glam = { hairStyle: 'braid', earrings: true, bindi: true, bangles: true, necklace: true, tikka: true, embroidery: true, skin: '#D99A72', skin2: '#BF7F58', hair: '#24160F', top: '#F06AA4', topD: '#D24E88', pallu: '#F8D36A', border: C.gold, drape: { c: '#F9C2DA', b: C.gold }, skirt: { c: '#F06AA4', d: '#D24E88', b: C.gold, w: 245, pattern: 'sequin', pc: '#FFE7A8' } };
+PR_RIYA.loose = Object.assign({}, PR_RIYA.glam, { top: '#C9405F', topD: '#A82E4A', drape: null, skirt: { c: '#C9405F', d: '#A82E4A', b: C.gold, w: 270 } });
+const PR_DIDI = { hairStyle: 'long', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07550', hair: '#1E140F', top: '#1FA3A0', topD: '#16807D', pants: { c: '#F6E7C8', d: '#E2CFA8', hem: 150 } };

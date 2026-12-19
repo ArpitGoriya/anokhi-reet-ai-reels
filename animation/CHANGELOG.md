@@ -5,6 +5,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+
+## 2026-12-19: Pin Pe Lehenga Dikha (paper-texture explainer)
+
+- `paperBG(id, dark)`, `paperHeadHTML` + `paperHeadUpd` (FIG strip, small black + big red fill-in headline), `paperTagHTML`.
+- `glossyHeartSVG`, `bookmarkSVG` / `bookmarkFill`, `weddingCardSVG`, `measureTapeSVG`.
+- Cast `PR_RIYA` (+`.glam`, `.loose`), `PR_DIDI`.
+
 ## 2026-12-18: Kharida nahi, Rent kiya (2D with a 3D feel)
 
 - `mirrorRoomBG` / `mirrorRoomUpd`: bedroom in perspective with a tall gold mirror and a reflection layer.
