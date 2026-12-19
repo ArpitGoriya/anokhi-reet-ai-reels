@@ -1,6 +1,6 @@
 # Aaj Koi Bina Outfit Nahi Jayega! (2026-12-19)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-19); voice take 1 (`output/female-aaj-koi-bina-outfit-nahi-take1.mp3`) waiting for a listen
 - **Voice:** female
 - **Length:** about 28-30 s (85 words)
 - **Source:** PDF "Anokhireet Reel Script - Aaj Koi Bina Outfit Nahi Jayega" + a WhatsApp reference (2026-12-19,
