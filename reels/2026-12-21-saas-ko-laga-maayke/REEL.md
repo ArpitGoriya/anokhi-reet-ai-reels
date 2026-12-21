@@ -1,0 +1,87 @@
+# Reel: Saas ko laga bahu chupke se saamaan MAAYKE bhej rahi hai 😳
+
+- **Date started:** 2026-12-21
+- **Made by:** Dhruvi
+- **Status:** script written, waiting for approval
+
+## Brief
+
+- **About (lister, misunderstanding):** every week a girl comes to the door and Nisha hands her a big bag. Saas ji
+  watches from behind the curtain; nanad Priya adds fuel ("Bhabhi ka maayka toh shehar mein hi hai na…"); Saas ji tells
+  Karan "Teri biwi ghar ka saamaan maayke bhej rahi hai!" Next week Saas ji stands at the door herself and opens the
+  bag: Nisha's folded peach wedding-function lehenga. The girl: "Aunty, ye maine rent pe liya hai. Kal meri sangeet
+  hai." Nisha shows the app: her wedding-function lehengas are all on rent, going to weddings and coming back. Saas ji
+  opens her own almari: "Toh mere bhi bhej de. Maayke nahi… shaadiyon mein." Reveal: Anokhi Reet.
+- **For:** listers (newly married women). **CTA:** RENT (+ "saas ko bhejo").
+- **Voice:** **female** (Nisha), female grammar. "अनोखी रीत" and "रेंट" in Hindi letters.
+- **Characters (new):** Nisha (new bahu: mustard kurti, open hair, oxidised jhumkas, mangalsutra, small bindi), Saas ji
+  Kokilaben (green saree, specs on a chain, sharp eyes), husband Karan (white kurta), nanad Priya (college girl),
+  renters at the door (a different girl each week).
+- **Nisha's lehengas:** red, peach, emerald (from her wedding functions); the peach one is the reveal.
+- **Sets:** home with a front door, a window curtain, sofa, kitchen corner, almari.
+- **Length:** about 56–60 s (the voice decides). **Full bodies in every scene.** Saas ji suspicious but lovable.
+
+## Changes for brand rules and house rules
+
+- **No ₹ or booking-count claims:** "Is mahine: ₹10,000." and the coin jar are cut; the phone shows the three
+  lehengas "Rent ✓" without "Booking × 4".
+- **App only at the end:** "Maine phone dikhaya… Anokhi Reet." → "Maine phone dikhaya… **ek app**."; phone header
+  "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
+- **Grammar:** "Saas ji khud darwaze pe khadi ho **gayin**" (respect plural), "tay kiya hua".
+
+## Question for the team (brief's note)
+
+- **Handover:** the reel shows renters collecting the bag from Nisha's home. Please check that this is how handovers
+  work on the app. If not, I'll change the girl at the door to a pickup person (and her line to "Aunty, ye rent pe gaya
+  hai…").
+
+## Script and storyboard (approved: not yet)
+
+Script: [script.txt](script.txt)
+
+| # | About when | Voice (caption) | On screen |
+|---|------|-------|-----------|
+| 1 | 0–6 s | Saas ji ko laga main chupke se saamaan maayke bhej rahi hoon… Kyunki har hafte ek bada bag ghar se bahar jaata tha. | Front door: Nisha hands a big bag to a girl outside · Saas ji behind the curtain, eyes huge, hand on her chest 😳 · big text "Saas ko laga bahu saamaan MAAYKE bhej rahi hai 😳" |
+| 2 | 6–8 s | Aur sach kya tha… end tak dekho. | "Sach kya tha? End tak dekho 👀" |
+| 3 | 8–15 s | Somvaar ko ek ladki aayi… maine use ek bada bag diya. Agle hafte phir. Phir bag. Phir ladki. | Tags "WEEK 1 · WEEK 2 · WEEK 3": a different girl at the door each time, Nisha hands over a bag · the curtain moves a little more each week 👀 |
+| 4 | 15–17 s | Saas ji ne parde ke peeche se sab dekha. | Saas ji behind the curtain, eyes narrowed 🧐 |
+| 5 | 17–21 s | Priya ne aag mein ghee daala, "Mummy, Bhabhi ka maayka toh shehar mein hi hai na…" | Priya on the sofa, casual: "Mummy, Bhabhi ka MAAYKA toh shehar mein hi hai na… 😏" · Saas ji 🤨 |
+| 6 | 21–28 s | Saas ji ne Karan ko bulaaya, "Teri biwi ghar ka saamaan maayke bhej rahi hai!" Karan beech mein phas gaya. "Mummy… aisa kuch nahi hoga." | Saas ji: "Teri biwi ghar ka saamaan MAAYKE bhej rahi hai! 😤" · Karan sweating, hands up: "Mummy… aisa kuch NAHI hoga 😰" |
+| 7 | 28–32 s | Aapke ghar mein bhi ye "maayke bhej rahi hai" wala shak hua hai? Comment mein batao! | "Ghar mein 'maayke bhej rahi hai' wala shak? 👇" · "Classic 😂", "Har saas ka 🙈", "Humare ghar bhi 😭" |
+| 8 | 32–35 s | Agle hafte Saas ji khud darwaze pe khadi ho gayin. | Saas ji at the door, arms crossed, like a guard 💂‍♀️ |
+| 9 | 35–40 s | Ladki aayi… aur Saas ji ne bag khol diya. Andar… mera shaadi ka peach lehenga. Tay kiya hua. | The girl arrives · Saas ji opens the bag: the folded peach lehenga ✨ (held for a second) · Saas ji 😳 |
+| 10 | 40–44 s | Ladki boli, "Aunty, ye maine rent pe liya hai. Kal meri sangeet hai." Saas ji hairaan. | Girl, polite: "Aunty, ye maine RENT pe liya hai. Kal meri SANGEET hai 😊" · Saas ji 😮 |
+| 11 | 44–51 s | Maine phone dikhaya… ek app. Meri shaadi ke function wale lehenge… sab rent pe. Maayke nahi… shaadiyon mein ja rahe the. Aur wapas bhi aa rahe the. | Phone "? ? ?": Red · Peach · Emerald lehengas, each "Rent ✓" and "Wapas aaya ✓" · "MAAYKE nahi… SHAADIYON mein ja rahe the 😎" |
+| 12 | 51–58 s | Saas ji ne chashma neeche kiya… phir apni almari kholi… "Toh mere bhi bhej de. Maayke nahi… shaadiyon mein." | Saas ji lowers her specs 🤔, opens her almari of sarees: "Toh MERE bhi bhej de… maayke nahi, SHAADIYON mein 😌" · Karan relieved 😮‍💨, Priya laughing 😂 |
+| 13 | 58–60 s | Aur woh app? Anokhi Reet. | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 14 | 60–64 s | Apne outfits rent pe dekar kamana hai? Comment karo RENT. Aur saas ko bhejo. | End card: Nisha and Saas ji (full body), logo · comment box types RENT · "Saas ko bhejo 😂" |
+
+## Caption
+
+```
+Saas ji ko laga main chupke se saamaan MAAYKE bhej rahi hoon 😳
+Har hafte ek bada bag ghar se bahar… aur nanad ne aag mein ghee daala 😂
+Husband beech mein phas gaya 😰
+
+Phir Saas ji ne khud bag khola… andar mera shaadi ka lehenga 😳
+"Aunty, ye maine rent pe liya hai, kal meri sangeet hai" 😊
+Maayke nahi, shaadiyon mein ja rahe the 😎
+
+Saas ji: "Toh mere bhi bhej de… maayke nahi, shaadiyon mein" 😌
+
+Woh app? Anokhi Reet ✨
+Saas ko bhejo · Comment RENT 👇
+#SaasBahu #Maayka #DesiFamily #lehengaonrent #rentyouroutfit
+```
+
+**Pinned comment:** Aapke ghar mein "maayke bhej rahi hai" wala shak kisne kiya tha? 😂👇
+
+## Teammate changes
+
+- Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14); "rent" as "रेंट" (Dhruvi, 2026-12-17).
+- Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
+- Each reel a standalone story, no part 2s or callbacks (Dhruvi, 2026-12-17).
+
+## Feedback
+
+(waiting)
