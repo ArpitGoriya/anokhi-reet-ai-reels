@@ -4592,3 +4592,33 @@ function bigQuestionSVG(sc = 1, col = '#F6C64A') {
     `<path d="M-150,-170 Q-150,-320 0,-320 Q160,-320 160,-180 Q160,-80 50,-40 Q10,-20 10,40 V80" fill="none" stroke="${col}" stroke-width="72" stroke-linecap="round"/>` +
     `<circle cx="10" cy="230" r="54" fill="${col}" stroke="${OL}" stroke-width="12"/></g>`;
 }
+
+// ===== Mummy vs meri pasand (2026-12-21) =====
+// indoWesternHangerSVG(c, d, cape, sc): a women's Indo-western on a hanger (crop top, sheer cape, flared pants), hook at (0,0)
+function indoWesternHangerSVG(c = '#BFE3D0', d = '#9CCBB4', cape = '#E9DDF5', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,0 v16 M-70,46 L0,16 L70,46" fill="none" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-60,46 Q0,64 60,46 L64,130 Q0,142 -64,130 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-74,46 L-120,360 Q-90,370 -70,350 L-60,130 M74,46 L120,360 Q90,370 70,350 L60,130" fill="${cape}" fill-opacity=".75" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M-58,134 L-84,380 L-10,380 L0,200 L10,380 L84,380 L58,134 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-30,150 L-46,376 M30,150 L46,376" stroke="${d}" stroke-width="4" opacity=".7"/>` +
+    [[-40, 80], [0, 90], [40, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('') + `</g>`;
+}
+// scoreboardSVG(id, a, b): a "MUMMY 1 · PIHU 1"-style scoreboard centred on (0,0); a = [name, score], b = [name, score];
+// the two scores are `${id}-a` and `${id}-b` (text you can change)
+function scoreboardSVG(id, a, b) {
+  return `<rect x="-260" y="-70" width="520" height="140" rx="22" fill="#1E2A3A" stroke="${OL}" stroke-width="6"/><path d="M0,-56 V56" stroke="#3B4B60" stroke-width="4"/>` +
+    [[a, -130, 'a'], [b, 130, 'b']].map(([[n, v], x, k]) => `<text x="${x}" y="-18" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#F6C64A">${n}</text>` +
+      `<text id="${id}-${k}" x="${x}" y="48" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="#fff">${v}</text>`).join('');
+}
+// filterRentScreen(id, look, title, filters): app screen: filter chips `${id}-f<i>` (ticked), then a result card
+// `${id}-card` with "Rent ✓". Mystery header with `${id}-real` to flip in.
+function filterRentScreen(id, look, title = ['Peach', 'Lehenga'], filters = ['Traditional ✓', 'Light ✓']) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">Filters 🔍</text>`;
+  filters.forEach((f, i) => { s += `<g id="${id}-f${i}" opacity="0" transform="translate(${-110 + i * 230},-250)"><rect x="-104" y="-32" width="208" height="64" rx="32" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/>` +
+    `<text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${f}</text></g>`; });
+  s += `<g id="${id}-card" opacity="0"><rect x="-230" y="-180" width="460" height="560" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-212" y="-162" width="200" height="420" rx="16" fill="#FBEDE4"/>` +
+    `<g transform="translate(-112,-130)">${lehengaHangerSVG('', look, .5)}</g>` +
+    `<text x="10" y="-90" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[0]}</text><text x="10" y="-44" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[1]}</text>` +
+    `<g transform="translate(0,310)"><rect x="-200" y="-36" width="400" height="72" rx="36" fill="${C.emerald}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">Rent ✓</text></g></g>`;
+  return s;
+}

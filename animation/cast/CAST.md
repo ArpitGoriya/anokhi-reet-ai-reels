@@ -229,3 +229,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Riya** (`RIYA_DN`, mustard kurti), her little brother **Harsh** (`HARSH_DN`, red t-shirt and shorts), **Mummy** (`MUMMY_DN`, maroon saree, specs) and **Papa** (`PAPA_DN`, white kurta) (Didi ne naukri chhod di, 2026-12-21).
 - **Krisha** (`KRISHA_AK`, t-shirt and pyjamas at night; lilac lehenga with silver work) and her little sister **Pihu** (`PIHU_AK`, yellow t-shirt); Mummy is `MUMMY_DN` (Almari bhari, kuch nahi, 2026-12-21).
 - **Nisha** (`NISHA_SW`, newly married: mustard kurti with mangalsutra, blue suit, red bridal lehenga), **Saas ji** (`SAAS_SW`, green saree), **Mausi saas** (`MAUSI_SW`, purple saree), **Chachi** (`CHACHI_SW`, pink saree), husband **Karan** (`KARAN_SW`) and two new brides (`BRIDES_SW`) (Shaadi wala lehenga, ek hi sawaal, 2026-12-21).
+- **Pihu** (`PIHU_MP`, olive kurti; the rented peach lehenga); Mummy is `MUMMY_DN` (Mummy vs meri pasand, 2026-12-21).

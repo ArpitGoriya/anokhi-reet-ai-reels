@@ -1625,3 +1625,16 @@ const KARAN_SW = dress({ male: true, hairStyle: 'short', skin: '#B97A55', skin2:
 const BRIDES_SW = [
   dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW),
   dress({ hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#140D09' }, RED_BRIDAL_DRESS_SW)];
+
+// Mummy vs meri pasand (2026-12-21): Pihu (PIHU_MP .home olive kurti, open hair, jhumkas; .peach the rented peach
+// lehenga); Mummy reuses MUMMY_DN. HEAVY_RED_MP = Mummy's pick, IW_MP = Pihu's pastel Indo-western (hanger colours),
+// PEACH_LEH_MP = the rented lehenga, MUMMY_HEAVY_MP = Mummy's three heavy lehengas.
+const PIHU_MP_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1E140F' };
+const PEACH_LEH_MP = { c: '#F6C1A6', d: '#E0A285', b: '#E8C27A', pattern: 'border', pc: '#F7E2B0', dupatta: '#FBE3D3' };
+const PIHU_MP = {
+  home: dress(PIHU_MP_BASE, { top: '#7A8450', topD: '#5F683C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  peach: dress(PIHU_MP_BASE, { necklace: true, top: '#F6C1A6', topD: '#E0A285', pallu: '#FBE3D3', border: '#E8C27A', embroidery: true, skirt: { c: '#F6C1A6', d: '#E0A285', b: '#E8C27A', w: 225, pattern: 'border', pc: '#F7E2B0' } }),
+};
+const HEAVY_RED_MP = { c: '#B3121E', d: '#8A0D16', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' };
+const IW_MP = ['#BFE3D0', '#9CCBB4', '#E9DDF5'];
+const MUMMY_HEAVY_MP = [HEAVY_RED_MP, { c: '#1F6B42', d: '#154D2F', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' }, { c: '#5B2A86', d: '#421E63', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' }];

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
   stays; phone header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - **Renting made clear:** "Aur ek peach lehenga mila" → "Aur **rent pe** ek peach lehenga mila…".
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,33 @@ Comment RENT 👇 Mummy ko bhejo
 ```
 
 **Pinned comment:** Aapke ghar mein outfit pe kiski chalti hai: aapki ya Mummy ki? 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-mp-take1-tight.mp3` (53.4 s). Ending checked clean. Captions: 18, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-21-mummy-vs-meri-pasand.mp4`, 54.6 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–9.8 s | Split screen (pink / mint, dashed line, "VS"): Mummy holding a heavy red lehenga vs Pihu (olive kurti) holding a pastel Indo-western, glaring · big text "Mummy ki PASAND vs MERI pasand 😤" · "HEAVY pehen, shaadi hai! 💪" / "LIGHT pehnungi, trend hai! ✨" · "Har function se pehle ye JUNG? 😂" |
+| 2 | 9.8–17.3 s | Home: both hold them up again, ⚡ · scoreboard "MUMMY 1 · PIHU 1" · "Ye kya NIGHTIE jaisa? 🙄" / "Ye kya PARDE jaisa? 😩" |
+| 3 | 17.3–20.6 s | Arms crossed, an empty wallet with a moth flying out · "Dono khareedo? BUDGET nahi ❌" → "Sehmat? KABHI nahi 😂" |
+| 4 | 20.6–26 s | In front of the sofa, Pihu with the phone, Mummy leaning in · "Mummy, tum apni pasand dhoondho, main apni 📲" |
+| 5 | 26–30.7 s | Phone "? ? ?": filters "Traditional ✓" "Light ✓" → Peach Lehenga "Rent ✓" · both point at it · "DONO ki pasand ✅" |
+| 6 | 30.7–34.2 s | Comments: "Mummy ki 😭", "Meri 😎", "Papa ki 😂", "Kisi ki nahi 🙈" |
+| 7 | 34.2–41.5 s | Wedding: Pihu in the peach lehenga · relative: "Kitna sundar BALANCE hai! 😍" · Mummy, proud: "MAINE choose kiya tha 😌" · Pihu 😏 |
+| 8 | 41.5–47.5 s | Home: almari opens on Mummy's 3 heavy lehengas (red, green, purple) · "Ye bhi daal de app pe… kisi aur ki MUMMY ko pasand aayenge 😄" |
+| 9 | 47.5–49.3 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ (Red / Green / Purple Heavy, each "Rent ✓") |
+| 10 | 49.3–54.6 s | End card: Pihu (peach) and Mummy · comment box types RENT, logo · "Mummy ko bhejo 😂" |
+
+## Library additions
+
+- props: `indoWesternHangerSVG` (women's Indo-western: crop top, sheer cape, flared pants), `scoreboardSVG` (two names
+  and scores), `filterRentScreen` (app screen with filter chips, then a result card with "Rent ✓").
+- cast: `PIHU_MP` (.home / .peach), `PEACH_LEH_MP`, `HEAVY_RED_MP`, `IW_MP`, `MUMMY_HEAVY_MP`. Mummy reuses `MUMMY_DN`.
 
 ## Teammate changes
 

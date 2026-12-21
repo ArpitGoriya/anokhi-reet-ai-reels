@@ -1132,3 +1132,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props: `bigQuestionSVG` (giant question mark).
 - cast: `NISHA_SW`, `SAAS_SW`, `MAUSI_SW`, `CHACHI_SW`, `KARAN_SW`, `BRIDES_SW`, `RED_BRIDAL_SW` / `RED_BRIDAL_DRESS_SW`.
 - Note: a reel-level `const` must not reuse a cast name (e.g. `NS`); scenes.js and cast.js share one scope.
+
+## 2026-12-21: Mummy vs meri pasand
+
+- props: `indoWesternHangerSVG`, `scoreboardSVG`, `filterRentScreen`.
+- cast: `PIHU_MP`, `PEACH_LEH_MP`, `HEAVY_RED_MP`, `IW_MP`, `MUMMY_HEAVY_MP`; Mummy reuses `MUMMY_DN`.
