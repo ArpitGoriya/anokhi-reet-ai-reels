@@ -280,6 +280,11 @@ function pantsSVG(p, top, topD) {
     `<path d="M-92,104 L-86,330 L-24,330 L-30,104 Z M92,104 L86,330 L24,330 L30,104 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<ellipse cx="-56" cy="340" rx="44" ry="17" fill="#5A3A28" stroke="${OL}" stroke-width="4"/><ellipse cx="56" cy="340" rx="44" ry="17" fill="#5A3A28" stroke="${OL}" stroke-width="4"/>` +
     `<path d="M-96,-6 L-104,${Math.min(hm, 100)} Q0,${Math.min(hm, 100) + 16} 104,${Math.min(hm, 100)} L96,-6 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M0,0 V${Math.min(hm, 100)}" stroke="${topD}" stroke-width="5" opacity=".6"/>`;
+  // shorts (pants option shorts: '<skin colour>'): knee-length shorts, bare shins, slippers (Didi ne naukri chhod di, 2026-12-21)
+  if (p.shorts) return `<path d="M-72,150 L-70,346 L-26,346 L-22,150 Z M72,150 L70,346 L26,346 L22,150 Z" fill="${p.shorts}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-84,0 L-84,178 L-12,178 L-4,90 L4,90 L12,178 L84,178 L84,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<ellipse cx="-50" cy="356" rx="44" ry="14" fill="#3E7CB1" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="356" rx="44" ry="14" fill="#3E7CB1" stroke="${OL}" stroke-width="4"/>` +
+    `<path d="M-96,-6 L-104,${hm} Q0,${hm + 16} 104,${hm} L96,-6 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   return `<path d="M-84,0 L-80,346 L-16,346 L-4,90 L4,90 L16,346 L80,346 L84,0 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<path d="M-48,180 V340 M48,180 V340" stroke="${d}" stroke-width="5" opacity=".7"/>` +
     `<ellipse cx="-50" cy="356" rx="46" ry="18" fill="#5A3A28" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="356" rx="46" ry="18" fill="#5A3A28" stroke="${OL}" stroke-width="4"/>` +

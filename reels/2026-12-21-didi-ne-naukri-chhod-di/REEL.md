@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -29,7 +29,7 @@
   story line.
 - **Laptop and phone stay two separate beats** (brief's note); the phone part is about 4 s.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -71,6 +71,36 @@ Bhai ko tag karo · Comment RENT 👇
 ```
 
 **Pinned comment:** Bhai ko tag karo jo har baat pe family meeting bula leta hai 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-dn-take1-tight.mp3` (58.1 s). Ending checked clean. Captions: 22, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-21-didi-ne-naukri-chhod-di.mp4`, 59.4 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–7.3 s | Living room: peach lehenga hanging by the window, phone on a tripod, Riya (mustard kurti) shooting · Harsh (red t-shirt, shorts) by the sofa, jaw dropped, chips falling 😳 · camera flashes · big text "Bhai ko laga Didi ne NAUKRI chhod di 😳" → "Sach kya tha? End tak dekho 👀" |
+| 2 | 7.3–13.7 s | Tags "SUBAH ☀️ · lehenga" → "DOPAHAR 🌤️ · saree" (green silk saree) → "SHAAM 🌙 · sherwani" (cream, evening tint) · Harsh peeks from a new spot each time 👀 🫣 😳 |
+| 3 | 13.7–15.5 s | Harsh points at a "MON – FRI 🏢❌" calendar · "Office? JAATI hi nahi 🤨" |
+| 4 | 15.5–23.6 s | "🚨 Family MEETING" · Harsh the news anchor: "Didi ne NAUKRI chhod di hai… ab INFLUENCER banegi! 😱" · Papa lowers his newspaper 😳 · Mummy 🧐 |
+| 5 | 23.6–26.8 s | Comments: "Chhota bhai 😂", "Main 🙈", "Mummy 😅", "Papa ka newspaper 📰" |
+| 6 | 26.8–29.9 s | All three round Riya at the dining table · Mummy: "Sach batao… NAUKRI ka kya hua? 🤨" |
+| 7 | 29.9–34 s | Laptop with an office video call ("Team meeting 💼") · "Work from HOME hai, Harsh 😑" · Harsh 🙈 |
+| 8 | 34–41.8 s | Phone "? ? ?" "Mere outfits": Peach Lehenga, Green Saree, Cream Sherwani, each "Rent ✓" · "Photo shoot = LISTING ke liye 📸😎" |
+| 9 | 41.8–48.3 s | Harsh opens his almari, holds up his farewell sherwani: "Didi, meri FAREWELL wali sherwani bhi kheench de! 😅" · Papa joins, hand up: "Meri bhi 🙋‍♂️" |
+| 10 | 48.3–52 s | Mummy walks in with 3 sarees: "PEHLE meri sarees. Unki photo achhi aati hai 💅" · Riya laughing 😂 |
+| 11 | 52–54.1 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 54.1–59.4 s | End card: Riya and Harsh · comment box types RENT, logo · "Bhai ko tag karo 😂" |
+
+## Library additions
+
+- engine: pants option `shorts: '<skin colour>'` (knee-length shorts, bare shins, slippers).
+- props: `tripodPhoneSVG`, `sareeHangerSVG`, `chipsPacketSVG` + `chipSVG`, `laptopCallSVG` (laptop with an office video
+  call); `returnsScreen` cards draw sarees too (`saree: true`).
+- cast: `RIYA_DN`, `HARSH_DN`, `MUMMY_DN`, `PAPA_DN`, `PEACH_LEH_DN`, `GREEN_SAREE_DN`, `CREAM_SHER_DN`.
 
 ## Teammate changes
 

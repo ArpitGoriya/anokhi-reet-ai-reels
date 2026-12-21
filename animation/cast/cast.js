@@ -1577,3 +1577,14 @@ const WG_LOOKS = [
   // 6 Ivory Jacket Anarkali: ivory anarkali with a navy embroidered jacket
   Object.assign({}, WG_BASE, { top: '#F4EEDF', topD: '#E2D8C0', sleeveTo: 1, vest: '#1F2F7A', drape: { c: '#F8F3E6', b: '#C9A35A' }, skirt: { c: '#F4EEDF', d: '#E2D8C0', b: '#C9A35A', w: 230, pattern: 'border', pc: '#1F2F7A' } }),
 ];
+
+// Didi ne naukri chhod di (2026-12-21): Riya (RIYA_DN mustard kurti, open hair, jhumkas), her little brother Harsh
+// (HARSH_DN t-shirt and shorts), Mummy (MUMMY_DN maroon saree, specs) and Papa (PAPA_DN white kurta). The outfits shot
+// for listing: PEACH_LEH_DN (lehenga look), GREEN_SAREE_DN, CREAM_SHER_DN (hanger colours).
+const RIYA_DN = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' }, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const HARSH_DN = dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, { top: '#E8504A', topD: '#C33A35', pants: { c: '#3A4A63', d: '#2B384C', hem: 30, shorts: '#C08460' } });
+const MUMMY_DN = dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, { top: '#8E1B2B', topD: '#6E1220', pallu: '#8E1B2B', border: C.gold, skirt: { c: '#8E1B2B', d: '#6E1220', b: C.gold, w: 210, saree: true }, drape: { c: '#8E1B2B', b: C.gold } });
+const PAPA_DN = dress({ male: true, wide: true, hairStyle: 'short', mustache: true, skin: '#B57C55', skin2: '#9C6743', hair: '#6E6A66' }, { top: '#FBF7EF', topD: '#E6DFD2', pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 200 } });
+const PEACH_LEH_DN = { c: '#F3A98A', d: '#D98868', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8D9A8' };
+const GREEN_SAREE_DN = ['#2E8B57', '#1F6B42', C.gold];
+const CREAM_SHER_DN = ['#EFE3C8', '#D6C49E'];

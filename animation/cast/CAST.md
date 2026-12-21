@@ -226,3 +226,4 @@ functions, a vendor on the Anokhi Reet app.
 ## 6 Wedding Guest Looks (2026-12-19)
 
 - **Lookbook girl** (`WG_LOOKS[0..5]` on `WG_BASE`): long wavy open hair; Sunset Bandhani, Lemon Chikankari, Blush Peplum, Mehendi Green lehengas, Royal Blue and Ivory Jacket anarkalis.
+- **Riya** (`RIYA_DN`, mustard kurti), her little brother **Harsh** (`HARSH_DN`, red t-shirt and shorts), **Mummy** (`MUMMY_DN`, maroon saree, specs) and **Papa** (`PAPA_DN`, white kurta) (Didi ne naukri chhod di, 2026-12-21).

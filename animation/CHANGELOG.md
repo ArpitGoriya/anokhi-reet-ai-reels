@@ -1115,3 +1115,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - engine: look option `lanyard` (office ID card on a lanyard).
 - cast: `NIDHI_BB`, `DESAI_BB`, `RIYA_BB`, `GUESTS_BB`, `PEACH_GOTA_BB` / `PEACH_GOTA_DRESS_BB` (one lehenga for hangers, app cards and wearing, so it reads as the same outfit everywhere).
+
+## 2026-12-21: Didi ne naukri chhod di
+
+- engine: pants option `shorts` (knee-length shorts with bare shins).
+- props: `tripodPhoneSVG`, `sareeHangerSVG`, `chipsPacketSVG` / `chipSVG`, `laptopCallSVG`; `returnsScreen` draws saree cards (`saree: true`).
+- cast: `RIYA_DN`, `HARSH_DN`, `MUMMY_DN`, `PAPA_DN`.

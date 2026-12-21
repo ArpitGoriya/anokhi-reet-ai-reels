@@ -4312,7 +4312,7 @@ function returnsScreen(id, looks, names) {
     `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">Mere outfits 👗</text>`;
   looks.forEach((lk, i) => { const y = -270 + i * 250;
     s += `<g id="${id}-r${i}" opacity="0"><rect x="-230" y="${y}" width="460" height="224" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-214" y="${y + 14}" width="140" height="196" rx="14" fill="#F7E3D3"/>` +
-      `<g transform="translate(-144,${y + 40})">${lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
+      `<g transform="translate(-144,${y + 40})">${lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lk.saree ? sareeHangerSVG(lk.c, lk.d, lk.b, .4) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
       `<g transform="translate(10,${y + 112})"><rect x="-66" y="-26" width="132" height="52" rx="26" fill="${C.emerald}"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g>` +
       `<g id="${id}-w${i}" opacity="0" transform="translate(70,${y + 176})"><rect x="-136" y="-26" width="272" height="52" rx="26" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="${C.text}">↩️ Wapas aaya ✓</text></g></g>`; });
   return s;
@@ -4527,4 +4527,38 @@ function rentPillHTML(t0, top = 1640, text = 'Available on Rent') {
 // archFrameSVG(w, h, fill): a soft arch frame (rounded top) with a thin gold line, for small look cards
 function archFrameSVG(w, h, fill = '#FFFFFF') {
   const r = w / 2; return `<path d="M${-r},${h / 2} V${-h / 2 + r} A${r},${r} 0 0 1 ${r},${-h / 2 + r} V${h / 2} Z" fill="${fill}" stroke="#D6B47A" stroke-width="4"/>`;
+}
+
+// ===== Didi ne naukri chhod di (2026-12-21) =====
+// tripodPhoneSVG(sc): a phone on a small tripod, feet at (0,0), the phone's back (lens) faces the viewer's right
+function tripodPhoneSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,-300 L-90,0 M0,-300 L90,0 M0,-300 L0,0" stroke="#3A3A42" stroke-width="10" stroke-linecap="round"/>` +
+    `<rect x="-12" y="-330" width="24" height="40" rx="4" fill="#3A3A42"/><rect x="-46" y="-440" width="92" height="150" rx="14" fill="#2E323A" stroke="${OL}" stroke-width="5"/>` +
+    `<circle cx="22" cy="-414" r="11" fill="#6FA8DC" stroke="${OL}" stroke-width="3"/><circle cx="-18" cy="-414" r="5" fill="#F6D365"/></g>`;
+}
+// sareeHangerSVG(c, d, b, sc): a saree hanging folded over a hanger, hook at (0,0)
+function sareeHangerSVG(c = '#2E8B57', d = '#1F6B42', b = C.gold, sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,0 v16 M-90,52 L0,16 L90,52" fill="none" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-96,52 H96 L110,320 Q0,340 -110,320 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-40,58 L-50,326 M0,58 V332 M40,58 L50,326" stroke="${d}" stroke-width="5" opacity=".7"/>` +
+    `<path d="M-106,290 Q0,312 106,290" fill="none" stroke="${b}" stroke-width="16"/><path d="M-96,62 H96" stroke="${b}" stroke-width="10"/>` +
+    [-70, -20, 30, 80].map((x, i) => `<circle cx="${x}" cy="${150 + (i % 2) * 70}" r="7" fill="${b}"/>`).join('') + `</g>`;
+}
+// chipsPacketSVG(sc): a crisp packet centred on (0,0)
+function chipsPacketSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-40,-60 L40,-60 L46,60 L-46,60 Z" fill="#F2C230" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-40,-60 l8,-8 l8,8 l8,-8 l8,8 l8,-8 l8,8 l8,-8 l8,8 l8,-8 l8,8" fill="none" stroke="${OL}" stroke-width="4"/>` +
+    `<ellipse cx="0" cy="4" rx="26" ry="20" fill="#E85D3C" stroke="${OL}" stroke-width="3"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#fff">CHIPS</text></g>`;
+}
+// chipSVG(): one falling chip
+function chipSVG() { return `<ellipse rx="14" ry="10" fill="#F6D365" stroke="${OL}" stroke-width="3"/>`; }
+// laptopCallSVG(sc, title): a laptop seen from the front with an office video call (4 tiles), base at (0,0)
+function laptopCallSVG(sc = 1, title = 'Team meeting 💼') {
+  const tile = (x, y, skin, hair, top) => `<g transform="translate(${x},${y})"><rect x="-74" y="-50" width="148" height="100" rx="8" fill="#DCE5EC"/>` +
+    `<path d="M-34,50 Q0,10 34,50 Z" fill="${top}"/><circle cy="-6" r="22" fill="${skin}"/><path d="M-22,-12 Q0,-40 22,-12 Q10,-26 -22,-12 Z" fill="${hair}"/></g>`;
+  return `<g transform="scale(${sc})"><rect x="-180" y="-260" width="360" height="240" rx="14" fill="#2E323A" stroke="${OL}" stroke-width="5"/>` +
+    `<rect x="-166" y="-246" width="332" height="212" rx="6" fill="#1E1E24"/>` +
+    tile(-82, -186, '#C08460', '#1A120D', '#3E7CB1') + tile(82, -186, '#D3A07A', '#4A4540', '#8A9A5B') + tile(-82, -82, '#B97A55', '#2A1A12', '#C2185B') + tile(82, -82, '#C98B62', '#1A120D', '#E0A82E') +
+    `<rect x="-120" y="-292" width="240" height="30" rx="15" fill="#fff" stroke="${OL}" stroke-width="3"/><text y="-270" text-anchor="middle" font-family="Inter" font-weight="900" font-size="18" fill="${C.text}">${title}</text>` +
+    `<path d="M-220,-20 H220 L240,10 H-240 Z" fill="#B9C3CC" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/></g>`;
 }
