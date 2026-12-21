@@ -1,8 +1,8 @@
-# Reel: Saas ko laga bahu chupke se saamaan MAAYKE bhej rahi hai 😳
+# Reel: Saas soch mein: bahu saamaan MAAYKE bhej rahi hai? 🤔
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -111,4 +111,18 @@ Saas ko bhejo · Comment RENT 👇
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-21), on video 1:**
+  1. "at 43 seconds say 'aunty mene rent par liya tha mere sangeet funtion ke liye'" → the girl now says "Aunty, मैंने
+     रेंट पर लिया था, मेरे संगीत function के लिए।" (she is bringing the bag back). Bubble: "Aunty, RENT par liya
+     tha… SANGEET ke liye 😊".
+  2. "replace saas ji with saas" → "सास" everywhere in the voice, captions and on screen.
+  3. The girls at the door were not in step with the voice → each girl now walks in on her words ("Somvaar ko ek
+     ladki aayi", "Agle hafte phir", "Phir ladki") and takes the bag on "bag diya" / "Phir bag"; WEEK 1/2/3 labels
+     change with her.
+  4. Saas came out toxic → she is now puzzled, never angry: "सास सोच में पड़ गईं... कहीं मैं ... मायके तो नहीं भेज
+     रही?", asks Karan gently ("बेटा... बहू ये bags कहाँ भेजती है?"; Karan: "मम्मी... मुझे भी नहीं पता।"), opens the
+     door herself and asks the girl kindly ("बेटा, इसमें क्या है?") instead of opening her bag. No pointing, no
+     guard pose; 🤔 instead of 😳/😤.
+  5. Priya: "प्रिया मम्मी जी के पास गई और पूछा, 'मम्मी, भाभी रोज़ bags किसको दे रही है?'" (no "aag mein ghee").
+  - New voice `output/female-sm-take2-tight.mp3` (73.5 s); video 2: `output/2026-12-21-saas-ko-laga-maayke-v2.mp4` (74.8 s).
+- **Teammate change (this reel):** the saas is kind and puzzled, never angry or accusing (Dhruvi, 2026-12-21).
