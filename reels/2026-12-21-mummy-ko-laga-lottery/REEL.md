@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21 (for Tue 22 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
 - **App only at the end:** "Maine phone dikhaya… Anokhi Reet." → "… ek app."; phone header "? ? ?"; reveal "Aur woh
   app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -61,6 +61,32 @@ Comment RENT 👇 Mummy ko bhejo
 ```
 
 **Pinned comment:** Aapke ghar mein "prapt hua" sunke sabse pehle kaun aata hai? 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-lt-take1-tight.mp3` (49.3 s). Ending checked clean. Captions: 17, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-21-mummy-ko-laga-lottery.mp4`, 50.6 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–8.3 s | Kitchen: the phone on the counter glows and "speaks" (sound waves) · "💰 PRAPT HUA! 🔊" · Mummy (green saree) frozen, tea cup up, mouth open 😳 · big text "Mummy ko laga mujhe LOTTERY lagi hai 😳" → "Sach kya tha? End tak dekho 👀" |
+| 2 | 8.3–14.3 s | "SUBAH ☕ 🔊" / "DOPAHAR 🌤️ 🔊" / "RAAT 🌙 🔊": the window goes from sunrise to blue sky to a night with a moon · the phone on a side table says "PRAPT HUA!" each time · Mummy more shocked, hands on her head at night 😱 |
+| 3 | 14.3–22.1 s | Living room: Mummy to Papa: "Iski LOTTERY lagi hai… ya kuch GADBAD! 😱" · Papa lowers his newspaper 😳 · bhai grabs a popcorn tub 🍿 |
+| 4 | 22.1–25.8 s | "Har notification pe JASOOS kaun? 👇" · "Mummy 🕵️‍♀️", "Papa 😂", "Saare 😭", "Bhai 🍿" |
+| 5 | 25.8–29.2 s | Mummy, Papa and bhai in a row facing Kinjal (teal kurti) 😅 · Mummy: "Sach batao… PAISE kahan se? 🤨" |
+| 6 | 29.2–35.9 s | Kinjal points at the phone "? ? ?": Wine and Mustard lehengas, "Rent ✓" · 🔔 rings · "Har booking = 'PRAPT HUA' 🔊😎" |
+| 7 | 35.9–39 s | Papa nods wisely: "Lottery nahi… ALMARI lagi hai 😄" |
+| 8 | 39–43.1 s | Mummy opens her almari of sarees: "MERE phone se bhi bolna chahiye. ABHI ke abhi! 😤" · bhai laughing 😂 |
+| 9 | 43.1–45.1 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 10 | 45.1–50.6 s | End card: Kinjal and Mummy · "Apne outfits rent par do, aur kamao ✨" · comment box types RENT, logo · "Mummy ko bhejo 😂" |
+
+## Library additions
+
+- props: `voiceAlertSVG` (a phone lying flat that "speaks", sound waves, no app logo), `skyWindowSVG` (window whose
+  sky changes: morning / afternoon / night with sun and moon), `popcornSVG` (striped popcorn tub).
+- cast: `KINJAL_LT`, `MUMMY_LT` (leaf-green saree), `BHAI_LT`, `WINE_LT`, `MUSTARD_LT`; Papa reuses `PAPA_DN`.
 
 ## Teammate changes
 

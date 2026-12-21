@@ -1654,3 +1654,12 @@ const NISHA_LEH_SM = [
   { c: '#A3121F', d: '#7E0C16', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#C0262D' },
   { c: '#F3A98A', d: '#D98868', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8D9A8' },
   { c: '#1F7A55', d: '#165C40', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' }];
+
+// Mummy ko laga lottery (2026-12-21): Kinjal (KINJAL_LT teal kurti, open hair, oxidised jhumkas), Mummy (MUMMY_LT
+// leaf-green saree, black bun), Papa reuses PAPA_DN (white kurta), chhota bhai (BHAI_LT yellow tee, shorts).
+// Kinjal's lehengas WINE_LT, MUSTARD_LT.
+const KINJAL_LT = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#1F8A8A', topD: '#166B6B', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const MUMMY_LT = SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, '#5DA03A', '#467E2A');
+const BHAI_LT = dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, { top: '#F2C14E', topD: '#D9A52E', pants: { c: '#3A4A63', d: '#2B384C', hem: 30, shorts: '#C08460' } });
+const WINE_LT = { c: '#7A1630', d: '#5A0F23', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' };
+const MUSTARD_LT = { c: '#E0A82E', d: '#C08C1C', b: C.red, pattern: 'border', pc: '#C0262D', dupatta: '#C0262D' };

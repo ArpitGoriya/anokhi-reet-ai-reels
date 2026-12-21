@@ -1142,3 +1142,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `curtainPanelSVG`, `bagRevealSVG`.
 - cast: `KARAN_SM`, `PRIYA_SM`, `RENT_GIRLS_SM`, `NISHA_LEH_SM`; reuses `NISHA_SW`, `SAAS_SW`.
+
+## 2026-12-21: Mummy ko laga lottery
+
+- props: `voiceAlertSVG`, `skyWindowSVG`, `popcornSVG`.
+- cast: `KINJAL_LT`, `MUMMY_LT`, `BHAI_LT`, `WINE_LT`, `MUSTARD_LT`; reuses `PAPA_DN`.

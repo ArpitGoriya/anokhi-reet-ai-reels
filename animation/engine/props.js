@@ -4643,3 +4643,29 @@ function bagRevealSVG(id, look, col = '#6B4F8C') {
     `<path d="M-60,-170 Q-60,-240 0,-240 Q60,-240 60,-170" fill="none" stroke="${OL}" stroke-width="12"/>` + fold +
     `<g id="${id}-lid"><path d="M-128,-168 H128 L118,-140 H-118 Z" fill="${col}" stroke="${OL}" stroke-width="5"/><path d="M-110,-154 H110" stroke="#E8C25E" stroke-width="5" stroke-dasharray="10 6"/></g>`;
 }
+
+// ===== Mummy ko laga lottery (2026-12-21) =====
+// voiceAlertSVG(id): a phone lying on a table/counter, screen glowing, with sound waves `${id}-w0..2` (animate their
+// opacity to make it "speak"); centred on (0,0). No app logo.
+function voiceAlertSVG(id) {
+  return `<g id="${id}"><circle r="110" fill="url(#glow)" opacity=".8"/><rect x="-70" y="-18" width="140" height="30" rx="10" fill="#2A2A33" stroke="${OL}" stroke-width="5"/>` +
+    `<rect x="-60" y="-14" width="120" height="16" rx="5" fill="#BFF3D9"/><text x="0" y="-1" text-anchor="middle" font-family="Inter" font-weight="900" font-size="12" fill="#1F6B42">₹ ✓</text>` +
+    [0, 1, 2].map(i => `<path id="${id}-w${i}" d="M${84 + i * 22},${-40 - i * 12} Q${100 + i * 26},-6 ${84 + i * 22},${28 + i * 12}" fill="none" stroke="${C.gold}" stroke-width="7" stroke-linecap="round"/>`).join('') + `</g>`;
+}
+// skyWindowSVG(id, w, h): a window whose sky changes with the time of day: `${id}-sky` (set fill), `${id}-sun`,
+// `${id}-moon` (move/fade them); curtains either side. Top-left at (0,0).
+function skyWindowSVG(id, w = 230, h = 250) {
+  return `<rect x="-14" y="-14" width="${w + 28}" height="${h + 28}" rx="8" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<svg x="0" y="0" width="${w}" height="${h}"><rect id="${id}-sky" width="${w}" height="${h}" fill="#FFD9A0"/>` +
+    `<g id="${id}-sun"><circle cx="${w * .3}" cy="${h * .7}" r="34" fill="#FFC93C" stroke="#F2A33A" stroke-width="5"/></g>` +
+    `<g id="${id}-moon" opacity="0"><circle cx="${w * .65}" cy="${h * .35}" r="30" fill="#F7F1D8"/><circle cx="${w * .65 + 14}" cy="${h * .35 - 8}" r="28" fill="#1E2A4A" class="mcut"/>` +
+    [[.2, .2], [.4, .55], [.85, .7], [.3, .85]].map(([a, b]) => `<circle cx="${w * a}" cy="${h * b}" r="3" fill="#fff"/>`).join('') + `</g></svg>` +
+    `<path d="M${w / 2},0 V${h} M0,${h / 2} H${w}" stroke="${C.woodDark}" stroke-width="8"/>` +
+    `<path d="M-30,-20 Q-10,${h / 2} -36,${h + 30} H10 Q30,${h / 2} 14,-20 Z M${w + 30},-20 Q${w + 10},${h / 2} ${w + 36},${h + 30} H${w - 10} Q${w - 30},${h / 2} ${w - 14},-20 Z" fill="#A3262A" stroke="${OL}" stroke-width="5"/>`;
+}
+// popcornSVG(sc): a striped popcorn tub, base centre at (0,0)
+function popcornSVG(sc = 1) {
+  return `<g transform="scale(${sc})">` + [[-30, -100], [-8, -112], [16, -104], [34, -96], [-18, -90], [6, -94], [26, -88]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#FFF6DC" stroke="${OL}" stroke-width="3"/>`).join('') +
+    `<path d="M-46,-90 L-34,0 H34 L46,-90 Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    [-24, 0, 24].map(x => `<path d="M${x - 6},-88 L${x * .76 - 6},-2 H${x * .76 + 6} L${x + 6},-88 Z" fill="${C.red}"/>`).join('') + `</g>`;
+}
