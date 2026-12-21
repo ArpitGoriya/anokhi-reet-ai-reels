@@ -1588,3 +1588,19 @@ const PAPA_DN = dress({ male: true, wide: true, hairStyle: 'short', mustache: tr
 const PEACH_LEH_DN = { c: '#F3A98A', d: '#D98868', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8D9A8' };
 const GREEN_SAREE_DN = ['#2E8B57', '#1F6B42', C.gold];
 const CREAM_SHER_DN = ['#EFE3C8', '#D6C49E'];
+
+// Almari bhari, kuch nahi (2026-12-21): Krisha (KRISHA_AK .night oversized t-shirt and pyjamas, open hair; .lilac a
+// lilac lehenga with silver work), little sister Pihu (PIHU_AK), Mummy reuses MUMMY_DN. LILAC_LEH_AK = the rented
+// lehenga for app cards; KUCH_NAHI_AK = the four "kuch nahi" outfits (lehenga, saree, kurti, a loud polka lehenga).
+const KRISHA_AK_BASE = { hairStyle: 'long', earrings: true, bindi: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const KRISHA_AK = {
+  night: dress(KRISHA_AK_BASE, { top: '#B8C4D6', topD: '#97A6BC', pants: { c: '#F2B5C4', d: '#DE98AA', hem: 60 } }),
+  lilac: dress(Object.assign({ bangles: true }, KRISHA_AK_BASE), { necklace: true, top: '#C3A6E0', topD: '#A688C8', pallu: '#E8DCF5', border: '#D9DDE3', embroidery: true, skirt: { c: '#C3A6E0', d: '#A688C8', b: '#D9DDE3', w: 230, pattern: 'sequin', pc: '#EEF1F5' } }),
+};
+const PIHU_AK = dress({ hairStyle: 'braid', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#F2C94C', topD: '#D9A92E', pants: { c: '#7FB8E0', d: '#5E9CC6', hem: 40 } });
+const LILAC_LEH_AK = { c: '#C3A6E0', d: '#A688C8', b: '#D9DDE3', pattern: 'sequin', pc: '#EEF1F5', dupatta: '#E8DCF5' };
+const KUCH_NAHI_AK = [
+  { c: '#C2185B', d: '#9C1249', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F7C3CF' },
+  { saree: true, c: '#1F7A8C', d: '#155E6B', b: C.gold },
+  { kurta: true, c: '#E8714A', d: '#C9573A' },
+  { c: '#B5E61D', d: '#93C010', b: '#FF6FB5', pattern: 'polka', pc: '#FF6FB5', dupatta: '#FFB3D9' }];

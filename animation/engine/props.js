@@ -4562,3 +4562,24 @@ function laptopCallSVG(sc = 1, title = 'Team meeting 💼') {
     `<rect x="-120" y="-292" width="240" height="30" rx="15" fill="#fff" stroke="${OL}" stroke-width="3"/><text y="-270" text-anchor="middle" font-family="Inter" font-weight="900" font-size="18" fill="${C.text}">${title}</text>` +
     `<path d="M-220,-20 H220 L240,10 H-240 Z" fill="#B9C3CC" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/></g>`;
 }
+
+// ===== Almari bhari, kuch nahi (2026-12-21) =====
+// mirrorSVG(sc): a tall standing oval mirror on two legs, feet at (0,0)
+function mirrorSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-60,0 L-30,-120 M60,0 L30,-120" stroke="${C.woodDark}" stroke-width="12" stroke-linecap="round"/>` +
+    `<ellipse cx="0" cy="-360" rx="120" ry="250" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><ellipse cx="0" cy="-360" rx="98" ry="226" fill="#D6ECF5"/>` +
+    `<path d="M-50,-480 L-10,-520 M-60,-430 L10,-500" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/></g>`;
+}
+// rentTrialScreen(id, look, title): app screen for renting one outfit: a big card, then chips `${id}-c0` "Rent ✓" and
+// `${id}-c1` "Trial: kal ✓" (hidden; show them in turn). Mystery header with `${id}-real` to flip in.
+function rentTrialScreen(id, look, title = ['Lilac', 'Lehenga']) {
+  let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<rect x="-230" y="-330" width="460" height="460" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-212" y="-312" width="200" height="424" rx="16" fill="#F1E9F8"/>` +
+    `<g transform="translate(-112,-280)">${lehengaHangerSVG('', look, .5)}</g>` +
+    `<text x="10" y="-240" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[0]}</text><text x="10" y="-192" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[1]}</text>` +
+    `<text x="10" y="-130" font-family="Inter" font-weight="700" font-size="26" fill="#6B6460">Size M · Paas mein</text>`;
+  [['Rent ✓', C.emerald, '#fff'], ['📅 Trial: kal ✓', '#FFE7A8', C.text]].forEach(([t, bg, fg], i) => {
+    s += `<g id="${id}-c${i}" opacity="0" transform="translate(0,${210 + i * 100})"><rect x="-200" y="-36" width="400" height="72" rx="36" fill="${bg}" stroke="${OL}" stroke-width="3"/>` +
+      `<text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${fg}">${t}</text></g>`; });
+  return s;
+}

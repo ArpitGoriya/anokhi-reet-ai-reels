@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
   the CTA.
 - **The four outfit tags (brief's note):** each stays up for its whole line (about 1.5–2 s each) and the bed pile grows.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -65,6 +65,37 @@ Comment RENT 👇 Us dost ko tag karo jo har baar yehi bolti hai
 ```
 
 **Pinned comment:** Function se pehle aapke ghar ka famous dialogue kya hai? 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-ak-take1-tight.mp3` (55.0 s). Ending checked clean. Captions: 18, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-21-almari-bhari-kuch-nahi.mp4`, 56 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–6.3 s | Bedroom at night: Krisha (grey t-shirt, pink pyjamas) at a stuffed almari, hands on her head, clothes flying over her shoulder · Mummy (maroon saree, specs) at the door, arms crossed 😤 · big text "Almari BHARI padi hai… par pehnne ko KUCH nahi 😩" → "Apni almari yaad aa gayi na? 😂" |
+| 2 | 6.3–8.7 s | Wall clock at 12:40 · "⏰ Raat ke 12:40 😩" · notification "📅 Kal · Cousin ki shaadi 💍" |
+| 3 | 8.7–18.2 s | Krisha pulls out one outfit per line and throws it on the bed; the pile grows: pink lehenga "Pichli shaadi mein PEHNA ✓" · teal saree "Photos mein SABNE dekha 📸" · orange kurti "Ab FIT nahi 😅" · lime polka lehenga "Pata nahi KYUN liya 🤷‍♀️" |
+| 4 | 18.2–22 s | Mummy at the door, hands on hips: "Almari BHARI padi hai aur tujhe KUCH nahi mil raha?! 😤" |
+| 5 | 22–25.7 s | Comments: "Har function se pehle 😂", "Roz 😭", "Mummy ki fav line 🙈", "Bilkul yahi! 👀" |
+| 6 | 25.7–30 s | Pihu (yellow t-shirt) by the bed, phone up: "Didi, ek APP hai… kal tak TRIAL ho jayega 📲" |
+| 7 | 30–32.5 s | Phone "? ? ?": Lilac Lehenga → "Rent ✓" → "📅 Trial: kal ✓" |
+| 8 | 32.5–33.8 s | Krisha twirls in the lilac lehenga in front of a standing mirror ✨ |
+| 9 | 33.8–37 s | Wedding: "Ye NAYA hai? Kitna sundar! 😍" · two relatives (one thumbs up) |
+| 10 | 37–42.8 s | Day, bedroom: the four "kuch nahi" outfits on a rail, phone on a tripod, each gets "Rent ✓" · "'Kuch nahi' wale kapde… ab KAAM pe 😎" |
+| 11 | 42.8–47.1 s | Mummy at the neat almari: "Chalo… almari bhi KHAALI hui, aur KAMAAI bhi 😌" |
+| 12 | 47.1–49.2 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 49.2–56 s | End card: Krisha (lilac) and Mummy · comment box types RENT, logo · "Us dost ko tag karo jo yehi bolti hai 😂" |
+
+## Library additions
+
+- props: `mirrorSVG` (a tall standing mirror), `rentTrialScreen(id, look, title)` (app screen: one outfit, then
+  "Rent ✓" and "Trial: kal ✓" chips).
+- cast: `KRISHA_AK` (.night / .lilac), `PIHU_AK`, `LILAC_LEH_AK`, `KUCH_NAHI_AK` (four everyday outfits). Mummy reuses
+  `MUMMY_DN`.
 
 ## Teammate changes
 

@@ -1121,3 +1121,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - engine: pants option `shorts` (knee-length shorts with bare shins).
 - props: `tripodPhoneSVG`, `sareeHangerSVG`, `chipsPacketSVG` / `chipSVG`, `laptopCallSVG`; `returnsScreen` draws saree cards (`saree: true`).
 - cast: `RIYA_DN`, `HARSH_DN`, `MUMMY_DN`, `PAPA_DN`.
+
+## 2026-12-21: Almari bhari, kuch nahi
+
+- props: `mirrorSVG` (standing mirror), `rentTrialScreen` (rent one outfit + next-day trial chips).
+- cast: `KRISHA_AK`, `PIHU_AK`, `LILAC_LEH_AK`, `KUCH_NAHI_AK`; Mummy reuses `MUMMY_DN`.
