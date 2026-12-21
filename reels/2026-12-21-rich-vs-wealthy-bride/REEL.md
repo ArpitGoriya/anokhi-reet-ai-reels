@@ -24,6 +24,28 @@
 - **Length:** about 55–60 s (the voice decides). Both seated with legs visible (full bodies).
 - **Icons:** generic only, no real UPI / bank / card logos. The Anokhi Reet logo appears in round 5 (brief).
 
+## Reference video (looked at 2026-12-21)
+
+Dhruvi shared the original reel (live action, 49.7 s, one creator playing both women; the file stays on her computer,
+not in this repo). What we take from it, drawn in our 2D style with our own characters and names:
+
+- **Top panel:** black, rounded corners, thin light border, about the top quarter of the screen. Gold round heading
+  centred at the top ("1. EXPENSES"); a thin vertical line splits it into Payal's half (left) and Hetal's half
+  (right). Icons pop in one by one, each with a small white caps label under it ("CASH", "UPI", "5 HEAVY SETS",
+  "ADVANCE PAYMENT", "WEDDING INSURANCE"). GST labels are small filled pills: red "18% GST*", green "5% GST*". Between
+  rounds the panel goes empty for a moment, then the next heading comes in.
+- **Name tags:** a small coloured tab with the name (red for Payal, green for Hetal) on top of a white card with
+  "Rich Bride / Mindset" in red or "Wealthy Bride / Mindset" in green, above each woman's head.
+- **Set:** cream panelled wall, a plant at the side, both women sitting side by side facing us. (In the reference
+  they are shown from the waist up; we keep **full bodies**, seated, legs visible.)
+- **Acting:** Payal talks with big hand gestures, rolls her eyes, crosses her arms; Hetal holds a notebook/phone,
+  calm, raised eyebrow, small smile.
+- **Captions:** white with the key word in **red**, a few words at a time. We'll do the key words in red for this reel
+  (instead of our usual gold).
+- **Pace:** fast; 4 rounds in about 45 s. Ours has 5 rounds (outfits added), so about 57 s.
+- **Not copied:** the creator's names and titles, the real UPI / card logos (ours are plain icons), the "follow"
+  ending (ours is our end card).
+
 ## Changes for brand rules and house rules
 
 - **Brand name in Hindi letters:** "अनोखी रीत" and "रेंट".
