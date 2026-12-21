@@ -1638,3 +1638,19 @@ const PIHU_MP = {
 const HEAVY_RED_MP = { c: '#B3121E', d: '#8A0D16', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' };
 const IW_MP = ['#BFE3D0', '#9CCBB4', '#E9DDF5'];
 const MUMMY_HEAVY_MP = [HEAVY_RED_MP, { c: '#1F6B42', d: '#154D2F', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' }, { c: '#5B2A86', d: '#421E63', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' }];
+
+// Saas ko laga maayke (2026-12-21): Nisha reuses NISHA_SW (.home mustard kurti + mangalsutra), Saas ji Kokilaben reuses
+// SAAS_SW (green saree, specs). New: husband Karan (KARAN_SM white kurta), nanad Priya (PRIYA_SM college girl: t-shirt,
+// jeans, braid), renters at the door (RENT_GIRLS_SM, 4 different girls). NISHA_LEH_SM = her red / peach / emerald
+// wedding-function lehengas (peach = the bag reveal).
+const KARAN_SM = dress({ male: true, hairStyle: 'short', skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#FBF7EF', topD: '#E6DFD2', pants: { c: '#FBF7EF', d: '#E6DFD2', hem: 190 } });
+const PRIYA_SM = dress({ hairStyle: 'braid', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#F28AB0', topD: '#D96F96', pants: { c: '#4A6FA5', d: '#3A5A8A', hem: 30 } });
+const RENT_GIRLS_SM = [
+  dress({ hairStyle: 'long', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#3FA7D6', topD: '#2E8AB5', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+  dress({ hairStyle: 'bun', earrings: true, bindi: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#E8714A', topD: '#C9573A', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  dress({ hairStyle: 'braid', earrings: true, skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, { top: '#7FB069', topD: '#64934F', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+  dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, { top: '#C3A6E0', topD: '#A688C8', embroidery: true, pants: { c: '#EDE4F7', d: '#D9CDEB', hem: 150 } })];
+const NISHA_LEH_SM = [
+  { c: '#A3121F', d: '#7E0C16', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#C0262D' },
+  { c: '#F3A98A', d: '#D98868', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8D9A8' },
+  { c: '#1F7A55', d: '#165C40', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' }];

@@ -1137,3 +1137,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `indoWesternHangerSVG`, `scoreboardSVG`, `filterRentScreen`.
 - cast: `PIHU_MP`, `PEACH_LEH_MP`, `HEAVY_RED_MP`, `IW_MP`, `MUMMY_HEAVY_MP`; Mummy reuses `MUMMY_DN`.
+
+## 2026-12-21: Saas ko laga maayke
+
+- props: `curtainPanelSVG`, `bagRevealSVG`.
+- cast: `KARAN_SM`, `PRIYA_SM`, `RENT_GIRLS_SM`, `NISHA_LEH_SM`; reuses `NISHA_SW`, `SAAS_SW`.

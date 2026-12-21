@@ -4622,3 +4622,24 @@ function filterRentScreen(id, look, title = ['Peach', 'Lehenga'], filters = ['Tr
     `<g transform="translate(0,310)"><rect x="-200" y="-36" width="400" height="72" rx="36" fill="${C.emerald}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">Rent ✓</text></g></g>`;
   return s;
 }
+
+// ===== Saas ko laga maayke (2026-12-21) =====
+// curtainPanelSVG(h, col): a tall gathered curtain hanging from a rod, top-centre at (0,0) — a character can peek
+// beside it (keep their whole body visible next to it)
+function curtainPanelSVG(h = 700, col = '#A3262A') {
+  return `<path d="M-120,0 H120" stroke="${C.woodDark}" stroke-width="14" stroke-linecap="round"/>` +
+    `<path d="M-100,8 Q-110,${h * .5} -90,${h} H90 Q110,${h * .5} 100,8 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    [-50, 0, 50].map(x => `<path d="M${x},14 Q${x - 8},${h * .5} ${x},${h - 6}" stroke="${OL}" stroke-width="3" opacity=".35" fill="none"/>`).join('') +
+    `<path d="M-96,${h * .55} Q0,${h * .6} 96,${h * .55}" stroke="${C.gold}" stroke-width="10" fill="none"/>`;
+}
+// bagRevealSVG(id, look, col): a big zipped duffel bag, base centre at (0,0). `${id}-lid` is the top flap (rotate it
+// open), `${id}-in` the neatly folded lehenga inside (hidden; scale/pop it up out of the bag).
+function bagRevealSVG(id, look, col = '#6B4F8C') {
+  const fold = `<g id="${id}-in" opacity="0"><rect x="-120" y="-90" width="240" height="90" rx="10" fill="${look.c}" stroke="${OL}" stroke-width="5"/>` +
+    `<rect x="-120" y="-20" width="240" height="20" fill="${look.b || C.gold}"/><path d="M-120,-60 H120" stroke="${look.d}" stroke-width="4"/>` +
+    [-80, -30, 20, 70].map(x => `<circle cx="${x}" cy="-50" r="6" fill="${look.pc || C.gold}"/>`).join('') +
+    `<rect x="-110" y="-118" width="220" height="30" rx="8" fill="${look.dupatta || look.c}" stroke="${OL}" stroke-width="4" opacity=".9"/></g>`;
+  return `<path d="M-150,0 Q-160,-150 -120,-170 H120 Q160,-150 150,0 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-60,-170 Q-60,-240 0,-240 Q60,-240 60,-170" fill="none" stroke="${OL}" stroke-width="12"/>` + fold +
+    `<g id="${id}-lid"><path d="M-128,-168 H128 L118,-140 H-118 Z" fill="${col}" stroke="${OL}" stroke-width="5"/><path d="M-110,-154 H110" stroke="#E8C25E" stroke-width="5" stroke-dasharray="10 6"/></g>`;
+}

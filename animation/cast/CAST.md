@@ -230,3 +230,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Krisha** (`KRISHA_AK`, t-shirt and pyjamas at night; lilac lehenga with silver work) and her little sister **Pihu** (`PIHU_AK`, yellow t-shirt); Mummy is `MUMMY_DN` (Almari bhari, kuch nahi, 2026-12-21).
 - **Nisha** (`NISHA_SW`, newly married: mustard kurti with mangalsutra, blue suit, red bridal lehenga), **Saas ji** (`SAAS_SW`, green saree), **Mausi saas** (`MAUSI_SW`, purple saree), **Chachi** (`CHACHI_SW`, pink saree), husband **Karan** (`KARAN_SW`) and two new brides (`BRIDES_SW`) (Shaadi wala lehenga, ek hi sawaal, 2026-12-21).
 - **Pihu** (`PIHU_MP`, olive kurti; the rented peach lehenga); Mummy is `MUMMY_DN` (Mummy vs meri pasand, 2026-12-21).
+- **Karan** (`KARAN_SM`, white kurta), **Priya** (`PRIYA_SM`, college nanad), renters at the door (`RENT_GIRLS_SM`) (Saas ko laga maayke, 2026-12-21).

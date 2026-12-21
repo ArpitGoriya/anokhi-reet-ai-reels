@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -35,7 +35,7 @@
   work on the app. If not, I'll change the girl at the door to a pickup person (and her line to "Aunty, ye rent pe gaya
   hai…").
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -75,6 +75,33 @@ Saas ko bhejo · Comment RENT 👇
 ```
 
 **Pinned comment:** Aapke ghar mein "maayke bhej rahi hai" wala shak kisne kiya tha? 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-sm-take1-tight.mp3` (66 s). Ending checked clean. Captions: 22, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-21-saas-ko-laga-maayke.mp4`, 67 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–8.8 s | Front door: Nisha (mustard kurti) hands a purple bag to a girl · Saas ji beside the red curtain, hand up, 😳 · big text "Saas ko laga bahu saamaan MAAYKE bhej rahi hai 😳" → "Sach kya tha? End tak dekho 👀" |
+| 2 | 8.8–14.5 s | "WEEK 1 / 2 / 3 📅": a different girl each week takes the bag · Saas ji leans further each week 👀 |
+| 3 | 14.5–16.9 s | Saas ji by the curtain, eyes narrowed 🧐 · "Parde ke PEECHE se sab dekha 👀" |
+| 4 | 16.9–21.1 s | Priya (pink tee, jeans) by the sofa: "Mummy, Bhabhi ka MAAYKA toh shehar mein hi hai na… 😏" · Saas ji 🤨 |
+| 5 | 21.1–28 s | Kitchen: Saas ji points: "Teri biwi saamaan MAAYKE bhej rahi hai! 😤" · Karan (white kurta), hands on head: "Mummy… aisa kuch NAHI hoga 😰" |
+| 6 | 28–31.4 s | Comments: "Classic 😂", "Har saas ka 🙈", "Humare ghar bhi 😭", "Nanad ne hi bola 👀" |
+| 7 | 31.4–45.4 s | Saas ji guards the door 💂‍♀️ · the girl arrives with the bag · Saas ji opens it: the folded peach lehenga rises out ✨ · "Andar… shaadi ka PEACH lehenga ✨" · girl: "Aunty, RENT pe liya hai… kal SANGEET hai 😊" · Saas ji 😳 |
+| 8 | 45.4–53.7 s | Nisha points at the phone "? ? ?": Red, Peach, Emerald lehengas, each "Rent ✓" then "Wapas aaya ✓" · "MAAYKE nahi… SHAADIYON mein 😎" |
+| 9 | 53.7–60 s | Saas ji 🤔 opens her almari of sarees: "Toh MERE bhi bhej de… maayke nahi, SHAADIYON mein 😌" · Karan 😮‍💨, Priya laughing 😂 |
+| 10 | 60–62 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 62–67 s | End card: Nisha and Saas ji · "Apne outfits rent par do, aur kamao ✨" · comment box types RENT, logo · "Saas ko bhejo 😂" |
+
+## Library additions
+
+- props: `curtainPanelSVG` (tall gathered curtain to peek beside), `bagRevealSVG` (big duffel bag whose flap opens and a
+  folded lehenga rises out).
+- cast: `KARAN_SM`, `PRIYA_SM`, `RENT_GIRLS_SM` (4 renters), `NISHA_LEH_SM`; Nisha = `NISHA_SW.home`, Saas ji = `SAAS_SW`.
 
 ## Teammate changes
 
