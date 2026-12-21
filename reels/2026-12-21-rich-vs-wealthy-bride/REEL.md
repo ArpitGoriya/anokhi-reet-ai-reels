@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -63,7 +63,7 @@ not in this repo). What we take from it, drawn in our 2D style with our own char
    check them before posting. GST labels keep the "*". Suggested: add a small "*Approx. Apne CA / bank se confirm
    karein" line on the end card.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21, "Make it with one voice")
 
 Script: [script.txt](script.txt) (no speaker names in the file; who says what is below)
 
@@ -106,7 +106,43 @@ Shaadi ke outfits rent pe chahiye? Comment OUTFIT
 
 **Pinned comment:** Aap Rich Bride ho ya Wealthy Bride? Honest answer 😂👇
 
+## Voice
+
+- 2026-12-21: Dhruvi asked for a different female voice for each bride; that needs the owner's OK (voices rule), so
+  she chose "Make it with one voice". Female voice (Vindemiatrix, first-choice model), take 1, reads both brides;
+  pauses tightened to 0.35 s → `output/female-rw-take1-tight.mp3` (51.9 s). Ending checked clean. Captions: 19 (round
+  5's long line split in two), key words in red for this reel. If the owner OKs a second voice later, only Hetal's
+  lines need re-recording.
+
+## Video storyboard (video 1: `output/2026-12-21-rich-vs-wealthy-bride.mp4`, 56 s; full bodies, both seated)
+
+One long scene: the black info panel on top, Payal (left, maroon sleeveless top, wavy hair) and Hetal (right, white
+kurti, phone) on a sage loveseat in a cream panelled room, name cards over their heads ("Payal · Rich Bride Mindset"
+red, "Hetal · Wealthy Bride Mindset" green). Whoever is speaking talks and gestures; the other reacts.
+
+| # | Time | Panel | Brides |
+|---|---|---|---|
+| 1 | 0–3.4 s | "2 MONTHS TO GO 💍" · 👰‍♀️🤵 PAYAL / 👰‍♀️🤵 HETAL | name cards pop in |
+| 2 | 3.4–13.4 s | "1. EXPENSES" · left 💵 CASH + UPI badge (generic) · right 💳 CREDIT CARD → ✈️ 🏠 · "FREE" | Payal waves; Hetal talks; Payal 😳 at "100% free" |
+| 3 | 13.4–22.3 s | "2. GOLD" · left 5 necklaces "5 HEAVY SETS" · right 2 necklaces + 24K gold bar · "SAVES 25% MAKING CHARGES" | Payal flips her hair; then scratches her head 🤔 |
+| 4 | 22.3–31 s | "3. ADVANCE PAYMENTS" · left 👨‍🍳 🏛️ 📸 + 💵 "ADVANCE PAYMENT" · right same + 💵 ADVANCE + 🛡️ "INSURANCE 0.5%" | Hetal calm, phone in hand |
+| 5 | 31–41.4 s | "4. VENDORS" · left 🏛️ 🍽️ "DIFFERENT VENDORS" + red "18% GST*" · right 🏛️ "SAME VENUE PACKAGE" + green "5% GST*" | Payal covers her mouth 🫢 |
+| 6 | 41.4–48.8 s | "5. OUTFITS" · left 6 lehengas with 💸, red "6 NAYE · 1 BAAR" · right the same 6, each "RENT ✓", green "6 LOOKS · RENT PE ✓", small Anokhi Reet logo badge | Payal's jaw drops 😳 |
+| 7 | 48.8–51.9 s | "MINDSET 😌" · 💸 RICH BRIDE / 💚 WEALTHY BRIDE | "Tune itna sab kaise bacha liya?" · Hetal: "Mindset, darling." 😌 |
+| 8 | 51.9–56 s | End card: Payal and Hetal standing · "RICH BRIDE 💸" / "WEALTHY BRIDE 💚" · "Aap kaunsi bride ho? 👇" → "Comment OUTFIT 👇" · comment box types OUTFIT · logo | |
+
+## Library additions
+
+- props (comparison-reel kit): `infoPanelSVG` (black two-sided info panel with a gold heading), `panelIconSVG`
+  (emoji icon + small caps label), `panelPillSVG` (small filled label pill), `upiPillSVG` (generic UPI badge, no logo),
+  `necklaceIconSVG`, `goldBarSVG`, `nameCardSVG` (name tab on a "Rich Bride / Mindset" card), `panelledRoomBG`
+  (cream panelled living room with plants), `loveseatSVG` (two-seater for seated characters).
+- cast: `PAYAL_RW`, `HETAL_RW` (.stand / .sit), `SIX_LEH_RW`.
+- Per-reel caption colour: a `<style>` in the scene html can recolour the caption key words (red here).
+
 ## Teammate changes
+
+- Key words in the captions in red, as in the reference (Dhruvi, 2026-12-21; this reel only).
 
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14); "rent" as "रेंट" (Dhruvi, 2026-12-17).
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).

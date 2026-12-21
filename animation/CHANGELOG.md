@@ -1152,3 +1152,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `lehengaPoolSVG` (sitting on the floor in a lehenga, full body), `fallingDupattaSVG`, `kiloWeightSVG`.
 - cast: `ANKITA_MK`, `RIYA_MK`, `DIDI_MK`, `COUSINS_MK`, `HEAVY_MK`, `ANAR_MK`; reuses `MUMMY_DN`.
+
+## 2026-12-21: Rich vs wealthy bride
+
+- props (comparison-reel kit): `infoPanelSVG`, `panelIconSVG`, `panelPillSVG`, `upiPillSVG`, `necklaceIconSVG`, `goldBarSVG`, `nameCardSVG`, `panelledRoomBG`, `loveseatSVG`.
+- cast: `PAYAL_RW`, `HETAL_RW`, `SIX_LEH_RW`.
+- Caption key words can be recoloured per reel with a `<style>` in a scene's html (red in this reel).

@@ -4690,3 +4690,65 @@ function kiloWeightSVG(text = '6 KG') {
   return `<path d="M-70,-40 L70,-40 L90,50 L-90,50 Z" fill="#3A3A44" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M-30,-40 Q-30,-80 0,-80 Q30,-80 30,-40" fill="none" stroke="#3A3A44" stroke-width="14"/>` +
     `<text y="26" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff">${text}</text>`;
 }
+
+// ===== Rich vs wealthy bride (2026-12-21): comparison-reel kit =====
+// infoPanelSVG(id, x, y, w, h): a black rounded info panel with a thin light border, a gold heading `${id}-h` (set
+// its textContent) and a vertical divider: left half for one person, right half for the other. Top-left at (x, y).
+function infoPanelSVG(id, x = 60, y = 260, w = 960, h = 320) {
+  return `<g id="${id}"><rect x="${x + 6}" y="${y + 10}" width="${w}" height="${h}" rx="30" fill="#000" opacity=".25"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="#111014" stroke="#E9E2D6" stroke-width="5"/>` +
+    `<text id="${id}-h" x="${x + w / 2}" y="${y + 54}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#F2C14E"></text>` +
+    `<path d="M${x + w / 2},${y + 78} V${y + h - 22}" stroke="#E9E2D6" stroke-width="3" opacity=".7"/></g>`;
+}
+// panelIconSVG(icon, label, sc): an emoji icon with a small white caps label under it, centred on (0,0)
+function panelIconSVG(icon, label = '', sc = 1) {
+  return `<g transform="scale(${sc})"><text y="22" text-anchor="middle" font-size="76">${icon}</text>` +
+    (label ? `<text y="78" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff" letter-spacing="1">${label}</text>` : '') + `</g>`;
+}
+// panelPillSVG(text, fill): a small filled label pill (e.g. red "18% GST*", green "5% GST*"), centred on (0,0)
+function panelPillSVG(text, fill = '#2E9E4F', fs = 26) {
+  const w = text.length * fs * .62 + 36;
+  return `<rect x="${-w / 2}" y="${-fs * .9}" width="${w}" height="${fs * 1.8}" rx="${fs * .4}" fill="${fill}" stroke="#fff" stroke-width="3"/>` +
+    `<text y="${fs * .35}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${fs}" fill="#fff">${text}</text>`;
+}
+// upiPillSVG(): a plain "UPI" payment badge (generic, no real logo), centred on (0,0)
+function upiPillSVG() {
+  return `<rect x="-62" y="-34" width="124" height="68" rx="14" fill="#2B2B33" stroke="#E9E2D6" stroke-width="4"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-style="italic" font-size="40" fill="#fff">UPI</text>`;
+}
+// necklaceIconSVG(sc): a small heavy gold necklace set icon, centred on (0,0)
+function necklaceIconSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-46,-30 Q0,46 46,-30" fill="none" stroke="#E8B23A" stroke-width="12" stroke-linecap="round"/>` +
+    [-36, -18, 0, 18, 36].map((x, i) => `<circle cx="${x}" cy="${-20 + [8, 22, 28, 22, 8][i]}" r="8" fill="#F2C14E" stroke="#8A5A10" stroke-width="2"/>`).join('') +
+    `<path d="M-16,24 L0,52 L16,24 Z" fill="#F2C14E" stroke="#8A5A10" stroke-width="3"/><circle cy="34" r="6" fill="#C0262D"/></g>`;
+}
+// goldBarSVG(sc): a gold bar icon, centred on (0,0)
+function goldBarSVG(sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M-46,22 L-30,-18 L30,-18 L46,22 Z" fill="#F2C14E" stroke="#8A5A10" stroke-width="4" stroke-linejoin="round"/><path d="M-30,-18 L-20,-4 L20,-4 L30,-18" fill="none" stroke="#FFE7A0" stroke-width="3"/>` +
+    `<text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="16" fill="#8A5A10">24K</text></g>`;
+}
+// nameCardSVG(name, l1, l2, col): a name tag above a person's head: a coloured tab with the name on a white card with
+// two coloured lines (e.g. "Rich Bride" / "Mindset"); bottom-centre at (0,0)
+function nameCardSVG(name, l1, l2, col) {
+  return `<rect x="-120" y="-124" width="240" height="104" rx="12" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
+    `<text y="-80" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${col}">${l1}</text><text y="-40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${col}">${l2}</text>` +
+    `<rect x="-80" y="-172" width="160" height="46" rx="8" fill="${col}" stroke="${OL}" stroke-width="4"/><text y="-138" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">${name}</text>`;
+}
+// panelledRoomBG(id): a cream living room with panelled walls, wainscot, a wooden floor and a plant in each corner
+function panelledRoomBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#F1E6D3"/>`;
+  for (let i = 0; i < 4; i++) { const x = 40 + i * 255; s += `<rect x="${x}" y="300" width="230" height="420" rx="6" fill="none" stroke="#DCCBAE" stroke-width="8"/><rect x="${x}" y="780" width="230" height="300" rx="6" fill="none" stroke="#DCCBAE" stroke-width="8"/>`; }
+  s += `<rect y="740" width="${W}" height="18" fill="#E2D2B6"/><rect y="${FLOOR - 30}" width="${W}" height="30" fill="#D8C4A2"/>` +
+    `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#B98A5E"/>` + [...Array(6)].map((_, i) => `<path d="M0,${FLOOR + 60 + i * 120} H${W}" stroke="#A97A50" stroke-width="5"/>`).join('');
+  [[70, 1], [1010, -1]].forEach(([x, k]) => { s += `<g transform="translate(${x},${FLOOR + 20})"><path d="M-40,0 L-30,-90 H30 L40,0 Z" fill="#C9955E" stroke="${OL}" stroke-width="5"/>` +
+    [[-60, -260], [-20, -320], [20, -300], [55, -240], [0, -220]].map(([lx, ly]) => `<path d="M0,-90 Q${lx * .5 * k},${ly * .6} ${lx * k},${ly} Q${lx * .9 * k + 14},${ly * .55} 0,-90 Z" fill="#5E8C3A" stroke="${OL}" stroke-width="4"/>`).join('') + `</g>`; });
+  return s;
+}
+// loveseatSVG(x0, x1, seatY, c): a two-seater sofa from x0 to x1 whose seat top is at seatY; draw it BEFORE seated
+// (sit: true) characters so their shins stand in front of it
+function loveseatSVG(x0, x1, seatY, c = '#7E9C8A') {
+  const w = x1 - x0, d = '#5F7D6B';
+  return `<rect x="${x0 + 30}" y="${seatY - 330}" width="${w - 60}" height="350" rx="50" fill="${c}" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<rect x="${x0 + 30}" y="${seatY - 10}" width="${w - 60}" height="130" rx="30" fill="${d}" stroke="${OL}" stroke-width="${OW}"/>` +
+    [x0, x1 - 90].map(x => `<rect x="${x}" y="${seatY - 190}" width="90" height="310" rx="36" fill="${c}" stroke="${OL}" stroke-width="${OW}"/>`).join('') +
+    [x0 + 60, x1 - 60].map(x => `<rect x="${x - 12}" y="${seatY + 120}" width="24" height="60" fill="#5A3A28" stroke="${OL}" stroke-width="4"/>`).join('');
+}

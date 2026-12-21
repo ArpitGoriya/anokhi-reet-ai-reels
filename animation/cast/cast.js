@@ -1683,3 +1683,13 @@ const DIDI_MK = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: 
 const COUSINS_MK = [
   dress({ hairStyle: 'pony', earrings: true, bindi: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, { top: '#E5408A', topD: '#C02A6E', embroidery: true, pants: { c: '#FFF2DF', d: '#EAD9BF', hem: 150 } }),
   dress({ hairStyle: 'bun', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#140D09' }, { top: '#3FA7D6', topD: '#2E8AB5', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } })];
+
+// Rich vs wealthy bride (2026-12-21): Payal (PAYAL_RW, "Rich Bride Mindset": maroon sleeveless top, long open wavy
+// hair, oxidised jhumkas, dark jeans) and Hetal (HETAL_RW, "Wealthy Bride Mindset": white kurti, long open hair,
+// small bindi). Both seated: .sit (pants sit: true). Payal's 6 bought lehengas / Hetal's 6 rented ones: SIX_LEH_RW.
+const PAYAL_RW_LOOK = dress({ hairStyle: 'wavy', earrings: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#6E1630', topD: '#55102A', sleeve: '#C98B62', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } });
+const HETAL_RW_LOOK = dress({ hairStyle: 'long', earrings: true, bindi: true, skin: '#D19A72', skin2: '#BD8460', hair: '#2A1A10' }, { top: '#FBF7EF', topD: '#E6DFD2', pants: { c: '#E9DDC8', d: '#D3C4A8', hem: 150 } });
+const SITL = o => dress(o, { pants: Object.assign({}, o.pants, { sit: true }) });
+const PAYAL_RW = { stand: PAYAL_RW_LOOK, sit: SITL(PAYAL_RW_LOOK) };
+const HETAL_RW = { stand: HETAL_RW_LOOK, sit: SITL(HETAL_RW_LOOK) };
+const SIX_LEH_RW = [['#C0262D', '#97151B'], ['#F2C14E', '#D9A52E'], ['#2E8B57', '#1F6B42'], ['#E5408A', '#C02A6E'], ['#5B2A86', '#421E63'], ['#F3A98A', '#D98868']].map(([c, d]) => ({ c, d, b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8E0A0' }));
