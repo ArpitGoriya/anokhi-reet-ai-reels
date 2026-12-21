@@ -17,7 +17,8 @@ const HOME = (id, o = {}) => homeBG(id, Object.assign({ noShelf: true, noClock: 
 // a floor-cushion seat (two stacked cushions) for a sit: true look at x, drawn BEFORE her so her shins are in front
 const SEAT = (x, sc, c = '#C0262D') => `<g transform="translate(${x},${FLOOR + 30})"><rect x="${-120 * sc}" y="${-250 * sc}" width="${240 * sc}" height="${250 * sc}" rx="${30 * sc}" fill="${c}" stroke="${OL}" stroke-width="5"/>` +
   `<path d="M${-104 * sc},${-125 * sc} H${104 * sc}" stroke="${C.gold}" stroke-width="6" stroke-dasharray="12 8"/></g>`;
-const POOL = (id, x, look, sc) => `<g id="${id}" transform="translate(${x},${FLOOR + 10})">${lehengaPoolSVG(look, sc)}</g>`;
+// the pool sits low enough to cover the sunk skirt's hem (hem = FLOOR + 40 + DROP)
+const POOL = (id, x, look, sc) => `<g id="${id}" transform="translate(${x},${FLOOR + 40 + DROP(sc) - 60 * sc})">${lehengaPoolSVG(look, sc)}</g>`;
 const SWEAT = id => `<g id="${id}" opacity="0">${[[0, 0], [26, 30]].map(([x, y]) => `<path d="M${x},${y - 18} Q${x + 12},${y + 4} ${x},${y + 12} Q${x - 12},${y + 4} ${x},${y - 18} Z" fill="#8FD3F4" stroke="${OL}" stroke-width="3"/>`).join('')}</g>`;
 const HSC = .8, HX = 380;                              // Ankita in the heavy lehenga on the floor
 
@@ -29,7 +30,7 @@ addScene(0, 'c4', {
     `<g transform="translate(${HX + 70},${FLOOR - 470})">${SWEAT('s1sw')}</g>` + EMO('s1e', HX - 120, FLOOR - 520, '😩', 60),
   html: `<div class="title" style="top:330px;font-size:52px" data-t="-1" data-out="c2">Mehendi mein <span class="g">4 GHANTE</span> zameen pe… lehenga <span class="g">6 KILO</span> 😩</div>` +
     LBL('c2', 'Pichli baar ka <span class="hl">DISASTER</span> 😂', '', 340, 46),
-  noWm: true, cam: [1, 1.03], fy: 900, capY: 1290,
+  noWm: true, cam: [1, 1.03], fy: 900, capY: 1340,
   upd(t) {
     const wob = t > T('c3') ? Math.sin(t * 9) * 4 : Math.sin(t * 3) * 1.5;
     life('s1a', t, { mouth: t > T('c3') ? 'grit' : 'worry', brows: 'worry', look: [.5, 0], tilt: wob, R: [70, -30], hR: 'open', L: [70, -30], hL: 'open', seed: 5 });
@@ -44,7 +45,7 @@ addScene('c4', 'c5', {
     stand('s2a', AK.heavy, HX, feet(HSC) + DROP(HSC), HSC) + POOL('s2pool', HX, HEAVY_MK, HSC) +
     `<g id="s2dup"><g transform="scale(.8)">${fallingDupattaSVG(HEAVY_MK.dupatta)}</g></g>` + EMO('s2e', HX - 190, FLOOR - 560, '🙈', 64),
   html: LBL('c4+2.2', 'Dupatta <span class="hl">GIRA</span> 🙈', '', 340, 48),
-  noWm: true, cam: [1, 1.03], fy: 900, capY: 1290,
+  noWm: true, cam: [1, 1.03], fy: 900, capY: 1340,
   upd(t) {
     const fall = P(t, T('c4') + 2.2, .7, E.in);
     life('s2a', t, { mouth: fall > 0 ? 'shock' : 'smile', brows: fall > 0 ? 'worry' : 'up', look: [.8, .2], R: [100, -60], hR: 'open', L: [9, -14], seed: 5 });
@@ -60,7 +61,7 @@ addScene('c5', 'c6', {
     stand('s3a', AK.heavy, 400, feet(HSC) + DROP(HSC), HSC) + POOL('s3pool', 400, HEAVY_MK, HSC) + EMO('s3e', 860, 560, '😭', 64) +
     `<g transform="translate(470,${FLOOR - 470})">${SWEAT('s3sw')}</g>`,
   html: LBL('c5+1.5', 'Uthaane ke liye <span class="hl">2 LOG</span> 😭', '', 340, 48),
-  noWm: true, cam: [1, 1.03], fy: 900, capY: 1290,
+  noWm: true, cam: [1, 1.03], fy: 900, capY: 1340,
   upd(t) {
     const up = P(t, T('c5') + 1.6, 1.2, E.io), tries = t < T('c5') + 1.5;
     tf($('s3aw'), 0, -DROP(HSC) * up + (tries ? Math.abs(Math.sin(t * 7)) * -14 : 0)); op($('s3pool'), 1 - up);
@@ -99,18 +100,19 @@ addScene('c7', 'c8', {
 
 // ================= S6 Riya's mehendi: Ankita in the anarkali sits easily → stands up alone → both hands full of mehendi 🌿 · "AARAM se 😌" =================
 addScene('c8', 'c9', {
-  svg: mehendiSetBG('s6') + SEAT(300, .76) + stand('s6s', AK.anarSit, 300, sitY(.76), .76) + stand('s6a', AK.anar, 300, feet(.8), .8) +
+  svg: mehendiSetBG('s6') + stand('s6a', AK.anar, 300, feet(.8) + DROP(.8), .8) + POOL('s6ap', 300, ANAR_MK, .8) +
     stand('s6r', RY, 780, feet(.72) + DROP(.72), .72) + POOL('s6rp', 780, { c: '#F7C548', d: '#D9A52E', b: '#7FB069' }, .72) +
-    `<g id="s6h0" opacity="0"><g transform="scale(.32)">${mehendiHandSVG('#C98B62')}</g></g><g id="s6h1" opacity="0"><g transform="scale(-.32,.32)">${mehendiHandSVG('#C98B62')}</g></g>` +
+    // close-up circle of her two mehendi hands (instead of drawing them on her small hands)
+    `<g transform="translate(560,600)"><g id="s6zoom" opacity="0"><circle r="150" fill="#FFF4DE" stroke="${OL}" stroke-width="8"/><circle r="138" fill="none" stroke="${C.gold}" stroke-width="5" stroke-dasharray="12 8"/>` +
+    `<g transform="translate(-50,95) rotate(-12) scale(.62)">${mehendiHandSVG('#C98B62', 1, { bangles: true })}</g><g transform="translate(50,95) rotate(12) scale(-.62,.62)">${mehendiHandSVG('#C98B62', 1, { bangles: true })}</g></g></g>` +
     sparks([[180, 600], [430, 580]], 'c8+2.5'),
   html: LBL('c8+0.2', '<span class="hl">AARAM</span> se 😌', '', 340, 50),
-  noWm: true, cam: [1, 1.03], fy: 900, capY: 1290,
+  noWm: true, cam: [1, 1.03], fy: 900, capY: 1340,
   upd(t) {
-    const stood = t > T('c8') + 1.7, hands = t > T('c8') + 2.5;
-    op($('s6s'), stood ? 0 : 1); op($('s6a'), stood ? 1 : 0);
-    life('s6s', t, { mouth: 'smile', brows: 'up', closed: true, look: [.4, 0], R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 5 });
-    const A = life('s6a', t, { mouth: 'grin', brows: 'up', look: [.3, 0], R: hands ? [120, -110] : [9, -14], hR: 'open', L: hands ? [120, -110] : [9, -14], hL: 'open', seed: 5 });
-    op($('s6h0'), hands ? 1 : 0); op($('s6h1'), hands ? 1 : 0); if (hands) { atHand('s6h0', 's6a', A.hr, 0, 10); atHand('s6h1', 's6a', A.hl, 0, 10); }
+    const up = P(t, T('c8') + 1.5, .8, E.io), hands = t > T('c8') + 2.5;
+    tf($('s6aw'), 0, -DROP(.8) * up); op($('s6ap'), 1 - up);
+    life('s6a', t, { mouth: up > 0 && up < 1 ? 'smile' : 'grin', brows: 'up', closed: up === 0, look: [.3, 0], R: hands ? [120, -110] : CLASP, hR: 'open', L: hands ? [120, -110] : CLASP, hL: 'open', seed: 5 });
+    popIn('s6zoom', t, T('c8') + 2.5);
     life('s6r', t, { mouth: 'grin', brows: 'up', look: [-.8, 0], R: [9, -14], L: [9, -14], seed: 22 });
   }
 });

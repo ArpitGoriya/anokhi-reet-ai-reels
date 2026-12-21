@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21 (for Tue 22 Dec, 6:30 PM)
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -101,4 +101,11 @@ Comment RENT 👇 Cousin ko tag karo
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-21), on video 1:**
+  1. "at 24 seconds it looks like she is wearing kurta" → when Ankita sits in the anarkali she is now drawn like the
+     lehenga scenes: the anarkali skirt spreads on the floor around her (no more kurta-and-churidar look), then she
+     rises by herself.
+  2. "at 28 seconds the mehendi hands look weird" → removed the mehendi hands drawn on her small hands; instead a
+     close-up circle of two mehendi hands with bangles pops up beside her as she raises her hands.
+  - Also: the spread skirt now covers the lehenga's hem properly (all floor-sitting scenes), and the captions in
+    those scenes sit a little lower so they don't cover it. Video 2: `output/2026-12-21-mehendi-6-kilo-lehenga-v2.mp4`.
