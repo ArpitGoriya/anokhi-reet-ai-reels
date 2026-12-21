@@ -1147,3 +1147,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `voiceAlertSVG`, `skyWindowSVG`, `popcornSVG`.
 - cast: `KINJAL_LT`, `MUMMY_LT`, `BHAI_LT`, `WINE_LT`, `MUSTARD_LT`; reuses `PAPA_DN`.
+
+## 2026-12-21: Mehendi 6 kilo lehenga
+
+- props: `lehengaPoolSVG` (sitting on the floor in a lehenga, full body), `fallingDupattaSVG`, `kiloWeightSVG`.
+- cast: `ANKITA_MK`, `RIYA_MK`, `DIDI_MK`, `COUSINS_MK`, `HEAVY_MK`, `ANAR_MK`; reuses `MUMMY_DN`.

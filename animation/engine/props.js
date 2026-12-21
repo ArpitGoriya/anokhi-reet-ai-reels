@@ -4669,3 +4669,24 @@ function popcornSVG(sc = 1) {
     `<path d="M-46,-90 L-34,0 H34 L46,-90 Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
     [-24, 0, 24].map(x => `<path d="M${x - 6},-88 L${x * .76 - 6},-2 H${x * .76 + 6} L${x + 6},-88 Z" fill="${C.red}"/>`).join('') + `</g>`;
 }
+
+// ===== Mehendi 6 kilo lehenga (2026-12-21) =====
+// lehengaPoolSVG(look, sc): the skirt of a girl sitting on the floor in a lehenga, pooled around her: draw it AFTER a
+// skirt look that is stood `drop` px lower than usual (e.g. stand(id, look, x, feet(sc) + 150 * sc, sc)); centre it at
+// (x, FLOOR + 10). Her whole body stays visible; the pool replaces the hidden hem. look = { c, d, b }.
+function lehengaPoolSVG(look, sc = 1) {
+  const w = 300 * sc, h = 80 * sc;
+  return `<path d="M${-w},${h * .4} Q${-w * .9},${-h} 0,${-h * .9} Q${w * .9},${-h} ${w},${h * .4} Q0,${h * 1.3} ${-w},${h * .4} Z" fill="${look.c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M${-w * .55},${-h * .5} Q${-w * .4},${h * .2} ${-w * .5},${h * .7} M${w * .55},${-h * .5} Q${w * .4},${h * .2} ${w * .5},${h * .7}" fill="none" stroke="${look.d}" stroke-width="5" opacity=".7"/>` +
+    `<path d="M${-w + 14},${h * .3} Q0,${h * 1.15} ${w - 14},${h * .3}" fill="none" stroke="${look.b || C.gold}" stroke-width="${16 * sc}" stroke-linecap="round"/>`;
+}
+// fallingDupattaSVG(c, b): a dupatta draped over a shoulder, top at (0,0); slide it down/rotate it to make it fall
+function fallingDupattaSVG(c = '#F2C14E', b = C.gold) {
+  return `<path d="M-30,0 Q40,-10 60,30 Q80,140 50,300 Q20,320 -10,300 Q20,150 -30,0 Z" fill="${c}" fill-opacity=".92" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M50,300 Q20,320 -10,300" fill="none" stroke="${b}" stroke-width="10"/>` + [0, 1, 2, 3].map(i => `<circle cx="${30 + (i % 2) * 10}" cy="${60 + i * 55}" r="5" fill="${b}"/>`).join('');
+}
+// kiloWeightSVG(text): a cartoon gym weight "6 KG" tag, centred on (0,0)
+function kiloWeightSVG(text = '6 KG') {
+  return `<path d="M-70,-40 L70,-40 L90,50 L-90,50 Z" fill="#3A3A44" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M-30,-40 Q-30,-80 0,-80 Q30,-80 30,-40" fill="none" stroke="#3A3A44" stroke-width="14"/>` +
+    `<text y="26" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff">${text}</text>`;
+}

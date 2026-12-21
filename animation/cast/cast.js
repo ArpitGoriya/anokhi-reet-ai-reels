@@ -1663,3 +1663,23 @@ const MUMMY_LT = SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: 
 const BHAI_LT = dress({ male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' }, { top: '#F2C14E', topD: '#D9A52E', pants: { c: '#3A4A63', d: '#2B384C', hem: 30, shorts: '#C08460' } });
 const WINE_LT = { c: '#7A1630', d: '#5A0F23', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' };
 const MUSTARD_LT = { c: '#E0A82E', d: '#C08C1C', b: C.red, pattern: 'border', pc: '#C0262D', dupatta: '#C0262D' };
+
+// Mehendi 6 kilo lehenga (2026-12-21): Ankita (ANKITA_MK .home rust kurti, open hair, oxidised jhumkas; .heavy the huge
+// stiff 6-kilo lehenga (no dupatta: use fallingDupattaSVG); .anar the light green anarkali standing; .anarSit seated),
+// cousin bride Riya (RIYA_MK yellow mehendi lehenga), mehendi didi (DIDI_MK, seated), cousins (COUSINS_MK), Mummy
+// reuses MUMMY_DN. HEAVY_MK = the 6-kilo lehenga colours.
+const ANKITA_MK_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const HEAVY_MK = { c: '#B0164E', d: '#8A0F3C', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#E8B23A' };
+const ANAR_MK = { c: '#BFE3B4', d: '#9CCB8E', b: '#E8C25E' };
+const ANKITA_MK = {
+  home: dress(ANKITA_MK_BASE, { top: '#B5532E', topD: '#93411F', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  heavy: dress(ANKITA_MK_BASE, { necklace: true, top: HEAVY_MK.c, topD: HEAVY_MK.d, border: C.gold, embroidery: true, skirt: { c: HEAVY_MK.c, d: HEAVY_MK.d, b: C.gold, w: 270, pattern: 'sequin', pc: '#F2D27A' } }),
+  anar: dress(ANKITA_MK_BASE, { necklace: true, top: ANAR_MK.c, topD: ANAR_MK.d, pallu: '#F7F3E0', border: ANAR_MK.b, embroidery: true, skirt: { c: ANAR_MK.c, d: ANAR_MK.d, b: ANAR_MK.b, w: 175, pattern: 'border', pc: '#F7E2B0' } }),
+  anarSit: dress(ANKITA_MK_BASE, { necklace: true, top: ANAR_MK.c, topD: ANAR_MK.d, pallu: '#F7F3E0', border: ANAR_MK.b, embroidery: true, pants: { c: ANAR_MK.c, d: ANAR_MK.d, hem: 150, sit: true } }),
+};
+const RIYA_MK = dress({ hairStyle: 'braid', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' },
+  { top: '#F7C548', topD: '#D9A52E', pallu: '#7FB069', border: C.gold, embroidery: true, skirt: { c: '#F7C548', d: '#D9A52E', b: '#7FB069', w: 210, pattern: 'border', pc: '#7FB069' } });
+const DIDI_MK = dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#7A4FA0', topD: '#5D3A7E', pants: { c: '#EDE4F7', d: '#D9CDEB', hem: 150, sit: true } });
+const COUSINS_MK = [
+  dress({ hairStyle: 'pony', earrings: true, bindi: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, { top: '#E5408A', topD: '#C02A6E', embroidery: true, pants: { c: '#FFF2DF', d: '#EAD9BF', hem: 150 } }),
+  dress({ hairStyle: 'bun', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#140D09' }, { top: '#3FA7D6', topD: '#2E8AB5', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } })];

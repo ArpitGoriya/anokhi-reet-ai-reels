@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21 (for Tue 22 Dec, 6:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -26,7 +26,7 @@
   header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - **Grammar:** "do log pakad ke uthaye" → "**दो लोगों ने पकड़ के उठाया**"; "Mummy boli" → "मम्मी बोलीं" (respect).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -62,6 +62,36 @@ Comment RENT 👇 Cousin ko tag karo
 ```
 
 **Pinned comment:** Mehendi function mein aapka sabse bada struggle kya tha? 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-mk-take1-tight.mp3` (53.9 s). Ending checked clean. Captions: 16, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-21-mehendi-6-kilo-lehenga.mp4`, 55 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–10.1 s | Mehendi set (marigold strings, green floor): Ankita sits on the floor in a huge magenta-gold lehenga pooled around her, arms out, sweat drops 😩 · the mehendi didi (purple) on a cushion with the cone · big text "Mehendi mein 4 GHANTE zameen pe… lehenga 6 KILO 😩" → "Pichli baar ka DISASTER 😂" · a "6 KG" weight pops on the lehenga · on "na baith, na uth" she wobbles 😣 |
+| 2 | 10.1–13.1 s | She holds her hand out to the didi · the dupatta slides off her shoulder · "Dupatta GIRA 🙈" |
+| 3 | 13.1–16.6 s | Two cousins (pink, blue) pull her up by the arms · "Uthaane ke liye 2 LOG 😭" |
+| 4 | 16.6–20.5 s | Home: Ankita (rust kurti) holding Riya's mehendi invite · "💭 Is baar NAHI 🙅‍♀️" |
+| 5 | 20.5–24.5 s | Phone "? ? ?": filters "Mehendi 🌿" "Halka ✓" → Green Anarkali "Rent ✓" · "HALKA ✓ COMFY ✓" |
+| 6 | 24.5–29.1 s | Riya's mehendi: Ankita in the light green anarkali sits easily on a cushion, stands up by herself, both hands up full of mehendi 🌿 · Riya (yellow) on the floor beside her · "AARAM se 😌" |
+| 7 | 29.1–32.1 s | Comments: "Haan 😭", "Uth hi nahi paayi 😂", "Dupatta gira 🙈", "Har baar 🥲" |
+| 8 | 32.1–36 s | Riya: "Tu toh sabse COMFORTABLE aur sabse SUNDAR! 😍" · Ankita shy 🥰 |
+| 9 | 36–43.6 s | Home: the heavy lehenga on a hanger with "6 KG" · Ankita lists it on the phone ("Heavy Lehenga · Rent ✓") · "STAGE ke liye 💃, ZAMEEN ke liye nahi 😂" |
+| 10 | 43.6–47.3 s | Mummy, thumbs up: "Achha kiya… ab uthaane ke liye 2 LOG nahi chahiye 😂" · Ankita laughing |
+| 11 | 47.3–49.4 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ (Green Anarkali, Heavy Lehenga) |
+| 12 | 49.4–55 s | End card: Ankita (anarkali) and Riya · comment box types RENT, logo · "Cousin ko tag karo 👯‍♀️" |
+
+## Library additions
+
+- props: `lehengaPoolSVG` (a girl sitting on the floor in a lehenga: stand the look lower and the skirt pools around
+  her, whole body visible), `fallingDupattaSVG` (a dupatta on the shoulder that can slide off), `kiloWeightSVG` (a
+  "6 KG" weight tag).
+- cast: `ANKITA_MK` (.home / .heavy / .anar / .anarSit), `RIYA_MK`, `DIDI_MK` (seated mehendi didi), `COUSINS_MK`,
+  `HEAVY_MK`, `ANAR_MK`; Mummy reuses `MUMMY_DN`.
 
 ## Teammate changes
 
