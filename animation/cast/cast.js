@@ -1604,3 +1604,24 @@ const KUCH_NAHI_AK = [
   { saree: true, c: '#1F7A8C', d: '#155E6B', b: C.gold },
   { kurta: true, c: '#E8714A', d: '#C9573A' },
   { c: '#B5E61D', d: '#93C010', b: '#FF6FB5', pattern: 'polka', pc: '#FF6FB5', dupatta: '#FFB3D9' }];
+
+// Shaadi wala lehenga, ek hi sawaal (2026-12-21): Nisha (NISHA_SW .home mustard kurti + mangalsutra, .suit blue suit,
+// .bridal deep red lehenga with gold zari), Saas ji (SAAS_SW green saree), Mausi saas (MAUSI_SW purple saree, big
+// earrings), Chachi (CHACHI_SW pink saree), husband Karan (KARAN_SW), two new brides in the same red lehenga
+// (BRIDES_SW). RED_BRIDAL_SW = the lehenga for hangers, cover bags and app cards.
+const NISHA_SW_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' };
+const RED_BRIDAL_SW = { c: '#A3121F', d: '#7E0C16', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#C0262D' };
+const RED_BRIDAL_DRESS_SW = { necklace: true, top: '#A3121F', topD: '#7E0C16', pallu: '#C0262D', border: C.gold, embroidery: true, skirt: { c: '#A3121F', d: '#7E0C16', b: C.gold, w: 235, pattern: 'sequin', pc: '#F2D27A' } };
+const NISHA_SW = {
+  home: dress(NISHA_SW_BASE, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  suit: dress(NISHA_SW_BASE, { top: '#4F86C6', topD: '#3A6AA3', embroidery: true, pallu: '#BFD6EE', pants: { c: '#BFD6EE', d: '#A3C0E0', hem: 150 } }),
+  bridal: dress(NISHA_SW_BASE, RED_BRIDAL_DRESS_SW),
+};
+const SAREE_SW = (base, c, d) => dress(base, { top: c, topD: d, pallu: c, border: C.gold, skirt: { c, d, b: C.gold, w: 210, saree: true }, drape: { c, b: C.gold } });
+const SAAS_SW = SAREE_SW({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, skin: '#B57C55', skin2: '#9C6743', hair: '#6E6A66' }, '#2E7D4F', '#215C3A');
+const MAUSI_SW = SAREE_SW({ hairStyle: 'bun', wide: true, earrings: true, bindi: true, bangles: true, sindoor: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A12' }, '#6A3FA0', '#52307E');
+const CHACHI_SW = SAREE_SW({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, sindoor: true, glasses: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1A120D' }, '#E86F9A', '#C9547D');
+const KARAN_SW = dress({ male: true, hairStyle: 'short', skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#3E7CB1', topD: '#2F6290', collar: '#FFFFFF', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } });
+const BRIDES_SW = [
+  dress({ hairStyle: 'bun', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW),
+  dress({ hairStyle: 'braid', earrings: true, bindi: true, bangles: true, skin: '#A86E4E', skin2: '#8F5C3E', hair: '#140D09' }, RED_BRIDAL_DRESS_SW)];

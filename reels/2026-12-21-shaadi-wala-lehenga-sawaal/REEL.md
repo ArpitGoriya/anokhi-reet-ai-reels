@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
 - **App only at the end:** "Anokhi Reet pe list kar diya" → "**ek app** pe rent ke liye list kar diya"; phone header
   "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-21)
 
 Script: [script.txt](script.txt)
 
@@ -68,6 +68,35 @@ Comment RENT 👇 Saas ko bhejo
 ```
 
 **Pinned comment:** Aapse sabse zyada kaun poochta hai "shaadi wala lehenga kyun nahi pehna?" 😂👇
+
+## Voice
+
+- 2026-12-21: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-sw-take1-tight.mp3` (56.1 s). Ending checked clean. Captions: 17, starts set by hand from the pauses
+  and a transcript.
+
+## Video storyboard (video 1: `output/2026-12-21-shaadi-wala-lehenga-sawaal.mp4`, 57.2 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–13.7 s | Family function (pink arch): Nisha (blue suit) between Mausi saas (purple) and Chachi (pink), both pointing · big text "Pehno toh PROBLEM… na pehno toh PROBLEM 😩" · Mausi: "Shaadi wala lehenga KYUN nahi pehna? 🤨" → Chachi: "PHIR se wahi lehenga? 🙄" → "Pehno toh PROBLEM ❌ · Na pehno toh PROBLEM ❌" 😩 |
+| 2 | 13.7–17.1 s | Home: the red bridal lehenga in a clear cover in the almari · "Shaadi ko 1 SAAL · Almari mein 🔒" |
+| 3 | 17.1–20 s | Function 1 (marigold arch): Nisha in the blue suit · "Na pehna = PROBLEM ❌" · Mausi: "Itna mehenga lehenga… pehna kyun NAHI? 🤨" |
+| 4 | 20–22.5 s | Function 2 (chandeliers): Nisha in the red bridal lehenga · "Pehna = PROBLEM ❌" · Chachi: "Shaadi wala hi PHIR se? 🙄" |
+| 5 | 22.5–24.3 s | Nisha, hands on her head, in front of a giant yellow "?" · "Beech mein PHAS gayi 😵" |
+| 6 | 24.3–28.8 s | Comments: "Haan 😭", "Har function 😩", "Mere saath bhi 🙈", "Mausi saas 😂" |
+| 7 | 28.8–33.2 s | Home, 💡 · "Aisi jagah bhejo jahan koi SAWAAL na ho 🤔" |
+| 8 | 33.2–36.8 s | Phone "? ? ?": Photo → Size → Rent → Ready, card "Red Bridal Lehenga · Rent par ✓" |
+| 9 | 36.8–40.9 s | Two new brides in the same red lehenga at their mandaps, a guest's thumbs up each time 😍 · "Wahan sirf TAREEF hoti hai 💕" |
+| 10 | 40.9–49.2 s | Next function: Mausi: "Lehenga KAHAN hai? 🤨" · Saas ji (green) walks in: "Wo KAAM pe gaya hai. Meri bahu ka lehenga KAMAATA hai! 😎" · Mausi 😶 · Nisha shy smile |
+| 11 | 49.2–51.4 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 51.4–57.2 s | End card: Saas ji, Nisha and Karan · comment box types RENT, logo · "Saas ko bhejo 😂" |
+
+## Library additions
+
+- props: `bigQuestionSVG` (a giant question mark to put a character in front of).
+- cast: `NISHA_SW` (.home with a mangalsutra / .suit / .bridal), `SAAS_SW`, `MAUSI_SW`, `CHACHI_SW`, `KARAN_SW`,
+  `BRIDES_SW`, `RED_BRIDAL_SW` / `RED_BRIDAL_DRESS_SW` (one lehenga for hangers, cover bag, app card and wearing).
 
 ## Teammate changes
 

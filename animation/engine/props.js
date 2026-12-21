@@ -4583,3 +4583,12 @@ function rentTrialScreen(id, look, title = ['Lilac', 'Lehenga']) {
       `<text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${fg}">${t}</text></g>`; });
   return s;
 }
+
+// ===== Shaadi wala lehenga, ek hi sawaal (2026-12-21) =====
+// bigQuestionSVG(sc, col): a giant outlined question mark centred on (0,0), about 600 tall at sc 1 — put a character
+// in the hook's opening ("stuck in the middle")
+function bigQuestionSVG(sc = 1, col = '#F6C64A') {
+  return `<g transform="scale(${sc})"><path d="M-150,-170 Q-150,-320 0,-320 Q160,-320 160,-180 Q160,-80 50,-40 Q10,-20 10,40 V80" fill="none" stroke="${OL}" stroke-width="96" stroke-linecap="round"/>` +
+    `<path d="M-150,-170 Q-150,-320 0,-320 Q160,-320 160,-180 Q160,-80 50,-40 Q10,-20 10,40 V80" fill="none" stroke="${col}" stroke-width="72" stroke-linecap="round"/>` +
+    `<circle cx="10" cy="230" r="54" fill="${col}" stroke="${OL}" stroke-width="12"/></g>`;
+}

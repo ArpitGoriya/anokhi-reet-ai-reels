@@ -1126,3 +1126,9 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `mirrorSVG` (standing mirror), `rentTrialScreen` (rent one outfit + next-day trial chips).
 - cast: `KRISHA_AK`, `PIHU_AK`, `LILAC_LEH_AK`, `KUCH_NAHI_AK`; Mummy reuses `MUMMY_DN`.
+
+## 2026-12-21: Shaadi wala lehenga, ek hi sawaal
+
+- props: `bigQuestionSVG` (giant question mark).
+- cast: `NISHA_SW`, `SAAS_SW`, `MAUSI_SW`, `CHACHI_SW`, `KARAN_SW`, `BRIDES_SW`, `RED_BRIDAL_SW` / `RED_BRIDAL_DRESS_SW`.
+- Note: a reel-level `const` must not reuse a cast name (e.g. `NS`); scenes.js and cast.js share one scope.
