@@ -131,7 +131,7 @@ addScene('c14', 'c16', {
 
 // ================= S9 Harsh at his almari with his farewell sherwani · Papa "Meri bhi 🙋‍♂️" =================
 addScene('c16', 'c19', {
-  svg: HOME('s9') + almirahSVG('s9al', 270, FLOOR, 1) + stand('s9b', HARSH_DN, 560, feet(.76), .76) + SHER_H('s9sh', 0, 0).replace('translate(0,0)', '') +
+  svg: HOME('s9') + almirahSVG('s9al', 270, FLOOR, 1) + stand('s9b', HARSH_DN, 560, feet(.76), .76) + `<g id="s9sh">${sherwaniHangerSVG('', '#1F2E5A', '#142042', .62)}</g>` +
     stand('s9p', PAPA_DN, 910, feet(.76), .76),
   html: BUB(540, 450, 'c17', 'Didi, meri <b>FAREWELL</b> wali sherwani bhi kheench de! 😅', 32, 'c18') + BUB(800, 450, 'c18', 'Meri bhi 🙋‍♂️', 42),
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1280,

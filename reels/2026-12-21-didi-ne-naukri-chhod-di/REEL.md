@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made (feedback round 1), waiting for feedback
 
 ## Brief
 
@@ -110,4 +110,5 @@ Bhai ko tag karo · Comment RENT 👇
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-21):** at 44 s Harsh's farewell sherwani was cream and looked like a wedding
+  sherwani → now dark blue (navy). Video 2: `output/2026-12-21-didi-ne-naukri-chhod-di-v2.mp4`.
