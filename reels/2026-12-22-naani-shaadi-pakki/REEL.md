@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-22
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -63,7 +63,7 @@ Shaadi meri nahi, lehengon ki ho rahi thi
 Naani: "Mere sandook ki sarees ki bhi shaadi karwa de" 😏
 
 Woh app? Anokhi Reet ✨
-Comment RENT 👇 Naani ko bhejo
+Comment RENT 👇
 #NaaniKiNews #DesiFamily #lehengaonrent #rentyouroutfit #AnokhiReet
 ```
 
@@ -106,4 +106,6 @@ Comment RENT 👇 Naani ko bhejo
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-22), on video 1:** "remove the last line nani ko bhejo" → cut from the voice (trimmed, no
+  re-recording: `output/female-ns-take1-cut.mp3`, 50.2 s), the captions, the end card and the Instagram caption. The
+  reel now ends on "Comment karo RENT." Video 2: `output/2026-12-22-naani-shaadi-pakki-v2.mp4` (52 s).

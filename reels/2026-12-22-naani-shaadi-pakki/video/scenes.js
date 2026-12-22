@@ -160,12 +160,12 @@ addScene('c17', 'c18', {
   }
 });
 
-// ================= S12 end card: Tanvi and Naani; comment box types RENT; "Naani ko bhejo 😂" =================
+// ================= S12 end card: Tanvi and Naani; comment box types RENT =================
 addScene('c18', 9999, {
   svg: `<rect width="${W}" height="${H}" fill="#FDF1DC"/>` + rosettes('s12r', 540, 900, .16, '#F6E2BC') + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".5"/>` +
     stand('s12t', TV.looks[0], 370, feet(.72), .72) + stand('s12n', NA, 720, feet(.7), .7) +
     `<g transform="translate(540,470)"><g data-t="c18+0.3" data-k="pop">${commentBoxSVG('s12cb', 700)}</g></g>`,
-  html: LBL('c18', 'Apne outfits <span class="hl">rent</span> par do, aur kamao ✨', 'c19', 320, 42) + LBL('c19', '<span class="hl">Naani</span> ko bhejo 😂', '', 320, 46) +
+  html: LBL('c18', 'Apne outfits <span class="hl">rent</span> par do, aur kamao ✨', '', 320, 42) +
     `<img id="s12wm" style="position:absolute;left:440px;top:1700px;width:200px" src="">`,
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1220,
   init() { $('s12wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },

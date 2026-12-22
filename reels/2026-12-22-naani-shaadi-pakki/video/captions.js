@@ -18,11 +18,10 @@ const CHUNKS = [
   ['c16', '"Achha… toh mere *sandook ki sarees* ki bhi shaadi karwa de."', 11],
   ['c17', 'Aur woh app? *Anokhi Reet.*', 5],
   ['c18', 'Apne outfits *rent* pe dekar kamana hai? Comment karo *RENT.*', 10],
-  ['c19', 'Aur *Naani* ko *bhejo.*', 4],
 ];
 
 // Chunk start times (s): tools/caption_timing.py (faster-whisper, 120 of 168 words matched), voice female-ns-take1-tight.mp3.
-const STARTS = [0.00, 4.00, 5.54, 7.81, 9.20, 12.26, 14.57, 17.86, 20.08, 24.44, 27.89, 29.98, 32.33, 36.08, 39.79, 42.05, 45.37, 47.38, 50.22];
+const STARTS = [0.00, 4.00, 5.54, 7.81, 9.20, 12.26, 14.57, 17.86, 20.08, 24.44, 27.89, 29.98, 32.33, 36.08, 39.79, 42.05, 45.37, 47.38];
 // When each script word of a chunk is spoken (drives the word-by-word highlight).
 const WORDS = [
   [0.27, 0.68, 0.88, 1.32, 1.74, 1.86, 2.06, 2.53, 2.58, 3.02, 3.34, 3.48],
@@ -42,6 +41,5 @@ const WORDS = [
   [39.8, 40.14, 40.4, 40.6, 40.84, 41.32, 41.37],
   [41.72, 42.56, 43.04, 43.24, 43.7, 43.82, 44.08, 44.2, 44.32, 44.68, 44.78],
   [45.02, 45.37, 45.42, 46.0, 46.88],
-  [47.34, 47.6, 47.98, 48.18, 48.28, 48.48, 48.84, 49.2, 49.55, 49.74],
-  [50.22, 50.27, 50.62, 50.74]];
-const VOICE_END = 51.0, DURATION = 52.6;
+  [47.34, 47.6, 47.98, 48.18, 48.28, 48.48, 48.84, 49.2, 49.55, 49.74]];
+const VOICE_END = 50.0, DURATION = 52.0;
