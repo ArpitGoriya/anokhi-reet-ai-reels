@@ -4752,3 +4752,17 @@ function loveseatSVG(x0, x1, seatY, c = '#7E9C8A') {
     [x0, x1 - 90].map(x => `<rect x="${x}" y="${seatY - 190}" width="90" height="310" rx="36" fill="${c}" stroke="${OL}" stroke-width="${OW}"/>`).join('') +
     [x0 + 60, x1 - 60].map(x => `<rect x="${x - 12}" y="${seatY + 120}" width="24" height="60" fill="#5A3A28" stroke="${OL}" stroke-width="4"/>`).join('');
 }
+
+// ===== Naani shaadi pakki (2026-12-22) =====
+// breakingNewsSVG(text, w): a TV-style "BREAKING NEWS" strip (generic, no channel logo), centred on (0,0): a red tab
+// and a white strip with the headline
+function breakingNewsSVG(text, w = 900) {
+  return `<rect x="${-w / 2}" y="-14" width="${w}" height="84" rx="10" fill="#fff" stroke="${OL}" stroke-width="5"/><rect x="${-w / 2}" y="-66" width="330" height="56" rx="8" fill="#D32F2F" stroke="${OL}" stroke-width="5"/>` +
+    `<circle cx="${-w / 2 + 32}" cy="-38" r="10" fill="#fff"/><text x="${-w / 2 + 54}" y="-26" font-family="Inter" font-weight="900" font-size="32" fill="#fff">BREAKING NEWS</text>` +
+    `<text y="42" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">${text}</text>`;
+}
+// travelBagSVG(c): a small old-style travel bag with two handles, top of the handles at (0,0) (hang it from a hand)
+function travelBagSVG(c = '#8A5A34') {
+  return `<path d="M-40,60 Q-40,0 0,0 Q40,0 40,60" fill="none" stroke="${OL}" stroke-width="10"/><rect x="-90" y="52" width="180" height="120" rx="22" fill="${c}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-90,90 H90" stroke="#E8C25E" stroke-width="6" stroke-dasharray="12 7"/><rect x="-16" y="80" width="32" height="24" rx="5" fill="#E8C25E" stroke="${OL}" stroke-width="3"/>`;
+}

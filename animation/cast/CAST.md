@@ -234,3 +234,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Kinjal** (`KINJAL_LT`, teal kurti), her **Mummy** (`MUMMY_LT`, leaf-green saree) and **chhota bhai** (`BHAI_LT`, yellow tee); Papa is `PAPA_DN` (Mummy ko laga lottery, 2026-12-21).
 - **Ankita** (`ANKITA_MK`, rust kurti / 6-kilo lehenga / light green anarkali), cousin bride **Riya** (`RIYA_MK`, yellow), the **mehendi didi** (`DIDI_MK`) and two cousins (`COUSINS_MK`) (Mehendi 6 kilo lehenga, 2026-12-21).
 - **Payal** (`PAYAL_RW`, maroon sleeveless top, wavy hair, "Rich Bride Mindset") and **Hetal** (`HETAL_RW`, white kurti, phone, "Wealthy Bride Mindset"), each with .stand and .sit (Rich vs wealthy bride, 2026-12-21).
+- **Tanvi** (`TANVI_NS`, mustard kurti / red, blue, pink lehengas), **Naani** (`NAANI_NS`, white saree, specs, silver bun), Mausi, Mama and Chachi on video calls (`CALLERS_NS`); Mummy is `MUMMY_LT` (Naani shaadi pakki, 2026-12-22).

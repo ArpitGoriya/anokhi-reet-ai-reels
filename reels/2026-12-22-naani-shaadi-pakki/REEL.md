@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-22
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -30,7 +30,7 @@
   ke **rent ke liye** list kar rahi thi", so nobody thinks they are didi's own bridal lehengas.
 - **Grammar:** respect plural for Naani ("aayi theen", "chup raheen", "boleen").
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-22)
 
 Script: [script.txt](script.txt)
 
@@ -68,6 +68,35 @@ Comment RENT 👇 Naani ko bhejo
 ```
 
 **Pinned comment:** Aapke ghar ka "breaking news" expert kaun hai? 😂👇
+
+## Voice
+
+- 2026-12-22: female voice (Vindemiatrix, first-choice model), take 1 (the first try lost its connection, nothing was
+  recorded); pauses tightened to 0.35 s → `output/female-ns-take1-tight.mp3` (51.3 s). Ending checked clean.
+  Captions: 19, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-22-naani-shaadi-pakki.mp4`, 52.6 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–7.8 s | Tanvi in a red lehenga at a tall mirror · Naani on the phone, pointing: "Iski SHAADI pakki ho gayi! 🎉" · "Naani ne sabko bol diya… SHAADI pakki 😳" → "Mujhe pata bhi nahi tha 😂" → "Ye hua KAISE? End tak dekho 👀" |
+| 2 | 7.8–9.2 s | Naani arrives at the door with a travel bag · "Naani aa gayin! 👵❤️" |
+| 3 | 9.2–14.6 s | "DAY 1 👗": red lehenga at the mirror, Naani watching 👀 · "DAY 2 📸": blue lehenga, phone photo with a flash, Naani 🤔 |
+| 4 | 14.6–20.1 s | "DAY 3": three lehengas on a rail, Tanvi smiling at her phone 😊 · Naani: "Pakka SHAADI hai! 🧐" |
+| 5 | 20.1–24.4 s | Video calls pop up as each is named: Mausi 💐, Mama 🎊, Chachi 💍 · "BADHAI ho!" · Tanvi, hands on her head 😵 |
+| 6 | 24.4–27.9 s | "BREAKING NEWS: Expert kaun hai? 👇" strip · "Naani 😂", "Mausi 🙈", "Family group 😭", "Main khud 😎" |
+| 7 | 27.9–30 s | Mummy, hands on hips: "Ye sab KYA hai?! 😤" |
+| 8 | 30–36.1 s | Phone "? ? ?": red, blue, pink lehengas, each "Rent ✓" · "Didi ki shaadi mein pehne lehenge 👗" → "RENT ke liye list ✓" |
+| 9 | 36.1–39.8 s | "Shaadi MERI nahi… LEHENGON ki 😂": quick cuts, each lehenga on another girl at a different wedding |
+| 10 | 39.8–45.4 s | Naani quiet 🤐, then a sly smile · opens her steel trunk of silk sarees ✨: "Mere SANDOOK ki sarees ki bhi shaadi karwa de 😏" |
+| 11 | 45.4–47.4 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 47.4–52.6 s | End card: Tanvi (red lehenga) and Naani · comment box types RENT, logo · "Naani ko bhejo 😂" |
+
+## Library additions
+
+- props: `breakingNewsSVG` (TV-style news strip, no channel logo), `travelBagSVG` (a bag to hang from a hand).
+- cast: `TANVI_NS` (.home / .looks[0..2]), `NAANI_NS`, `CALLERS_NS` (Mausi, Mama, Chachi), `FRIENDS_NS`, `LEHS_NS`;
+  Mummy reuses `MUMMY_LT`.
 
 ## Teammate changes
 

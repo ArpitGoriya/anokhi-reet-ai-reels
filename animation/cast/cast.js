@@ -1693,3 +1693,24 @@ const SITL = o => dress(o, { pants: Object.assign({}, o.pants, { sit: true }) })
 const PAYAL_RW = { stand: PAYAL_RW_LOOK, sit: SITL(PAYAL_RW_LOOK) };
 const HETAL_RW = { stand: HETAL_RW_LOOK, sit: SITL(HETAL_RW_LOOK) };
 const SIX_LEH_RW = [['#C0262D', '#97151B'], ['#F2C14E', '#D9A52E'], ['#2E8B57', '#1F6B42'], ['#E5408A', '#C02A6E'], ['#5B2A86', '#421E63'], ['#F3A98A', '#D98868']].map(([c, d]) => ({ c, d, b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#F8E0A0' }));
+
+// Naani shaadi pakki (2026-12-22): Tanvi (TANVI_NS .home mustard kurti, open hair, oxidised jhumkas; .looks[0..2] in the
+// red / royal blue / pink lehengas she wore at didi's wedding), Naani (NAANI_NS white saree, specs, silver bun), Mummy
+// reuses MUMMY_LT (green saree); on video calls Mausi, Mama, Chachi (CALLERS_NS); FRIENDS_NS wear her lehengas.
+const TANVI_NS_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const LEHS_NS = [
+  { c: '#B3121E', d: '#8A0D16', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#D9343F' },
+  { c: '#2F4BA8', d: '#22387F', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#8FA6E8' },
+  { c: '#E5679A', d: '#C24C7E', b: C.gold, pattern: 'border', pc: '#F7E2B0', dupatta: '#F9C6D8' }];
+const LEH_DRESS_NS = (base, l) => dress(base, { necklace: true, top: l.c, topD: l.d, pallu: l.dupatta, border: C.gold, embroidery: true, skirt: { c: l.c, d: l.d, b: l.b, w: 220, pattern: l.pattern, pc: l.pc } });
+const TANVI_NS = {
+  home: dress(TANVI_NS_BASE, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  looks: LEHS_NS.map(l => LEH_DRESS_NS(TANVI_NS_BASE, l)),
+};
+const NAANI_NS = SAREE_SW({ hairStyle: 'bun', wide: true, glasses: true, bangles: true, earrings: true, skin: '#C08A64', skin2: '#A8734F', hair: '#C9C5C0' }, '#FBF8F1', '#DDD6C8');
+const CALLERS_NS = [
+  SAREE_SW({ hairStyle: 'bun', bindi: true, bangles: true, earrings: true, sindoor: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, '#7A4FA0', '#5D3A7E'),
+  dress({ male: true, wide: true, hairStyle: 'short', mustache: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A12' }, { top: '#4F86C6', topD: '#3A6AA3', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 190 } }),
+  SAREE_SW({ hairStyle: 'braid', glasses: true, bindi: true, bangles: true, earrings: true, sindoor: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, '#E8822E', '#C96A1E')];
+const FRIENDS_NS = [['bun', '#D3A07A', '#BE8862'], ['braid', '#B97A55', '#A0663F'], ['wavy', '#D9A07A', '#C48A66']].map(([h, a, b], i) =>
+  LEH_DRESS_NS({ hairStyle: h, gajra: h !== 'wavy', earrings: true, bindi: true, bangles: true, skin: a, skin2: b, hair: '#1A120D' }, LEHS_NS[i]));

@@ -1158,3 +1158,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - props (comparison-reel kit): `infoPanelSVG`, `panelIconSVG`, `panelPillSVG`, `upiPillSVG`, `necklaceIconSVG`, `goldBarSVG`, `nameCardSVG`, `panelledRoomBG`, `loveseatSVG`.
 - cast: `PAYAL_RW`, `HETAL_RW`, `SIX_LEH_RW`.
 - Caption key words can be recoloured per reel with a `<style>` in a scene's html (red in this reel).
+
+## 2026-12-22: Naani shaadi pakki
+
+- props: `breakingNewsSVG`, `travelBagSVG`.
+- cast: `TANVI_NS`, `NAANI_NS`, `CALLERS_NS`, `FRIENDS_NS`, `LEHS_NS`; reuses `MUMMY_LT`.
