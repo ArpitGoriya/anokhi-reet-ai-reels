@@ -1714,3 +1714,19 @@ const CALLERS_NS = [
   SAREE_SW({ hairStyle: 'braid', glasses: true, bindi: true, bangles: true, earrings: true, sindoor: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, '#E8822E', '#C96A1E')];
 const FRIENDS_NS = [['bun', '#D3A07A', '#BE8862'], ['braid', '#B97A55', '#A0663F'], ['wavy', '#D9A07A', '#C48A66']].map(([h, a, b], i) =>
   LEH_DRESS_NS({ hairStyle: h, gajra: h !== 'wavy', earrings: true, bindi: true, bangles: true, skin: a, skin2: b, hair: '#1A120D' }, LEHS_NS[i]));
+
+// Office se reception (2026-12-22): Meera (MEERA_OR .office blue-grey kurta set + ID card, .saree the rented wine saree
+// with a gold border, .home peach kurti), colleague Disha (DISHA_OR olive shirt, jeans, ID card), reception friends
+// (FRIENDS_OR); Mummy reuses MUMMY_LT (green saree). WINE_OR = saree hanger colours, EMERG_OR = her own "emergency" sarees.
+const MEERA_OR_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const WINE_OR = ['#7A1630', '#5A0F23', C.gold];
+const MEERA_OR = {
+  office: dress(MEERA_OR_BASE, { top: '#6F8FB5', topD: '#56749A', lanyard: true, pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } }),
+  home: dress(MEERA_OR_BASE, { top: '#F2A98C', topD: '#D98B6E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  saree: SAREE_SW(Object.assign({ necklace: true }, MEERA_OR_BASE), '#7A1630', '#5A0F23'),
+};
+const DISHA_OR = dress({ hairStyle: 'pony', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' }, { top: '#7F8F4E', topD: '#66743C', lanyard: '#C0262D', pants: { c: '#3A4A63', d: '#2B384C', hem: 30 } });
+const FRIENDS_OR = [
+  dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#2E8B57', topD: '#1F6B42', pallu: '#F2C14E', border: C.gold, skirt: { c: '#2E8B57', d: '#1F6B42', b: C.gold, w: 210, pattern: 'border', pc: '#F2D27A' } }),
+  dress({ hairStyle: 'wavy', earrings: true, bangles: true, necklace: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#2A1A12' }, { top: '#E8A0B8', topD: '#D0809C', pallu: '#FBE3EB', border: C.gold, skirt: { c: '#E8A0B8', d: '#D0809C', b: C.gold, w: 210, pattern: 'border', pc: '#F7E2B0' } })];
+const EMERG_OR = [['#2F7F7A', '#226460', C.gold], ['#E0A82E', '#C08C1C', '#C0262D'], ['#5B2A86', '#421E63', C.gold]].map(([c, d, b]) => ({ c, d, b, saree: true }));

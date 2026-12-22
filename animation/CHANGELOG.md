@@ -1163,3 +1163,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `breakingNewsSVG`, `travelBagSVG`.
 - cast: `TANVI_NS`, `NAANI_NS`, `CALLERS_NS`, `FRIENDS_NS`, `LEHS_NS`; reuses `MUMMY_LT`.
+
+## 2026-12-22: Office se reception
+
+- props: `routeMapSVG` + `routeCar`, `nearbyRentScreen`.
+- cast: `MEERA_OR`, `DISHA_OR`, `FRIENDS_OR`, `WINE_OR`, `EMERG_OR`; reuses `MUMMY_LT`.

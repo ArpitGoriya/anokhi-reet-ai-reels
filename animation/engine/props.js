@@ -4766,3 +4766,31 @@ function travelBagSVG(c = '#8A5A34') {
   return `<path d="M-40,60 Q-40,0 0,0 Q40,0 40,60" fill="none" stroke="${OL}" stroke-width="10"/><rect x="-90" y="52" width="180" height="120" rx="22" fill="${c}" stroke="${OL}" stroke-width="5"/>` +
     `<path d="M-90,90 H90" stroke="#E8C25E" stroke-width="6" stroke-dasharray="12 7"/><rect x="-16" y="80" width="32" height="24" rx="5" fill="#E8C25E" stroke="${OL}" stroke-width="3"/>`;
 }
+
+// ===== Office se reception (2026-12-22) =====
+// routeMapSVG(id, stops): a route card 900x340 centred on (0,0): up to 3 stops [emoji, label, note under the next leg];
+// a dashed road joins them, and `${id}-car` (an emoji car) can be moved along it with routeCar(id, k), k = 0..1.
+function routeMapSVG(id, stops) {
+  const xs = [-340, 0, 340], ys = [40, -50, 40];
+  return `<rect x="-450" y="-170" width="900" height="340" rx="34" fill="#E9F3E4" stroke="${OL}" stroke-width="6"/>` +
+    [[-380, -120, 150, 60], [160, -140, 170, 50], [-120, 90, 220, 50]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#D3E6C9"/>`).join('') +
+    `<path d="M-340,40 Q-170,-90 0,-50 Q170,-90 340,40" fill="none" stroke="#8C8F96" stroke-width="30" stroke-linecap="round"/><path d="M-340,40 Q-170,-90 0,-50 Q170,-90 340,40" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="16 12"/>` +
+    stops.map(([e, l], i) => `<g transform="translate(${xs[i]},${ys[i]})"><circle r="50" fill="#fff" stroke="${OL}" stroke-width="5"/><text y="20" text-anchor="middle" font-size="54">${e}</text><text y="92" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${l}</text></g>`).join('') +
+    `<g id="${id}-car"><text y="14" text-anchor="middle" font-size="50">🚗</text></g>`;
+}
+function routeCar(id, k) {
+  const q = (a, b, c, u) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c, h = k < .5, u = h ? k * 2 : k * 2 - 1;
+  tf($(id + '-car'), h ? q(-340, -170, 0, u) : q(0, 170, 340, u), (h ? q(40, -90, -50, u) : q(-50, -90, 40, u)) - 20);
+}
+// nearbyRentScreen(id, col, title): app screen "shops near the venue": a small map with a venue pin and shop pins
+// (`${id}-pin`), then a saree result card `${id}-card` with "Paas mein" and "Rent ✓". col = [c, d, border] of the saree.
+function nearbyRentScreen(id, col, title = ['Wine', 'Saree']) {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
+    `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">📍 Venue ke paas</text>` +
+    `<rect x="-230" y="-296" width="460" height="270" rx="22" fill="#E1EFD8" stroke="${OL}" stroke-width="4"/><path d="M-228,-120 H228 M-60,-294 V-28 M120,-294 L60,-28" stroke="#fff" stroke-width="16"/>` +
+    `<text x="-120" y="-190" text-anchor="middle" font-size="52">💐</text><text x="-120" y="-150" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="${C.text}">Venue</text>` +
+    `<g id="${id}-pin" opacity="0"><g transform="translate(20,-90)">${mapPinSVG(C.red, 26)}</g><g transform="translate(160,-170) scale(.8)">${mapPinSVG('#8C8F96', 26)}</g></g>` +
+    `<g id="${id}-card" opacity="0"><rect x="-230" y="0" width="460" height="400" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-212" y="18" width="190" height="270" rx="16" fill="#F6E4E8"/><g transform="translate(-117,50)">${sareeHangerSVG(col[0], col[1], col[2], .55)}</g>` +
+    `<text x="0" y="80" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">${title[0]}</text><text x="0" y="128" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">${title[1]}</text><text x="0" y="190" font-family="Inter" font-weight="700" font-size="28" fill="#6B6460">📍 Paas mein</text>` +
+    `<g transform="translate(0,342)"><rect x="-200" y="-34" width="400" height="68" rx="34" fill="${C.emerald}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">Rent ✓</text></g></g>`;
+}

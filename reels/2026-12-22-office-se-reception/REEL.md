@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-22
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -33,7 +33,7 @@
   - "Lunch break mein venue ke area mein dhoondha… ek wine saree, paas ki dukaan mein, rent pe."
   - "Wahin trial… aur shaam ko raaste mein pickup."
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-22, with the 6:30 trial / 7:00 ready version)
 
 Script: [script.txt](script.txt)
 
@@ -66,6 +66,35 @@ Comment RENT 👇 Office wale dost ko tag karo
 ```
 
 **Pinned comment:** Kabhi office se seedha shaadi gaye ho? Kya pehna tha? 😂👇
+
+## Voice
+
+- 2026-12-22: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-or-take1-tight.mp3` (48.2 s). Ending checked clean. Captions: 15, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-22-office-se-reception.mp4`, 49.4 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–6.6 s | Office: wall clock at 6:00, laptop on a desk with "💍 Reception · 8:00 PM" · Meera (blue kurta, ID card), hands on her head 😩 · big text "6 baje OFFICE… 8 baje RECEPTION… outfit GHAR pe 😩" → "Outfit GHAR pe… 1 ghanta door 🏠" |
+| 2 | 6.6–10.4 s | Route card Office 🏢 → Ghar 🏠 → Venue 💐: a car drives home, then gets stuck behind traffic · "Ghar jao, 1 GHANTA ⏰" → "Reception KHATAM 😭" |
+| 3 | 10.4–13 s | Meera looks down at her kurta: "Isme? 🤔" → "Bilkul NAHI 🙅‍♀️" |
+| 4 | 13–16.4 s | Disha (olive shirt) holds out her phone: "Ek app dekh! 📲" → "Venue ke PAAS hi koi dukaan hogi! 📍" |
+| 5 | 16.4–20.7 s | Phone "? ? ?": map with the venue and a shop pin → Wine Saree, "Paas mein", "Rent ✓" |
+| 6 | 20.7–23.3 s | The shop: "6:30 TRIAL 👗" (she holds up the saree) → clock hands move → "7:00 READY ✨" in the wine saree |
+| 7 | 23.3–26.8 s | "Office se seedha SHAADI gaye ho? 👇" · "Har baar 😭", "Kurta mein hi 🙈", "Ab nahi 😎", "Bag mein saree 😂" |
+| 8 | 26.8–30.3 s | Reception (chandeliers): two friends: "GHAR se tayyar hoke aayi lag rahi hai! 😍" |
+| 9 | 30.3–37.1 s | Video call from Mummy (green saree): "Ghar nahi aayi? Toh TAYYAR kaise hui? 🤔" → Meera: "Almari GHAR pe… par dukaan RAASTE mein 😎" |
+| 10 | 37.1–41.4 s | Next day at home: teal, mustard, purple sarees on a rail, listed one by one "Rent ✓" · "Emergency wali sarees 👜" → "Kisi aur ke KAAM aayengi 💕" |
+| 11 | 41.4–43.3 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 43.3–49.4 s | End card: Meera (wine saree) and Disha · comment box types RENT, logo · "Office wale dost ko tag karo 👯‍♀️" |
+
+## Library additions
+
+- props: `routeMapSVG` + `routeCar` (3-stop route card with a moving car), `nearbyRentScreen` (app screen: map with
+  the venue and shop pins, then a saree result "Paas mein · Rent ✓").
+- cast: `MEERA_OR` (.office / .saree / .home), `DISHA_OR`, `FRIENDS_OR`, `WINE_OR`, `EMERG_OR`; Mummy reuses
+  `MUMMY_LT`.
 
 ## Teammate changes
 
