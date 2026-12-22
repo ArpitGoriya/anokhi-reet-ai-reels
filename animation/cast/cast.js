@@ -1730,3 +1730,20 @@ const FRIENDS_OR = [
   dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#2E8B57', topD: '#1F6B42', pallu: '#F2C14E', border: C.gold, skirt: { c: '#2E8B57', d: '#1F6B42', b: C.gold, w: 210, pattern: 'border', pc: '#F2D27A' } }),
   dress({ hairStyle: 'wavy', earrings: true, bangles: true, necklace: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#2A1A12' }, { top: '#E8A0B8', topD: '#D0809C', pallu: '#FBE3EB', border: C.gold, skirt: { c: '#E8A0B8', d: '#D0809C', b: C.gold, w: 210, pattern: 'border', pc: '#F7E2B0' } })];
 const EMERG_OR = [['#2F7F7A', '#226460', C.gold], ['#E0A82E', '#C08C1C', '#C0262D'], ['#5B2A86', '#421E63', C.gold]].map(([c, d, b]) => ({ c, d, b, saree: true }));
+
+// Custom lehenga, 4 ghante (2026-12-22): Krupa (KRUPA_CL .home sky-blue kurti, open hair, oxidised jhumkas; .fit[0..2]
+// her lehenga at the three fittings: plain cream trial cloth, blush without work, finished; .leh the finished look),
+// girls who rent it (RENTERS_CL). LEH_CL = the custom blush lehenga. Tailor master ji reuses DARZI_V, Mummy MUMMY_DN.
+const KRUPA_CL_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const LEH_CL = { c: '#F4B0BF', d: '#D98C9E', b: C.gold, pattern: 'sequin', pc: '#FFF3D6', dupatta: '#FBDDE4' };
+const WEAR_CL = base => dress(base, { necklace: true, top: LEH_CL.c, topD: LEH_CL.d, pallu: LEH_CL.dupatta, border: C.gold, embroidery: true, skirt: { c: LEH_CL.c, d: LEH_CL.d, b: LEH_CL.b, w: 225, pattern: 'sequin', pc: '#FFF3D6' } });
+const KRUPA_CL = {
+  home: dress(KRUPA_CL_BASE, { top: '#7CC0E8', topD: '#5CA3CE', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  leh: WEAR_CL(KRUPA_CL_BASE),
+};
+KRUPA_CL.fit = [
+  dress(KRUPA_CL_BASE, { top: '#F6EEDD', topD: '#DDD0B6', skirt: { c: '#F6EEDD', d: '#DDD0B6', b: '#DDD0B6', w: 200 } }),
+  dress(KRUPA_CL_BASE, { top: LEH_CL.c, topD: LEH_CL.d, skirt: { c: LEH_CL.c, d: LEH_CL.d, b: LEH_CL.d, w: 215 } }),
+  KRUPA_CL.leh];
+const RENTERS_CL = [['bun', '#D3A07A', '#BE8862', '#1A120D'], ['wavy', '#B97A55', '#A0663F', '#2A1A12'], ['braid', '#D9A07A', '#C48A66', '#140D09']].map(([h, a, b, k]) =>
+  WEAR_CL({ hairStyle: h, gajra: h === 'bun', earrings: true, bindi: h !== 'wavy', bangles: true, skin: a, skin2: b, hair: k }));

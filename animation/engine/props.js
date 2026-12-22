@@ -4794,3 +4794,33 @@ function nearbyRentScreen(id, col, title = ['Wine', 'Saree']) {
     `<text x="0" y="80" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">${title[0]}</text><text x="0" y="128" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">${title[1]}</text><text x="0" y="190" font-family="Inter" font-weight="700" font-size="28" fill="#6B6460">📍 Paas mein</text>` +
     `<g transform="translate(0,342)"><rect x="-200" y="-34" width="400" height="68" rx="34" fill="${C.emerald}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">Rent ✓</text></g></g>`;
 }
+
+// ===== Custom lehenga, 4 ghante (2026-12-22) =====
+// tailorShopBG(id): inside a tailor's shop: shelves of fabric rolls, a sewing machine on a table at the right, floor
+function tailorShopBG(id) {
+  const cols = ['#C0262D', '#F4B8C4', '#2E8B57', '#E0A82E', '#5B2A86', '#4F86C6', '#E8822E', '#2F7F7A', '#E5679A', '#8A5A34'];
+  let s = `<rect width="${W}" height="${H}" fill="#F3E4CB"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#E8D2AE"/>`;
+  [0, 1].forEach(r => { const y = 560 + r * 150; s += `<rect x="40" y="${y}" width="1000" height="18" fill="${C.wood}" stroke="${OL}" stroke-width="4"/>` +
+    [...Array(10)].map((_, i) => { const c = cols[(i + r * 3) % 10], x = 90 + i * 98; return `<rect x="${x - 38}" y="${y - 92}" width="76" height="92" rx="12" fill="${c}" stroke="${OL}" stroke-width="4"/><ellipse cx="${x}" cy="${y - 92}" rx="38" ry="12" fill="${c}" stroke="${OL}" stroke-width="4"/><ellipse cx="${x}" cy="${y - 92}" rx="13" ry="5" fill="#FFF8EC" stroke="${OL}" stroke-width="3"/>`; }).join(''); });
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#A47648"/>` + [1, 2, 3, 4, 5].map(i => `<path d="M0,${FLOOR + i * 120} H${W}" stroke="#93683D" stroke-width="5"/>`).join('');
+}
+// sewingTableSVG(): a sewing machine on a small table, feet at (0,0), about 280 wide
+function sewingTableSVG() {
+  return `<path d="M-110,0 V-190 M110,0 V-190" stroke="${C.woodDark}" stroke-width="16"/><rect x="-140" y="-210" width="280" height="24" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-90,-212 V-232 H90 V-320 Q90,-344 66,-344 H-70 Q-92,-344 -92,-320 V-276 H-60 V-304 H40 V-232" fill="#2E2E36" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><circle cx="104" cy="-300" r="24" fill="#8C8F96" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-76,-276 V-236" stroke="#C9CED6" stroke-width="5"/><rect x="-20" y="-368" width="22" height="26" rx="4" fill="#E5679A" stroke="${OL}" stroke-width="3"/><path d="M-60,-326 H30" stroke="${C.gold}" stroke-width="5"/>`;
+}
+// lehengaSketchSVG(look): a sheet of paper with a pencil sketch of a lehenga and colour swatches, centred on (0,0), 300x380
+function lehengaSketchSVG(look) {
+  return `<rect x="-150" y="-190" width="300" height="380" rx="10" fill="#FFFDF7" stroke="${OL}" stroke-width="6"/><g opacity=".9"><g transform="translate(-10,-150)">${lehengaHangerSVG('', look, .72)}</g></g>` +
+    `<path d="M70,-120 h54 M76,-20 h50 M70,80 h54" stroke="#6B6460" stroke-width="4" stroke-dasharray="6 5"/>` +
+    [look.c, look.b, look.dupatta].map((c, i) => `<rect x="${-120 + i * 44}" y="142" width="34" height="34" rx="6" fill="${c}" stroke="${OL}" stroke-width="3"/>`).join('') +
+    `<g transform="translate(120,150) rotate(40)"><rect x="-8" y="-60" width="16" height="90" fill="#F2C14E" stroke="${OL}" stroke-width="3"/><path d="M-8,30 L0,52 L8,30 Z" fill="#FBE3C8" stroke="${OL}" stroke-width="3"/></g>`;
+}
+// fittingCardSVG(id, n): a wall calendar card listing "Fitting 1..n" with green ticks `${id}-t<i>`, centred on (0,0), 270 wide
+function fittingCardSVG(id, n = 3) {
+  const h = 90 + n * 62;
+  return `<rect x="-135" y="${-h / 2}" width="270" height="${h}" rx="18" fill="#fff" stroke="${OL}" stroke-width="5"/><path d="M-135,${-h / 2 + 62} V${-h / 2 + 18} Q-135,${-h / 2} -117,${-h / 2} H117 Q135,${-h / 2} 135,${-h / 2 + 18} V${-h / 2 + 62} Z" fill="${C.red}" stroke="${OL}" stroke-width="5"/>` +
+    `<text y="${-h / 2 + 43}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">2 MAHINE</text>` +
+    [...Array(n)].map((_, i) => { const y = -h / 2 + 108 + i * 62; return `<text x="-112" y="${y}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">Fitting ${i + 1}</text><g id="${id}-t${i}"><circle cx="92" cy="${y - 11}" r="20" fill="${C.emerald}"/><path d="M81,${y - 11} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; }).join('');
+}

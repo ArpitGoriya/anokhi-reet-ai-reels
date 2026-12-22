@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-22
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
 - **Flow:** "aur har baar wahi tareef" → "aur har baar wahi **sawaal**", because the next line is a question.
 - **Master ji stays kind:** the waiting is about traffic and trips, never his fault.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-22)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,35 @@ Comment RENT 👇
 ```
 
 **Pinned comment:** Aapne kya banwaya tha jo sirf ek baar pehna? 😅👇
+
+## Voice
+
+- 2026-12-22: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-cl-take1-tight.mp3` (49.3 s). Ending checked clean. Captions: 15, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-22-custom-lehenga-4-ghante.mp4`, 50.8 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–5.4 s | "2 MAHINE" card with Fitting 1, 2, 3 ticked one by one, a wall clock running 7 → 11, Krupa (sky-blue kurti) by her blush lehenga 😩 · big text "2 MAHINE banwaya… pehna 4 GHANTE 😩" |
+| 2 | 5.4–8.5 s | Krupa and her sketch of the lehenga with colour swatches · "Mera apna DESIGN ✏️😍" |
+| 3 | 8.5–12.5 s | Tailor's shop (fabric rolls, sewing machine): "Kapda chuna 🧵" → "FITTING 1 · 2 · 3 📏": plain cream cloth → blush → finished; master ji with his tape |
+| 4 | 12.5–15.1 s | Street: cars nose to tail, a clock spinning, Krupa waiting · "Traffic… INTEZAAR… 😮‍💨" |
+| 5 | 15.1–18.6 s | Engagement (chandeliers): Krupa in the lehenga ✨, clock 7 → 11 · "7 PM → 11 PM" → "Sirf 4 GHANTE ⏰" |
+| 6 | 18.6–21 s | "PLASTIC mein…" → into the almari, doors shut · "ALMARI mein 🔒" |
+| 7 | 21–24.5 s | "Kuch BANWAYA jo 1 baar pehna? 👇" · "Haan, lehenga 😭", "Blouse bhi 🙈", "Sherwani 😂", "Suit 🥲" |
+| 8 | 24.5–31.5 s | Mummy: "Itni MEHNAT ka lehenga… aise pada rahega? 😔" → Krupa: "Sirf 4 GHANTE ke liye? 🤔" → "NAHI! 🙅‍♀️" |
+| 9 | 31.5–34 s | Phone "? ? ?": Photo ✓ Size ✓ Rent ✓ Ready ✓ → Blush Lehenga "Rent par ✓" |
+| 10 | 34–40.5 s | "Alag-alag LADKIYAN, wahi lehenga 💃": three girls at three functions · "Ye kisne DESIGN kiya? 😍" → Krupa: "MAINE 😌" |
+| 11 | 40.5–44.5 s | Mummy, proud: "2 mahine ki MEHNAT… ab sabke KAAM aa rahi hai 🥹" 💕 |
+| 12 | 44.5–46.2 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 46.2–50.8 s | End card: Krupa (in the lehenga) and Mummy · comment box types RENT, logo |
+
+## Library additions
+
+- props: `tailorShopBG` (shelves of fabric rolls), `sewingTableSVG`, `lehengaSketchSVG` (design sheet with swatches),
+  `fittingCardSVG` (calendar card with ticks).
+- cast: `KRUPA_CL` (.home / .fit[0..2] / .leh), `RENTERS_CL`, `LEH_CL`; master ji reuses `DARZI_V`, Mummy `MUMMY_DN`.
 
 ## Teammate changes
 

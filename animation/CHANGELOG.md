@@ -1168,3 +1168,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `routeMapSVG` + `routeCar`, `nearbyRentScreen`.
 - cast: `MEERA_OR`, `DISHA_OR`, `FRIENDS_OR`, `WINE_OR`, `EMERG_OR`; reuses `MUMMY_LT`.
+
+## 2026-12-22: Custom lehenga, 4 ghante
+
+- props: `tailorShopBG`, `sewingTableSVG`, `lehengaSketchSVG`, `fittingCardSVG`.
+- cast: `KRUPA_CL` (with three fitting stages), `RENTERS_CL`, `LEH_CL`; reuses `DARZI_V`, `MUMMY_DN`.
