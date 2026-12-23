@@ -1195,3 +1195,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 - Splitting a caption row by hand: edit `CHUNKS`, run `tools/caption_timing.py` again, then set `STARTS`. (In Rich vs
   wealthy bride the row was split without this, so the word highlight runs one line late from 44 s in its video;
   fixed in its video 2.)
+
+## 2026-12-23: Pehli naukri, pehla invite
+
+- props: `balanceScreen`; `filterRentScreen` takes `look.sharara: true`.
+- cast: `ISHA_PN`, `POOJA_PN`, `SHREYA_PN`, `SENIORS_PN`, `PEACH_SH_PN`, `FAREWELL_PN`; reuses `MUMMY_LT`.

@@ -1818,3 +1818,20 @@ const AVNI_CB = {
   bride: dress(AVNI_CB_BASE, { hairStyle: 'bun', gajra: true, tikka: true, bindi: true, bangles: true, necklace: true, top: '#B3121E', topD: '#8A0D16', pallu: '#D9343F', border: C.gold, embroidery: true, skirt: { c: '#B3121E', d: '#8A0D16', b: C.gold, w: 220, pattern: 'sequin', pc: '#F2D27A' } }),
 };
 const RIYA_LEHS_CB = [['#C0262D', '#97151B', '#F2C14E'], ['#2F4BA8', '#22387F', '#8FA6E8'], ['#F3A98A', '#D98868', '#F8D9A8'], ['#2E8B57', '#1F6B42', '#F2C14E'], ['#E5679A', '#C24C7E', '#F9C6D8']].map(([c, d, dupatta]) => ({ c, d, b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta }));
+
+// Pehli naukri, pehla invite (2026-12-23): Isha (ISHA_PN .home simple white kurti + new office ID, open hair, oxidised
+// jhumkas; .sharara the rented peach sharara set), roommate Pooja (POOJA_PN lavender tee), bride Shreya (SHREYA_PN),
+// two seniors (SENIORS_PN); Mummy reuses MUMMY_LT. PEACH_SH_PN = the sharara for app screens, FAREWELL_PN = her
+// once-worn college farewell saree.
+const ISHA_PN_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const PEACH_SH_PN = { sharara: true, c: '#F5A98A', d: '#DB886A', print: '#FFF1D0' };
+const ISHA_PN = {
+  home: dress(ISHA_PN_BASE, { top: '#FFFFFF', topD: '#DDE3EC', lanyard: '#2F6290', pants: { c: '#8FB4D9', d: '#7198BF', hem: 150 } }),
+  sharara: dress(ISHA_PN_BASE, { necklace: true, top: '#F5A98A', topD: '#DB886A', embroidery: true, pallu: '#FDE6DA', border: C.gold, pants: { c: '#F5A98A', d: '#DB886A', flare: true, print: '#FFF1D0', hem: 130 } }),
+};
+const POOJA_PN = dress({ hairStyle: 'pony', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { bangles: false, top: '#B9A3E3', topD: '#9C84CC', pants: { c: '#3A4A63', d: '#2B384C', hem: 30 } });
+const SHREYA_PN = dress({ hairStyle: 'bun', gajra: true, tikka: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D9A07A', skin2: '#C48A66', hair: '#1A120D' }, { top: '#A3123A', topD: '#7D0C2B', pallu: '#D9486A', border: C.gold, embroidery: true, skirt: { c: '#A3123A', d: '#7D0C2B', b: C.gold, w: 220, pattern: 'sequin', pc: '#F2D27A' } });
+const SENIORS_PN = [
+  SAREE_SW({ hairStyle: 'bun', glasses: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', hair: '#3A2A20' }, '#2F7F7A', '#226460'),
+  dress({ male: true, hairStyle: 'short', beard: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#5B6C8F', topD: '#465574', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } })];
+const FAREWELL_PN = { c: '#5B2A86', d: '#421E63', b: '#DDE3EC', saree: true };

@@ -4609,7 +4609,7 @@ function scoreboardSVG(id, a, b) {
     [[a, -130, 'a'], [b, 130, 'b']].map(([[n, v], x, k]) => `<text x="${x}" y="-18" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#F6C64A">${n}</text>` +
       `<text id="${id}-${k}" x="${x}" y="48" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="#fff">${v}</text>`).join('');
 }
-// filterRentScreen(id, look, title, filters) (look.iw: true draws an Indo-western, with look.cape): app screen: filter chips `${id}-f<i>` (ticked), then a result card
+// filterRentScreen(id, look, title, filters) (look.iw: true draws an Indo-western, with look.cape; look.sharara: true a sharara set, with look.print): app screen: filter chips `${id}-f<i>` (ticked), then a result card
 // `${id}-card` with "Rent ✓". Mystery header with `${id}-real` to flip in.
 function filterRentScreen(id, look, title = ['Peach', 'Lehenga'], filters = ['Traditional ✓', 'Light ✓']) {
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
@@ -4617,7 +4617,7 @@ function filterRentScreen(id, look, title = ['Peach', 'Lehenga'], filters = ['Tr
   filters.forEach((f, i) => { s += `<g id="${id}-f${i}" opacity="0" transform="translate(${-110 + i * 230},-250)"><rect x="-104" y="-32" width="208" height="64" rx="32" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/>` +
     `<text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${f}</text></g>`; });
   s += `<g id="${id}-card" opacity="0"><rect x="-230" y="-180" width="460" height="560" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-212" y="-162" width="200" height="420" rx="16" fill="#FBEDE4"/>` +
-    `<g transform="translate(-112,-130)">${look.iw ? indoWesternHangerSVG(look.c, look.d, look.cape, .5) : lehengaHangerSVG('', look, .5)}</g>` +
+    `<g transform="translate(-112,-130)">${look.sharara ? shararaHangerSVG(look.c, look.d, look.print, .8) : look.iw ? indoWesternHangerSVG(look.c, look.d, look.cape, .5) : lehengaHangerSVG('', look, .5)}</g>` +
     `<text x="10" y="-90" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[0]}</text><text x="10" y="-44" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[1]}</text>` +
     `<g transform="translate(0,310)"><rect x="-200" y="-36" width="400" height="72" rx="36" fill="${C.emerald}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">Rent ✓</text></g></g>`;
   return s;
@@ -4888,4 +4888,14 @@ function canteenBG(id) {
 // photoCornersSVG(x, y, w, h): white camera viewfinder corners and a REC-style dot around a group photo; top-left (x, y)
 function photoCornersSVG(x, y, w, h) {
   const l = 70; return `<path d="M${x},${y + l} V${y} H${x + l} M${x + w - l},${y} H${x + w} V${y + l} M${x + w},${y + h - l} V${y + h} H${x + w - l} M${x + l},${y + h} H${x} V${y + h - l}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="${x + w - 40}" cy="${y + 42}" r="12" fill="#E23D3D"/>`;
+}
+
+// ===== Pehli naukri, pehla invite (2026-12-23) =====
+// balanceScreen(id, amount): a plain bank-balance phone screen (no bank name or logo) for phoneSVG(…, 560, 1000): the
+// balance `${id}-amt`, three plain entries, and a hidden green "Salary credited ✓" card `${id}-sal`
+function balanceScreen(id, amount = '₹847') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#EEF3F7"/><path d="M-264,-300 V-442 Q-264,-484 -222,-484 H222 Q264,-484 264,-442 V-300 Z" fill="#33506B"/><text x="-214" y="-372" font-family="Inter" font-weight="900" font-size="42" fill="#fff">My Account</text>` +
+    `<rect x="-224" y="-250" width="448" height="250" rx="28" fill="#fff" stroke="${OL}" stroke-width="5"/><text y="-180" text-anchor="middle" font-family="Inter" font-weight="800" font-size="36" fill="#6B6460">Balance</text><text id="${id}-amt" y="-66" text-anchor="middle" font-family="Inter" font-weight="900" font-size="104" fill="${C.text}">${amount}</text>` +
+    [70, 150, 230].map((y, k) => `<rect x="-224" y="${y}" width="448" height="62" rx="16" fill="#fff"/><circle cx="-184" cy="${y + 31}" r="18" fill="${['#F2C14E', '#8FD3F4', '#F06A9A'][k]}"/><rect x="-150" y="${y + 22}" width="${[180, 140, 200][k]}" height="16" rx="8" fill="#C6CDD4"/><rect x="130" y="${y + 22}" width="70" height="16" rx="8" fill="#E2A0A0"/>`).join('') +
+    `<g id="${id}-sal" opacity="0"><rect x="-236" y="40" width="472" height="190" rx="28" fill="${C.emerald}" stroke="${OL}" stroke-width="5"/><text y="118" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">Pehli SALARY</text><text y="182" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">credited ✓ 🎉</text></g>`;
 }
