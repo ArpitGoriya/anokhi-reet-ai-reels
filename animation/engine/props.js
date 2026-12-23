@@ -2528,7 +2528,7 @@ function photoChatScreen(id, photo, name, msg = [], o = {}) {
 }
 function photoOpen(id, k) { const m = $(`${id}-phm`); if (m) m.setAttribute('height', Math.max(.01, 536 * k)); }
 // listScreen(id, look, title): the app's "list your outfit" screen for phoneSVG(…, 560, 1000, inner): "? ? ?" header
-// (`${id}-real` hidden real header to flip in), four steps Photo/Size/Rent/Ready (`${id}-s0..3`, hidden) and a listing
+// (look.gown: true draws a ball gown) (`${id}-real` hidden real header to flip in), four steps Photo/Size/Rent/Ready (`${id}-s0..3`, hidden) and a listing
 // card (`${id}-card`, hidden) with the lehenga (`look` as for lehengaHangerSVG), two title lines and "Rent par ✓"; look.sherwani: true draws a sherwani (look.c / look.d) instead; look.kurta: true draws a men's kurta (15 kurte, 2026-12-19).
 function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
   const steps = [['📷', 'Photo'], ['📏', 'Size'], ['🏷️', 'Rent'], ['✅', 'Ready']];
@@ -2539,7 +2539,7 @@ function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
       `<text x="-202" y="${y + 12}" font-size="34">${e}</text><text x="-144" y="${y + 12}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${l}</text>` +
       `<circle cx="192" cy="${y}" r="21" fill="${C.emerald}"/><path d="M181,${y} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
   s += `<g id="${id}-card" opacity="0"><rect x="-230" y="86" width="460" height="340" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
-    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.kurta ? kurtaHangerSVG(look.c, .62, look.d) : look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4) : lehengaHangerSVG('', look, .42)}</g>` +
+    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.kurta ? kurtaHangerSVG(look.c, .62, look.d) : look.gown ? gownHangerSVG(look.c, look.d, .52, false) : look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4) : lehengaHangerSVG('', look, .42)}</g>` +
     `<text x="-12" y="180" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[0]}</text><text x="-12" y="222" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[1]}</text>` +
     `<g transform="translate(98,340)"><rect x="-100" y="-32" width="200" height="64" rx="32" fill="${C.emerald}"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">Rent par ✓</text></g></g>`;
   return s;
@@ -4842,4 +4842,31 @@ function homeworkCopySVG() {
   return `<rect x="-130" y="-160" width="260" height="320" rx="10" fill="#FFFDF7" stroke="${OL}" stroke-width="6"/><path d="M-90,-160 V160" stroke="#E89A9A" stroke-width="4"/>` +
     [...Array(6)].map((_, i) => `<path d="M-130,${-70 + i * 38} H130" stroke="#B9CDE0" stroke-width="3"/>`).join('') + `<text x="16" y="-100" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#2F4BA8">Homework</text>` +
     `<path d="M-60,10 L-20,56 L70,-50" fill="none" stroke="#D9363E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="130" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#D9363E">10/10</text>`;
+}
+
+// ===== Reception gown in sasural (2026-12-23) =====
+// gownTrailSVG(c, d, dir): the long trail of a gown, flowing along the floor to one side (dir -1 left, 1 right); the
+// wearer's feet at (0,0); draw it BEFORE her. About 420 long at scale 1.
+function gownTrailSVG(c = '#F3E3C3', d = '#DCC79C', dir = -1) {
+  return `<g transform="scale(${dir},1)"><path d="M-40,-190 Q120,-110 250,-46 Q350,-10 420,6 Q300,34 140,26 Q20,24 -60,10 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M20,-130 Q150,-40 330,2 M0,-80 Q110,-14 230,14 M-20,-40 Q50,4 130,18" fill="none" stroke="${d}" stroke-width="5"/>` +
+    [[90, -62], [170, -34], [250, -12], [320, 0], [120, -16], [200, 4]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('') + `</g>`;
+}
+// gownHangerSVG(c, d, sc, trail): a sleeveless ball gown on a hanger, hook at (0,0), about 420 tall; trail: true lets
+// its long trail spill out to the left at the bottom
+function gownHangerSVG(c = '#F3E3C3', d = '#DCC79C', sc = 1, trail = true) {
+  return `<g transform="scale(${sc})">` + (trail ? `<g transform="translate(-20,424)">${gownTrailSVG(c, d, -1)}</g>` : '') +
+    `<path d="M0,16 V0 Q0,-18 16,-14" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M-62,44 L0,16 L62,44" fill="none" stroke="${C.woodDark}" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M-46,44 Q-26,70 0,58 Q26,70 46,44 L54,72 Q46,120 40,160 H-40 Q-46,120 -54,72 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-40,160 Q-150,270 -178,420 Q0,452 178,420 Q150,270 40,160 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-20,170 Q-70,290 -84,428 M20,170 Q70,290 84,428 M0,170 V434" stroke="${d}" stroke-width="5" fill="none"/>` +
+    `<path d="M-42,160 H42" stroke="${C.gold}" stroke-width="10"/>` + [[-90, 330], [-40, 280], [40, 300], [96, 350], [-60, 390], [60, 396], [0, 350], [-20, 100], [20, 110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${d}" stroke-width="1.5"/>`).join('') + `</g>`;
+}
+// kathaSetSVG(): a home katha / pooja corner (no deity picture): a low chowki with a red cloth, a kalash with a coconut
+// and mango leaves, banana stems either side, marigolds, a thali and two diyas; base centre at (0,0), about 420 wide
+function kathaSetSVG() {
+  const stem = x => `<g transform="translate(${x},0)"><path d="M0,0 V-420" stroke="#7FA65A" stroke-width="22" stroke-linecap="round"/>` + [[-1, -400], [1, -410], [-1, -330], [1, -340]].map(([k, y]) => `<path d="M0,${y} Q${k * 70},${y - 80} ${k * 120},${y + 10} Q${k * 60},${y - 20} 0,${y + 20} Z" fill="#5E8C3A" stroke="${OL}" stroke-width="4"/>`).join('') + `</g>`;
+  return stem(-200) + stem(200) + `<path d="M-200,-370 Q0,-270 200,-370" fill="none" stroke="${C.marigold}" stroke-width="20" stroke-dasharray="4 18" stroke-linecap="round"/>` +
+    `<rect x="-150" y="-120" width="300" height="24" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="5"/><path d="M-150,-112 H150 L138,-30 Q0,-14 -138,-30 Z" fill="${C.red}" stroke="${OL}" stroke-width="5"/><path d="M-138,-40 Q0,-24 138,-40" stroke="${C.gold}" stroke-width="8" fill="none"/><path d="M-130,-30 V0 M130,-30 V0" stroke="${C.woodDark}" stroke-width="16"/>` +
+    `<path d="M-46,-122 Q-64,-176 -28,-196 H28 Q64,-176 46,-122 Z" fill="#D98B3A" stroke="${OL}" stroke-width="5"/>` + [-40, -20, 20, 40].map(r => `<path d="M0,-196 Q${r * .6},-240 ${r * 1.5},-236 Q${r},-206 0,-196 Z" fill="#5E8C3A" stroke="${OL}" stroke-width="3"/>`).join('') + `<ellipse cy="-226" rx="24" ry="28" fill="#8A5A34" stroke="${OL}" stroke-width="4"/>` +
+    [-104, 104].map(x => `<g transform="translate(${x},-124) scale(.7)">${diyaSVG()}</g>`).join('');
 }

@@ -1182,3 +1182,8 @@ See [GUIDE.md](GUIDE.md) section 8.
   Five earlier reels used this without a wrapper, so the move silently didn't happen in their videos: Didi ne naukri
   (s10), Mehendi 6 kilo lehenga (being pulled up, standing up), Saas ko laga maayke (girls and Priya walking in), Shaadi
   wala lehenga sawaal (s10), Naani shaadi pakki (Naani arriving). Rendering them again fixes it.
+
+## 2026-12-23: Reception gown in sasural
+
+- props: `gownHangerSVG`, `gownTrailSVG`, `kathaSetSVG`; `listScreen` takes `look.gown: true`.
+- cast: `NIDHI_RG`, `SAAS_RG`, `DADI_RG`, `MAUSI_RG`, `BRIDES_RG`, `GOWN_RG`.

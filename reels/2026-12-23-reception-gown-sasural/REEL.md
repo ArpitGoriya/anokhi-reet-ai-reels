@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-23
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -31,7 +31,7 @@
 
 - Are gowns listed (or allowed) on the app? Please check before posting.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-23)
 
 Script: [script.txt](script.txt)
 
@@ -67,6 +67,33 @@ Comment RENT 👇 Dulhan dost ko tag karo
 ```
 
 **Pinned comment:** Newly married brides, aapka reception outfit abhi kahan hai? 😂👇
+
+## Voice
+
+- 2026-12-23: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-gw-take1-tight.mp3` (44.4 s). Ending checked clean. Captions: 15, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-23-reception-gown-sasural.mp4`, 45.8 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–7.4 s | Living room: Nidhi (mustard kurti, mangalsutra) holds up the champagne gown, Dadi saas 😱 · big text "Reception ka GOWN… ab sasural mein KAHAN pehnu? 😅" → flashback at 2.7 s: Nidhi in the gown at her reception "Ekdum PRINCESS 👑 · 1 din ✓" → "Ab KAHAN pehnu? 🤔" |
+| 2 | 7.4–12.1 s | Imagined: the gown at a katha (kalash, banana stems, diyas) → ❌; at Mausi's godh bharai (bunting, balloons) → ❌ |
+| 3 | 12.1–15.3 s | Diwali pooja with diyas: Dadi saas swoons "Hai Ram! 😵" → ❌ |
+| 4 | 15.3–18.5 s | Almari: the gown bulges past the doors, two sarees squeezed in the corner · "1 din pehna… 👑" → "Aadhi ALMARI gher li 😩" |
+| 5 | 18.5–22.3 s | "Kuch aisa jo DOBARA nahi pehen sakte? 👇" · "Gown 😂", "Lehenga 😭", "Cocktail dress 🙈", "Heels bhi 👠" |
+| 6 | 22.3–27.9 s | Saas (green saree): "Ise BECH kyun nahi deti? 🤔" → Nidhi: "Bechne pe kya milega…" → "RENT pe dungi! 😎" |
+| 7 | 27.9–29.2 s | Phone "? ? ?": Photo ✓ Size ✓ Rent ✓ Ready ✓ → Champagne Gown "Rent par ✓" |
+| 8 | 29.2–33.1 s | Two other brides in the same gown: "Kisi aur DULHAN ka reception 👰" → "Mera gown… NAYI princess 👑" |
+| 9 | 33.1–37.4 s | Dadi saas by the almari, her sarees popping in: "Achha hua… 😌" → "Ab MERI sarees ke liye jagah ban gayi 😌" · Nidhi 😂 |
+| 10 | 37.4–39.5 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 11 | 39.5–45.8 s | End card: Nidhi and Dadi saas · comment box types RENT, logo · "Dulhan dost ko tag karo 👰" |
+
+## Library additions
+
+- props: `gownHangerSVG` (ball gown on a hanger, optional trail), `gownTrailSVG` (a trail behind the wearer),
+  `kathaSetSVG` (home katha corner, no deity picture); `listScreen` can show a gown (`look.gown: true`).
+- cast: `NIDHI_RG` (.home / .gown), `SAAS_RG`, `DADI_RG`, `MAUSI_RG`, `BRIDES_RG`, `GOWN_RG`.
 
 ## Teammate changes
 

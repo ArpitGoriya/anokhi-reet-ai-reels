@@ -1768,3 +1768,19 @@ const SHARMA_TC = {
   nowNo: BLUE_SAREE_TC(Object.assign({ necklace: true, hair: '#6E6A66' }, SHARMA_TC_BASE)),
 };
 const DIDI_TC = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, { top: '#E5679A', topD: '#C24C7E', pallu: '#F9C6D8', border: C.gold, embroidery: true, skirt: { c: '#E5679A', d: '#C24C7E', b: C.gold, w: 215, pattern: 'border', pc: '#F7E2B0' } });
+
+// Reception gown in sasural (2026-12-23): Nidhi (NIDHI_RG .home mustard kurti, open hair, oxidised jhumkas,
+// mangalsutra; .gown the champagne reception gown, draw gownTrailSVG behind her), saas (SAAS_RG green saree), Dadi saas
+// (DADI_RG white saree, specs), Mausi at her godh bharai (MAUSI_RG), brides who rent the gown (BRIDES_RG).
+// GOWN_RG = [colour, shade].
+const GOWN_RG = ['#E9C88E', '#C79F5E'];
+const GOWN_ON_RG = base => dress(base, { necklace: true, top: GOWN_RG[0], topD: GOWN_RG[1], sleeve: base.skin, embroidery: true, skirt: { c: GOWN_RG[0], d: GOWN_RG[1], b: GOWN_RG[1], w: 265, pattern: 'sequin', pc: '#FFFFFF' } });
+const NIDHI_RG_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, mangalsutra: true, sindoor: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1E140F' };
+const NIDHI_RG = {
+  home: dress(NIDHI_RG_BASE, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  gown: GOWN_ON_RG(Object.assign({}, NIDHI_RG_BASE, { mangalsutra: false })),
+};
+const SAAS_RG = SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#C08460', skin2: '#A86E4E', hair: '#5A514A' }, '#2F8F6B', '#22704F');
+const DADI_RG = SAREE_SW({ hairStyle: 'greybun', wide: true, glasses: true, bangles: true, skin: '#B97A55', skin2: '#A0663F' }, '#FAF6EE', '#DDD6C8');
+const MAUSI_RG = SAREE_SW({ hairStyle: 'braid', gajra: true, bindi: true, bangles: true, earrings: true, necklace: true, sindoor: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, '#E5679A', '#C24C7E');
+const BRIDES_RG = [['bun', '#C08460', '#A86E4E'], ['wavy', '#DDAA84', '#C8926C']].map(([h, a, b]) => GOWN_ON_RG({ hairStyle: h, gajra: h === 'bun', earrings: true, bangles: true, skin: a, skin2: b, hair: '#1A120D' }));
