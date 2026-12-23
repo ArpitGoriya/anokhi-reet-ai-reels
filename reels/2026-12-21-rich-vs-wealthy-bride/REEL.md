@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-21
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -150,4 +150,6 @@ red, "Hetal · Wealthy Bride Mindset" green). Whoever is speaking talks and gest
 
 ## Feedback
 
-(waiting)
+- **Video 2 (2026-12-23; own fixes, Dhruvi OK'd rendering it again):** `output/2026-12-21-rich-vs-wealthy-bride-v2.mp4`.
+  Caption words light up in time from 44 s on; the "Payal" / "Hetal" name tabs show (they were behind the panel); the
+  end-card labels no longer cover foreheads; the RENT tags in round 5 don't overlap. Same voice and script.

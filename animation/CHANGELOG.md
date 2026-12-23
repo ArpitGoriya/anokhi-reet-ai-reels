@@ -1194,4 +1194,4 @@ See [GUIDE.md](GUIDE.md) section 8.
 - cast: `PRIYA_CB`, `RIYA_CB`, `KUNAL_CB`, `SNEHA_CB`, `AVNI_CB`, `EMERALD_IW_CB`, `RIYA_LEHS_CB`.
 - Splitting a caption row by hand: edit `CHUNKS`, run `tools/caption_timing.py` again, then set `STARTS`. (In Rich vs
   wealthy bride the row was split without this, so the word highlight runs one line late from 44 s in its video;
-  captions.js is corrected, the video isn't rendered again yet.)
+  fixed in its video 2.)

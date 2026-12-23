@@ -4729,9 +4729,9 @@ function goldBarSVG(sc = 1) {
 // nameCardSVG(name, l1, l2, col): a name tag above a person's head: a coloured tab with the name on a white card with
 // two coloured lines (e.g. "Rich Bride" / "Mindset"); bottom-centre at (0,0)
 function nameCardSVG(name, l1, l2, col) {
-  return `<rect x="-120" y="-124" width="240" height="104" rx="12" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
-    `<text y="-80" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${col}">${l1}</text><text y="-40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="${col}">${l2}</text>` +
-    `<rect x="-80" y="-172" width="160" height="46" rx="8" fill="${col}" stroke="${OL}" stroke-width="4"/><text y="-138" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">${name}</text>`;
+  return `<rect x="-116" y="-86" width="232" height="80" rx="12" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
+    `<text y="-52" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${col}">${l1}</text><text y="-20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${col}">${l2}</text>` +
+    `<rect x="-76" y="-126" width="152" height="42" rx="8" fill="${col}" stroke="${OL}" stroke-width="4"/><text y="-95" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">${name}</text>`;
 }
 // panelledRoomBG(id): a cream living room with panelled walls, wainscot, a wooden floor and a plant in each corner
 function panelledRoomBG(id) {

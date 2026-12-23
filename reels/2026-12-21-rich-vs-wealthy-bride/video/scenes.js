@@ -18,8 +18,8 @@ const LC = PANEL.x + PANEL.w / 4, RC = PANEL.x + PANEL.w * 3 / 4, IY = PANEL.y +
 const ROUNDS = [['2 MONTHS TO GO 💍', 0, 'c3'], ['1. EXPENSES', 'c3', 'c6'], ['2. GOLD', 'c6', 'c9'], ['3. ADVANCE PAYMENTS', 'c9', 'c12'],
   ['4. VENDORS', 'c12', 'c15'], ['5. OUTFITS', 'c15', 'c17'], ['MINDSET 😌', 'c17', 99]];
 // ---- panel items: [id, round index, appear at, x, y, svg] ----
-const lehGrid = (rent) => [0, 1, 2, 3, 4, 5].map(i => `<g transform="translate(${(i % 3 - 1) * 70},${Math.floor(i / 3) * 92 - 60})">${lehengaHangerSVG('', SIX_LEH_RW[i], .17)}` +
-  (rent ? `<g transform="translate(0,78)">${panelPillSVG('RENT ✓', '#2E9E4F', 13)}</g>` : `<text x="22" y="70" font-size="24">💸</text>`) + `</g>`).join('');
+const lehGrid = (rent) => [0, 1, 2, 3, 4, 5].map(i => `<g transform="translate(${(i % 3 - 1) * 94},${Math.floor(i / 3) * 92 - 60})">${lehengaHangerSVG('', SIX_LEH_RW[i], .17)}` +
+  (rent ? `<g transform="translate(0,72)">${panelPillSVG('RENT ✓', '#2E9E4F', 13)}</g>` : `<text x="22" y="70" font-size="24">💸</text>`) + `</g>`).join('');
 const ITEMS = [
   ['i0a', 0, 'c1+0.3', LC, IY, panelIconSVG('👰‍♀️🤵', 'PAYAL', .9)],
   ['i0b', 0, 'c2', RC, IY, panelIconSVG('👰‍♀️🤵', 'HETAL', .9)],
@@ -50,9 +50,9 @@ const ITEMS = [
   ['i4f', 4, 'c14+0.9', RC, IY + 62, `<text y="8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff">SAME VENUE PACKAGE</text>`],
   ['i4g', 4, 'c14+2.5', RC, IY + 112, panelPillSVG('5% GST*', '#2E9E4F', 24)],
   ['i5a', 5, 'c15+0.8', LC, IY, lehGrid(false)],
-  ['i5b', 5, 'c15+2.4', LC, IY + 118, panelPillSVG('6 NAYE · 1 BAAR 💸', '#C62828', 18)],
+  ['i5b', 5, 'c15+2.4', LC, IY + 137, panelPillSVG('6 NAYE · 1 BAAR 💸', '#C62828', 18)],
   ['i5c', 5, 'c16+1.0', RC, IY, lehGrid(true)],
-  ['i5d', 5, 'c16+2.2', RC, IY + 118, panelPillSVG('6 LOOKS · RENT PE ✓', '#2E9E4F', 18)],
+  ['i5d', 5, 'c16+2.2', RC, IY + 137, panelPillSVG('6 LOOKS · RENT PE ✓', '#2E9E4F', 18)],
   ['i6a', 6, 'c17', LC, IY, panelIconSVG('💸', 'RICH BRIDE')],
   ['i6b', 6, 'c18', RC, IY, panelIconSVG('💚', 'WEALTHY BRIDE')],
 ];
@@ -66,7 +66,7 @@ addScene(0, 51.9, {
     infoPanelSVG('pn', PANEL.x, PANEL.y, PANEL.w, PANEL.h) +
     ITEMS.map(([id, , , x, y, svg]) => `<g transform="translate(${x},${y})"><g id="${id}" opacity="0">${svg}</g></g>`).join('') +
     EMO('eP', PAX - 150, SEATY - 300 * BSC, '😳', 60) + EMO('eP2', PAX - 150, SEATY - 300 * BSC, '🤔', 60) + EMO('eP3', PAX - 150, SEATY - 300 * BSC, '🫢', 60) + EMO('eH', HEX + 150, SEATY - 300 * BSC, '😌', 60),
-  html: RED_CAPS + `<img id="pnLogo" style="position:absolute;left:872px;top:${PANEL.y + 14}px;width:112px;opacity:0;background:#F7F0E3;border-radius:14px;padding:6px" src="">`,
+  html: RED_CAPS + `<img id="pnLogo" style="position:absolute;left:906px;top:${PANEL.y + 10}px;width:80px;opacity:0;background:#F7F0E3;border-radius:14px;padding:6px" src="">`,
   noWm: true, cam: [1, 1.02], fy: 900, capY: 1250,
   init() { $('pnLogo').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },
   upd(t) {
@@ -110,8 +110,8 @@ addScene(0, 51.9, {
 addScene(51.9, 9999, {
   svg: `<rect width="${W}" height="${H}" fill="#F1E6D3"/>` + rosettes('ecr', 540, 900, .16, '#E6D6BA') +
     stand('ep', PAYAL_RW.stand, 330, feet(.7), .7) + stand('eh', HETAL_RW.stand, 750, feet(.7), .7) +
-    `<g transform="translate(330,640)"><g data-t="52.1" data-k="pop">${panelPillSVG('RICH BRIDE 💸', '#D32F2F', 34)}</g></g>` +
-    `<g transform="translate(750,640)"><g data-t="52.4" data-k="pop">${panelPillSVG('WEALTHY BRIDE 💚', '#2E9E4F', 34)}</g></g>` +
+    `<g transform="translate(330,572)"><g data-t="52.1" data-k="pop">${panelPillSVG('RICH BRIDE 💸', '#D32F2F', 34)}</g></g>` +
+    `<g transform="translate(750,572)"><g data-t="52.4" data-k="pop">${panelPillSVG('WEALTHY BRIDE 💚', '#2E9E4F', 34)}</g></g>` +
     `<g transform="translate(540,470)"><g data-t="52.8" data-k="pop">${commentBoxSVG('ecb', 700)}</g></g>`,
   html: RED_CAPS + LBL(52.0, 'Aap <span class="hl">kaunsi</span> bride ho? 👇', 54.0, 320, 46) + LBL(54.0, 'Comment <span class="hl">OUTFIT</span> 👇', '', 320, 46) +
     `<img id="ewm" style="position:absolute;left:440px;top:1700px;width:200px" src="">`,
