@@ -1,0 +1,79 @@
+# Reel: Reception pe GOWN pehna tha… ab desi ghar mein gown kahan pehnu? 😅
+
+- **Date started:** 2026-12-23
+- **Made by:** Dhruvi
+- **Status:** script written, waiting for approval
+
+## Brief
+
+- **About (lister, relatable):** Nidhi wore a princess gown with a long trail at her reception. A year on, in her
+  sasural, where can she wear it? A katha? A godh bharai? Diwali pooja (Dadi saas would faint)? It fills half the
+  almari. Saas: "Ise bech kyun nahi deti?" "Bechne pe kya milega… rent pe dungi." Another bride wears it: "mera gown,
+  nayi princess". Dadi saas: "Achha hua… ab almari mein meri sarees ke liye jagah ban gayi." Reveal: Anokhi Reet.
+- **For:** listers (newly married). **CTA:** RENT (+ "dulhan dost ko tag karo").
+- **Voice:** **female** (Nidhi), female grammar. "अनोखी रीत" and "रेंट" in Hindi letters.
+- **Characters (new):** Nidhi (married 1 year; mustard kurti, open hair, oxidised jhumkas, mangalsutra; also in the
+  gown), saas (green saree), Dadi saas (white saree, specs), two brides who rent the gown.
+- **The gown:** champagne with a long trail, the same everywhere.
+- **Sets:** sasural living room, reception, katha, godh bharai, Diwali pooja, almari.
+- **Length:** about 50 s (the voice decides). **Full bodies in every scene.**
+
+## Changes for brand rules and house rules
+
+- **No ₹ or booking-count claims:** "Is mahine do bookings: ₹8,000" and its text are cut.
+- **No frequency claim:** "Ab har mahine kisi na kisi dulhan ka reception" → "Ab **kisi aur** dulhan ka reception".
+- **App only at the end:** "Anokhi Reet pe list kiya" → "**ek app** pe list kiya"; phone header "? ? ?"; reveal "Aur woh
+  app? अनोखी रीत।" before the CTA.
+- **"Saas", not "Saas ji"** (Dhruvi, 2026-12-21, on the maayke reel), and she asks kindly.
+- **Dadi saas faints as a joke only:** eyes closed, hand on her forehead, "Hai Ram! 😵", then she's fine.
+
+## Question for the team (brief's note)
+
+- Are gowns listed (or allowed) on the app? Please check before posting.
+
+## Script and storyboard (approved: not yet)
+
+Script: [script.txt](script.txt)
+
+| # | About when | Voice (caption) | On screen |
+|---|------|-------|-----------|
+| 1 | 0–5 s | Apne reception pe maine gown pehna tha… lamba trail, ekdum princess wala. | Living room: Nidhi holds up the huge champagne gown, trail across the floor; Dadi saas staring 😱 · big text "Reception ka GOWN… ab sasural mein KAHAN pehnu? 😅" → full-colour flashback: Nidhi as a princess, trail flowing ✨ "1 din ✓" |
+| 2 | 5–7 s | Ab sasural mein use kahan pehnu? | Nidhi with the gown, thinking 🤔 "KAHAN pehnu?" |
+| 3 | 7–10 s | Satyanarayan ki katha? Nahi. | Imagined: Nidhi in the gown at a katha 🪔 → ❌ |
+| 4 | 10–12 s | Mausi ki godh bharai? Bilkul nahi. | In the gown at a godh bharai 🤰 → ❌ |
+| 5 | 12–16 s | Diwali pooja? Dadi saas behosh ho jaayengi. | In the gown with diyas; Dadi saas swoons "Hai Ram! 😵" → ❌ |
+| 6 | 16–20 s | Ek din pehna… ab almari mein, aadhi almari gher ke. | Almari: the gown bulging over half of it · "Aadhi ALMARI 😩" |
+| 7 | 20–24 s | Aapne bhi kuch aisa liya tha jo dobara pehen hi nahi sakte? Comment mein batao! | "Kuch aisa liya jo dobara nahi pehen sakte? 👇" · "Gown 😂", "Lehenga 😭", "Cocktail dress 🙈" |
+| 8 | 24–30 s | Saas ne poocha, "Ise bech kyun nahi deti?" Maine bola, "Bechne pe kya milega… rent pe dungi." | Saas: "BECH kyun nahi deti? 🤔" → Nidhi: "Bechne pe kya milega… RENT pe dungi 😎" |
+| 9 | 30–32 s | Ek app pe list kiya. | Phone "? ? ?": Photo ✓ Size ✓ Rent ✓ Ready ✓, the gown listed |
+| 10 | 32–37 s | Ab kisi aur dulhan ka reception… mera gown, nayi princess. | Two other brides in the same gown at their receptions 👰✨ · "Mera gown… NAYI princess 👑" |
+| 11 | 37–43 s | Aur Dadi saas boleen, "Achha hua… ab almari mein meri sarees ke liye jagah ban gayi." | Dadi saas, satisfied, by the almari now full of her sarees: "Ab MERI sarees ke liye jagah 😌" |
+| 12 | 43–45 s | Aur woh app? Anokhi Reet. | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 13 | 45–51 s | Apne outfits rent pe dekar kamana hai? Comment karo RENT. Aur dulhan dost ko tag karo. | End card: Nidhi and Dadi saas, logo · comment box types RENT · "Dulhan dost ko tag karo 👰" |
+
+## Caption
+
+```
+Reception pe gown pehna tha, lamba trail, princess wala 👑
+Ab sasural mein kahan pehnu? Katha? Godh bharai? Diwali pooja? 😂❌
+
+Rent pe diya… ab kisi aur dulhan ka reception ✨
+Mera gown, nayi princess
+Dadi saas: "Ab meri sarees ke liye jagah ban gayi" 😌
+
+Woh app? Anokhi Reet ✨
+Comment RENT 👇 Dulhan dost ko tag karo
+#ReceptionGown #NewlyMarried #GownOnRent #rentyouroutfit #AnokhiReet
+```
+
+**Pinned comment:** Newly married brides, aapka reception outfit abhi kahan hai? 😂👇
+
+## Teammate changes
+
+- Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14); "rent" as "रेंट" (Dhruvi, 2026-12-17).
+- Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
+- Each reel a standalone story, no part 2s or callbacks (Dhruvi, 2026-12-17).
+
+## Feedback
+
+(waiting)
