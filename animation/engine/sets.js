@@ -162,7 +162,7 @@ function glide(t, t0, d, x0, x1, bob = 14) { const k = clamp((t - t0) / d), walk
 
 // wrappers that place a character; remember placement for hand maths
 const PL = {};
-function stand(id, o, x, y, sc = .95) { PL[id] = { x, y, sc }; return `<g transform="translate(${x},${y}) scale(${sc})"><ellipse cx="0" cy="372" rx="215" ry="22" fill="#3B2418" opacity=".16"/>${person(id, o)}</g>`; }
+function stand(id, o, x, y, sc = .95) { PL[id] = { x, y, sc }; return `<g id="${id}w"><g transform="translate(${x},${y}) scale(${sc})"><ellipse cx="0" cy="372" rx="215" ry="22" fill="#3B2418" opacity=".16"/>${person(id, o)}</g></g>`; } // move the whole person (px): tf($(id + 'w'), dx, dy)
 function bust(id, o, x, y, sc = 1.1) { PL[id] = { x, y, sc }; return `<g transform="translate(${x},${y}) scale(${sc})">${person(id, NOSKIRT(o))}</g>`; }
 function toScene(id, p) { const q = PL[id]; return [q.x + p[0] * q.sc, q.y + p[1] * q.sc]; }
 // life: face + arms + gentle sway/bounce for a character

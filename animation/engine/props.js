@@ -4824,3 +4824,22 @@ function fittingCardSVG(id, n = 3) {
     `<text y="${-h / 2 + 43}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">2 MAHINE</text>` +
     [...Array(n)].map((_, i) => { const y = -h / 2 + 108 + i * 62; return `<text x="-112" y="${y}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">Fitting ${i + 1}</text><g id="${id}-t${i}"><circle cx="92" cy="${y - 11}" r="20" fill="${C.emerald}"/><path d="M81,${y - 11} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; }).join('');
 }
+
+// ===== Teacher ne meri saree (2026-12-23) =====
+// schoolCorridorBG(id, cls): a school corridor: two-tone wall, a classroom door frame (open, blackboard and desks
+// inside) on the left with a class sign, a notice board and a bell on the right, tiled floor
+function schoolCorridorBG(id, cls = 'CLASS 8-B') {
+  let s = `<rect width="${W}" height="${H}" fill="#F7EFD9"/><rect y="${FLOOR - 260}" width="${W}" height="260" fill="#8FB8A8"/><rect y="${FLOOR - 268}" width="${W}" height="12" fill="#6E9A89"/>`;
+  s += `<rect x="50" y="${FLOOR - 680}" width="430" height="680" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><rect x="76" y="${FLOOR - 654}" width="378" height="654" fill="#EFE3C4"/>` +
+    `<rect x="100" y="${FLOOR - 610}" width="330" height="190" fill="#2F6B4F" stroke="${C.woodDark}" stroke-width="10"/><text x="265" y="${FLOOR - 530}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#F4F7EF">HOMEWORK</text><path d="M130,${FLOOR - 490} H400 M130,${FLOOR - 455} H340" stroke="#CFE0D2" stroke-width="5" stroke-dasharray="26 10"/>` +
+    [120, 300].map(x => `<rect x="${x}" y="${FLOOR - 170}" width="120" height="18" fill="${C.woodLight}" stroke="${OL}" stroke-width="4"/><path d="M${x + 14},${FLOOR - 152} V${FLOOR - 20} M${x + 106},${FLOOR - 152} V${FLOOR - 20}" stroke="${C.woodDark}" stroke-width="10"/>`).join('') +
+    `<rect x="165" y="${FLOOR - 744}" width="200" height="54" rx="8" fill="#2F6290" stroke="${OL}" stroke-width="5"/><text x="265" y="${FLOOR - 707}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#fff">${cls}</text>`;
+  s += `<rect x="700" y="${FLOOR - 660}" width="300" height="200" rx="8" fill="#C99B62" stroke="${C.woodDark}" stroke-width="12"/>` + [[724, 0, '#FFFDF7'], [820, 14, '#FBE3A8'], [910, 4, '#D3E6F2']].map(([x, dy, c]) => `<rect x="${x}" y="${FLOOR - 630 + dy}" width="72" height="96" fill="${c}" stroke="${OL}" stroke-width="3"/><path d="M${x + 12},${FLOOR - 600 + dy} h48 m-48,20 h48 m-48,20 h34" stroke="#8C8F96" stroke-width="4"/><circle cx="${x + 36}" cy="${FLOOR - 630 + dy}" r="6" fill="${C.red}"/>`).join('');
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#D9CDB8"/>` + [...Array(6)].map((_, i) => `<path d="M0,${FLOOR + 60 + i * 120} H${W}" stroke="#C4B69E" stroke-width="5"/>`).join('') + [...Array(8)].map((_, i) => `<path d="M${540 + (i - 3.5) * 110},${FLOOR} L${540 + (i - 3.5) * 260},${H}" stroke="#C4B69E" stroke-width="5"/>`).join('');
+}
+// homeworkCopySVG(): an exercise book page "Homework" with a red tick and 10/10, centred on (0,0), 260x320
+function homeworkCopySVG() {
+  return `<rect x="-130" y="-160" width="260" height="320" rx="10" fill="#FFFDF7" stroke="${OL}" stroke-width="6"/><path d="M-90,-160 V160" stroke="#E89A9A" stroke-width="4"/>` +
+    [...Array(6)].map((_, i) => `<path d="M-130,${-70 + i * 38} H130" stroke="#B9CDE0" stroke-width="3"/>`).join('') + `<text x="16" y="-100" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#2F4BA8">Homework</text>` +
+    `<path d="M-60,10 L-20,56 L70,-50" fill="none" stroke="#D9363E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="130" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#D9363E">10/10</text>`;
+}

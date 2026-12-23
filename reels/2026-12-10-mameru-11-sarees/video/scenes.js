@@ -67,13 +67,13 @@ addScene('c8', 'c13', {
 
 // ================= S4 Jalpa bhabhi by the bed, a bulb 💡 — "Bhavna… mere paas ek IDEA hai 💡" → "Kitni SACH mein pehnni hain? 🤔" =================
 addScene('c13', 'c16', {
-  svg: roomBG('s4') + stand('s4j', JA, 330, feet(.84), .84) + stand('s4b', BH, 790, feet(.84), .84) + `<g id="s4bw" opacity="0"><g transform="scale(.5)">${ideaBulbSVG()}</g></g>`,
+  svg: roomBG('s4') + stand('s4j', JA, 330, feet(.84), .84) + stand('s4b', BH, 790, feet(.84), .84) + `<g id="s4bulb" opacity="0"><g transform="scale(.5)">${ideaBulbSVG()}</g></g>`,
   html: BUB(400, 380, 'c14', 'Bhavna… mere paas ek <b>IDEA</b> hai 💡', 38, 'c15-0.05') + BUB(400, 380, 'c15', 'Kitni <b>SACH</b> mein pehnni hain? 🤔', 38),
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1420,
   upd(t) {
     const idea = t > T('c14'), ask = t > T('c15');
     life('s4j', t, { mouth: t > T('c14') ? talkMouth(t, true) : 'smile', brows: 'up', look: [.8, 0], tilt: -4, R: idea && !ask ? IDEA : [100, -40], hR: idea && !ask ? 'point' : 'open', L: CLASP, hL: 'open', seed: 4 });
-    op($('s4bw'), idea && !ask ? 1 : 0); tf($('s4bw'), 330, 560 + (1 - P(t, T('c14'), .35, E.back)) * 50, 1);
+    op($('s4bulb'), idea && !ask ? 1 : 0); tf($('s4bulb'), 330, 560 + (1 - P(t, T('c14'), .35, E.back)) * 50, 1);
     life('s4b', t, { mouth: ask ? 'o' : 'smile', brows: ask ? 'up' : 'norm', look: [-.8, 0], tilt: ask ? 6 : 0, R: ask ? THINK : CLASP, hR: 'point', L: CLASP, hL: 'open', seed: 1 });
   }
 });

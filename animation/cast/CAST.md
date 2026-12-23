@@ -237,3 +237,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Tanvi** (`TANVI_NS`, mustard kurti / red, blue, pink lehengas), **Naani** (`NAANI_NS`, white saree, specs, silver bun), Mausi, Mama and Chachi on video calls (`CALLERS_NS`); Mummy is `MUMMY_LT` (Naani shaadi pakki, 2026-12-22).
 - **Meera** (`MEERA_OR`, blue office kurta + ID card / wine saree / peach kurti), colleague **Disha** (`DISHA_OR`, olive shirt, ponytail) and two reception friends (`FRIENDS_OR`); Mummy is `MUMMY_LT` (Office se reception, 2026-12-22).
 - **Krupa** (`KRUPA_CL`, sky-blue kurti / her custom blush lehenga at three fittings) and three girls who rent it (`RENTERS_CL`); master ji is `DARZI_V`, Mummy `MUMMY_DN` (Custom lehenga 4 ghante, 2026-12-22).
+- **Komal** (`KOMAL_TC`, teal kurti / peach suit / royal-blue saree / school uniform), her teacher **Sharma ma'am** (`SHARMA_TC`, brown saree at school, blue saree now) and didi (`DIDI_TC`); Mummy is `MUMMY_LT` (Teacher ne meri saree, 2026-12-23).

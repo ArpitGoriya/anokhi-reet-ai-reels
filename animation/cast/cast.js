@@ -1747,3 +1747,24 @@ KRUPA_CL.fit = [
   KRUPA_CL.leh];
 const RENTERS_CL = [['bun', '#D3A07A', '#BE8862', '#1A120D'], ['wavy', '#B97A55', '#A0663F', '#2A1A12'], ['braid', '#D9A07A', '#C48A66', '#140D09']].map(([h, a, b, k]) =>
   WEAR_CL({ hairStyle: h, gajra: h === 'bun', earrings: true, bindi: h !== 'wavy', bangles: true, skin: a, skin2: b, hair: k }));
+
+// Teacher ne meri saree (2026-12-23): Komal (KOMAL_TC .home teal kurti, open hair, oxidised jhumkas; .suit the simple
+// peach suit at the wedding; .saree the royal-blue saree at didi's engagement; .school uniform, two plaits), Sharma
+// ma'am (SHARMA_TC .school cream-brown saree, black bun, specs; .now silver-streaked bun in Komal's royal-blue saree,
+// specs; .nowNo without specs, for faceSpecsSVG), didi (DIDI_TC), Mummy reuses MUMMY_LT. BLUE_TC = saree hanger colours.
+const BLUE_TC = ['#2346B8', '#18338C', '#DDE3EC'];
+const BLUE_SAREE_TC = base => dress(base, { top: '#2346B8', topD: '#18338C', pallu: '#2346B8', border: '#DDE3EC', skirt: { c: '#2346B8', d: '#18338C', b: '#DDE3EC', w: 210, saree: true }, drape: { c: '#2346B8', b: '#DDE3EC' } });
+const KOMAL_TC_BASE = { earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const KOMAL_TC = {
+  home: dress(KOMAL_TC_BASE, { hairStyle: 'long', top: '#1F9A94', topD: '#167873', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  suit: dress(KOMAL_TC_BASE, { hairStyle: 'long', top: '#F4B183', topD: '#D99365', embroidery: true, pallu: '#FCE3CF', border: C.gold, pants: { c: '#FCE3CF', d: '#E8C9AE', hem: 160 } }),
+  saree: BLUE_SAREE_TC(Object.assign({ hairStyle: 'long', necklace: true }, KOMAL_TC_BASE)),
+  school: dress({ hairStyle: 'braid', bangles: false, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#FFFFFF', topD: '#DDE3EC', lanyard: '#B3121E', skirt: { c: '#2B3F6B', d: '#1F2F52', b: '#2B3F6B', w: 190 } }),
+};
+const SHARMA_TC_BASE = { hairStyle: 'bun', wide: true, bindi: true, bangles: true, earrings: true, skin: '#C08A64', skin2: '#A8734F' };
+const SHARMA_TC = {
+  school: SAREE_SW(Object.assign({ glasses: true, hair: '#1E140F' }, SHARMA_TC_BASE), '#A9805A', '#8A6543'),
+  now: BLUE_SAREE_TC(Object.assign({ glasses: true, necklace: true, hair: '#6E6A66' }, SHARMA_TC_BASE)),
+  nowNo: BLUE_SAREE_TC(Object.assign({ necklace: true, hair: '#6E6A66' }, SHARMA_TC_BASE)),
+};
+const DIDI_TC = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, { top: '#E5679A', topD: '#C24C7E', pallu: '#F9C6D8', border: C.gold, embroidery: true, skirt: { c: '#E5679A', d: '#C24C7E', b: C.gold, w: 215, pattern: 'border', pc: '#F7E2B0' } });

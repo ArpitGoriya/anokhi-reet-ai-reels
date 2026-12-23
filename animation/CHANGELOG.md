@@ -1173,3 +1173,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `tailorShopBG`, `sewingTableSVG`, `lehengaSketchSVG`, `fittingCardSVG`.
 - cast: `KRUPA_CL` (with three fitting stages), `RENTERS_CL`, `LEH_CL`; reuses `DARZI_V`, `MUMMY_DN`.
+
+## 2026-12-23: Teacher ne meri saree
+
+- props: `schoolCorridorBG`, `homeworkCopySVG`.
+- cast: `KOMAL_TC`, `SHARMA_TC`, `DIDI_TC`, `BLUE_TC`; reuses `MUMMY_LT`.
+- **Fix (`stand()` in sets.js):** every person now sits in a `<id>w` group; move them with `tf($(id + 'w'), dx, dy)`.
+  Five earlier reels used this without a wrapper, so the move silently didn't happen in their videos: Didi ne naukri
+  (s10), Mehendi 6 kilo lehenga (being pulled up, standing up), Saas ko laga maayke (girls and Priya walking in), Shaadi
+  wala lehenga sawaal (s10), Naani shaadi pakki (Naani arriving). Rendering them again fixes it.

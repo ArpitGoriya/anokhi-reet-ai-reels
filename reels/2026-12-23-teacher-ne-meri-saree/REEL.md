@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-23
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -28,7 +28,7 @@
 - **Flashbacks in full colour** (Dhruvi's standing preference), not an old-film filter; a "SCHOOL ke din 📚" label shows
   it's the past.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-23)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,34 @@ Comment RENT 👇 Apni teacher ko yaad karo
 ```
 
 **Pinned comment:** Aapki sabse strict teacher kaun thi aur kaunsa subject? 😂👇
+
+## Voice
+
+- 2026-12-23: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-tc-take1-tight.mp3` (51.8 s). Ending checked clean. Captions: 18, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-23-teacher-ne-meri-saree.mp4`, 53 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–7.1 s | Wedding (marigold arch): Komal (peach suit) frozen, plate in hand 😳, Sharma ma'am walks in wearing the royal-blue saree · big text "School TEACHER ne meri SAREE pehni thi 😳" → "Unhe pata bhi NAHI tha 👀" |
+| 2 | 7.1–11 s | "SCHOOL ke din 📚": Class 8-B, "HOMEWORK" on the board; ma'am points, schoolgirl Komal walks out and stands in the corridor 😭 · "Homework nahi = BAHAR 😂" |
+| 3 | 11–14 s | Didi's engagement (chandeliers): Komal in the same blue saree · "Didi ki ENGAGEMENT 💍" → "Pehni sirf 1 BAAR ✓" |
+| 4 | 14–16.3 s | Phone "? ? ?": Blue Saree "Rent ✓" · "RENT ke liye list ✓" |
+| 5 | 16.3–29.4 s | Wedding: "Aaj… MERI saree mein! 😳" · ma'am: "Komal? Kitni BADI ho gayi! 😊" · Komal: "Ma'am, aapki saree bahut SUNDAR hai 😅" · ma'am: "RENT pe li hai… online 📲" → "Aajkal ki cheezein 😄" |
+| 6 | 29.4–32.3 s | "Sabse STRICT teacher yaad hai? 👇" · "Haan 😭", "Maths wali 📐", "Abhi bhi darr 🙈", "Best thi ❤️" |
+| 7 | 32.3–42.5 s | Komal: "Ma'am… wo MERI hai 😌" · ma'am takes off her specs: "SACH?! 😳" · laughing: "Pehli baar tumne mujhe kuch diya…" → "…aur wo bhi TIME pe! 😂" |
+| 8 | 42.5–45.5 s | Mummy (green saree) whispers: "Ab toh HOMEWORK poora ho gaya 😂" · a homework page drops in with a red tick and 10/10 |
+| 9 | 45.5–47.3 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 10 | 47.3–53 s | End card: Komal and Sharma ma'am · comment box types RENT, logo · "Apni teacher ko yaad karo 📚" |
+
+## Library additions
+
+- props: `schoolCorridorBG` (corridor, open classroom with a board and desks, notice board), `homeworkCopySVG`.
+- cast: `KOMAL_TC` (.home / .suit / .saree / .school), `SHARMA_TC` (.school / .now / .nowNo), `DIDI_TC`, `BLUE_TC`;
+  Mummy reuses `MUMMY_LT`.
+- **Engine fix:** `stand()` now gives every person a `<id>w` wrapper, so `tf($(id + 'w'), dx, dy)` really moves them.
+  Before, scenes that relied on it without their own wrapper did nothing (see CHANGELOG).
 
 ## Teammate changes
 
