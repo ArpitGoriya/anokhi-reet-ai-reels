@@ -1784,3 +1784,37 @@ const SAAS_RG = SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: t
 const DADI_RG = SAREE_SW({ hairStyle: 'greybun', wide: true, glasses: true, bangles: true, skin: '#B97A55', skin2: '#A0663F' }, '#FAF6EE', '#DDD6C8');
 const MAUSI_RG = SAREE_SW({ hairStyle: 'braid', gajra: true, bindi: true, bangles: true, earrings: true, necklace: true, sindoor: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, '#E5679A', '#C24C7E');
 const BRIDES_RG = [['bun', '#C08460', '#A86E4E'], ['wavy', '#DDAA84', '#C8926C']].map(([h, a, b]) => GOWN_ON_RG({ hairStyle: h, gajra: h === 'bun', earrings: true, bangles: true, skin: a, skin2: b, hair: '#1A120D' }));
+
+// College batch shaadi (2026-12-23): Priya (PRIYA_CB .home rust kurti, open hair, oxidised jhumkas; .clg plain college
+// kurti; .iw the rented emerald Indo-western with a cape), Riya the stylish one (RIYA_CB .clg pink crop jacket look,
+// .now plum lehenga), Kunal (KUNAL_CB .clg / .now), Sneha (SNEHA_CB .clg / .now), bride Avni (AVNI_CB .clg / .bride).
+// EMERALD_IW_CB = the outfit for app screens; RIYA_LEHS_CB = Riya's worn-once lehengas.
+const PRIYA_CB_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const EMERALD_IW_CB = { iw: true, c: '#0F7A55', d: '#0A5C40', cape: '#58C29A' };
+const PRIYA_CB = {
+  home: dress(PRIYA_CB_BASE, { top: '#B5532E', topD: '#93411F', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  clg: dress(PRIYA_CB_BASE, { hairStyle: 'braid', bindi: false, bangles: false, glasses: true, top: '#C9B79A', topD: '#AD9A7B', pants: { c: '#4A5A78', d: '#38455E', hem: 90 } }),
+  iw: dress(PRIYA_CB_BASE, { necklace: true, top: '#0F7A55', topD: '#0A5C40', embroidery: true, cape: '#58C29A', pants: { c: '#0F7A55', d: '#0A5C40', hem: 250, flare: true } }),
+};
+const RIYA_CB_BASE = { hairStyle: 'wavy', earrings: true, hoops: true, bangles: true, skin: '#DDAA84', skin2: '#C8926C', hair: '#3A2116' };
+const PLUM_CB = { c: '#7B2D6B', d: '#5C1F50', b: C.gold, pattern: 'sequin', pc: '#F2D27A', dupatta: '#C98BBB' };
+const RIYA_CB = {
+  clg: dress(RIYA_CB_BASE, { bangles: false, top: '#F06A9A', topD: '#D24F80', pants: { c: '#2E3E5C', d: '#22304A', hem: 30 } }),
+  now: dress(RIYA_CB_BASE, { necklace: true, top: PLUM_CB.c, topD: PLUM_CB.d, pallu: PLUM_CB.dupatta, border: C.gold, embroidery: true, skirt: { c: PLUM_CB.c, d: PLUM_CB.d, b: C.gold, w: 215, pattern: 'sequin', pc: '#F2D27A' } }),
+};
+const KUNAL_CB_BASE = { male: true, hairStyle: 'quiff', skin: '#C08460', skin2: '#A86E4E', hair: '#140D09' };
+const KUNAL_CB = {
+  clg: dress(KUNAL_CB_BASE, { top: '#4F86C6', topD: '#3A6AA3', pants: { c: '#3A4A63', d: '#2B384C', hem: 30 } }),
+  now: dress(KUNAL_CB_BASE, { beard: true, top: '#E8D9B0', topD: '#CDBB8E', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } }),
+};
+const SNEHA_CB_BASE = { hairStyle: 'pony', earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' };
+const SNEHA_CB = {
+  clg: dress(SNEHA_CB_BASE, { bangles: false, top: '#F2C14E', topD: '#D9A52E', pants: { c: '#5A6270', d: '#454C58', hem: 30 } }),
+  now: dress(SNEHA_CB_BASE, { hairStyle: 'bun', bindi: true, bangles: true, necklace: true, top: '#E8822E', topD: '#C96A1E', pallu: '#F9D9A8', border: C.gold, skirt: { c: '#E8822E', d: '#C96A1E', b: C.gold, w: 205, pattern: 'border', pc: '#F7E2B0' } }),
+};
+const AVNI_CB_BASE = { hairStyle: 'long', earrings: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#1E140F' };
+const AVNI_CB = {
+  clg: dress(AVNI_CB_BASE, { bangles: false, top: '#7FB069', topD: '#64934F', pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 90 } }),
+  bride: dress(AVNI_CB_BASE, { hairStyle: 'bun', gajra: true, tikka: true, bindi: true, bangles: true, necklace: true, top: '#B3121E', topD: '#8A0D16', pallu: '#D9343F', border: C.gold, embroidery: true, skirt: { c: '#B3121E', d: '#8A0D16', b: C.gold, w: 220, pattern: 'sequin', pc: '#F2D27A' } }),
+};
+const RIYA_LEHS_CB = [['#C0262D', '#97151B', '#F2C14E'], ['#2F4BA8', '#22387F', '#8FA6E8'], ['#F3A98A', '#D98868', '#F8D9A8'], ['#2E8B57', '#1F6B42', '#F2C14E'], ['#E5679A', '#C24C7E', '#F9C6D8']].map(([c, d, dupatta]) => ({ c, d, b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta }));

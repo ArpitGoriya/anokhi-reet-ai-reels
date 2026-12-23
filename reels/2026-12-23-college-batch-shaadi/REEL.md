@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-23
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
 - **Flashback in full colour** (Dhruvi's standing preference).
 - **No Instagram logo or look:** the "Insta pe dekhe hue" suits get plain heart icons.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-23)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,34 @@ Comment RENT 👇 College group mein bhejo
 ```
 
 **Pinned comment:** College group ko tag karo 😂👇
+
+## Voice
+
+- 2026-12-23: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-cb-take1-tight.mp3` (50.6 s). Ending checked clean. Captions: 17 (Riya's long line split in two),
+  starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-23-college-batch-shaadi.mp4`, 52 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–7.8 s | Framed college photo "📸 COLLEGE · 5 saal pehle", Priya shy at the edge → fades into the wedding hall, the same faces grown up, Priya nervous 😬 · big text "Shaadi mein poora COLLEGE batch… kaun kitna BADLA? 😬" → "5 saal BAAD…" → "Kaun kitna BADLA 👀" |
+| 2 | 7.8–10.7 s | College canteen: Riya posing in pink, Kunal and Sneha impressed 😍 · "Sabse STYLISH: Riya 💅" → "Aaj bhi HOGI… 😬" |
+| 3 | 10.7–18.1 s | Almari of faded suits, a ❤️ pops on each · "Wahi PURANE suit…" → "Insta pe sabne DEKHE hue 😩" · empty wallet with a moth: "Ek reunion ke liye NAYA?" → "NAHI ❌" |
+| 4 | 18.1–21.1 s | Phone "? ? ?": filters → Emerald Indo-western "Rent ✓" 💚 |
+| 5 | 21.1–24.1 s | "Shaadi mein REUNION hua hai? 👇" · "Haan 😂", "School wala 🏫", "Darr lagta hai 🙈", "Ex bhi tha 💀" |
+| 6 | 24.1–33.1 s | "ENTRY ✨": Priya walks in, Riya comes up: "Priya?! 😲" → "Tu toh college se ZYADA stylish! 😍" · Kunal: "Ye wahi jo har lecture mein LATE aati thi? 😂" |
+| 7 | 33.1–35.7 s | Group photo with the bride, camera frame and flash · "Pehli baar BEECH mein 🥹" |
+| 8 | 35.7–44.2 s | Riya whispers "Kahan se liya? 🤫" → Priya "RENT pe 😌" → Riya "Sach?! 😲" → "Meri almari mein 10 outfits, 1-1 baar pehne…" (lehengas pop up on a rail) → "Main bhi DAALTI hoon! 😎" |
+| 9 | 44.2–46.1 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 10 | 46.1–52 s | End card: Priya and Riya · comment box types RENT, logo · "College group mein bhejo 🎓" |
+
+## Library additions
+
+- props: `canteenBG` (college canteen), `photoCornersSVG` (camera frame corners); `filterRentScreen` can show an
+  Indo-western (`look.iw: true`).
+- cast: `PRIYA_CB`, `RIYA_CB`, `KUNAL_CB`, `SNEHA_CB`, `AVNI_CB` (college and wedding looks), `EMERALD_IW_CB`,
+  `RIYA_LEHS_CB`.
 
 ## Teammate changes
 

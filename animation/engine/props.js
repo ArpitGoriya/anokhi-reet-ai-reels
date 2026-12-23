@@ -4609,7 +4609,7 @@ function scoreboardSVG(id, a, b) {
     [[a, -130, 'a'], [b, 130, 'b']].map(([[n, v], x, k]) => `<text x="${x}" y="-18" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#F6C64A">${n}</text>` +
       `<text id="${id}-${k}" x="${x}" y="48" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="#fff">${v}</text>`).join('');
 }
-// filterRentScreen(id, look, title, filters): app screen: filter chips `${id}-f<i>` (ticked), then a result card
+// filterRentScreen(id, look, title, filters) (look.iw: true draws an Indo-western, with look.cape): app screen: filter chips `${id}-f<i>` (ticked), then a result card
 // `${id}-card` with "Rent ✓". Mystery header with `${id}-real` to flip in.
 function filterRentScreen(id, look, title = ['Peach', 'Lehenga'], filters = ['Traditional ✓', 'Light ✓']) {
   let s = `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g>` +
@@ -4617,7 +4617,7 @@ function filterRentScreen(id, look, title = ['Peach', 'Lehenga'], filters = ['Tr
   filters.forEach((f, i) => { s += `<g id="${id}-f${i}" opacity="0" transform="translate(${-110 + i * 230},-250)"><rect x="-104" y="-32" width="208" height="64" rx="32" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/>` +
     `<text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${C.text}">${f}</text></g>`; });
   s += `<g id="${id}-card" opacity="0"><rect x="-230" y="-180" width="460" height="560" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-212" y="-162" width="200" height="420" rx="16" fill="#FBEDE4"/>` +
-    `<g transform="translate(-112,-130)">${lehengaHangerSVG('', look, .5)}</g>` +
+    `<g transform="translate(-112,-130)">${look.iw ? indoWesternHangerSVG(look.c, look.d, look.cape, .5) : lehengaHangerSVG('', look, .5)}</g>` +
     `<text x="10" y="-90" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[0]}</text><text x="10" y="-44" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title[1]}</text>` +
     `<g transform="translate(0,310)"><rect x="-200" y="-36" width="400" height="72" rx="36" fill="${C.emerald}"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff">Rent ✓</text></g></g>`;
   return s;
@@ -4869,4 +4869,23 @@ function kathaSetSVG() {
     `<rect x="-150" y="-120" width="300" height="24" rx="6" fill="${C.wood}" stroke="${OL}" stroke-width="5"/><path d="M-150,-112 H150 L138,-30 Q0,-14 -138,-30 Z" fill="${C.red}" stroke="${OL}" stroke-width="5"/><path d="M-138,-40 Q0,-24 138,-40" stroke="${C.gold}" stroke-width="8" fill="none"/><path d="M-130,-30 V0 M130,-30 V0" stroke="${C.woodDark}" stroke-width="16"/>` +
     `<path d="M-46,-122 Q-64,-176 -28,-196 H28 Q64,-176 46,-122 Z" fill="#D98B3A" stroke="${OL}" stroke-width="5"/>` + [-40, -20, 20, 40].map(r => `<path d="M0,-196 Q${r * .6},-240 ${r * 1.5},-236 Q${r},-206 0,-196 Z" fill="#5E8C3A" stroke="${OL}" stroke-width="3"/>`).join('') + `<ellipse cy="-226" rx="24" ry="28" fill="#8A5A34" stroke="${OL}" stroke-width="4"/>` +
     [-104, 104].map(x => `<g transform="translate(${x},-124) scale(.7)">${diyaSVG()}</g>`).join('');
+}
+
+// ===== College batch shaadi (2026-12-23) =====
+// canteenBG(id): a college canteen: tiled wall, a serving counter with a menu board and samosa tray on the right, a tea
+// kettle, a long table with stools behind the people, chequered floor
+function canteenBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#FBEFD5"/><rect y="${FLOOR - 300}" width="${W}" height="300" fill="#9CC3D5"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 98},${FLOOR - 300} V${FLOOR}" stroke="#86B0C4" stroke-width="4"/>`).join('') + `<path d="M0,${FLOOR - 200} H${W} M0,${FLOOR - 100} H${W}" stroke="#86B0C4" stroke-width="4"/><rect y="${FLOOR - 310}" width="${W}" height="14" fill="#6F9BB0"/>`;
+  s += `<rect x="640" y="${FLOOR - 700}" width="360" height="250" rx="10" fill="#2F3A3A" stroke="${C.woodDark}" stroke-width="12"/><text x="820" y="${FLOOR - 646}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#F2C14E">CANTEEN</text>` +
+    ['Chai ☕', 'Samosa 🥟', 'Maggi 🍜'].map((m, i) => `<text x="680" y="${FLOOR - 590 + i * 48}" font-family="Inter" font-weight="700" font-size="32" fill="#F4F0E4">${m}</text>`).join('');
+  s += `<rect x="600" y="${FLOOR - 230}" width="480" height="230" fill="#C9955E" stroke="${OL}" stroke-width="${OW}"/><rect x="580" y="${FLOOR - 250}" width="500" height="30" rx="6" fill="#E8E1D3" stroke="${OL}" stroke-width="${OW}"/>` +
+    `<g transform="translate(980,${FLOOR - 250})"><path d="M-50,0 Q-62,-70 -30,-84 H30 Q62,-70 50,0 Z" fill="#B9BEC6" stroke="${OL}" stroke-width="5"/><path d="M50,-50 L86,-74" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><circle cy="-92" r="9" fill="#2E2E33"/></g>` +
+    `<g transform="translate(120,${FLOOR})"><rect x="-90" y="-170" width="240" height="22" rx="6" fill="${C.woodLight}" stroke="${OL}" stroke-width="5"/><path d="M-60,-148 V0 M120,-148 V0" stroke="${C.woodDark}" stroke-width="14"/></g>`;
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#E9DFCB"/>`;
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) if ((r + c) % 2) s += `<rect x="${c * 120}" y="${FLOOR + r * 105}" width="120" height="105" fill="#D8CBB1"/>`;
+  return s;
+}
+// photoCornersSVG(x, y, w, h): white camera viewfinder corners and a REC-style dot around a group photo; top-left (x, y)
+function photoCornersSVG(x, y, w, h) {
+  const l = 70; return `<path d="M${x},${y + l} V${y} H${x + l} M${x + w - l},${y} H${x + w} V${y + l} M${x + w},${y + h - l} V${y + h} H${x + w - l} M${x + l},${y + h} H${x} V${y + h - l}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="${x + w - 40}" cy="${y + 42}" r="12" fill="#E23D3D"/>`;
 }
