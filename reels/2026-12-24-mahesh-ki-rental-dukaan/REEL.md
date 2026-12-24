@@ -2,7 +2,7 @@
 
 - **Status:** script + storyboard written; waiting for approval
 - **Voice:** male
-- **Length:** about 80-85 s
+- **Length:** about 85-90 s
 - **For:** rental shop owners. **One message:** customers remember the rent of only a few outfits; keep those low.
 - **Source:** PDF "Anokhireet Reel Script - Mahesh ki rental dukaan" + a WhatsApp reference (2026-12-24, 78 s, a
   grocery-shop version of the same story from another channel).
