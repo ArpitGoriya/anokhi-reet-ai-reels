@@ -4929,3 +4929,23 @@ function photoFailSVG(kind, inner) {
     (kind === 'thumb' ? `<path d="M-110,100 V-20 Q-60,-90 20,-50 Q70,-20 60,40 Q50,90 20,110 Z" fill="#B97A55" stroke="${OL}" stroke-width="5"/><path d="M-10,-44 Q30,-36 46,0 Q20,8 -8,-10 Z" fill="#E3B79A" stroke="${OL}" stroke-width="3"/>` : '') + `</g>` +
     `<text y="122" text-anchor="middle" font-size="34">${{ flip: '🙃', flash: '💥', thumb: '👍', ok: '✅' }[kind]}</text>`;
 }
+
+// ===== Reception gown, round 2 (2026-12-24) =====
+// rangoliSVG(rx): a flower rangoli lying on the floor, centred on (0,0), rx wide each side
+function rangoliSVG(rx = 200) {
+  const ring = (k, n, c, r) => [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2; return `<ellipse cx="${Math.cos(a) * rx * k}" cy="${Math.sin(a) * rx * k * .26}" rx="${r}" ry="${r * .45}" fill="${c}" stroke="${OL}" stroke-width="2"/>`; }).join('');
+  return `<ellipse rx="${rx}" ry="${rx * .26}" fill="#FFF7E6" stroke="${C.red}" stroke-width="5"/>` + ring(.84, 18, C.marigold, 15) + ring(.58, 12, '#E5679A', 15) + ring(.32, 8, '#3E8E4A', 13) + `<ellipse rx="26" ry="9" fill="${C.red}"/>`;
+}
+// newHouseBG(id, o): the front of a brand-new house by day, dressed for its muhurat / griha pravesh: blue sky, peach
+// walls, two windows, marigold strings on the roof edge, a double door with a toran, a nameplate (o.name), a doorstep.
+// The door is in the middle (x 415-665); floor at FLOOR.
+function newHouseBG(id, o = {}) {
+  const win = x => `<rect x="${x - 75}" y="600" width="150" height="190" rx="8" fill="#BFE3F2" stroke="#fff" stroke-width="16"/><rect x="${x - 84}" y="591" width="168" height="208" rx="10" fill="none" stroke="${OL}" stroke-width="4"/><path d="M${x},600 V790 M${x - 75},695 H${x + 75}" stroke="#fff" stroke-width="10"/>`;
+  const leaf = x => `<rect x="${x}" y="650" width="115" height="${FLOOR - 650}" fill="${C.wood}" stroke="${OL}" stroke-width="${OW}"/><rect x="${x + 20}" y="686" width="75" height="180" rx="6" fill="none" stroke="${C.woodDark}" stroke-width="6"/><rect x="${x + 20}" y="900" width="75" height="230" rx="6" fill="none" stroke="${C.woodDark}" stroke-width="6"/>`;
+  let s = `<rect width="${W}" height="${H}" fill="#CFEAF6"/>` + [[150, 250, 1], [900, 200, .8]].map(([x, y, k]) => `<g transform="translate(${x},${y}) scale(${k})" fill="#fff"><ellipse rx="100" ry="34"/><circle cx="-34" cy="-24" r="38"/><circle cx="26" cy="-32" r="48"/></g>`).join('');
+  s += `<rect x="50" y="500" width="980" height="${FLOOR - 500}" fill="#F9DDBF" stroke="${OL}" stroke-width="${OW}"/><rect x="26" y="456" width="1028" height="48" rx="8" fill="#C9694A" stroke="${OL}" stroke-width="${OW}"/><rect x="50" y="${FLOOR - 90}" width="980" height="90" fill="#E9BF97"/>` + win(190) + win(890);
+  s += `<g transform="translate(50,494)">${toranSVG(980, 0)}</g>`;
+  s += `<rect x="395" y="634" width="290" height="${FLOOR - 634}" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/>` + leaf(425) + leaf(540) + [526, 554].map(x => `<circle cx="${x}" cy="920" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`).join('') + `<g transform="translate(400,640) scale(.5)">${toranSVG(560, 0)}</g>`;
+  s += `<rect x="430" y="574" width="220" height="50" rx="8" fill="${C.red}" stroke="${C.gold}" stroke-width="5"/><text x="540" y="609" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.gold}">${o.name || 'NAYA GHAR'}</text>`;
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#D9C3A5"/><rect y="${FLOOR}" width="${W}" height="14" fill="#B89C78"/><rect x="370" y="${FLOOR - 14}" width="340" height="28" rx="5" fill="#EFE2CC" stroke="${OL}" stroke-width="4"/>`;
+}

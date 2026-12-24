@@ -8,6 +8,10 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-24: Reception gown, video 3
+
+- props.js: `newHouseBG(id, {name})` (front of a new house by day, dressed for its muhurat), `rangoliSVG(rx)`.
+
 ## 2026-12-19: 6 Wedding Guest Looks (illustrated lookbook)
 
 - lib.js: `hairStyle: 'wavy'`; skirt `ombre`, patterns `bandhani` / `chikan` / `net`, `peplum`.

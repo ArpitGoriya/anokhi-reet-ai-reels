@@ -34,7 +34,7 @@ addScene(0, 'c3', {
   }
 });
 
-// ================= S2 imagined: the gown at a katha 🪔 ❌ · at the nanand's godh bharai ❌ · at Diwali pooja, Dadi saas swooning "Hai Ram! 😵" ❌ =================
+// ================= S2 imagined: the gown at a katha 🪔 ❌ · at the nanand's godh bharai ❌ · at Chachi's new-house muhurat, Dadi saas swooning "Hai Ram! 😵" ❌ =================
 addScene('c3', 'c5', {
   svg: `<g id="s2a">${HOME('s2h')}<g transform="translate(790,${FLOOR + 10}) scale(1.05)">${kathaSetSVG()}</g>${INGOWN('s2n', ND.gown, 400, .8)}</g>` +
     `<g id="s2b">${HOME('s2i')}${buntingSVG(470)}<g transform="translate(985,790)">${balloonBunchSVG('s2bl')}</g>${INGOWN('s2p', ND.gown, 400, .8)}${stand('s2m', MAUSI_RG, 800, feet(.8), .8)}</g>` + CROSS('s2x0', 400, 1040) + CROSS('s2x1', 400, 1040),
@@ -49,15 +49,15 @@ addScene('c3', 'c5', {
   }
 });
 addScene('c5', 'c6', {
-  svg: HOME('s3', { night: true }) + `<g transform="translate(540,${FLOOR + 6}) scale(.8)">${kathaSetSVG()}</g>` + INGOWN('s3n', ND.gown, 330, .8) + stand('s3d', DS, 740, feet(.78), .78) +
-    [90, 540, 660, 960].map(x => `<g transform="translate(${x},${FLOOR + 60}) scale(.8)">${diyaSVG()}</g>`).join('') + CROSS('s3x', 330, 1040),
-  html: LBL('c5', '<span class="hl">Diwali pooja?</span> 🪔', 'c5+1.3', 340, 50) + BUB(720, 420, 'c5+1.5', '<b>Hai Ram!</b> 😵', 52),
-  noWm: true, cam: [1, 1.03], fy: 880, capY: 1290,
+  svg: newHouseBG('s3') + `<g transform="translate(535,${FLOOR + 50})">${rangoliSVG(210)}</g><g transform="translate(535,${FLOOR + 40}) scale(.55)">${kathaSetSVG()}</g>` + INGOWN('s3n', ND.gown, 330, .8) + stand('s3d', DS, 740, feet(.78), .78) +
+    CROSS('s3x', 330, 1040),
+  html: LBL('c5', 'Chachi ke <span class="hl">NAYE GHAR</span> ka muhurat? 🏠', 'c5+1.65', 340, 44) + BUB(720, 420, 'c5+2.2', '<b>Hai Ram!</b> 😵', 52),
+  noWm: true, cam: [1, 1.03], fy: 880, capY: 1325,
   upd(t) {
-    const k = P(t, T('c5') + 1.5, .7, E.io); tf($('s3dw'), 0, 0, 1, 13 * k + (k >= 1 ? Math.sin(t * 5) * 1.2 : 0), 740, FLOOR + 40);
+    const k = P(t, T('c5') + 2.2, .7, E.io); tf($('s3dw'), 0, 0, 1, 13 * k + (k >= 1 ? Math.sin(t * 5) * 1.2 : 0), 740, FLOOR + 40);
     life('s3d', t, { mouth: k > 0 ? 'shock' : 'o', brows: 'up', closed: k > .5, look: [-.9, 0], tilt: 8 * k, R: k > 0 ? [150, -150] : CLASP, hR: 'open', L: k > 0 ? [60, -20] : CLASP, hL: 'open', seed: 19 });
     life('s3n', t, { mouth: k > 0 ? 'shock' : 'smile', brows: k > 0 ? 'worry' : 'up', look: [.9, 0], R: k > 0 ? [100, -60] : CLASP, hR: 'open', L: k > 0 ? [9, -14] : CLASP, hL: 'open', seed: 5 });
-    popIn('s3x', t, T('c5') + 2.3);
+    popIn('s3x', t, T('c5') + 3.0);
   }
 });
 

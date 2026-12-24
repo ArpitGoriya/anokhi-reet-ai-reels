@@ -7,7 +7,7 @@
 ## Brief
 
 - **About (lister, relatable):** Nidhi wore a princess gown with a long trail at her reception. A year on, in her
-  sasural, where can she wear it? A katha? A godh bharai? Diwali pooja (Dadi saas would faint)? It fills half the
+  sasural, where can she wear it? A katha? A godh bharai? Chachi's new-house muhurat (Dadi saas would faint)? It fills half the
   almari. Saas: "Ise bech kyun nahi deti?" "Bechne pe kya milega… rent pe dungi." Another bride wears it: "mera gown,
   nayi princess". Dadi saas: "Achha hua… ab almari mein meri sarees ke liye jagah ban gayi." Reveal: Anokhi Reet.
 - **For:** listers (newly married). **CTA:** RENT (+ "dulhan dost ko tag karo").
@@ -15,7 +15,7 @@
 - **Characters (new):** Nidhi (married 1 year; mustard kurti, open hair, oxidised jhumkas, mangalsutra; also in the
   gown), saas (green saree), Dadi saas (white saree, specs), two brides who rent the gown.
 - **The gown:** champagne with a long trail, the same everywhere.
-- **Sets:** sasural living room, reception, katha, godh bharai, Diwali pooja, almari.
+- **Sets:** sasural living room, reception, katha, godh bharai, the front of a new house, almari.
 - **Length:** about 50 s (the voice decides). **Full bodies in every scene.**
 
 ## Changes for brand rules and house rules
@@ -41,7 +41,7 @@ Script: [script.txt](script.txt)
 | 2 | 5–7 s | Ab sasural mein use kahan pehnu? | Nidhi with the gown, thinking 🤔 "KAHAN pehnu?" |
 | 3 | 7–10 s | Satyanarayan ki katha? Nahi. | Imagined: Nidhi in the gown at a katha 🪔 → ❌ |
 | 4 | 10–12 s | Nanand ki godh bharai? Bilkul nahi. | In the gown at a godh bharai 🤰 → ❌ |
-| 5 | 12–16 s | Diwali pooja? Dadi saas behosh ho jaayengi. | In the gown with diyas; Dadi saas swoons "Hai Ram! 😵" → ❌ |
+| 5 | 12–16 s | Chachi ke naye ghar ka muhurat? Dadi saas toh behosh ho jaayengi! | In the gown outside the new house; Dadi saas swoons "Hai Ram! 😵" → ❌ |
 | 6 | 16–20 s | Ek din pehna… ab almari mein, aadhi almari gher ke. | Almari: the gown bulging over half of it · "Aadhi ALMARI 😩" |
 | 7 | 20–24 s | Aapne bhi kuch aisa liya tha jo dobara pehen hi nahi sakte? Comment mein batao! | "Kuch aisa liya jo dobara nahi pehen sakte? 👇" · "Gown 😂", "Lehenga 😭", "Cocktail dress 🙈" |
 | 8 | 24–30 s | Saas ne poocha, "Ise bech kyun nahi deti?" Maine bola, "Bechne pe kya milega… rent pe dungi." | Saas: "BECH kyun nahi deti? 🤔" → Nidhi: "Bechne pe kya milega… RENT pe dungi 😎" |
@@ -55,7 +55,7 @@ Script: [script.txt](script.txt)
 
 ```
 Reception pe gown pehna tha, lamba trail, princess wala 👑
-Ab sasural mein kahan pehnu? Katha? Godh bharai? Diwali pooja? 😂❌
+Ab sasural mein kahan pehnu? Katha? Godh bharai? Naye ghar ka muhurat? 😂❌
 
 Rent pe diya… ab kisi aur dulhan ka reception ✨
 Mera gown, nayi princess
@@ -79,7 +79,7 @@ Comment RENT 👇 Dulhan dost ko tag karo
 |---|---|---|
 | 1 | 0–7.4 s | Living room: Nidhi (mustard kurti, mangalsutra) holds up the champagne gown, Dadi saas 😱 · big text "Reception ka GOWN… ab sasural mein KAHAN pehnu? 😅" → flashback at 2.7 s: Nidhi in the gown at her reception "Ekdum PRINCESS 👑 · 1 din ✓" → "Ab KAHAN pehnu? 🤔" |
 | 2 | 7.4–12.1 s | Imagined: the gown at a katha (kalash, banana stems, diyas) → ❌; at the nanand's godh bharai (bunting, balloons) → ❌ |
-| 3 | 12.1–15.3 s | Diwali pooja with diyas: Dadi saas swoons "Hai Ram! 😵" → ❌ |
+| 3 | 12.1–15.9 s | Chachi's new house, dressed for its muhurat (toran, kalash, rangoli): Dadi saas swoons "Hai Ram! 😵" → ❌ |
 | 4 | 15.3–18.5 s | Almari: the gown bulges past the doors, two sarees squeezed in the corner · "1 din pehna… 👑" → "Aadhi ALMARI gher li 😩" |
 | 5 | 18.5–22.3 s | "Kuch aisa jo DOBARA nahi pehen sakte? 👇" · "Gown 😂", "Lehenga 😭", "Cocktail dress 🙈", "Heels bhi 👠" |
 | 6 | 22.3–27.9 s | Saas (green saree): "Ise BECH kyun nahi deti? 🤔" → Nidhi: "Bechne pe kya milega…" → "RENT pe dungi! 😎" |
@@ -108,3 +108,11 @@ Comment RENT 👇 Dulhan dost ko tag karo
 - Voice: only that line re-recorded (same voice and model) and placed in the same gap, so no other timing moved →
   `output/female-gw-nanand-tight.mp3`. Caption and script changed to "Nanand". The picture is the same.
 - Video 2: `output/2026-12-23-reception-gown-sasural-v2.mp4`.
+
+**Round 2 (Dhruvi, 2026-12-24):** no Diwali (it was 1.5 months ago); use Chachi's new-house muhurat, in better words.
+
+- New line: "चाची के नए घर का मुहूर्त? दादी सास तो बेहोश हो जाएँगी!" Only this line re-recorded →
+  `output/female-gw-muhurat-tight.mp3`. It is 0.63 s longer, so everything after 15.3 s moved by 0.63 s (storyboard
+  times above from row 4 on are from video 1). Length 46.4 s.
+- New scene: `newHouseBG` and `rangoliSVG` (props.js) replace the night room with diyas.
+- Video 3: `output/2026-12-23-reception-gown-sasural-v3.mp4`.
