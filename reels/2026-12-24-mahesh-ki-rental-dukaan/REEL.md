@@ -1,6 +1,6 @@
 # Mahesh ki rental dukaan (2026-12-24)
 
-- **Status:** script + storyboard written; waiting for approval
+- **Status:** script approved (2026-12-24); voice take 1 (`output/male-mahesh-ki-rental-dukaan-take1.mp3`) waiting for a listen
 - **Voice:** male
 - **Length:** about 85-90 s
 - **For:** rental shop owners. **One message:** customers remember the rent of only a few outfits; keep those low.
