@@ -3,7 +3,7 @@ const CHUNKS = [
   ['c1', 'Apne reception pe maine *gown* pehna tha… lamba trail, ekdum *princess* wala.', 12],
   ['c2', 'Ab *sasural* mein use *kahan pehnu?*', 6],
   ['c3', 'Satyanarayan ki *katha?* *Nahi.*', 4],
-  ['c4', 'Mausi ki *godh bharai?* *Bilkul nahi.*', 6],
+  ['c4', 'Nanand ki *godh bharai?* *Bilkul nahi.*', 6],
   ['c5', '*Diwali pooja?* Dadi saas *behosh* ho jaayengi.', 7],
   ['c6', '*Ek din* pehna… ab almari mein, *aadhi almari* gher ke.', 10],
   ['c7', 'Aapne bhi kuch aisa liya tha jo *dobara* pehen hi nahi sakte? *Comment* mein batao!', 15],
@@ -17,14 +17,14 @@ const CHUNKS = [
   ['c15', 'Aur *dulhan dost* ko tag karo.', 6],
 ];
 
-// Chunk start times (s): tools/caption_timing.py (faster-whisper, 109 of 129 words matched), voice female-gw-take1-tight.mp3.
+// Chunk start times (s): tools/caption_timing.py (faster-whisper, 109 of 129 words matched), voice female-gw-nanand-tight.mp3 (c4 re-recorded).
 const STARTS = [0.00, 5.24, 7.36, 9.59, 12.09, 15.25, 18.49, 22.33, 24.79, 27.88, 29.24, 33.08, 37.35, 39.45, 42.69];
 // When each script word of a chunk is spoken (drives the word-by-word highlight).
 const WORDS = [
   [0.27, 0.32, 1.06, 1.22, 1.6, 1.98, 2.28, 2.76, 3.26, 3.74, 4.08, 4.66],
   [5.24, 5.29, 6.02, 6.16, 6.28, 6.61],
   [7.01, 8.02, 8.14, 8.76],
-  [9.59, 9.98, 10.1, 10.36, 10.99, 11.54],
+  [9.59, 10.05, 10.17, 10.45, 10.99, 11.55],
   [12.09, 12.66, 12.98, 13.7, 13.82, 14.21, 14.43],
   [14.94, 15.46, 15.64, 16.24, 16.29, 16.78, 16.9, 17.17, 17.61, 17.87],
   [18.16, 18.49, 18.9, 19.02, 19.26, 19.44, 19.82, 19.94, 20.23, 20.41, 20.55, 20.76, 21.02, 21.38, 21.78],

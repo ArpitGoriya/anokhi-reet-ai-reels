@@ -1,5 +1,5 @@
 // ===== Reception pe GOWN pehna tha… ab sasural mein kahan pehnu? (female voice) =====
-// Nidhi (NIDHI_RG) narrates; saas (SAAS_RG), Dadi saas (DADI_RG), Mausi (MAUSI_RG), brides who rent it (BRIDES_RG).
+// Nidhi (NIDHI_RG) narrates; saas (SAAS_RG), Dadi saas (DADI_RG), nanand (MAUSI_RG), brides who rent it (BRIDES_RG).
 // The champagne gown with a long trail = GOWN_RG, the same everywhere. App = "? ? ?" until the reveal. Full bodies.
 const ND = NIDHI_RG, SA = SAAS_RG, DS = DADI_RG, GLOOK = { c: GOWN_RG[0], d: GOWN_RG[1], b: C.gold, pattern: 'sequin', pc: '#fff', dupatta: '#F8EED8', gown: true };
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
@@ -34,7 +34,7 @@ addScene(0, 'c3', {
   }
 });
 
-// ================= S2 imagined: the gown at a katha 🪔 ❌ · at Mausi's godh bharai ❌ · at Diwali pooja, Dadi saas swooning "Hai Ram! 😵" ❌ =================
+// ================= S2 imagined: the gown at a katha 🪔 ❌ · at the nanand's godh bharai ❌ · at Diwali pooja, Dadi saas swooning "Hai Ram! 😵" ❌ =================
 addScene('c3', 'c5', {
   svg: `<g id="s2a">${HOME('s2h')}<g transform="translate(790,${FLOOR + 10}) scale(1.05)">${kathaSetSVG()}</g>${INGOWN('s2n', ND.gown, 400, .8)}</g>` +
     `<g id="s2b">${HOME('s2i')}${buntingSVG(470)}<g transform="translate(985,790)">${balloonBunchSVG('s2bl')}</g>${INGOWN('s2p', ND.gown, 400, .8)}${stand('s2m', MAUSI_RG, 800, feet(.8), .8)}</g>` + CROSS('s2x0', 400, 1040) + CROSS('s2x1', 400, 1040),

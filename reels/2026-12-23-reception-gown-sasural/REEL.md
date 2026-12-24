@@ -40,7 +40,7 @@ Script: [script.txt](script.txt)
 | 1 | 0–5 s | Apne reception pe maine gown pehna tha… lamba trail, ekdum princess wala. | Living room: Nidhi holds up the huge champagne gown, trail across the floor; Dadi saas staring 😱 · big text "Reception ka GOWN… ab sasural mein KAHAN pehnu? 😅" → full-colour flashback: Nidhi as a princess, trail flowing ✨ "1 din ✓" |
 | 2 | 5–7 s | Ab sasural mein use kahan pehnu? | Nidhi with the gown, thinking 🤔 "KAHAN pehnu?" |
 | 3 | 7–10 s | Satyanarayan ki katha? Nahi. | Imagined: Nidhi in the gown at a katha 🪔 → ❌ |
-| 4 | 10–12 s | Mausi ki godh bharai? Bilkul nahi. | In the gown at a godh bharai 🤰 → ❌ |
+| 4 | 10–12 s | Nanand ki godh bharai? Bilkul nahi. | In the gown at a godh bharai 🤰 → ❌ |
 | 5 | 12–16 s | Diwali pooja? Dadi saas behosh ho jaayengi. | In the gown with diyas; Dadi saas swoons "Hai Ram! 😵" → ❌ |
 | 6 | 16–20 s | Ek din pehna… ab almari mein, aadhi almari gher ke. | Almari: the gown bulging over half of it · "Aadhi ALMARI 😩" |
 | 7 | 20–24 s | Aapne bhi kuch aisa liya tha jo dobara pehen hi nahi sakte? Comment mein batao! | "Kuch aisa liya jo dobara nahi pehen sakte? 👇" · "Gown 😂", "Lehenga 😭", "Cocktail dress 🙈" |
@@ -78,7 +78,7 @@ Comment RENT 👇 Dulhan dost ko tag karo
 | # | Time | On screen |
 |---|---|---|
 | 1 | 0–7.4 s | Living room: Nidhi (mustard kurti, mangalsutra) holds up the champagne gown, Dadi saas 😱 · big text "Reception ka GOWN… ab sasural mein KAHAN pehnu? 😅" → flashback at 2.7 s: Nidhi in the gown at her reception "Ekdum PRINCESS 👑 · 1 din ✓" → "Ab KAHAN pehnu? 🤔" |
-| 2 | 7.4–12.1 s | Imagined: the gown at a katha (kalash, banana stems, diyas) → ❌; at Mausi's godh bharai (bunting, balloons) → ❌ |
+| 2 | 7.4–12.1 s | Imagined: the gown at a katha (kalash, banana stems, diyas) → ❌; at the nanand's godh bharai (bunting, balloons) → ❌ |
 | 3 | 12.1–15.3 s | Diwali pooja with diyas: Dadi saas swoons "Hai Ram! 😵" → ❌ |
 | 4 | 15.3–18.5 s | Almari: the gown bulges past the doors, two sarees squeezed in the corner · "1 din pehna… 👑" → "Aadhi ALMARI gher li 😩" |
 | 5 | 18.5–22.3 s | "Kuch aisa jo DOBARA nahi pehen sakte? 👇" · "Gown 😂", "Lehenga 😭", "Cocktail dress 🙈", "Heels bhi 👠" |
@@ -103,4 +103,8 @@ Comment RENT 👇 Dulhan dost ko tag karo
 
 ## Feedback
 
-(waiting)
+**Round 1 (Dhruvi, 2026-12-24):** say "nanand ki godh bharai" instead of "mausi ki".
+
+- Voice: only that line re-recorded (same voice and model) and placed in the same gap, so no other timing moved →
+  `output/female-gw-nanand-tight.mp3`. Caption and script changed to "Nanand". The picture is the same.
+- Video 2: `output/2026-12-23-reception-gown-sasural-v2.mp4`.
