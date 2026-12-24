@@ -1835,3 +1835,23 @@ const SENIORS_PN = [
   SAREE_SW({ hairStyle: 'bun', glasses: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#C08460', skin2: '#A86E4E', hair: '#3A2A20' }, '#2F7F7A', '#226460'),
   dress({ male: true, hairStyle: 'short', beard: true, skin: '#B97A55', skin2: '#A0663F', hair: '#1A120D' }, { top: '#5B6C8F', topD: '#465574', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } })];
 const FAREWELL_PN = { c: '#5B2A86', d: '#421E63', b: '#DDE3EC', saree: true };
+
+// Papa ki online kamaai (2026-12-24): Hetal (HETAL_PK mustard kurti, open hair, oxidised jhumkas), Papa Rameshbhai
+// (PAPA_PK .kurta white kurta, .bandh his cream bandhgala; both with specs), Sharma ji
+// and two neighbours (NEIGH_PK), three uncles with sherwanis (UNCLES_PK, UNCLE_SHER_PK colours).
+const HETAL_PK = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const BANDH_PK = { bandh: true, c: '#F1E4C6', d: '#D3C096' };
+const PAPA_PK_BASE = { male: true, wide: true, glasses: true, hairStyle: 'short', mustache: true, skin: '#B97A55', skin2: '#A0663F', hair: '#7A746E' };
+const PAPA_PK = {
+  kurta: dress(PAPA_PK_BASE, { top: '#FFFFFF', topD: '#DDE3EC', pants: { c: '#F4F1EA', d: '#DAD5CA', hem: 200 } }),
+  bandh: dress(PAPA_PK_BASE, { top: '#F1E4C6', topD: '#D3C096', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 110 } }),
+};
+const NEIGH_PK = [
+  dress({ male: true, wide: true, hairStyle: 'short', skin: '#C08460', skin2: '#A86E4E', hair: '#3A302A' }, { top: '#6FA3C8', topD: '#5587AC', buttons: true, pants: { c: '#5A6270', d: '#454C58', hem: 40 } }),
+  SAREE_SW({ hairStyle: 'bun', bindi: true, bangles: true, earrings: true, sindoor: true, skin: '#C98B62', skin2: '#B07856', hair: '#2A1A12' }, '#C2547A', '#9E3E60'),
+  dress({ male: true, hairStyle: 'short', mustache: true, cap: '#8A6A3A', skin: '#A86E4E', skin2: '#8E5A3E', hair: '#1A120D' }, { top: '#C9A86A', topD: '#AD8C50', buttons: true, pants: { c: '#8A6A3A', d: '#6F542C', hem: 40 } })];
+const UNCLES_PK = [
+  dress({ male: true, wide: true, hairStyle: 'short', mustache: true, skin: '#C98B62', skin2: '#B07856', hair: '#5A514A' }, { top: '#8FB07A', topD: '#74955F', pants: { c: '#5A6270', d: '#454C58', hem: 60 } }),
+  dress({ male: true, glasses: true, hairStyle: 'short', skin: '#A86E4E', skin2: '#8E5A3E', hair: '#8A847E' }, { top: '#C98A6A', topD: '#AD7152', pants: { c: '#F4F1EA', d: '#DAD5CA', hem: 60 } }),
+  dress({ male: true, wide: true, hairStyle: 'short', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A12' }, { top: '#9A86B8', topD: '#7F6C9C', pants: { c: '#3A4A63', d: '#2B384C', hem: 60 } })];
+const UNCLE_SHER_PK = [['#7A1630', '#5A0F23'], ['#1F3260', '#15244A'], ['#C9A24A', '#A98534']];

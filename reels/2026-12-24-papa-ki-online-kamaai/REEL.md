@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-24
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
   hain"; phone header "? ? ?"; reveal "Aur woh app? अनोखी रीत।" before the CTA.
 - "App-vapp" is written "ऐप-वैप" so the voice says it right.
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-24)
 
 Script: [script.txt](script.txt)
 
@@ -62,6 +62,33 @@ Comment RENT 👇 Papa ko bhejo
 ```
 
 **Pinned comment:** Ye reel Papa ko bhejo aur unka reaction batao 😂👇
+
+## Voice
+
+- 2026-12-24: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-pk-take1-tight.mp3` (53.5 s). Ending checked clean. Captions: 19, starts set by hand from the pauses.
+
+## Video storyboard (video 1: `output/2026-12-24-papa-ki-online-kamaai.mp4`, 54.8 s; full bodies in every scene)
+
+| # | Time | On screen |
+|---|---|---|
+| 1 | 0–4.5 s | Papa (white kurta, specs) squints at his phone at arm's length, "Pehli BOOKING ✓" 🤓, then jumps with both arms up; Hetal laughs · big text "Papa ki PEHLI online KAMAAI 😂" |
+| 2 | 4.5–11.5 s | Didi's wedding: Papa in the cream bandhgala · "Papa ka ₹40,000 ka bandhgala 😎" → "Pehna sirf 1 BAAR" → at the almari: "Bhaari hai… SAMBHAL ke rakhna! ☝️" |
+| 3 | 11.5–17 s | Hetal: "Papa, ek app pe rent ke liye daal dete hain 📲" → Papa: "Ye app-VAPP mujhse nahi hoga! 😤" |
+| 4 | 17–25.3 s | "Photo LESSON 📸": prints pop up: upside down 🙃 ("phone SEEDHA!"), washed out by the flash 💥 ("FLASH band!"), thumb over the lens 👍, one good one ✅ · "20 photo mein se 1 THEEK 😂" → "LIST ho gaya ✓" |
+| 5 | 25.3–28.3 s | "PAPA phone chalate waqt aise hi? 👇" · "Bilkul 😂", "Font size 100 🔍", "Mujhe bulate hain 😭", "Speaker pe baat 📢" |
+| 6 | 28.3–35.7 s | "Kuch din baad… 📅": the phone rings 🔔 "Pehli BOOKING!" → Papa leans back, "Padha… 🤓" → "2 baar padha 🤓🤓" → 😳 |
+| 7 | 35.7–39.7 s | Papa marches to the gate of "Shanti Society": "SHARMA ji! 📢 Mera BANDHGALA kamaa raha hai! 😎" · Sharma ji, a neighbour and the watchman stare |
+| 8 | 39.7–47.3 s | Evening: three uncles walk in with sherwanis: "Rameshbhai, HAMARA bhi daal do! 🙏" → Papa with his phone like a pro: "Mohalle ke LISTING EXPERT 😎📲" |
+| 9 | 47.3–49.3 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ (Bandhgala and two sherwanis, "Rent ✓") |
+| 10 | 49.3–54.8 s | End card: Hetal and Papa (in the bandhgala) · comment box types RENT, logo · "Papa ko bhejo 😂" |
+
+## Library additions
+
+- props: `bandhgalaHangerSVG` (and `returnsScreen` takes `look.bandh: true`), `societyGateBG` (society gate by day,
+  any name), `photoFailSVG` (prints gone wrong: flip / flash / thumb / ok).
+- cast: `HETAL_PK`, `PAPA_PK` (.kurta / .bandh), `NEIGH_PK`, `UNCLES_PK`, `BANDH_PK`.
+- Mummy isn't in this video (the script has no line for her).
 
 ## Teammate changes
 

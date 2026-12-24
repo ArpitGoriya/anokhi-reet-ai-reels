@@ -1200,3 +1200,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `balanceScreen`; `filterRentScreen` takes `look.sharara: true`.
 - cast: `ISHA_PN`, `POOJA_PN`, `SHREYA_PN`, `SENIORS_PN`, `PEACH_SH_PN`, `FAREWELL_PN`; reuses `MUMMY_LT`.
+
+## 2026-12-24: Papa ki online kamaai
+
+- props: `bandhgalaHangerSVG`, `societyGateBG`, `photoFailSVG`; `returnsScreen` takes `look.bandh: true`.
+- cast: `HETAL_PK`, `PAPA_PK`, `NEIGH_PK`, `UNCLES_PK`, `BANDH_PK`.

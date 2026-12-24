@@ -4312,7 +4312,7 @@ function returnsScreen(id, looks, names) {
     `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">Mere outfits 👗</text>`;
   looks.forEach((lk, i) => { const y = -270 + i * 250;
     s += `<g id="${id}-r${i}" opacity="0"><rect x="-230" y="${y}" width="460" height="224" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-214" y="${y + 14}" width="140" height="196" rx="14" fill="#F7E3D3"/>` +
-      `<g transform="translate(-144,${y + 40})">${lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lk.saree ? sareeHangerSVG(lk.c, lk.d, lk.b, .4) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
+      `<g transform="translate(-144,${y + 40})">${lk.bandh ? bandhgalaHangerSVG(lk.c, lk.d, .42) : lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lk.saree ? sareeHangerSVG(lk.c, lk.d, lk.b, .4) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
       `<g transform="translate(10,${y + 112})"><rect x="-66" y="-26" width="132" height="52" rx="26" fill="${C.emerald}"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g>` +
       `<g id="${id}-w${i}" opacity="0" transform="translate(70,${y + 176})"><rect x="-136" y="-26" width="272" height="52" rx="26" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="${C.text}">↩️ Wapas aaya ✓</text></g></g>`; });
   return s;
@@ -4898,4 +4898,34 @@ function balanceScreen(id, amount = '₹847') {
     `<rect x="-224" y="-250" width="448" height="250" rx="28" fill="#fff" stroke="${OL}" stroke-width="5"/><text y="-180" text-anchor="middle" font-family="Inter" font-weight="800" font-size="36" fill="#6B6460">Balance</text><text id="${id}-amt" y="-66" text-anchor="middle" font-family="Inter" font-weight="900" font-size="104" fill="${C.text}">${amount}</text>` +
     [70, 150, 230].map((y, k) => `<rect x="-224" y="${y}" width="448" height="62" rx="16" fill="#fff"/><circle cx="-184" cy="${y + 31}" r="18" fill="${['#F2C14E', '#8FD3F4', '#F06A9A'][k]}"/><rect x="-150" y="${y + 22}" width="${[180, 140, 200][k]}" height="16" rx="8" fill="#C6CDD4"/><rect x="130" y="${y + 22}" width="70" height="16" rx="8" fill="#E2A0A0"/>`).join('') +
     `<g id="${id}-sal" opacity="0"><rect x="-236" y="40" width="472" height="190" rx="28" fill="${C.emerald}" stroke="${OL}" stroke-width="5"/><text y="118" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">Pehli SALARY</text><text y="182" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">credited ✓ 🎉</text></g>`;
+}
+
+// ===== Papa ki online kamaai (2026-12-24) =====
+// bandhgalaHangerSVG(c, d, sc): a men's bandhgala coat on a hanger (hook at (0,0)): closed collar, gold buttons, pocket
+// square, about 290 tall. returnsScreen takes look.bandh: true.
+function bandhgalaHangerSVG(c = '#F1E4C6', d = '#D3C096', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,14 V0 Q0,-18 16,-14" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M-80,46 L0,14 L80,46" fill="none" stroke="${C.woodDark}" stroke-width="11" stroke-linecap="round"/>` +
+    `<path d="M-26,24 L-82,48 L-116,190 L-84,200 L-66,120 L-72,290 Q0,304 72,290 L66,120 L84,200 L116,190 L82,48 L26,24 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-28,34 V8 Q0,20 28,8 V34 Q0,48 -28,34 Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M0,44 V296" stroke="${d}" stroke-width="5"/>` +
+    [70, 112, 154, 196, 238].map(y => `<circle cx="9" cy="${y}" r="6" fill="${C.gold}" stroke="${OL}" stroke-width="2"/>`).join('') + `<path d="M24,102 H56 V108 H24 Z" fill="${d}"/><path d="M28,102 L34,84 L42,98 L50,82 L54,102 Z" fill="#B3121E" stroke="${OL}" stroke-width="2.5"/><path d="M-58,216 H-22 M22,216 H58" stroke="${d}" stroke-width="7"/></g>`;
+}
+// societyGateBG(id, name): a housing-society gate by day: two buildings, a compound wall, a name arch, open gate leaves,
+// a watchman's cabin on the right, trees; floor (road) at FLOOR
+function societyGateBG(id, name = 'SHANTI SOCIETY') {
+  const bld = (x, w, h, c) => `<rect x="${x}" y="${FLOOR - 190 - h}" width="${w}" height="${h}" fill="${c}" stroke="#B9A88F" stroke-width="5"/>` + [...Array(4)].map((_, r) => [...Array(3)].map((_, k) => `<rect x="${x + 28 + k * (w - 40) / 3}" y="${FLOOR - 160 - h + r * 100}" width="${(w - 90) / 3}" height="58" fill="#BFE0EE" stroke="#8FB3C4" stroke-width="4"/>`).join('')).join('');
+  let s = `<rect width="${W}" height="${H}" fill="#CDE8F4"/><circle cx="900" cy="330" r="62" fill="#FFD75E"/>` + bld(40, 330, 440, '#F3DFC1') + bld(700, 330, 500, '#EBD0BE') + [430, 650].map(x => `<rect x="${x - 9}" y="${FLOOR - 330}" width="18" height="150" fill="#8A5A34"/><circle cx="${x}" cy="${FLOOR - 370}" r="74" fill="#7FB069" stroke="#5E8C3A" stroke-width="5"/>`).join('');
+  s += `<rect y="${FLOOR - 200}" width="${W}" height="200" fill="#E3C9A0" stroke="${OL}" stroke-width="5"/><rect y="${FLOOR - 216}" width="${W}" height="22" fill="#C99B62" stroke="${OL}" stroke-width="4"/><rect x="250" y="${FLOOR - 230}" width="560" height="230" fill="#D9E3E8"/>` +
+    [236, 790].map(x => `<rect x="${x}" y="${FLOOR - 670}" width="54" height="670" fill="#C9865A" stroke="${OL}" stroke-width="5"/>`).join('') + `<rect x="210" y="${FLOOR - 742}" width="660" height="92" rx="14" fill="#2F6290" stroke="${OL}" stroke-width="6"/><text x="540" y="${FLOOR - 679}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="48" fill="#fff">${name}</text>`;
+  s += [[290, 1], [790, -1]].map(([x, k]) => `<g transform="translate(${x},${FLOOR}) scale(${k},1)"><path d="M0,-300 L96,-250 V20 L0,0 Z" fill="none" stroke="#3B4B60" stroke-width="12" stroke-linejoin="round"/>` + [24, 48, 72].map(v => `<path d="M${v},${-288 + v * .5} V${v * .2}" stroke="#3B4B60" stroke-width="8"/>`).join('') + `</g>`).join('');
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#B8B4AB"/><rect y="${FLOOR}" width="${W}" height="16" fill="#8F8A80"/>` + [...Array(6)].map((_, i) => `<path d="M${i * 210 - 40},${FLOOR + 330} h120" stroke="#fff" stroke-width="12" opacity=".6"/>`).join('');
+}
+// photoFailSVG(kind, inner): a small printed photo (220x270, centred on (0,0)) gone wrong: kind 'flip' (upside down),
+// 'flash' (washed out by the flash), 'thumb' (a thumb over the lens), 'ok' (a good one with a green tick); inner = the
+// thing photographed, drawn around (0,-110) with its hook on top
+function photoFailSVG(kind, inner) {
+  const pic = kind === 'flip' ? `<g transform="translate(0,-20) rotate(180)">${inner}</g>` : `<g transform="translate(0,-20)">${inner}</g>`, cid = 'pf' + kind;
+  return `<rect x="-110" y="-135" width="220" height="270" rx="8" fill="#fff" stroke="${OL}" stroke-width="5"/><clipPath id="${cid}"><rect x="-96" y="-121" width="192" height="200"/></clipPath><rect x="-96" y="-121" width="192" height="200" fill="#CFE3EA"/><g clip-path="url(#${cid})">${pic}` +
+    (kind === 'flash' ? `<rect x="-96" y="-121" width="192" height="200" fill="#fff" opacity=".78"/><circle cx="20" cy="-60" r="60" fill="#FFF6C8"/><circle cx="20" cy="-60" r="34" fill="#fff"/>` : '') +
+    (kind === 'thumb' ? `<path d="M-110,100 V-20 Q-60,-90 20,-50 Q70,-20 60,40 Q50,90 20,110 Z" fill="#B97A55" stroke="${OL}" stroke-width="5"/><path d="M-10,-44 Q30,-36 46,0 Q20,8 -8,-10 Z" fill="#E3B79A" stroke="${OL}" stroke-width="3"/>` : '') + `</g>` +
+    `<text y="122" text-anchor="middle" font-size="34">${{ flip: '🙃', flash: '💥', thumb: '👍', ok: '✅' }[kind]}</text>`;
 }
