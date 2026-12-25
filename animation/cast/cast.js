@@ -1876,3 +1876,20 @@ const KUNAL_OM = {
 const TEAM_OM = [
   dress({ hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#3E8E7E', topD: '#2E6E62', lanyard: '#C0262D', pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } }),
   dress({ male: true, hairStyle: 'short', glasses: true, skin: '#A86E4E', skin2: '#8E5A3E', hair: '#1A120D' }, { top: '#C77F9A', topD: '#A9657F', buttons: true, lanyard: true, pants: { c: '#5A6270', d: '#454C58', hem: 30 } })];
+
+// Saheliyan aage aao (2026-12-26): Diya (DIYA_SA .home mint kurti, .suit her plain old suit, .blue the rented royal-blue
+// lehenga; open hair, oxidised jhumkas; not DIYA / DIYA_B), friends (SAHELI_SA; [0] is Sana), photographer PHOTOG_CAP,
+// couples BRIDES_SW + DULHA_D / GROOMS_SB, Mummy MUMMY_LT. ROYAL_SA = the lehenga for app screens, SUIT_SA = suit colours.
+const DIYA_SA_B = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' };
+const ROYAL_SA = { c: '#2450C8', d: '#183A9A', b: C.gold, pattern: 'border', pc: '#F2D27A', dupatta: '#9DB8F2' };
+const SUIT_SA = ['#B5A48E', '#978671'];
+const LEH_SA = (c, d, dup, pattern = 'sequin') => ({ top: c, topD: d, pallu: dup, border: C.gold, embroidery: true, necklace: true, skirt: { c, d, b: C.gold, w: 205, pattern, pc: '#F8E3A0' } });
+const DIYA_SA = {
+  home: dress(DIYA_SA_B, { top: '#8FD6B8', topD: '#6CB898', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  suit: dress(DIYA_SA_B, { bangles: false, top: SUIT_SA[0], topD: SUIT_SA[1], pants: { c: '#D9CDBB', d: '#C0B29D', hem: 160 } }),
+  blue: dress(DIYA_SA_B, LEH_SA('#2450C8', '#183A9A', '#9DB8F2', 'border')),
+};
+const SAHELI_SA = [
+  dress({ hairStyle: 'wavy', earrings: true, bangles: true, skin: '#DDAA84', skin2: '#C8926C', hair: '#3A2116' }, LEH_SA('#E0567F', '#BC3D64', '#FBC4D2')),
+  dress({ hairStyle: 'bun', gajra: true, earrings: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#140D09' }, LEH_SA('#1E9A72', '#147454', '#F7D774')),
+  dress({ hairStyle: 'pony', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, LEH_SA('#F08A2C', '#CC6E18', '#FCE0A8'))];

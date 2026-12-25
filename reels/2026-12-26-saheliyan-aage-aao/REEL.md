@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-25 (posting day not given)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -25,7 +25,7 @@
 - **"Rent pe" is added** to the lehenga line, so it's clear she rented it.
 - **No music in the video**, as in our other reels: add soft music in Instagram when posting.
 
-## Script and storyboard (draft)
+## Script and storyboard (approved: Dhruvi, 2026-12-25)
 
 Script: [script.txt](script.txt)
 
@@ -60,6 +60,22 @@ Comment RENT 👇 Saheli ko tag karo
 ```
 
 **Pinned comment:** Kabhi photo se bachne ke liye peeche chhupe ho? 🥺👇
+
+## Voice
+
+- 2026-12-25: female voice (Vindemiatrix, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/female-saa-take1-tight.mp3` (52.0 s). Captions: 17, starts set by hand from the pauses.
+
+## Final timing (video 1, 53.2 s)
+
+Varmala, Diya hides 0–7.5 · new lehengas vs old suit 7.5–11.3 · album 11.3–14.5 · comment question 14.5–19 · invite 19–23.4 ·
+app and mirror 23.4–27.5 · second varmala, slow walk to the front 27.5–32.8 · Sana 32.8–36 · Mummy and the photo 36–40.6 ·
+old suit listed 40.6–45.3 · reveal 45.3–47.2 · end card 47.2–53.2 ("Is baar AAGE aao 💙", RENT, "Saheli ko tag karo 👇").
+
+## Library additions
+
+- props: `varmalaSVG` (garland), `stagePlatformSVG` (low wedding stage), `framedPhotoSVG` (gold frame, people inside).
+- cast: `DIYA_SA` (.home / .suit / .blue), `SAHELI_SA` ([0] = Sana), `ROYAL_SA`, `SUIT_SA`.
 
 ## Teammate changes
 

@@ -8,6 +8,11 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-25: Saheliyan aage aao
+
+- props.js: `varmalaSVG`, `stagePlatformSVG`, `framedPhotoSVG`.
+- Cast `DIYA_SA`, `SAHELI_SA`, `ROYAL_SA`, `SUIT_SA`.
+
 ## 2026-12-25: Office mein meri sherwani
 
 - props.js: `officeLunchBG`, `highTableSVG`. sets.js: `sherwaniHangerSVG` can drop the red stole (`stole = false`, `look.stole` in `listScreen`).

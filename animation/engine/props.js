@@ -4971,3 +4971,21 @@ function highTableSVG(w = 330) {
   return `<ellipse cx="0" cy="0" rx="100" ry="16" fill="#6B7278" stroke="${OL}" stroke-width="4"/><rect x="-13" y="-240" width="26" height="238" fill="#8A9298" stroke="${OL}" stroke-width="4"/><rect x="${-w / 2}" y="-264" width="${w}" height="28" rx="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
     tiffin(-w * .3, '#E8642C') + tiffin(w * .3, '#3E8E5E') + `<ellipse cx="0" cy="-268" rx="44" ry="9" fill="#fff" stroke="${OL}" stroke-width="3"/><ellipse cx="0" cy="-275" rx="32" ry="8" fill="#E9C48A" stroke="${OL}" stroke-width="3"/>`;
 }
+
+// ===== Saheliyan aage aao (2026-12-26) =====
+// varmalaSVG(sc): a flower garland in a U (roses and marigolds, a big rose at the bottom), hanging from (0,0); follows a
+// neck or hangs between two hands. stagePlatformSVG(x, w, h): a low carpeted wedding stage standing on the floor.
+function varmalaSVG(sc = 1) {
+  let s = ''; const n = 15;
+  for (let i = 0; i < n; i++) { const a = Math.PI * i / (n - 1), x = -Math.cos(a) * 58, y = Math.sin(a) * 170; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="${i % 3 === 1 ? '#F7A32C' : i % 3 ? '#FFFFFF' : '#D9304A'}" stroke="${OL}" stroke-width="3"/>`; }
+  return `<g transform="scale(${sc})">${s}<circle cy="176" r="24" fill="#D9304A" stroke="${OL}" stroke-width="3.5"/><path d="M-10,176 q10,-14 20,0 q-10,12 -20,0" fill="none" stroke="#8E1428" stroke-width="4"/></g>`;
+}
+function stagePlatformSVG(x, w, h = 70) {
+  return `<rect x="${x - w / 2}" y="${FLOOR - h}" width="${w}" height="${h + 14}" rx="8" fill="#9E1B24" stroke="${OL}" stroke-width="${OW}"/><rect x="${x - w / 2 - 10}" y="${FLOOR - h - 12}" width="${w + 20}" height="24" rx="8" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`;
+}
+// framedPhotoSVG(id, x, y, w, h, inner): a gold-framed photo centred on (x, y); inner is drawn in scene coordinates and
+// clipped to the picture, so people can be placed with stand().
+function framedPhotoSVG(id, x, y, w, h, inner = '', bg = '#FBEBD0') {
+  return `<rect x="${x - w / 2 - 22}" y="${y - h / 2 - 22}" width="${w + 44}" height="${h + 44}" rx="12" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}"/><clipPath id="${id}-cp"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/></clipPath>` +
+    `<g clip-path="url(#${id}-cp)"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${bg}"/>${inner}</g><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="none" stroke="${OL}" stroke-width="4"/>`;
+}
