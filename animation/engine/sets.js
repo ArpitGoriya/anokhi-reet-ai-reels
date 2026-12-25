@@ -69,14 +69,14 @@ function rosettes(id, x, y, op_ = .14, col = C.gold) {
 }
 // ---------- rental shop (Season ka sapna, 2026-11-17) ----------
 // sherwani on a hanger (long coat, buttons, stole)
-function sherwaniHangerSVG(id, col = '#E8D3A5', colD = '#C9AE6A', sc = 1) {
+function sherwaniHangerSVG(id, col = '#E8D3A5', colD = '#C9AE6A', sc = 1, stole = true) { // stole: false = no red stole
   return `<g id="${id}"><g transform="scale(${sc})">` +
     `<path d="M0,-80 Q0,-100 14,-98 Q26,-94 20,-82" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>` +
     `<path d="M-80,-40 L0,-80 L80,-40" fill="none" stroke="${C.woodDark}" stroke-width="10" stroke-linecap="round"/>` +
     `<path d="M-76,-42 Q-40,-56 -22,-54 L0,-30 L22,-54 Q40,-56 76,-42 L86,260 Q0,276 -86,260 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
     `<path d="M0,-30 V266" stroke="${colD}" stroke-width="6"/>` + [0, 1, 2, 3, 4].map(i => `<circle cx="10" cy="${10 + i * 44}" r="6" fill="${C.gold}" stroke="${OL}" stroke-width="2.5"/>`).join('') +
     `<path d="M-22,-54 L0,-30 L22,-54" fill="none" stroke="${colD}" stroke-width="8"/>` +
-    `<path d="M-60,-46 Q-90,80 -70,250 L-44,250 Q-60,90 -34,-50 Z" fill="${C.red}" stroke="${OL}" stroke-width="4" opacity=".95"/>` +
+    (stole ? `<path d="M-60,-46 Q-90,80 -70,250 L-44,250 Q-60,90 -34,-50 Z" fill="${C.red}" stroke="${OL}" stroke-width="4" opacity=".95"/>` : '') +
     `</g></g>`;
 }
 // clothes rack: a rail with hangers; items = [{k: 'l'|'s', c, d}], each hanger gets id `${id}-i${n}` (hide one to "rent it out")

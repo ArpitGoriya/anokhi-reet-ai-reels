@@ -8,6 +8,11 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-25: Office mein meri sherwani
+
+- props.js: `officeLunchBG`, `highTableSVG`. sets.js: `sherwaniHangerSVG` can drop the red stole (`stole = false`, `look.stole` in `listScreen`).
+- Cast `RAHUL_OM`, `KUNAL_OM`, `TEAM_OM`, `NAVY_OM`.
+
 ## 2026-12-24: Reception gown, video 3
 
 - props.js: `newHouseBG(id, {name})` (front of a new house by day, dressed for its muhurat), `rangoliSVG(rx)`.

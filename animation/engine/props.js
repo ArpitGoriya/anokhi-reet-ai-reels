@@ -2539,7 +2539,7 @@ function listScreen(id, look, title = ['Maroon Bridal', 'Lehenga']) {
       `<text x="-202" y="${y + 12}" font-size="34">${e}</text><text x="-144" y="${y + 12}" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${l}</text>` +
       `<circle cx="192" cy="${y}" r="21" fill="${C.emerald}"/><path d="M181,${y} l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; });
   s += `<g id="${id}-card" opacity="0"><rect x="-230" y="86" width="460" height="340" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/>` +
-    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.kurta ? kurtaHangerSVG(look.c, .62, look.d) : look.gown ? gownHangerSVG(look.c, look.d, .52, false) : look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4) : lehengaHangerSVG('', look, .42)}</g>` +
+    `<rect x="-212" y="104" width="180" height="304" rx="16" fill="#F7E3D3"/><g transform="translate(-122,140)">${look.kurta ? kurtaHangerSVG(look.c, .62, look.d) : look.gown ? gownHangerSVG(look.c, look.d, .52, false) : look.sherwani ? sherwaniHangerSVG('', look.c, look.d, .4, look.stole) : lehengaHangerSVG('', look, .42)}</g>` +
     `<text x="-12" y="180" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[0]}</text><text x="-12" y="222" font-family="Inter" font-weight="900" font-size="31" fill="${C.text}">${title[1]}</text>` +
     `<g transform="translate(98,340)"><rect x="-100" y="-32" width="200" height="64" rx="32" fill="${C.emerald}"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">Rent par ✓</text></g></g>`;
   return s;
@@ -4948,4 +4948,26 @@ function newHouseBG(id, o = {}) {
   s += `<rect x="395" y="634" width="290" height="${FLOOR - 634}" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/>` + leaf(425) + leaf(540) + [526, 554].map(x => `<circle cx="${x}" cy="920" r="9" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`).join('') + `<g transform="translate(400,640) scale(.5)">${toranSVG(560, 0)}</g>`;
   s += `<rect x="430" y="574" width="220" height="50" rx="8" fill="${C.red}" stroke="${C.gold}" stroke-width="5"/><text x="540" y="609" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.gold}">${o.name || 'NAYA GHAR'}</text>`;
   return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#D9C3A5"/><rect y="${FLOOR}" width="${W}" height="14" fill="#B89C78"/><rect x="370" y="${FLOOR - 14}" width="340" height="28" rx="5" fill="#EFE2CC" stroke="${OL}" stroke-width="4"/>`;
+}
+
+// ===== Office mein meri sherwani (2026-12-26) =====
+// officeLunchBG(id): an office lunch area by day: grey-blue wall, a big window with a skyline, a "LUNCH AREA" sign, a
+// counter with a microwave and a water cooler, light tiles. Put highTableSVG in front for a standing lunch.
+function officeLunchBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#E6EDF0"/><rect y="${FLOOR - 280}" width="${W}" height="280" fill="#CFDDE2"/>`;
+  s += `<rect x="330" y="530" width="420" height="220" rx="8" fill="#BFE3F2" stroke="${OL}" stroke-width="${OW}"/>` + [[350, 110], [420, 160], [500, 90], [580, 190], [670, 130]].map(([x, h]) => `<rect x="${x}" y="${750 - h}" width="60" height="${h - 4}" fill="#9DBFD0"/>`).join('') + `<path d="M540,530 V750" stroke="#fff" stroke-width="10"/>`;
+  s += `<g transform="translate(540,494)"><rect x="-115" y="-34" width="230" height="68" rx="12" fill="#2F6290" stroke="${OL}" stroke-width="4"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#fff">LUNCH AREA</text></g>`;
+  s += `<rect x="780" y="${FLOOR - 210}" width="320" height="210" fill="#F3F0E8" stroke="${OL}" stroke-width="${OW}"/><rect x="766" y="${FLOOR - 230}" width="334" height="26" rx="6" fill="#8A9AA5" stroke="${OL}" stroke-width="4"/><path d="M940,${FLOOR - 200} V${FLOOR}" stroke="#CFC9BB" stroke-width="5"/>` +
+    `<g transform="translate(980,${FLOOR - 230})"><rect x="-84" y="-110" width="168" height="108" rx="8" fill="#4A4F57" stroke="${OL}" stroke-width="${OW}"/><rect x="-70" y="-94" width="104" height="76" rx="6" fill="#8FD3E8"/><circle cx="58" cy="-76" r="8" fill="#F7C548"/><circle cx="58" cy="-46" r="8" fill="#fff"/></g>`;
+  s += `<g transform="translate(60,${FLOOR})"><rect x="-44" y="-210" width="88" height="210" rx="8" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M-34,-212 V-290 Q-34,-320 0,-320 Q34,-320 34,-290 V-212 Z" fill="#8FD3E8" stroke="${OL}" stroke-width="4"/><rect x="-22" y="-170" width="44" height="34" rx="4" fill="#4A4F57"/></g>`;
+  s += `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#C9CFD0"/>`;
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) if ((r + c) % 2) s += `<rect x="${c * 120}" y="${FLOOR + r * 105}" width="120" height="105" fill="#BCC4C6"/>`;
+  return s;
+}
+// highTableSVG(w): a tall standing-lunch table with two tiffins, a steel glass and rotis; feet at (0,0), top at y -250.
+// People stand around it and stay visible from head to toe.
+function highTableSVG(w = 330) {
+  const tiffin = (x, c) => `<g transform="translate(${x},-262)">` + [0, 1, 2].map(i => `<rect x="-34" y="${-30 - i * 28}" width="68" height="28" rx="6" fill="${i === 2 ? c : '#C9CED4'}" stroke="${OL}" stroke-width="4"/>`).join('') + `<path d="M-26,-86 Q0,-116 26,-86" fill="none" stroke="${OL}" stroke-width="6"/></g>`;
+  return `<ellipse cx="0" cy="0" rx="100" ry="16" fill="#6B7278" stroke="${OL}" stroke-width="4"/><rect x="-13" y="-240" width="26" height="238" fill="#8A9298" stroke="${OL}" stroke-width="4"/><rect x="${-w / 2}" y="-264" width="${w}" height="28" rx="14" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
+    tiffin(-w * .3, '#E8642C') + tiffin(w * .3, '#3E8E5E') + `<ellipse cx="0" cy="-268" rx="44" ry="9" fill="#fff" stroke="${OL}" stroke-width="3"/><ellipse cx="0" cy="-275" rx="32" ry="8" fill="#E9C48A" stroke="${OL}" stroke-width="3"/>`;
 }

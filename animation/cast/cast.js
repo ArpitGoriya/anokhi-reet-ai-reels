@@ -1855,3 +1855,24 @@ const UNCLES_PK = [
   dress({ male: true, glasses: true, hairStyle: 'short', skin: '#A86E4E', skin2: '#8E5A3E', hair: '#8A847E' }, { top: '#C98A6A', topD: '#AD7152', pants: { c: '#F4F1EA', d: '#DAD5CA', hem: 60 } }),
   dress({ male: true, wide: true, hairStyle: 'short', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#2A1A12' }, { top: '#9A86B8', topD: '#7F6C9C', pants: { c: '#3A4A63', d: '#2B384C', hem: 60 } })];
 const UNCLE_SHER_PK = [['#7A1630', '#5A0F23'], ['#1F3260', '#15244A'], ['#C9A24A', '#A98534']];
+
+// Office mein meri sherwani (2026-12-26): Rahul (RAHUL_OM .home grey t-shirt and jeans, .office blue shirt + ID card,
+// .sher his navy sherwani with gold buttons; quiff, light beard), show-off colleague Kunal (KUNAL_OM .office mustard
+// shirt + ID card, .sher the same sherwani, rented; not KUNAL / KUNAL_F / KUNAL_CB), two colleagues (TEAM_OM).
+// NAVY_OM = the sherwani for hangers and app cards. Mummy = MUMMY_LT.
+const NAVY_OM = { sherwani: true, c: '#1F2F66', d: '#C9A24A', stole: false };
+const SHER_OM = { top: '#1F2F66', topD: '#16234A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#F8EEDC', d: '#E2D3BA', hem: 250 } };
+const RAHUL_OM_B = { male: true, hairStyle: 'quiff', beard: true, skin: '#C08460', skin2: '#A86E4E', hair: '#1A120D' };
+const RAHUL_OM = {
+  home: dress(RAHUL_OM_B, { top: '#8A9099', topD: '#6F757D', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  office: dress(RAHUL_OM_B, { top: '#F4F6FA', topD: '#D5DBE6', lanyard: true, pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  sher: dress(RAHUL_OM_B, SHER_OM),
+};
+const KUNAL_OM_B = { male: true, hairStyle: 'short', skin: '#D9A67E', skin2: '#C48F68', hair: '#3A2416' };
+const KUNAL_OM = {
+  office: dress(KUNAL_OM_B, { top: '#E0A82E', topD: '#C08C1C', buttons: true, sleeveTo: .95, lanyard: '#C0262D', pants: { c: '#3A3530', d: '#2A2622', hem: 30 } }),
+  sher: dress(KUNAL_OM_B, SHER_OM),
+};
+const TEAM_OM = [
+  dress({ hairStyle: 'pony', earrings: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#3E8E7E', topD: '#2E6E62', lanyard: '#C0262D', pants: { c: '#F4EFE4', d: '#DED6C4', hem: 150 } }),
+  dress({ male: true, hairStyle: 'short', glasses: true, skin: '#A86E4E', skin2: '#8E5A3E', hair: '#1A120D' }, { top: '#C77F9A', topD: '#A9657F', buttons: true, lanyard: true, pants: { c: '#5A6270', d: '#454C58', hem: 30 } })];

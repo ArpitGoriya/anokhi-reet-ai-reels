@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-25 (to post Sat 26 Dec, 12:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video made (video 1), waiting for feedback
 
 ## Brief
 
@@ -27,7 +27,7 @@
 - **Grammar:** sherwani is feminine: "kisi ka tha / mera" → "kisi ki thi / meri"; "Kunal boli" → "Kunal bola".
 - The post is a generic one, no real app's logo.
 
-## Script and storyboard (draft)
+## Script and storyboard (approved: Dhruvi, 2026-12-25)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,34 @@ Comment RENT 👇 Office wale dost ko tag karo
 ```
 
 **Pinned comment:** Office ke show-off dost ko tag karo 😂👇
+
+## Voice
+
+- 2026-12-25: male voice (Sadachbia, first-choice model), take 1; pauses tightened to 0.35 s →
+  `output/male-oms-take1-tight.mp3` (51.0 s). Captions: 19, starts set by hand from the pauses.
+
+## Final storyboard (video 1, 52.4 s)
+
+| # | Time | On screen |
+|---|------|-----------|
+| 1 | 0–5.9 s | Office: Rahul's jaw drops, Kunal's post beside him "New look! 😎🔥" → "Woh sherwani… MERI thi! 😳" |
+| 2 | 5.9–7.2 s | Kunal posing with his phone · "Use PATA bhi nahi 👀" |
+| 3 | 7.2–13.1 s | Bhai's wedding: "₹35,000 ki navy sherwani" → home: "Pehni sirf 1 BAAR" → Mummy "RENT pe daal de 😌" |
+| 4 | 13.1–14.7 s | Phone "? ? ?": Photo ✓ Size ✓ Rent ✓ Ready ✓ |
+| 5 | 14.7–21.2 s | The post again, hearts and comments; Rahul 😑 |
+| 6 | 21.2–25 s | "Office ka SHOW-OFF kaun? 👇" |
+| 7 | 25–33.2 s | Lunch: Kunal shows the photo · "KAHAN se li? 😏" · "RENT pe, online. KISI ki thi 😎" |
+| 8 | 33.2–36.5 s | Rahul's own listing on his phone: "Kisi ki nahi, bhai…" → "MERI! 😎" · Kunal 😶 |
+| 9 | 36.5–38.7 s | The table laughing 😂 |
+| 10 | 38.7–44.6 s | "Bhai… DISCOUNT de de 🙏" → "Lo… REPEAT CUSTOMER ✓ 😂" |
+| 11 | 44.6–46.6 s | **Reveal:** "? ? ?" → Anokhi Reet ✨ |
+| 12 | 46.6–52.4 s | End card: Rahul and Kunal · comment RENT · "Office wale dost ko tag karo 👇" |
+
+## Library additions
+
+- props: `officeLunchBG`, `highTableSVG` (standing lunch, people visible head to toe).
+- sets: `sherwaniHangerSVG(…, stole = false)` for a sherwani without the red stole; `listScreen` takes `look.stole`.
+- cast: `RAHUL_OM` (.home / .office / .sher), `KUNAL_OM` (.office / .sher), `TEAM_OM`, `NAVY_OM`.
 
 ## Teammate changes
 
