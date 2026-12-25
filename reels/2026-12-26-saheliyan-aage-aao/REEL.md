@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-25 (posting day not given)
 - **Made by:** Dhruvi
-- **Status:** video made (video 1), waiting for feedback
+- **Status:** video 2 made after round 1, waiting for feedback
 
 ## Brief
 
@@ -85,4 +85,5 @@ old suit listed 40.6–45.3 · reveal 45.3–47.2 · end card 47.2–53.2 ("Is b
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-25):** in the framed photo (about 40 s) Diya hid the bride and groom; everyone should be
+  visible. → Wider photo, all five side by side, Diya still in the centre. Video 2: `-v2.mp4`.

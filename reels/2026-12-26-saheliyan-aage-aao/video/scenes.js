@@ -118,13 +118,13 @@ addScene('c11', 'c12', {
 
 // ================= S9 home: Mummy with the photo, Diya in the centre of it — "Bas aise hi AAGE rehna 🥹" =================
 addScene('c12', 'c13', {
-  svg: HOME('s9h') + framedPhotoSVG('s9f', 540, 680, 380, 300, [[SH[1], 420, .36], [BRIDES_SW[1], 500, .36], [GROOMS_SB[1], 585, .36], [SH[0], 665, .36]].map(([l, x, s], i) => stand('s9g' + i, l, x, 725, s)).join('') + stand('s9c', DI.blue, 540, 775, .46), '#F6EEDD') +
-    stand('s9m', MU, 175, feet(.78), .78) + stand('s9d', DI.home, 905, feet(.78), .78) + sparks([[330, 500], [750, 500], [540, 470]], 'c12+0.5') + EMO('s9e', 540, 950, '🥹', 70),
+  svg: HOME('s9h') + framedPhotoSVG('s9f', 540, 680, 470, 320, [[BRIDES_SW[1], 446, 694], [GROOMS_SB[1], 634, 694], [SH[1], 358, 708], [SH[0], 722, 708]].map(([l, x, y], i) => stand('s9g' + i, l, x, y, .3)).join('') + stand('s9c', DI.blue, 540, 706, .34), '#F6EEDD') +
+    stand('s9m', MU, 150, feet(.78), .78) + stand('s9d', DI.home, 930, feet(.78), .78) + sparks([[285, 490], [795, 490], [540, 462]], 'c12+0.5') + EMO('s9e', 540, 950, '🥹', 70),
   html: LBL('c12', 'Album mein <span class="hl">BEECH</span> mein main 💙', 'c12+2.0', 340, 46) + BUB(430, 370, 'c12+2.0', 'Bas aise hi <b>AAGE</b> rehna 🥹', 50),
   noWm: true, cam: [1, 1.03], fy: 880, capY: 1245,
   upd(t) {
     const m = t > T('c12') + 2.0; [0, 1, 2, 3].forEach(i => life('s9g' + i, 0, { mouth: 'grin', R: [9, -14], L: [9, -14], seed: 51 + i })); life('s9c', 0, { mouth: 'grin', brows: 'up', R: [50, -36], L: [50, -36], seed: 5 });
-    life('s9m', t, { mouth: m ? talkMouth(t, t < T('c13') - .4) : 'smile', brows: 'up', look: [.9, m ? 0 : -.2], tilt: m ? 3 : 0, R: m ? [90, -70] : CLASP, hR: 'open', L: m ? [9, -14] : CLASP, hL: 'open', seed: 41 });
+    life('s9m', t, { mouth: m ? talkMouth(t, t < T('c13') - .4) : 'smile', brows: 'up', look: [.9, m ? 0 : -.2], tilt: m ? 3 : 0, R: m ? [70, -100] : CLASP, hR: 'open', L: m ? [9, -14] : CLASP, hL: 'open', seed: 41 });
     life('s9d', t, { mouth: m ? 'grin' : 'smile', brows: 'up', look: [-.9, 0], tilt: m ? -4 : 0, R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 5 }); popIn('s9e', t, T('c12') + 2.6);
   }
 });
