@@ -1893,3 +1893,26 @@ const SAHELI_SA = [
   dress({ hairStyle: 'wavy', earrings: true, bangles: true, skin: '#DDAA84', skin2: '#C8926C', hair: '#3A2116' }, LEH_SA('#E0567F', '#BC3D64', '#FBC4D2')),
   dress({ hairStyle: 'bun', gajra: true, earrings: true, bangles: true, skin: '#B97A55', skin2: '#A0663F', hair: '#140D09' }, LEH_SA('#1E9A72', '#147454', '#F7D774')),
   dress({ hairStyle: 'pony', earrings: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, LEH_SA('#F08A2C', '#CC6E18', '#FCE0A8'))];
+
+// Papa ki 2 purani sherwani (2026-12-28): groom Yash (YASH_P2S .home t-shirt and joggers, .groom red-gold sherwani with a
+// safa; quiff, light beard; not YASH_R / YASH_RS), his Papa (PAPA_P2S .home white vest and pyjama, .maroon / .cream his two
+// faded old sherwanis, .looks[0..3] rented: gold kurta, black jodhpuri, ivory sherwani, navy bandhgala), bride Riya
+// (RIYA_P2S). Mummy = MUMMY_LT. OLD_P2S = the two old sherwanis' colours.
+const OLD_P2S = [['#A0656A', '#85494F'], ['#D8CBA8', '#BBAC86']];
+const YASH_P2S_B = { male: true, hairStyle: 'quiff', beard: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const YASH_P2S = {
+  home: dress(YASH_P2S_B, { top: '#4E8FA8', topD: '#3B7389', pants: { c: '#5A6270', d: '#454C58', hem: 20 } }),
+  groom: dress(YASH_P2S_B, { top: '#B3202A', topD: '#8C1620', safa: '#C9A24A', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } }),
+};
+const PAPA_P2S_B = { male: true, wide: true, glasses: true, hairStyle: 'short', mustache: true, skin: '#B97A55', skin2: '#A0663F', hair: '#8A847E' };
+const PAPA_P2S = {
+  home: dress(PAPA_P2S_B, { top: '#FBFBF6', topD: '#DEDED4', pants: { c: '#EDEFF2', d: '#CDD3DA', hem: 30 } }),
+  maroon: dress(PAPA_P2S_B, { top: OLD_P2S[0][0], topD: OLD_P2S[0][1], buttons: true, sleeveTo: .95, pants: { c: '#E6DCC6', d: '#CBBFA5', hem: 250 } }),
+  cream: dress(PAPA_P2S_B, { top: OLD_P2S[1][0], topD: OLD_P2S[1][1], buttons: true, sleeveTo: .95, pants: { c: '#F1EBDC', d: '#D5CBB2', hem: 250 } }),
+  looks: [
+    dress(PAPA_P2S_B, { top: '#E3A92B', topD: '#C08A18', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 200 } }),
+    dress(PAPA_P2S_B, { top: '#24242B', topD: '#4A4A55', buttons: true, sleeveTo: .95, embroidery: true, pants: { c: '#24242B', d: '#16161A', hem: 60 } }),
+    dress(PAPA_P2S_B, { top: '#F7EFDC', topD: '#D6B97A', safa: '#C0262D', buttons: true, sleeveTo: .95, embroidery: true, necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } }),
+    dress(PAPA_P2S_B, { top: '#1F3260', topD: '#C9A24A', buttons: true, sleeveTo: .95, pants: { c: '#1F3260', d: '#15244A', hem: 60 } })],
+};
+const RIYA_P2S = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, skin: '#DDAA84', skin2: '#C8926C', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW);

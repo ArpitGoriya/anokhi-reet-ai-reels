@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-28 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 - **Replaces:** `reels/2026-12-28-papa-4-function-ek-sherwani` (on hold)
 
 ## Brief
@@ -16,7 +16,7 @@
 - **Characters:** Yash (28; t-shirt and joggers, trendy hair, light beard), Papa (55; white vest and pyjama, specs,
   moustache, then four looks), Mummy (green saree), bride Riya, two relatives. The two old sherwanis: faded maroon, dull cream.
 - **Sets:** home with the almari, haldi, sangeet, wedding, reception.
-- **Length:** about 60-65 s with this script (the voice decides). **Full bodies in every scene.** Papa is funny and lovable,
+- **Length:** 61.5 s. **Full bodies in every scene.** Papa is funny and lovable,
   never sad; the old sherwanis are faded and out of style, not torn.
 
 ## Changes for brand rules and house rules
@@ -26,7 +26,7 @@
 - **Last line:** "Aur ye reel… Papa ko bhejo!" ("bhejo" alone was heard as "becho" in the last voice-over).
 - "Shaadi mein Papa har function mein naye look mein" → "Phir har function mein Papa… naye look mein" (easier to say).
 
-## Script and storyboard (draft)
+## Script and storyboard
 
 Script: [script.txt](script.txt)
 
@@ -71,6 +71,12 @@ Comment RENT 👇 Papa ko bhejo
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14); "rent" as "रेंट" (Dhruvi, 2026-12-17).
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
 - Each reel a standalone story, no part 2s or callbacks (Dhruvi, 2026-12-17).
+
+## Voice
+
+- 2026-12-28: male (Yash, Papa) and female (Mummy, Riya) voices, first-choice model, take 1 of each; joined line by line,
+  female level matched to the male, pauses tightened to 0.35 s → `output/mix-papa-2-sherwani.mp3` (60.3 s).
+- Caption times set by hand from the pauses: the automatic timing lost its place after line 4.
 
 ## Feedback
 

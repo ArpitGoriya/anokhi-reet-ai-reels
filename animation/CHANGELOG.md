@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-28: Papa ki 2 purani sherwani
+
+- props: `oldSherwaniSVG` (faded, out-of-style sherwani on a hanger), `functionCardSVG` (small function cards),
+  `fourLooksScreen` (app screen with four outfits, one per function); `returnsScreen` takes `look.old: true`.
+- cast: `YASH_P2S`, `PAPA_P2S`, `RIYA_P2S`, `OLD_P2S`.
+- Next time: when `caption_timing.py` matches few words, set STARTS and WORDS from the silences in the audio.
+
 ## 2026-12-25: Saheliyan aage aao
 
 - props.js: `varmalaSVG`, `stagePlatformSVG`, `framedPhotoSVG`.

@@ -4312,7 +4312,7 @@ function returnsScreen(id, looks, names) {
     `<text x="-220" y="-326" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">Mere outfits 👗</text>`;
   looks.forEach((lk, i) => { const y = -270 + i * 250;
     s += `<g id="${id}-r${i}" opacity="0"><rect x="-230" y="${y}" width="460" height="224" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-214" y="${y + 14}" width="140" height="196" rx="14" fill="#F7E3D3"/>` +
-      `<g transform="translate(-144,${y + 40})">${lk.bandh ? bandhgalaHangerSVG(lk.c, lk.d, .42) : lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lk.saree ? sareeHangerSVG(lk.c, lk.d, lk.b, .4) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
+      `<g transform="translate(-144,${y + 40})">${lk.bandh ? bandhgalaHangerSVG(lk.c, lk.d, .42) : lk.old ? oldSherwaniSVG(lk.c, lk.d, .3) : lk.sherwani ? sherwaniHangerSVG('', lk.c, lk.d, .28) : lk.kurta ? kurtaHangerSVG(lk.c, .42, lk.d) : lk.saree ? sareeHangerSVG(lk.c, lk.d, lk.b, .4) : lehengaHangerSVG('', lk, .3)}</g><text x="-56" y="${y + 60}" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${names[i]}</text>` +
       `<g transform="translate(10,${y + 112})"><rect x="-66" y="-26" width="132" height="52" rx="26" fill="${C.emerald}"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g>` +
       `<g id="${id}-w${i}" opacity="0" transform="translate(70,${y + 176})"><rect x="-136" y="-26" width="272" height="52" rx="26" fill="#FFE7A8" stroke="${OL}" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="${C.text}">↩️ Wapas aaya ✓</text></g></g>`; });
   return s;
@@ -4988,4 +4988,29 @@ function stagePlatformSVG(x, w, h = 70) {
 function framedPhotoSVG(id, x, y, w, h, inner = '', bg = '#FBEBD0') {
   return `<rect x="${x - w / 2 - 22}" y="${y - h / 2 - 22}" width="${w + 44}" height="${h + 44}" rx="12" fill="${C.gold}" stroke="${OL}" stroke-width="${OW}"/><clipPath id="${id}-cp"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/></clipPath>` +
     `<g clip-path="url(#${id}-cp)"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${bg}"/>${inner}</g><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="none" stroke="${OL}" stroke-width="4"/>`;
+}
+
+// ===== Papa ki 2 purani sherwani (2026-12-28) =====
+// oldSherwaniSVG(c, d, sc): a faded, out-of-style old sherwani on a hanger (hook near (0,-98)): wide 90s collar, washed-out
+// patches, a missing button, a small mothball bag. Not torn. functionCardSVG(emoji, text, col): a small tilted function card.
+function oldSherwaniSVG(c = '#A0656A', d = '#85494F', sc = 1) {
+  return `<g transform="scale(${sc})"><path d="M0,-80 Q0,-100 14,-98 Q26,-94 20,-82" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M-80,-40 L0,-80 L80,-40" fill="none" stroke="${C.woodDark}" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M-80,-40 L-22,-54 L0,-30 L22,-54 L80,-40 L128,120 L98,132 L72,40 L96,345 Q0,364 -96,345 L-72,40 L-98,132 L-128,120 Z" fill="${c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<g fill="#fff" opacity=".22"><ellipse cx="-38" cy="70" rx="26" ry="40"/><ellipse cx="44" cy="180" rx="24" ry="46"/><ellipse cx="-34" cy="216" rx="22" ry="20"/></g>` +
+    `<path d="M-50,-50 L-12,-4 L0,-30 L12,-4 L50,-50 L22,-56 L0,-32 L-22,-56 Z" fill="${d}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M0,-28 V350" stroke="${d}" stroke-width="6"/>` +
+    [20, 66, 158, 204].map(y => `<circle cx="10" cy="${y}" r="7" fill="#B9A67A" stroke="${OL}" stroke-width="2.5"/>`).join('') + `<path d="M8,108 q8,8 2,18" fill="none" stroke="${OL}" stroke-width="2.5"/>` +
+    `<path d="M-90,318 Q0,337 90,318" fill="none" stroke="#B9A67A" stroke-width="7" stroke-dasharray="14 8"/></g>`;
+}
+function functionCardSVG(emoji, text, col = '#F7C548', w = 210) {
+  return `<rect x="${-w / 2 + 5}" y="-49" width="${w}" height="108" rx="18" fill="${OL}" opacity=".18"/><rect x="${-w / 2}" y="-54" width="${w}" height="108" rx="18" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M${-w / 2 + 2},-24 V-36 Q${-w / 2 + 2},-52 ${-w / 2 + 18},-52 H${w / 2 - 18} Q${w / 2 - 2},-52 ${w / 2 - 2},-36 V-24 Z" fill="${col}"/>` +
+    `<text y="12" text-anchor="middle" font-size="34">${emoji}</text><text y="44" text-anchor="middle" font-family="Inter" font-weight="900" font-size="27" fill="${C.text}">${text}</text>`;
+}
+// fourLooksScreen(id, looks): app screen for phoneSVG(…, 560, 1000): four outfit tiles (2x2) `${id}-t0..3` (hidden), each
+// [svg, function name, outfit name] with "Rent ✓". Mystery header with `${id}-real` to flip in.
+function fourLooksScreen(id, looks, title = 'Papa ke liye 🤵') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-330" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">${title}</text>` +
+    looks.map(([g, fn, nm], i) => { const x = i % 2 ? 122 : -122, y = i < 2 ? -112 : 268;
+      return `<g transform="translate(${x},${y})"><g id="${id}-t${i}" opacity="0"><rect x="-114" y="-178" width="228" height="360" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-100" y="-164" width="200" height="206" rx="14" fill="#F7E3D3"/>${g}` +
+        `<text y="72" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${fn}</text><text y="102" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#7A6A5E">${nm}</text>` +
+        `<rect x="-68" y="118" width="136" height="48" rx="24" fill="${C.emerald}"/><text y="151" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g></g>`; }).join('');
 }
