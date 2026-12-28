@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-28 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made after round 1, waiting for feedback
 - **Replaces:** `reels/2026-12-28-papa-4-function-ek-sherwani` (on hold)
 
 ## Brief
@@ -80,4 +80,5 @@ Comment RENT 👇 Papa ko bhejo
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-28):** at 41 s, in the shaadi look, remove the turban from Papa; it makes him look like the groom.
+  → Turban removed from his ivory sherwani look (also in the scene with Riya, 43-46 s); only Yash wears one. Video 2: `output/2026-12-28-papa-2-purani-sherwani-v2.mp4`.
