@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-28 (to post Mon 28 Dec, 9:30 AM slot in the brief)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** on hold; Dhruvi sent a new version (2026-12-28): see `reels/2026-12-28-papa-2-purani-sherwani`
 
 ## Brief
 
