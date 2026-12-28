@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-28: Mummy ka dhoop ritual
+
+- props: `terraceBG` (sunny home terrace), `clotheslineSVG`, `drapedSareeSVG`, `stairsSVG`, `naphthaleneSVG`,
+  `charpaiSVG` (cot with papads), `wakeClockSVG`, `lehengaGridScreen` (app screen with ten listed outfits).
+- cast: `SHRUTI_DH`, `MUMMY_DH`, `GUESTS_DH`, `LEH_DH` (ten lehengas).
+- Someone lying in bed: a `stand` figure inside a group rotated -90 over `bedSVG`; hide its floor shadow.
+
 ## 2026-12-28: Papa ki 2 purani sherwani
 
 - props: `oldSherwaniSVG` (faded, out-of-style sherwani on a hanger), `functionCardSVG` (small function cards),

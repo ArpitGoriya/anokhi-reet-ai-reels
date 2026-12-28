@@ -1916,3 +1916,17 @@ const PAPA_P2S = {
     dress(PAPA_P2S_B, { top: '#1F3260', topD: '#C9A24A', buttons: true, sleeveTo: .95, pants: { c: '#1F3260', d: '#15244A', hem: 60 } })],
 };
 const RIYA_P2S = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, skin: '#DDAA84', skin2: '#C8926C', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW);
+
+// Mummy ka dhoop ritual (2026-12-28): Shruti (SHRUTI_DH .home peach kurti, open hair, jhumkas; .night lilac night tee; not
+// SHRUTI_T / SHRUTI_P), her Mummy (MUMMY_DH, teal cotton saree with a red border, hair tied), three wedding guests
+// (GUESTS_DH) in the family's lehengas. LEH_DH = the ten lehengas on the line, in the app and at the weddings.
+const SHRUTI_DH_B = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const SHRUTI_DH = {
+  home: dress(SHRUTI_DH_B, { top: '#F4A07C', topD: '#D98360', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  night: dress(SHRUTI_DH_B, { earrings: false, bangles: false, bindi: false, top: '#C3B1E1', topD: '#A48FC8', pants: { c: '#8E7BB5', d: '#74629A', hem: 30 } }),
+};
+const MUMMY_DH = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' },
+  { top: '#2F8C93', topD: '#226C72', pallu: '#2F8C93', border: '#C0262D', skirt: { c: '#2F8C93', d: '#226C72', b: '#C0262D', w: 210, saree: true }, drape: { c: '#2F8C93', b: '#C0262D' } });
+const LEH_DH = [RED_LEH_DB, PINK_LEH_S, GREEN_LEH_M, YELLOW_LEH_R, NAVY_LEH_U, ORANGE_LEH, LILAC_LEH_AK, EMERALD_LEH_HB, WINE_LEH_E, PEACH_LEH_DN];
+const GUESTS_DH = [[2, 'braid', '#C98B62', '#B07856'], [6, 'long', '#DDAA84', '#C8926C'], [3, 'bun', '#A86E4E', '#8E5A3E']].map(([k, hairStyle, skin, skin2]) => { const l = LEH_DH[k];
+  return dress({ hairStyle, earrings: true, bindi: true, bangles: true, necklace: true, skin, skin2, hair: '#1A120D' }, { top: l.d, topD: l.d, pallu: l.dupatta, border: l.b || C.gold, embroidery: true, skirt: { c: l.c, d: l.d, b: l.b || C.gold, w: 235, pattern: l.pattern, pc: l.pc } }); });

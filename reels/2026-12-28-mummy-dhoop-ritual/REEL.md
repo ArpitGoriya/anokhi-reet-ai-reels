@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-28 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -15,7 +15,7 @@
 - **Characters:** Shruti (24; peach kurti, open hair, oxidised jhumkas), Mummy (cotton saree, hair tied, on a mission),
   women at weddings in the lehengas (cameo).
 - **Sets:** sunny terrace with clotheslines, bedroom, almari, weddings, the empty terrace with papads.
-- **Length:** about 55-60 s (the voice decides). **Full bodies in every scene.** Mummy is funny and lovable.
+- **Length:** 46.7 s. **Full bodies in every scene.** Mummy is funny and lovable.
 
 ## Changes for brand rules and house rules
 
@@ -25,7 +25,7 @@
 - "tay karo" is written "तह करो" (fold), so the voice doesn't say "decide".
 - **Last line:** "Aur ye reel… Mummy ko bhejo!", for a clear "bhejo".
 
-## Script and storyboard (draft)
+## Script and storyboard
 
 Script: [script.txt](script.txt)
 
@@ -67,6 +67,11 @@ Comment RENT 👇 Mummy ko bhejo
 - Brand name in the script as "अनोखी रीत" (Dhruvi, 2026-12-14); "rent" as "रेंट" (Dhruvi, 2026-12-17).
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
 - Each reel a standalone story, no part 2s or callbacks (Dhruvi, 2026-12-17).
+
+## Voice
+
+- 2026-12-28: female voice, first-choice model, take 1; pauses tightened to 0.35 s →
+  `output/female-mummy-dhoop-ritual.mp3` (45.5 s). Caption times set by hand from the pauses.
 
 ## Feedback
 

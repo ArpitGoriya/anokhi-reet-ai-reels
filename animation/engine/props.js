@@ -5014,3 +5014,41 @@ function fourLooksScreen(id, looks, title = 'Papa ke liye 🤵') {
         `<text y="72" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="${C.text}">${fn}</text><text y="102" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#7A6A5E">${nm}</text>` +
         `<rect x="-68" y="118" width="136" height="48" rx="24" fill="${C.emerald}"/><text y="151" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Rent ✓</text></g></g>`; }).join('');
 }
+
+// ===== Mummy ka dhoop ritual (2026-12-28) =====
+// terraceBG(id): a sunny home terrace: sky, sun `${id}-sun`, far buildings, a water tank, a parapet wall, tiled floor at FLOOR.
+// clotheslineSVG(id, y, items, sc): a rope across the frame with hangers `${id}-i${n}` (sway them); items = lehenga looks or
+// { saree: true, c, d, b }. drapedSareeSVG(c, b, w, h): a saree spread over a wall, top-left at (0,0). stairsSVG(x, n): steps
+// climbing to the right. naphthaleneSVG(): white mothballs. charpaiSVG(id, n): a rope cot with papads `${id}-p${i}`, feet at (0,0).
+// wakeClockSVG(id): an alarm clock at 7:00. lehengaGridScreen(id, looks): app screen, ten small tiles `${id}-t${i}`.
+function terraceBG(id) {
+  let s = `<rect width="${W}" height="${H}" fill="#A9DDF2"/><rect y="420" width="${W}" height="600" fill="#CDEBF5"/><g transform="translate(930,250)"><g id="${id}-sun"><circle r="150" fill="#FFE68A" opacity=".45"/><circle r="92" fill="#FFD23F" stroke="${OL}" stroke-width="5"/></g></g>`;
+  [[0, 640, 190, '#E7D5BE'], [200, 720, 150, '#DDC6A8'], [720, 700, 170, '#E3CFB4'], [900, 620, 200, '#D9C2A6']].forEach(([x, y, w, c]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${FLOOR - y}" fill="${c}"/>` + [0, 1, 2].map(r => [0, 1].map(k => `<rect x="${x + 28 + k * (w / 2)}" y="${y + 40 + r * 90}" width="34" height="44" fill="#A9C4CF"/>`).join('')).join(''); });
+  s += `<g transform="translate(445,690)"><rect x="-70" y="-90" width="140" height="130" rx="18" fill="#3F4650" stroke="${OL}" stroke-width="5"/><path d="M-70,-50 H70 M-70,-10 H70" stroke="#59616C" stroke-width="6"/><path d="M-50,40 V140 M50,40 V140" stroke="${OL}" stroke-width="10"/></g>`;
+  s += `<rect x="-10" y="${FLOOR - 300}" width="${W + 20}" height="300" fill="#F3DFC0" stroke="${OL}" stroke-width="5"/><rect x="-10" y="${FLOOR - 326}" width="${W + 20}" height="36" fill="#E2C59B" stroke="${OL}" stroke-width="5"/>`;
+  return s + `<rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#C9744A"/><path d="M0,${FLOOR + 90} H${W} M0,${FLOOR + 230} H${W} M0,${FLOOR + 420} H${W} M200,${FLOOR} L90,${H} M540,${FLOOR} V${H} M880,${FLOOR} L990,${H}" stroke="#B2623B" stroke-width="6"/><rect x="-10" y="${FLOOR - 6}" width="${W + 20}" height="12" fill="${OL}" opacity=".5"/>`;
+}
+function clotheslineSVG(id, y, items, sc = .5) {
+  const st = W / items.length;
+  return `<path d="M-10,${y - 14} Q540,${y + 14} ${W + 10},${y - 14}" fill="none" stroke="${OL}" stroke-width="7"/>` + items.map((l, i) => `<g transform="translate(${(st * (i + .5)).toFixed(0)},${y - 4})"><g id="${id}-i${i}">${l.saree ? sareeHangerSVG(l.c, l.d, l.b, sc * .95) : `<g transform="translate(0,${98 * sc})">${lehengaHangerSVG('', l, sc)}</g>`}</g></g>`).join('');
+}
+function drapedSareeSVG(c, b = C.gold, w = 150, h = 210) {
+  return `<path d="M0,0 H${w} V${h} Q${w * .75},${h + 16} ${w / 2},${h} T0,${h} Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M4,${h - 28} Q${w * .25},${h - 14} ${w / 2},${h - 28} T${w - 4},${h - 28}" fill="none" stroke="${b}" stroke-width="14"/><path d="M${w * .33},6 V${h - 40} M${w * .66},6 V${h - 40}" stroke="#00000022" stroke-width="6"/>`;
+}
+function stairsSVG(x = 120, n = 6, w = 170, h = 62) {
+  return [...Array(n)].map((_, i) => `<rect x="${x + i * w}" y="${FLOOR + 20 - (i + 1) * h}" width="${W}" height="${(i + 1) * h}" fill="${i % 2 ? '#D9B68C' : '#E6C79F'}" stroke="${OL}" stroke-width="5"/>`).join('');
+}
+function naphthaleneSVG() {
+  return [[-52, 20, 30], [0, 26, 32], [54, 20, 30], [-26, -22, 30], [28, -22, 31]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FDFDFF" stroke="${OL}" stroke-width="5"/><circle cx="${x - 9}" cy="${y - 10}" r="7" fill="#DCE7F2"/>`).join('');
+}
+function charpaiSVG(id, n = 8, w = 520) {
+  return [-w / 2 + 26, w / 2 - 26].map(x => `<rect x="${x - 14}" y="-190" width="28" height="190" rx="10" fill="${C.woodDark}" stroke="${OL}" stroke-width="5"/>`).join('') + `<path d="M${-w / 2 + 40},-250 H${w / 2 - 40} L${w / 2},-130 H${-w / 2} Z" fill="#FFF8EC" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><rect x="${-w / 2}" y="-134" width="${w}" height="26" rx="12" fill="${C.wood}" stroke="${OL}" stroke-width="5"/>` +
+    [...Array(n)].map((_, i) => { const r = i < n / 2 ? 0 : 1, k = i % (n / 2); return `<g transform="translate(${(-w / 2 + 88 + k * (w - 176) / (n / 2 - 1)).toFixed(0)},${-218 + r * 50})"><g id="${id}-p${i}"><ellipse rx="44" ry="20" fill="#F4D58A" stroke="${OL}" stroke-width="4"/><g fill="#A9772E"><circle cx="-14" cy="-4" r="3"/><circle cx="10" cy="5" r="3"/><circle cx="18" cy="-6" r="3"/><circle cx="-4" cy="8" r="3"/></g></g></g>`; }).join('');
+}
+function wakeClockSVG(id) {
+  return `<g id="${id}"><path d="M-60,-66 Q-92,-92 -62,-108 Q-30,-112 -26,-82 Z M60,-66 Q92,-92 62,-108 Q30,-112 26,-82 Z" fill="${C.gold}" stroke="${OL}" stroke-width="5"/><path d="M-46,64 L-64,92 M46,64 L64,92" stroke="${OL}" stroke-width="10" stroke-linecap="round"/><circle r="80" fill="${C.red}" stroke="${OL}" stroke-width="6"/><circle r="62" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M0,0 V-46 M0,0 L-16,28" stroke="${OL}" stroke-width="8" stroke-linecap="round"/><circle r="7" fill="${OL}"/></g>`;
+}
+function lehengaGridScreen(id, looks, title = 'Mere outfits 👗') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-334" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title}</text>` +
+    looks.map((l, i) => `<g transform="translate(${i % 2 ? 122 : -122},${-236 + (i / 2 | 0) * 152})"><g id="${id}-t${i}" opacity="0"><rect x="-114" y="-70" width="228" height="142" rx="18" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-104" y="-60" width="96" height="122" rx="12" fill="#F7E3D3"/>${l.saree ? `<g transform="translate(-56,-54)">${sareeHangerSVG(l.c, l.d, l.b, .33)}</g>` : `<g transform="translate(-56,-22)">${lehengaHangerSVG('', l, .3)}</g>`}<rect x="0" y="-20" width="104" height="44" rx="22" fill="${C.emerald}"/><text x="52" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff">Listed ✓</text></g></g>`).join('');
+}
