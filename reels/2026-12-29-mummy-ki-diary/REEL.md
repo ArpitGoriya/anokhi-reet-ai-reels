@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-29 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -66,6 +66,11 @@ Comment RENT 👇 Mummy ko bhejo
 - Full bodies in every scene, no half-body close-ups (Dhruvi, 2026-12-14).
 - Each reel a standalone story, no part 2s or callbacks (Dhruvi, 2026-12-17).
 - If a line changes, record the whole voice-over again in one take; joined lines sounded different (Dhruvi, 2026-12-29).
+
+## Voice
+
+- 2026-12-29: female voice, first-choice model, take 1; pauses tightened to 0.35 s ->
+  `output/female-mummy-ki-diary.mp3` (54 s). Caption times set by hand from the pauses.
 
 ## Feedback
 

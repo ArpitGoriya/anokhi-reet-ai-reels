@@ -5052,3 +5052,44 @@ function lehengaGridScreen(id, looks, title = 'Mere outfits 👗') {
   return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-334" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title}</text>` +
     looks.map((l, i) => `<g transform="translate(${i % 2 ? 122 : -122},${-236 + (i / 2 | 0) * 152})"><g id="${id}-t${i}" opacity="0"><rect x="-114" y="-70" width="228" height="142" rx="18" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-104" y="-60" width="96" height="122" rx="12" fill="#F7E3D3"/>${l.saree ? `<g transform="translate(-56,-54)">${sareeHangerSVG(l.c, l.d, l.b, .33)}</g>` : `<g transform="translate(-56,-22)">${lehengaHangerSVG('', l, .3)}</g>`}<rect x="0" y="-20" width="104" height="44" rx="22" fill="${C.emerald}"/><text x="52" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff">Listed ✓</text></g></g>`).join('');
 }
+
+// ===== Mummy ki diary (2026-12-29) =====
+// HAND_F = handwriting font. penSVG(): a blue pen, tip at (0,0). openDiarySVG(): an open fat red diary to hold (pages face us,
+// 400x280, centred). closedDiarySVG(label): the red diary shut (210x270). diaryPageSVG(id, title, rows): a big diary page
+// (860x700, centred); rows = [svg with its hook at (0,0) and ~110 tall, outfit, function], each `${id}-r${i}` with a tick
+// `${id}-k${i}`, a new column `${id}-col` (KAMAAI) and "Booked" `${id}-b${i}` (all hidden). fullPageSVG(id): the last page, lines
+// `${id}-l0..8` (hidden). openAlmariSVG(id, items): a wide open wardrobe (620x640, feet at (0,0)) with six outfits; tags
+// `${id}-d${i}` (Dekha hua) and `${id}-n${i}` (NAYA) hidden. outfitGridScreen(id, items): app screen, six tiles `${id}-t${i}`.
+const HAND_F = "Caveat, 'Segoe Print', 'Comic Sans MS', cursive";
+function penSVG() {
+  return `<g transform="rotate(35)"><path d="M0,0 L-9,-24 H9 Z" fill="#E8D3A5" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="-10" y="-130" width="20" height="108" rx="5" fill="#2F5BB7" stroke="${OL}" stroke-width="4"/><rect x="-10" y="-138" width="20" height="26" rx="6" fill="${C.gold}" stroke="${OL}" stroke-width="4"/></g>`;
+}
+function openDiarySVG() {
+  let s = `<rect x="-212" y="-146" width="424" height="296" rx="20" fill="#B3121E" stroke="${OL}" stroke-width="6"/><path d="M0,-126 Q-100,-146 -196,-130 V132 Q-100,116 0,134 Q100,116 196,132 V-130 Q100,-146 0,-126 Z" fill="#FFFBEF" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M0,-126 V134" stroke="#C9B9A0" stroke-width="5"/>`;
+  s += `<text x="-98" y="-52" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="50" fill="#B3121E">Riya ke</text><text x="-98" y="4" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="50" fill="#B3121E">outfits</text><text x="-98" y="80" text-anchor="middle" font-size="56">👗</text>`;
+  return s + [0, 1, 2, 3].map(i => `<path d="M22,${-66 + i * 52} H136" stroke="#2F4BA8" stroke-width="8" stroke-linecap="round" opacity=".75"/><path d="M150,${-70 + i * 52} l10,12 l20,-26" fill="none" stroke="#1F7A4D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+}
+function closedDiarySVG(label = 'HISAAB') {
+  return `<rect x="-97" y="-127" width="206" height="266" rx="12" fill="#FFFBEF" stroke="${OL}" stroke-width="5"/><rect x="-105" y="-135" width="206" height="266" rx="16" fill="#B3121E" stroke="${OL}" stroke-width="6"/><path d="M-74,-132 V128" stroke="#7E0C16" stroke-width="9"/><rect x="-54" y="-76" width="136" height="74" rx="10" fill="#FFF4C8" stroke="${OL}" stroke-width="4"/><text x="14" y="-28" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#B3121E">${label}</text><path d="M60,131 V168 L72,156 L84,168 V131" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`;
+}
+function pageBase(title, w = 860, h = 700) {
+  return `<rect x="${-w / 2 - 16}" y="${-h / 2 - 16}" width="${w + 32}" height="${h + 32}" rx="30" fill="#B3121E" stroke="${OL}" stroke-width="8"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="18" fill="#FFFBEF" stroke="${OL}" stroke-width="5"/>` + [...Array(6)].map((_, i) => `<circle cx="${-w / 2 + 26}" cy="${-h / 2 + 70 + i * 112}" r="11" fill="#D8C7A6" stroke="${OL}" stroke-width="4"/>`).join('') +
+    `<text x="0" y="${-h / 2 + 78}" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="62" fill="#B3121E">${title}</text><path d="M${-w / 2 + 56},${-h / 2 + 106} H${w / 2 - 24}" stroke="#B3121E" stroke-width="6"/>`;
+}
+function diaryPageSVG(id, title, rows) {
+  return pageBase(title) + `<g id="${id}-col" opacity="0"><rect x="176" y="-238" width="238" height="572" rx="14" fill="#FFE7A8" stroke="${C.gold}" stroke-width="7"/><text x="295" y="-186" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="46" fill="#1F7A4D">KAMAAI</text></g>` +
+    rows.map(([g, a, b], i) => { const y = -80 + i * 176; return `<g id="${id}-r${i}" opacity="0"><path d="M-374,${y + 88} H406" stroke="#D9C8A8" stroke-width="4"/><g transform="translate(-306,${y - 72})">${g}</g><text x="-226" y="${y - 4}" font-family="${HAND_F}" font-weight="800" font-size="48" fill="#22336B">${a}</text><text x="-226" y="${y + 52}" font-family="${HAND_F}" font-weight="600" font-size="36" fill="#6B4A33">${b}</text></g>` +
+      `<g transform="translate(360,${y})"><g id="${id}-k${i}" opacity="0"><path d="M-28,2 L-6,26 L34,-28" fill="none" stroke="#1F7A4D" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(295,${y})"><g id="${id}-b${i}" opacity="0"><rect x="-104" y="-38" width="208" height="76" rx="38" fill="#1F7A4D" stroke="${OL}" stroke-width="5"/><text y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#fff">Booked ✓</text></g></g>`; }).join('');
+}
+function fullPageSVG(id, title = 'Aakhri panna') {
+  const w = [520, 440, 560, 480, 540, 420, 550, 500, 460], c = ['#22336B', '#2F4BA8'];
+  return pageBase(title) + w.map((x, i) => { const y = -196 + i * 62; return `<path d="M-374,${y + 26} H406" stroke="#D9C8A8" stroke-width="3"/><g id="${id}-l${i}" opacity="0"><path d="M-356,${y} ${[...Array(Math.floor(x / 40))].map((_, k) => `q10,${k % 3 ? -22 : -30} 20,0 q10,${k % 2 ? 16 : 10} 20,0`).join(' ')}" fill="none" stroke="${c[i % 2]}" stroke-width="7" stroke-linecap="round"/><path d="M330,${y - 4} l14,16 l28,-36" fill="none" stroke="#1F7A4D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join('');
+}
+function openAlmariSVG(id, items) {
+  return `<rect x="-322" y="-660" width="644" height="660" rx="14" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/><rect x="-298" y="-636" width="596" height="612" rx="8" fill="#5A4526"/><path d="M-298,-326 H298" stroke="${C.wood}" stroke-width="22"/><path d="M-290,-606 H290 M-290,-296 H290" stroke="${C.goldTan}" stroke-width="9"/><rect x="-340" y="-684" width="680" height="34" rx="10" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` +
+    items.map((g, i) => `<g transform="translate(${-196 + (i % 3) * 196},${i < 3 ? -602 : -292})">${g}<g transform="translate(0,120) scale(.86)"><g id="${id}-d${i}" opacity="0">${seenTagSVG('Dekha hua')}</g><g id="${id}-n${i}" opacity="0"><rect x="-82" y="32" width="164" height="54" rx="27" fill="#1F7A4D" stroke="${OL}" stroke-width="4"/><text y="69" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="#fff">NAYA ✨</text></g></g></g>`).join('');
+}
+function outfitGridScreen(id, items, title = 'Mere outfits 👗') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-334" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title}</text>` +
+    items.map((g, i) => `<g transform="translate(${i % 2 ? 122 : -122},${-188 + (i / 2 | 0) * 250})"><g id="${id}-t${i}" opacity="0"><rect x="-114" y="-116" width="228" height="236" rx="20" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-102" y="-104" width="204" height="152" rx="14" fill="#F7E3D3"/><g transform="translate(0,-94)">${g}</g><rect x="-66" y="60" width="132" height="46" rx="23" fill="${C.emerald}"/><text y="92" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Listed ✓</text></g></g>`).join('');
+}

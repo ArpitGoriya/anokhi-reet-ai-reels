@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-29: Mummy ki diary
+
+- props: `openDiarySVG`, `closedDiarySVG`, `penSVG`, `diaryPageSVG` (big handwritten page: rows, ticks, a new column,
+  "Booked"), `fullPageSVG` (page that fills up), `openAlmariSVG` (six outfits, tags flip "Dekha hua" to "NAYA"),
+  `outfitGridScreen` (app screen with any six outfits), handwriting font `HAND_F`.
+- cast: `RIYA_DI`, `MUMMY_DI`, `OUT_DI(i, height)` = six outfits on hangers at any size.
+
 ## 2026-12-28: Mummy ka dhoop ritual
 
 - props: `terraceBG` (sunny home terrace), `clotheslineSVG`, `drapedSareeSVG`, `stairsSVG`, `naphthaleneSVG`,

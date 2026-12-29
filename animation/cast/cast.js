@@ -1930,3 +1930,11 @@ const MUMMY_DH = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: tru
 const LEH_DH = [RED_LEH_DB, PINK_LEH_S, GREEN_LEH_M, YELLOW_LEH_R, NAVY_LEH_U, ORANGE_LEH, LILAC_LEH_AK, EMERALD_LEH_HB, WINE_LEH_E, PEACH_LEH_DN];
 const GUESTS_DH = [[2, 'braid', '#C98B62', '#B07856'], [6, 'long', '#DDAA84', '#C8926C'], [3, 'bun', '#A86E4E', '#8E5A3E']].map(([k, hairStyle, skin, skin2]) => { const l = LEH_DH[k];
   return dress({ hairStyle, earrings: true, bindi: true, bangles: true, necklace: true, skin, skin2, hair: '#1A120D' }, { top: l.d, topD: l.d, pallu: l.dupatta, border: l.b || C.gold, embroidery: true, skirt: { c: l.c, d: l.d, b: l.b || C.gold, w: 235, pattern: l.pattern, pc: l.pc } }); });
+
+// Mummy ki diary (2026-12-29): Riya (RIYA_DI sky-blue kurti, open hair, jhumkas), her Mummy (MUMMY_DI, maroon saree, specs on
+// a gold chain). OUT_DI(i, h) = Riya's six outfits on hangers, hook at (0,0), about h tall: yellow sharara, red lehenga,
+// peach suit, green saree, navy lehenga, lilac lehenga (the same in the diary, almari and app).
+const RIYA_DI = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#74BDE6', topD: '#529FCB', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const MUMMY_DI = Object.assign({}, MUMMY_DN, { glassesChain: C.gold });
+const OUT_DI = (i, h) => { const L = l => { const s = h / 365; return `<g transform="translate(0,${98 * s})">${lehengaHangerSVG('', l, s)}</g>`; };
+  return [() => `<g transform="translate(0,${40 * h / 400})">${shararaHangerSVG('#F2C230', '#D9A41C', '#C0262D', h / 400)}</g>`, () => L(RED_LEH_DB), () => kurtaHangerSVG('#F4A98A', h / 255, '#D98868'), () => sareeHangerSVG('#2E8B57', '#1F6B42', C.gold, h / 330), () => L(NAVY_LEH_U), () => L(LILAC_LEH_AK)][i](); };
