@@ -8,6 +8,14 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-30: Transition reel, 3 outfits
+
+- props: `reelBoardSVG` (storyboard with three sketch cards), `reelFrameSVG` (recording frame: corners, REC dot, 3 progress
+  bars), `rentRowsScreen` (app page with up to 3 outfit rows and badges).
+- scene idea: snap = white flash + new outfit + new wedding set (`weddingThemeBG`) + small hop. Add silence between the
+  spoken "snap"s so each look stays about a second.
+- cast: `KRUPA_TR` (home + 3 looks), `LEH_TR`, `DIDI_TR`.
+
 ## 2026-12-31: Husband ko laga naukri
 
 - props: `jobPartyBG` (decorated home with bunting, banner, balloons), `jobCakeSVG` (cake with any 3-line message),

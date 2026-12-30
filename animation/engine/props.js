@@ -5158,3 +5158,23 @@ function laptopRentScreen(id, cards) {
 function companySignSVG(text = 'NISHA & CO.') {
   return `<rect x="-210" y="-50" width="420" height="100" rx="16" fill="#1F3D5C" stroke="${C.gold}" stroke-width="9"/><rect x="-216" y="-56" width="432" height="112" rx="20" fill="none" stroke="${OL}" stroke-width="4"/><text y="19" text-anchor="middle" font-family="Inter" font-weight="900" font-size="52" fill="${C.gold}">${text}</text>`;
 }
+
+// ===== Transition reel, 3 outfits (2026-12-30) =====
+// reelBoardSVG(id, sketches): a pinned storyboard (840x560, centred) with three sketch cards 1 → 2 → 3 (`${id}-c0..2`);
+// sketches = [[svg hook at (0,0) ~230 tall, label], …]. reelFrameSVG(id): recording overlay for a full scene: corner marks,
+// red REC dot `${id}-dot`, three progress bars `${id}-p0..2` (scale x with tf). rentRowsScreen(id, rows, title, badge): app
+// page with up to 3 tall rows `${id}-r<i>` (hidden), badge `${id}-b<i>` (hidden), `${id}-real`; rows = [[svg ~190 tall, a, b], …].
+function reelBoardSVG(id, sketches) {
+  return `<rect x="-420" y="-280" width="840" height="560" rx="22" fill="#D9A86C" stroke="${C.woodDark}" stroke-width="20"/><rect x="-431" y="-291" width="862" height="582" rx="28" fill="none" stroke="${OL}" stroke-width="5"/><text y="-196" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="66" fill="#3B2418">Transition reel plan</text>` +
+    sketches.map(([g, l], i) => `<g transform="translate(${-268 + i * 268},48)"><g id="${id}-c${i}"><rect x="-114" y="-192" width="228" height="384" rx="10" fill="#FFFBEF" stroke="${OL}" stroke-width="5" transform="rotate(${[-2, 1.5, -1][i]})"/><circle cy="-186" r="13" fill="${C.red}" stroke="${OL}" stroke-width="4"/><g transform="translate(0,-148)">${g}</g><text y="164" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="42" fill="#B3121E">${l}</text></g></g>`).join('') +
+    [-134, 134].map(x => `<path d="M${x - 24},48 h44 m-16,-16 l18,16 l-18,16" fill="none" stroke="#3B2418" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+}
+function reelFrameSVG(id) {
+  const c = (x, y, a, b) => `<path d="M${x},${y + b * 90} V${y} H${x + a * 90}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g style="filter:drop-shadow(0 3px 5px #0009)">` + c(56, 470, 1, 1) + c(1024, 470, -1, 1) + c(56, 1240, 1, -1) + c(1024, 1240, -1, -1) + `<g id="${id}-dot"><circle cx="112" cy="526" r="17" fill="#F0303C"/></g><text x="142" y="540" font-family="Inter" font-weight="900" font-size="38" fill="#fff">REC</text></g>` +
+    [0, 1, 2].map(i => `<rect x="${230 + i * 210}" y="438" width="196" height="16" rx="8" fill="#ffffff77"/><g transform="translate(${230 + i * 210},438)"><g id="${id}-p${i}"><rect width="196" height="16" rx="8" fill="${C.gold}"/></g></g>`).join('');
+}
+function rentRowsScreen(id, rows, title = 'Mere outfits 👗', badge = 'Rent ✓') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-326" font-family="Inter" font-weight="900" font-size="38" fill="${C.text}">${title}</text>` +
+    rows.map(([g, a, b], i) => `<g transform="translate(0,${-172 + i * 248})"><g id="${id}-r${i}" opacity="0"><rect x="-240" y="-114" width="480" height="230" rx="24" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="-226" y="-100" width="190" height="202" rx="16" fill="#F7E3D3"/><g transform="translate(-131,-90)">${g}</g><text x="-16" y="-48" font-family="Inter" font-weight="900" font-size="40" fill="${C.text}">${a}</text><text x="-16" y="-4" font-family="Inter" font-weight="800" font-size="34" fill="#6B4A33">${b}</text><g id="${id}-b${i}" opacity="0"><rect x="-18" y="28" width="200" height="60" rx="30" fill="${C.emerald}"/><text x="82" y="70" text-anchor="middle" font-family="Inter" font-weight="900" font-size="33" fill="#fff">${badge}</text></g></g></g>`).join('');
+}

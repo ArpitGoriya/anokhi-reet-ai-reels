@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-30 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -65,6 +65,11 @@ Comment RENT 👇
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; "अनोखी रीत" and "रेंट" in the script; full re-recording for any line change.
+
+## Voice
+
+- 2026-12-30: female voice, first-choice model, take 1; pauses tightened to 0.35 s, then silence added after each "snap"
+  so every outfit can be seen -> `output/female-transition-reel-final.mp3` (55 s). Caption times set by hand.
 
 ## Feedback
 

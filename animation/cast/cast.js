@@ -1957,3 +1957,15 @@ const SAR_PB = [['#E8B23A', '#B3121E', 'Peeli saree'], ['#7A4FA0', '#F2C14E', 'P
 const KARAN_HN = dress(KARAN_BASE, { top: '#FBF7EF', topD: '#E0D8C8', buttons: true, pants: { c: '#FBF7EF', d: '#E0D8C8', hem: 170 } });
 const PARTY_HN = [MAUSI_SW, GUESTS_BB[1], CHACHI_SW, RELATIVES_G[1], DADAJI_G];
 const LEH_HN = [{ c: '#F6B49A', d: '#E0957A', b: C.gold, dupatta: '#FBE0C8' }, { c: '#1F8A5B', d: '#166A45', b: C.gold, dupatta: '#F2C14E' }];
+
+// Transition reel, 3 outfits (2026-12-30): Krupa (KRUPA_TR .home mint kurti, .yellow sharara, .pink lehenga, .blue royal-blue
+// lehenga); her Didi the bride (DIDI_TR); Mummy is MUMMY_DN. LEH_TR = colours for hangers: pink, blue, old (her one teal lehenga).
+const KRUPA_TR_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const LEH_TR = { pink: { c: '#F0619A', d: '#CF4680', b: C.gold, dupatta: '#FFD3E2' }, blue: { c: '#2546B8', d: '#1A3391', b: C.gold, dupatta: '#F2C14E' }, old: TEAL_LEH_T };
+const KRUPA_TR = {
+  home: dress(KRUPA_TR_BASE, { top: '#A8DCC4', topD: '#86C2A6', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  yellow: dress(KRUPA_TR_BASE, { top: '#F2C230', topD: '#D9A41C', pallu: '#F6A6BE', border: '#C0262D', embroidery: true, necklace: true, pants: { c: '#F2C230', d: '#D9A41C', flare: true, knee: true, print: '#C0262D', hem: 200 } }),
+  pink: dress(KRUPA_TR_BASE, Object.assign({ necklace: true, embroidery: true }, LEH_LOOK_DB(LEH_TR.pink, C.gold))),
+  blue: dress(KRUPA_TR_BASE, Object.assign({ necklace: true, embroidery: true }, LEH_LOOK_DB(LEH_TR.blue, C.gold))),
+};
+const DIDI_TR = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW);

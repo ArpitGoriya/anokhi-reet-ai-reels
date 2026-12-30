@@ -249,3 +249,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Riya** (`RIYA_DI`, sky-blue kurti, open hair; not the other Riyas), her **Mummy** (`MUMMY_DI`, maroon saree, specs on a gold chain, red diary), their six outfits (`OUT_DI`) (Mummy ki diary, 2026-12-29).
 - **Isha** (`ISHA_PB`, white tee + lilac track pants / mustard saree / blush pink ready-to-wear saree; not the other Ishas), her **Mummy** (`MUMMY_PB`, green saree), little sister (`BEHEN_PB`, orange tee, jeans); Mausi is `MAUSI_SW` (Pehli baar saree, 2026-12-30).
 - **Karan** (`KARAN_HN`, same face as `KARAN`, white kurta-pyjama), his wife **Nisha** (`NISHA_SW.home`), **Saas** (`SAAS_SW`), party relatives (`PARTY_HN`) (Husband ko laga naukri, 2026-12-31).
+- **Krupa** (`KRUPA_TR.home` mint kurti / `.yellow` sharara / `.pink` / `.blue` lehenga), her **Didi** the bride (`DIDI_TR`), **Mummy** (`MUMMY_DN`) (Transition reel, 2026-12-30).
