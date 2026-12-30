@@ -1938,3 +1938,16 @@ const RIYA_DI = dress({ hairStyle: 'long', earrings: true, bindi: true, bangles:
 const MUMMY_DI = Object.assign({}, MUMMY_DN, { glassesChain: C.gold });
 const OUT_DI = (i, h) => { const L = l => { const s = h / 365; return `<g transform="translate(0,${98 * s})">${lehengaHangerSVG('', l, s)}</g>`; };
   return [() => `<g transform="translate(0,${40 * h / 400})">${shararaHangerSVG('#F2C230', '#D9A41C', '#C0262D', h / 400)}</g>`, () => L(RED_LEH_DB), () => kurtaHangerSVG('#F4A98A', h / 255, '#D98868'), () => sareeHangerSVG('#2E8B57', '#1F6B42', C.gold, h / 330), () => L(NAVY_LEH_U), () => L(LILAC_LEH_AK)][i](); };
+
+// Pehli baar saree (2026-12-30): Isha (ISHA_PB .tee white t-shirt + lilac track pants, .tried a mustard saree Mummy drapes,
+// .ready the blush pink ready-to-wear saree with a sequin border), her little sister Pinku (BEHEN_PB), Mummy MUMMY_PB (green
+// saree). SAR_PB = Isha's own four sarees [cloth, border, name]. Mausi is MAUSI_SW.
+const ISHA_PB_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' };
+const ISHA_PB = {
+  tee: dress(ISHA_PB_BASE, { top: '#FFFFFF', topD: '#DDDDE6', pants: { c: '#B9A6DD', d: '#9A85C4', hem: 20 } }),
+  tried: SAREE_SW(ISHA_PB_BASE, '#E8B23A', '#C48F22'),
+  ready: dress(ISHA_PB_BASE, { necklace: true, embroidery: true, top: '#F4A9BC', topD: '#DB8499', pallu: '#F4A9BC', border: '#FFF1D6', skirt: { c: '#F4A9BC', d: '#DB8499', b: '#FFF1D6', w: 210, saree: true }, drape: { c: '#F4A9BC', b: '#FFF1D6' } }),
+};
+const MUMMY_PB = SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, '#2E8B57', '#22704A');
+const BEHEN_PB = dress({ hairStyle: 'braid', skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' }, { top: '#F28C5B', topD: '#CF6C3D', pants: { c: '#4F86C6', d: '#3A6AA3', hem: 20 } });
+const SAR_PB = [['#E8B23A', '#B3121E', 'Peeli saree'], ['#7A4FA0', '#F2C14E', 'Purple saree'], ['#2F8F9D', '#F2C14E', 'Teal saree'], ['#C0262D', '#F2C14E', 'Laal saree']];

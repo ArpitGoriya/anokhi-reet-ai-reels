@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-30 (brief: Wed 30, 9:30 AM)
 - **Made by:** Dhruvi
-- **Status:** voice-over made, scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -18,11 +18,10 @@
 ## Changes for house rules (proposed)
 
 - **App name kept for the end:** "Phir ek app pe dekha…", "Sab usi app pe list kar di"; the name comes in "Aur ab aap bhi
-  apna outfit Anokhi Reet pe list kar sakte ho!", which works as the reveal. Needs a new recording in one take.
+  apna outfit Anokhi Reet pe sirf unchaas rupay mein…", which works as the reveal. Recorded again in one take.
 - "Mummy boli" added before Mummy's line (one voice reads everyone).
-- **"Sirf ₹49" and ₹199 struck through left out:** BRAND.md "Never say" (no prices in our own words, no discount claims) is a
-  hard limit; only the owner can lift it. If Arpit says yes, the line and banner go back in. The banner shows the logo and
-  "Apna outfit list karo" instead.
+- **₹49 stays:** it is the real listing fee (listing used to be free), and Arpit okayed saying it (told by Dhruvi,
+  2026-12-30). **₹199 struck through left out:** listing was free before, so it would look like a price nobody paid.
 
 ## Script and storyboard (draft)
 
@@ -39,7 +38,7 @@ Script: [script.txt](script.txt)
 | 7 | 25–30 s | Wedding: Isha in blush pink · Mausi "Itni PERFECT saree kisne baandhi? 😍" · Isha winks "KISI ne nahi 😌" |
 | 8 | 30–38 s | Almari with 4 folded sarees "Kabhi bandhi hi nahi 😅" · "Listed ✓ × 4" · "Jinko baandhni aati hai, unke liye 💛" |
 | 9 | 38–43 s | Mummy's hand on Isha's shoulder · "Ab kisi aur ki shaadi mein PERFECT bandhengi! 😄" |
-| 10 | 43–48 s | Reveal banner: Anokhi Reet logo · "Ab aap bhi apna outfit LIST karo 🏷️" (no price) |
+| 10 | 43–48 s | Reveal banner: Anokhi Reet logo · board "Apna outfit LIST karo · ₹49 · per outfit" |
 | 11 | 48–52 s | End card, logo, comment box types RENT · "Pehli saree wali dost ko tag karo 😂" |
 
 ## Caption
@@ -52,7 +51,7 @@ Phir ready-to-wear saree li: pleats pehle se, pallu set, 2 minute mein ready ✨
 Mausi: "Itni perfect kisne baandhi?" Main: "Kisi ne nahi!" 😌
 Aur meri 4 sarees jo kabhi bandhi hi nahi? Unhe list kar diya, jinko baandhni aati hai unke kaam aayengi 💛
 
-Ab aap bhi Anokhi Reet pe apna outfit list karo!
+Ab aap bhi Anokhi Reet pe apna outfit sirf ₹49 mein list karo!
 Comment RENT 👇
 #FirstSaree #SareeFail #ReadyToWearSaree #sareeonrent #rentyouroutfit #AnokhiReet
 ```
@@ -61,7 +60,8 @@ Comment RENT 👇
 
 ## Voice
 
-- 2026-12-30: female voice, first-choice model, one take -> `output/female-pehli-baar-saree.mp3` (51.7 s), app named three times, says "sirf unchaas rupay"; not for the reel unless the owner OKs it.
+- 2026-12-30: female voice, first-choice model, one take -> `output/female-pehli-baar-saree.mp3` (51.7 s), app named three times (voice-over only version).
+- 2026-12-30: recorded again for the reel, one take, app named only at the end -> `output/female-pehli-baar-saree-reel.mp3` (51 s).
 
 ## Teammate changes
 

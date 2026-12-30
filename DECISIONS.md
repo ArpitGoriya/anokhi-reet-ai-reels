@@ -64,3 +64,9 @@
 
 - Dhruvi: the lower half of characters should be visible. Use full-body `stand()` in every scene, not half-body
   `bust()` close-ups (the end card already shows full bodies). Applied in the guess-the-lehenga reel, video 2.
+
+## 2026-12-30: The ₹49 listing fee may be said in reels
+
+- Listing an outfit used to be free; it now costs ₹49 per outfit (Dhruvi).
+- Arpit okayed saying and showing ₹49 in reels (told to us by Dhruvi, 2026-12-30). It is our real fee, not a discount:
+  no struck-through "old" price. All other "Never say" rules in BRAND.md stay; the owner may want to add this there.

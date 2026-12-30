@@ -8,6 +8,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-30: Pehli baar saree
+
+- props: `tangleSVG` (saree wound badly round a standing person), `sareePileSVG`, `tutorialPhoneSVG`, `foldedAlmariSVG`,
+  `readySareeScreen` (app page of a ready-to-wear saree), `feeBannerSVG` (hanging board with the ₹49 listing fee).
+- cast: `ISHA_PB`, `MUMMY_PB`, `BEHEN_PB`, `SAR_PB` (four folded sarees).
+
 ## 2026-12-29: Mummy ki diary
 
 - props: `openDiarySVG`, `closedDiarySVG`, `penSVG`, `diaryPageSVG` (big handwritten page: rows, ticks, a new column,
