@@ -1,6 +1,6 @@
 # Reel: Didi ki shaadi ki TRANSITION reel banani thi… aur mere paas 3 outfits nahi the 😩
 
-- **Date started:** 2026-12-31 (posting time not given)
+- **Date started:** 2026-12-30 (posting time not given)
 - **Made by:** Dhruvi
 - **Status:** script and scene plan written, waiting for approval
 
@@ -21,7 +21,7 @@
   "3 naye outfits = 😱".
 - **App only at the end:** "Anokhi Reet pe teen outfits rent kiye" → "ek app pe"; phone "? ? ?"; reveal before the CTA.
 - "Didi boli", "Mummy boli" added (one voice reads everyone).
-- **"Reel" is feminine all through** ("reel banani thi", "reel daali", "teri reel viral kar di"); the brief mixed both.
+- **"Reel" is feminine all through** ("reel banani thi", "reel daali", "apni reel viral kar di"); the brief mixed both.
 - First line also says "aur mere paas teen outfits nahi the", so the problem is clear in the first 5 seconds.
 
 ## Script and storyboard (draft)
@@ -52,7 +52,7 @@ Didi ki shaadi ki transition reel banani thi… teen outfits chahiye the, almari
 Phir 3 outfits rent kiye 💛💗💙
 Snap snap snap ✨ Reel poore family group mein viral 😂
 
-Didi: "Tune meri shaadi se zyada teri reel viral kar di!"
+Didi: "Tune meri shaadi se zyada apni reel viral kar di!"
 Aur mera purana lehenga? Woh bhi list kar diya, kisi aur ki reel ke liye 😎
 
 Woh app? Anokhi Reet ✨
