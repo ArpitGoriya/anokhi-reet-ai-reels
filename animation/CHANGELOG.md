@@ -8,6 +8,14 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-31: Husband ko laga naukri
+
+- props: `jobPartyBG` (decorated home with bunting, banner, balloons), `jobCakeSVG` (cake with any 3-line message),
+  `laptopRentScreen` (rental page for `laptopFrontSVG`), `companySignSVG`.
+- arms: phone at the ear or hand on the cheek = `[122, 127]`, arm thrown up happily = `[118, 42]` (life L / R are angles:
+  shoulder from straight down, then the elbow bend).
+- cast: `KARAN_HN`, `PARTY_HN` (five relatives), `LEH_HN`.
+
 ## 2026-12-30: Pehli baar saree
 
 - props: `tangleSVG` (saree wound badly round a standing person), `sareePileSVG`, `tutorialPhoneSVG`, `foldedAlmariSVG`,

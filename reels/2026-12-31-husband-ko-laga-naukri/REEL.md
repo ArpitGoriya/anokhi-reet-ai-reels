@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -67,6 +67,11 @@ Comment RENT 👇 Husband ko tag karo
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; "अनोखी रीत" and "रेंट" in the script; full re-recording for any line change.
+
+## Voice
+
+- 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s ->
+  `output/female-husband-ko-laga-naukri.mp3` (61 s). Caption times set by hand from the pauses.
 
 ## Feedback
 

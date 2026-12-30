@@ -1951,3 +1951,9 @@ const ISHA_PB = {
 const MUMMY_PB = SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#B97A55', skin2: '#A0663F', hair: '#2A1A12' }, '#2E8B57', '#22704A');
 const BEHEN_PB = dress({ hairStyle: 'braid', skin: '#D19A72', skin2: '#BD8460', hair: '#1E140F' }, { top: '#F28C5B', topD: '#CF6C3D', pants: { c: '#4F86C6', d: '#3A6AA3', hem: 20 } });
 const SAR_PB = [['#E8B23A', '#B3121E', 'Peeli saree'], ['#7A4FA0', '#F2C14E', 'Purple saree'], ['#2F8F9D', '#F2C14E', 'Teal saree'], ['#C0262D', '#F2C14E', 'Laal saree']];
+
+// Husband ko laga naukri (2026-12-31): Karan (KARAN_HN, same face as KARAN from the sherwani reel, white kurta-pyjama); Nisha is
+// NISHA_SW.home, Saas SAAS_SW, relatives PARTY_HN (five for the crowded party). LEH_HN = Nisha's peach and emerald lehengas.
+const KARAN_HN = dress(KARAN_BASE, { top: '#FBF7EF', topD: '#E0D8C8', buttons: true, pants: { c: '#FBF7EF', d: '#E0D8C8', hem: 170 } });
+const PARTY_HN = [MAUSI_SW, GUESTS_BB[1], CHACHI_SW, RELATIVES_G[1], DADAJI_G];
+const LEH_HN = [{ c: '#F6B49A', d: '#E0957A', b: C.gold, dupatta: '#FBE0C8' }, { c: '#1F8A5B', d: '#166A45', b: C.gold, dupatta: '#F2C14E' }];

@@ -5131,3 +5131,30 @@ function readySareeScreen(id, c, d, b = C.gold) {
 function feeBannerSVG(id) {
   return `<path d="M-250,-250 V-420 M250,-250 V-420" stroke="${C.goldTan}" stroke-width="10"/><rect x="-400" y="-260" width="800" height="560" rx="44" fill="${C.cream}" stroke="${C.gold}" stroke-width="14"/><rect x="-372" y="-232" width="744" height="504" rx="30" fill="none" stroke="${C.red}" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/><text y="-130" text-anchor="middle" font-family="Inter" font-weight="900" font-size="62" fill="${C.text}">Apna outfit LIST karo</text><g transform="translate(0,60)"><g id="${id}-fee"><text y="58" text-anchor="middle" font-family="Inter" font-weight="900" font-size="230" fill="${C.red}">₹49</text><text y="164" text-anchor="middle" font-family="Inter" font-weight="800" font-size="52" fill="#6B4A33">per outfit</text></g></g>`;
 }
+
+// ===== Husband ko laga naukri (2026-12-31) =====
+// jobPartyBG(id, text): a decorated living room: bunting, a big banner card (text), balloon bunches both sides (`${id}-b1/-b2`).
+// jobCakeSVG(lines): a wide two-tier cake with a message plaque (3 short lines), base (0,0), ~420 wide. laptopRentScreen(id,
+// cards): inner for laptopFrontSVG (760x480): "? ? ?" bar (`${id}-real` = Anokhi Reet) and lehenga cards, "Booked ✓"
+// `${id}-b<i>` hidden; cards = [[svg hook at (0,0) ~190 tall, name], …]. companySignSVG(text): an office name board.
+function jobPartyBG(id, text = 'NEW JOB PARTY 🎉') {
+  const cols = ['#F06A9A', '#F2C14E', '#4FB0C6', '#7CC47F', '#C9A6E8'];
+  return `<rect width="${W}" height="${H}" fill="#FFF1D9"/><rect y="${FLOOR - 230}" width="${W}" height="230" fill="#FBE0C0"/><rect y="${FLOOR}" width="${W}" height="${H - FLOOR}" fill="#A77A4C"/><path d="M0,${FLOOR} H${W}" stroke="${OL}" stroke-width="6"/>` + [90, 200, 310].map(k => `<path d="M0,${FLOOR + k} H${W}" stroke="#946A40" stroke-width="4"/>`).join('') +
+    `<path d="M0,120 Q540,330 1080,120" fill="none" stroke="${OL}" stroke-width="5"/>` + [...Array(11)].map((_, i) => { const x = 60 + i * 96, y = 120 + 105 * (1 - ((x - 540) / 540) ** 2); return `<path d="M${x - 32},${y} H${x + 32} L${x},${y + 62} Z" fill="${cols[i % 5]}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`; }).join('') +
+    `<g transform="translate(95,800) scale(.8)">${balloonBunchSVG(id + '-b1')}</g><g transform="translate(985,800) scale(.8)">${balloonBunchSVG(id + '-b2', ['#4FB0C6', '#F06A9A', '#F2C14E', '#7CC47F', '#E2384D'])}</g>` +
+    (text ? `<rect x="290" y="470" width="500" height="92" rx="24" fill="${C.red}" stroke="${C.gold}" stroke-width="8"/><text x="540" y="531" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="#fff">${text}</text>` : '');
+}
+function jobCakeSVG(lines = ['Congratulations', 'on your NEW JOB,', 'Nisha!']) {
+  const drip = (x0, x1, y) => { let p = `M${x0},${y}`; for (let x = x0; x < x1; x += 40) p += ` q20,34 40,0`; return `<path d="${p}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`; };
+  return `<rect x="-230" y="0" width="460" height="22" rx="8" fill="${C.woodLight}" stroke="${OL}" stroke-width="4"/><rect x="-205" y="-190" width="410" height="190" rx="26" fill="#F7B9CB" stroke="${OL}" stroke-width="5"/>` + drip(-200, 200, -164) + `<rect x="-120" y="-270" width="240" height="88" rx="20" fill="#FFF2DF" stroke="${OL}" stroke-width="5"/>` + drip(-116, 116, -248) +
+    [-60, 0, 60].map(x => `<rect x="${x - 6}" y="-318" width="12" height="50" rx="4" fill="#4FB0C6" stroke="${OL}" stroke-width="3"/><path d="M${x},-348 Q${x - 12},-326 ${x},-318 Q${x + 12},-326 ${x},-348 Z" fill="#F2B544" stroke="${OL}" stroke-width="3"/>`).join('') +
+    `<rect x="-184" y="-138" width="368" height="126" rx="18" fill="#fff" stroke="${C.gold}" stroke-width="6"/>` + lines.map((l, i) => `<text y="${-100 + i * 37}" text-anchor="middle" font-family="${HAND_F}" font-weight="800" font-size="${i === 1 ? 37 : 36}" fill="${i === 1 ? '#B3121E' : '#3B2418'}">${l}</text>`).join('');
+}
+function laptopRentScreen(id, cards) {
+  const w = 760 / cards.length;
+  return `<rect x="-380" y="-240" width="760" height="480" fill="${C.cream}"/><rect x="-380" y="-240" width="760" height="84" fill="${C.red}"/><text x="-346" y="-182" font-family="Inter" font-weight="900" font-size="44" fill="${C.cream}" letter-spacing="8">? ? ?</text><g id="${id}-real" opacity="0"><rect x="-380" y="-240" width="760" height="84" fill="${C.red}"/><text x="-346" y="-182" font-family="Inter" font-weight="900" font-size="44" fill="${C.cream}">Anokhi Reet</text></g>` +
+    cards.map(([g, n], i) => `<g transform="translate(${-380 + w * (i + .5)},0)"><rect x="${-w / 2 + 14}" y="-136" width="${w - 28}" height="360" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><g transform="translate(0,-112)">${g}</g><text y="128" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${n}</text><g id="${id}-b${i}" opacity="0"><rect x="-104" y="146" width="208" height="62" rx="31" fill="${C.emerald}"/><text y="189" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#fff">Booked ✓</text></g></g>`).join('');
+}
+function companySignSVG(text = 'NISHA & CO.') {
+  return `<rect x="-210" y="-50" width="420" height="100" rx="16" fill="#1F3D5C" stroke="${C.gold}" stroke-width="9"/><rect x="-216" y="-56" width="432" height="112" rx="20" fill="none" stroke="${OL}" stroke-width="4"/><text y="19" text-anchor="middle" font-family="Inter" font-weight="900" font-size="52" fill="${C.gold}">${text}</text>`;
+}

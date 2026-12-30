@@ -248,3 +248,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Shruti** (`SHRUTI_DH`, peach kurti / lilac night tee; not `SHRUTI_T`, `SHRUTI_P`), her **Mummy** (`MUMMY_DH`, teal cotton saree with a red border), three wedding guests (`GUESTS_DH`) (Mummy ka dhoop ritual, 2026-12-28).
 - **Riya** (`RIYA_DI`, sky-blue kurti, open hair; not the other Riyas), her **Mummy** (`MUMMY_DI`, maroon saree, specs on a gold chain, red diary), their six outfits (`OUT_DI`) (Mummy ki diary, 2026-12-29).
 - **Isha** (`ISHA_PB`, white tee + lilac track pants / mustard saree / blush pink ready-to-wear saree; not the other Ishas), her **Mummy** (`MUMMY_PB`, green saree), little sister (`BEHEN_PB`, orange tee, jeans); Mausi is `MAUSI_SW` (Pehli baar saree, 2026-12-30).
+- **Karan** (`KARAN_HN`, same face as `KARAN`, white kurta-pyjama), his wife **Nisha** (`NISHA_SW.home`), **Saas** (`SAAS_SW`), party relatives (`PARTY_HN`) (Husband ko laga naukri, 2026-12-31).
