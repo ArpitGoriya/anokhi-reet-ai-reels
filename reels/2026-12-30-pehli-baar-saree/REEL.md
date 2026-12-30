@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-30 (brief: Wed 30, 9:30 AM)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -69,4 +69,5 @@ Comment RENT 👇
 
 ## Feedback
 
-(waiting)
+- Round 1 (Dhruvi): "the saree in the first scene look like rope" -> `tangleSVG` redrawn as wide cloth (chest drape,
+  crooked pleats, bunched waist, loose fold on one arm, long pallu with a red border); also in the spinning scene. Video 2.
