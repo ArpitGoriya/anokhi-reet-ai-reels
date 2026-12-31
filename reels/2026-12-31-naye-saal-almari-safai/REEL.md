@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given; the topic fits 31 December)
 - **Made by:** Dhruvi
-- **Status:** script and scene plan written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -63,6 +63,11 @@ Comment RENT 👇
 ## Teammate changes
 
 - Full bodies in every scene (hook excepted, see above); standalone story; full re-recording for any line change.
+
+## Voice
+
+- 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s ->
+  `output/female-naye-saal-almari-safai.mp3` (46 s). Caption times set by hand from the pauses.
 
 ## Feedback
 

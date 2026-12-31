@@ -174,6 +174,7 @@ function person(id, o = {}) {
   // head
   s += `<g id="${id}-head">`;
   if (style === 'bun' || style === 'greybun') s += `<circle cx="0" cy="-498" r="44" fill="${style === 'greybun' ? '#8F8A84' : hair}" stroke="${OL}" stroke-width="${OW}"/>`;
+  if (style === 'bun' && o.scrunchie) s += `<path d="M-38,-506 Q0,-544 38,-506" fill="none" stroke="${OL}" stroke-width="25" stroke-linecap="round"/><path d="M-38,-506 Q0,-544 38,-506" fill="none" stroke="${o.scrunchie}" stroke-width="17" stroke-linecap="round"/>`;
   if (style === 'bun' && o.gajra) s += `<path d="M-40,-520 Q0,-560 40,-520" fill="none" stroke="#FFF8EC" stroke-width="12" stroke-dasharray="2 11" stroke-linecap="round"/>`;
   if (style === 'wavy') s += [-1, 1].map(k => `<path d="M${k * 78},-420 Q${k * 112},-360 ${k * 96},-300 Q${k * 82},-260 ${k * 102},-215 Q${k * 118},-175 ${k * 96},-130 L${k * 72},-136 Q${k * 92},-178 ${k * 78},-215 Q${k * 62},-262 ${k * 76},-305 Q${k * 90},-360 ${k * 62},-410 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW * .8}" stroke-linejoin="round"/>`).join('');
   if (style === 'pony') s += `<path d="M60,-470 Q130,-430 110,-330" fill="none" stroke="${OL}" stroke-width="44" stroke-linecap="round"/><path d="M60,-470 Q130,-430 110,-330" fill="none" stroke="${hair}" stroke-width="34" stroke-linecap="round"/>`;

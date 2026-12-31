@@ -1969,3 +1969,7 @@ const KRUPA_TR = {
   blue: dress(KRUPA_TR_BASE, Object.assign({ necklace: true, embroidery: true }, LEH_LOOK_DB(LEH_TR.blue, C.gold))),
 };
 const DIDI_TR = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW);
+
+// Naye saal almari safai (2026-12-31): Komal (KOMAL_NS, lilac kurti, bun with a pink scrunchie: base option `scrunchie`).
+// Mummy is MUMMY_DN; the outfits are OUT_DI and LEH_TR.
+const KOMAL_NS = dress({ hairStyle: 'bun', scrunchie: '#F06A9A', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#C9B3EA', topD: '#A98FD0', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });

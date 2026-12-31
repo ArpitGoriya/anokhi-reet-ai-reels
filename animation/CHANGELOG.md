@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-31: Naye saal almari safai
+
+- props: `outfitMountainSVG` (a heap of real outfits; use it instead of the grey `clothesPileSVG` for wedding clothes),
+  `fireworksSVG` + `fireworksAnim` (night-sky bursts), `optionCardsSVG` (choice cards with a cross or tick).
+- hair: `scrunchie: colour` on a bun. Calendar page flip = squash two `calendarSVG`s in turn.
+- cast: `KOMAL_NS`.
+
 ## 2026-12-30: Transition reel, 3 outfits
 
 - props: `reelBoardSVG` (storyboard with three sketch cards), `reelFrameSVG` (recording frame: corners, REC dot, 3 progress
