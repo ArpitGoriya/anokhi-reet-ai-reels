@@ -18,19 +18,16 @@ const PH = PIHU_DL, RS = RIYA_DL.saree, MU = MUMMY_SC;
 const HANG = LEH_DL.map(L => LH(L, 225));
 const TAGS = ['Sagai 💍', 'Haldi 💛', 'Sangeet 💃', 'Cousin 1 ✨', 'Cousin 2 ✨', 'Cousin 3 ✨'];
 const ALM = (id, x, sc) => `<g transform="translate(${x},${FLOOR + 14}) scale(${sc})">${taggedAlmariSVG(id, HANG, TAGS)}</g>`;
-// Didi's framed wedding photo, centred on (x, y)
-const FRAME = (id, x, y, w = 140, h = 184) => framedPhotoSVG(id, x, y, w, h, `<g transform="translate(${x},${y + h * .05}) scale(${h / 1060})">${person(id + '-m', RIYA_DL.bride)}</g>`, '#F9D9E3');
-const framePose = id => life(id + '-m', 1, { mouth: 'smile', brows: 'up', look: [0, 0], L: CLASP, R: CLASP, hL: 'open', hR: 'open', sway: 0, seed: 21 });
 // Didi in her sasural, lifted so her feet stay above the call's hang-up button
 const SASURAL = (id) => `<rect y="-900" width="${W}" height="1000" fill="${C.wall || '#F6E8CF'}"/><g transform="translate(0,-235)">${homeBG(id + 'h', { noShelf: true, noClock: true, noMirror: true })}${stand(id, RS, 540, feet(1.25), 1.25)}</g>`;
 const CALL = (id, x, y) => `<g transform="translate(${x},${y})">${videoCallSVG(id, 500, 780, 'Riya Didi 💕', SASURAL(id + 'd'), { sub: 'Video call' })}</g>`;
 
-// ================= S1 hook: Pihu at Didi's almari, six lehengas glowing, Didi's framed photo on the wall 🥹 =================
+// ================= S1 hook: Pihu at Didi's almari, six lehengas glowing 🥹 =================
 addScene(0, 'c2', {
-  svg: HOME('s1h') + FRAME('s1f', 408, 600, 118, 158) + ALM('s1a', 780, .84) + stand('s1p', PH, 190, feet(.8), .8),
+  svg: HOME('s1h') + ALM('s1a', 745, .84) + stand('s1p', PH, 190, feet(.8), .8),
   html: `<div class="title" style="top:315px;font-size:56px" data-t="-1">Didi <span class="g">SASURAL</span> gayi…<br>lehenge <span class="g">MAAYKE</span> mein 🥹</div>`,
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1300,
-  upd(t) { framePose('s1f'); op($('s1a-glow'), .55 + .25 * Math.sin(t * 3)); life('s1p', t, { mouth: talkMouth(t, true), brows: 'worry', look: [.8, 0], tilt: Math.sin(t * 2) * 3, R: PT, hR: 'open', L: DOWN, seed: 5 }); }
+  upd(t) { op($('s1a-glow'), .55 + .25 * Math.sin(t * 3)); life('s1p', t, { mouth: talkMouth(t, true), brows: 'worry', look: [.8, 0], tilt: Math.sin(t * 2) * 3, R: PT, hR: 'open', L: DOWN, seed: 5 }); }
 });
 
 // ================= S2 two homes: Didi in her SASURAL, her lehengas in the MAAYKA =================
