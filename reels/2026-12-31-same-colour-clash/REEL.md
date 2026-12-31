@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -46,7 +46,7 @@ Script: [script.txt](script.txt)
 ## Caption
 
 ```
-Shaadi se ek din pehle dulhe ki behen ki story dekhi… wahi maroon lehenga jo mujhe pehenna tha 😱
+Didi ki shaadi se ek din pehle dulhe ki behen ki story dekhi… wahi maroon lehenga jo mujhe pehenna tha 😱
 
 Raat ko hi royal blue lehenga rent kiya 💙
 Photos mein maroon + blue = perfect combo 📸
@@ -70,6 +70,7 @@ Comment RENT 👇
 
 - 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-sc-take1-tight.mp3`
   (48 s). Caption times set by hand from the pauses.
+- 2026-12-31: take 2, whole script re-recorded for the new first line -> `output/female-sc-take2-tight.mp3` (49 s).
 
 ## Video
 
@@ -78,4 +79,6 @@ Comment RENT 👇
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-31):** start with "Didi ki shaadi se ek din pehle dulhe ki behen…". Done: first line, caption and
+  Instagram caption changed, whole voice re-recorded, scenes re-timed; captions in scenes 10 and 11 moved down, clear of the
+  feet. Video 2: `output/2026-12-31-same-colour-clash-v2.mp4` (51 s).

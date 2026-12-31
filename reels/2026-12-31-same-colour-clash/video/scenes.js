@@ -41,10 +41,10 @@ addScene('c2', 'c3', {
 // ================= S3 the imagined photo: two maroon girls, confused relatives — "Ye KAUN, wo KAUN? 🤔" =================
 addScene('c3', 'c4', {
   svg: weddingThemeBG('s3b', 'pink') + stand('s3a', RELATIVES_G[0], 135, feet(.68), .68) + stand('s3m', MANSI_SC.maroon, 405, feet(.7), .7) + stand('s3t', TN, 675, feet(.7), .7) + stand('s3c', RELATIVES_G[1], 945, feet(.68), .68) + flash('s3f'),
-  html: LBL('c3', 'Photos mein <span class="hl">DONO</span> 📸', 'c3+1.6', 340, 54) + BUB(540, 340, 'c3+1.6', 'Ye <b>KAUN</b>, wo <b>KAUN?</b> 🤔', 56),
+  html: LBL('c3', 'Photos mein <span class="hl">DONO</span> 📸', 'c3+1.4', 340, 54) + BUB(540, 340, 'c3+1.4', 'Ye <b>KAUN</b>, wo <b>KAUN?</b> 🤔', 56),
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1300,
   upd(t) {
-    const q = t > T('c3') + 1.6; flashAt('s3f', t, T('c3') + .8);
+    const q = t > T('c3') + 1.4; flashAt('s3f', t, T('c3') + .8);
     life('s3a', t, { mouth: q ? talkMouth(t, t < T('c3') + 2.2) : 'o', brows: 'up', look: [.8, 0], tilt: 6, R: q ? CLASP : DOWN, hR: 'open', L: DOWN, seed: 12 });
     life('s3c', t, { mouth: q ? talkMouth(t, t > T('c3') + 2.2) : 'o', brows: 'worry', look: [-.8, 0], tilt: -6, L: q ? CLASP : DOWN, hL: 'open', R: DOWN, seed: 14 });
     life('s3m', t, { mouth: q ? 'worry' : 'smile', brows: q ? 'worry' : 'up', look: [q ? .7 : 0, 0], L: CLASP, hL: 'open', R: CLASP, hR: 'open', seed: 7 });
@@ -56,7 +56,7 @@ addScene('c3', 'c4', {
 const S4P = [[570, 625, '#F9D9E3', -4], [870, 640, '#FCE3B8', 3], [570, 1015, '#D5E8F5', 3], [870, 1030, '#DDEFD9', -4]];
 addScene('c4', 'c5', {
   svg: BG('s4r', '#E9E3F7', '#CDC0EA', 720) + S4P.map(([x, y, col, r], i) => `<g transform="translate(${x},${y}) rotate(${r})"><g id="s4w${i}" opacity="0">${wornPhotoSVG('s4p' + i, TN, 275, 365, col)}</g></g>`).join('') + stand('s4m', MH, 215, feet(.8), .8),
-  html: LBL('c4', '<span class="hl">DULHE</span> ki behen hai… 🤵', 'c4+1.45', 325, 50) + LBL('c4+1.45', '<span class="hl">HAR PHOTO</span> mein! 😬', '', 325, 56),
+  html: LBL('c4', '<span class="hl">DULHE</span> ki behen hai… 🤵', 'c4+1.2', 325, 50) + LBL('c4+1.2', '<span class="hl">HAR PHOTO</span> mein! 😬', '', 325, 56),
   noWm: true, cam: [1, 1.03], fy: 880, capY: 1300,
   upd(t) {
     tf($('s4r'), 720, 880, 1, t * 6);
@@ -114,7 +114,7 @@ addScene('c10', 'c11', {
 addScene('c11', 'c12', {
   svg: HOME('s10h') + `<g transform="translate(715,840) scale(.76)">${phoneSVG('s10p', 0, 0, 560, 1000, `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g transform="translate(0,-60)"><g id="s10l" opacity="0">${wornPhotoSVG('s10f', MANSI_SC.maroon, 470, 600, '#CFE6F2')}</g></g><text y="306" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="${C.text}">Maroon Lehenga</text><g transform="translate(0,384)"><g id="s10b" opacity="0"><rect x="-160" y="-46" width="320" height="92" rx="46" fill="${C.emerald}" stroke="${OL}" stroke-width="5"/><text y="17" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">Listed ✓</text></g></g>`)}</g>` + stand('s10m', MH, 215, feet(.8), .8),
   html: LBL('c11', 'Mera <span class="hl">MAROON</span> bhi… rent pe! 😎', '', 325, 52),
-  noWm: true, cam: [1, 1.03], fy: 870, capY: 1220,
+  noWm: true, cam: [1, 1.03], fy: 870, capY: 1262,
   upd(t) { popIn('s10l', t, T('c11') + .4); popIn('s10b', t, T('c11') + 2.1); life('s10f-m', 2, { mouth: 'grin', brows: 'up', look: [0, 0], tilt: -4, R: CLASP, hR: 'open', L: DOWN, sway: 0, seed: 7 }); life('s10m', t, { mouth: talkMouth(t, t < T('c12') - .3), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 3) * 4, R: PT, hR: 'point', L: DOWN, seed: 7 }); }
 });
 
@@ -123,7 +123,7 @@ const RAIL = [LEH_SC.maroon, LEH_TR.pink, LEH_DH[2], LEH_DH[6], LEH_DH[3]];
 addScene('c12', 'c13', {
   svg: HOME('s11h') + `<g transform="translate(725,${FLOOR + 20})">${clothesRailSVG('s11r', RAIL.map(L => LH(L, 265)), 520, 590)}</g>` + stand('s11t', TN, 190, feet(.82), .82) + EMO('s11e', 325, 530, '😅', 76),
   html: BUB(540, 340, 'c12+0.6', 'Mera <b>MAROON</b> bhi daal dena! 🙏', 48, 'c12+1.75') + BUB(540, 340, 'c12+1.75', 'Aise <b>PAANCH</b> pade hain 😅', 54),
-  noWm: true, cam: [1, 1.04], fy: 880, capY: 1220,
+  noWm: true, cam: [1, 1.04], fy: 880, capY: 1262,
   upd(t) { popIn('s11e', t, T('c12') + 1.9); RAIL.forEach((_, i) => { const a = T('c12') + (i ? 1.5 + i * .16 : .3); op($('s11r-i' + i), t > a ? 1 : 0); tf($('s11r-i' + i), 0, 0, lerp(.6, 1, P(t, a, .35, E.back)), Math.sin(t * 3 + i) * 2.5); }); life('s11t', t, { mouth: talkMouth(t, t > T('c12') + .6 && t < T('c13') - .3), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 4) * 4, R: PT, hR: 'open', L: DOWN, hL: 'open', seed: 31 }); }
 });
 
