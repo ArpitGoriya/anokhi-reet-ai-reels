@@ -2012,3 +2012,15 @@ HETAL_NY.kid = dress({ hairStyle: 'braid', skin: '#C98B62', skin2: '#B07856', ha
 const MUMMY_NY_BASE = { hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#BE8058', skin2: '#A56C47', hair: '#3A2A22' };
 const MUMMY_NY = { home: dress(MUMMY_NY_BASE, LEH_LOOK_DB({ c: '#86AFC9', d: '#6A94AE', dupatta: '#EAF2F6' }, '#F7F3E8')),
   wedding: dress(Object.assign({}, MUMMY_NY_BASE, { gajra: true, necklace: true, mangalsutra: false }), Object.assign({ embroidery: true }, LEH_LOOK_DB({ c: '#8A1538', d: '#690E29', dupatta: '#C9973A' }, C.gold))) };
+
+// Sunday ko 3 functions (2026-12-31): Meera (MEERA_TF .office sage kurta set / .haldi yellow sharara / .sagai pink lehenga / .recep wine
+// lehenga; same face as MEERA_OR, open hair, jhumkas), colleague Disha (DISHA_OR; DISHA_TF_WORN = her three once-worn outfits).
+const MEERA_TF_BASE = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const MEERA_TF = {
+  office: dress(MEERA_TF_BASE, { top: '#8DB08A', topD: '#6F946C', embroidery: true, lanyard: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  haldi: dress(MEERA_TF_BASE, { top: '#F2C230', topD: '#D9A41C', pallu: '#F6A6BE', border: '#C0262D', embroidery: true, necklace: true, pants: { c: '#F2C230', d: '#D9A41C', flare: true, knee: true, print: '#C0262D', hem: 200 } }),
+  sagai: dress(MEERA_TF_BASE, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(PINK_LEH_S, C.gold))),
+  recep: dress(MEERA_TF_BASE, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(WINE_LEH_E, C.gold))),
+};
+const DISHA_TF_B = { hairStyle: 'pony', earrings: true, necklace: true, bangles: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' };
+const DISHA_TF_WORN = [ORANGE_LEH, EMERALD_LEH_HB, NAVY_LEH_U].map(L => dress(DISHA_TF_B, Object.assign({ embroidery: true }, LEH_LOOK_DB(L, C.gold))));

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -10,8 +10,8 @@
   rents three looks and turns the car into her dressing room. On Monday her colleague Disha lists her own once-worn outfits.
 - **For:** working women in wedding season. **CTA:** RENT.
 - **Voice:** **female** (Meera); she also reads Disha's and Mummy's lines (one voice).
-- **Characters (new):** Meera (27; office kurta set, open hair, oxidised jhumkas → yellow, pink and wine looks), Disha
-  (colleague), Mummy (cameo).
+- **Characters:** Meera (27; office kurta set, open hair, oxidised jhumkas → yellow, pink and wine looks), Disha
+  (colleague, `DISHA_OR` from Office se reception), Mummy (cameo).
 - **Length:** about 50 s (the voice decides). **Full bodies in every scene** (in the car: the car is parked, curtain closed, only the
   new look is seen stepping out). No music (house default).
 
@@ -22,7 +22,7 @@
 - **Car change:** shown as a closed curtain that shakes, with things flying out; Meera steps out in the next look.
 - "Disha boli" / "Mummy boli" (one voice reads everyone).
 
-## Script and storyboard
+## Script and storyboard (approved: Dhruvi, 2026-12-31)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,17 @@ Comment RENT 👇
 
 - Full bodies in every scene; standalone story; "अनोखी रीत" and "रेंट" in the script; app photos show the outfit being worn;
   full re-recording for any line change.
+
+## Voice
+
+- 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-tf-take1-tight.mp3` (45 s).
+  Caption times set by hand from the pauses.
+
+## Video
+
+- Video 1: `output/2026-12-31-sunday-teen-function.mp4` (47 s), 13 scenes, as in the storyboard above; the montage (21.5-25.4 s) is
+  five quick cuts.
+- Library additions: `dressingCarSVG` + `carCurtain`, `dayPlannerSVG`, `wornRowsScreen`; cast `MEERA_TF`, `DISHA_TF_WORN`.
 
 ## Feedback
 

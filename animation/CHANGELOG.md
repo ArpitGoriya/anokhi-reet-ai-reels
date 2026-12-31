@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-31: Sunday ko 3 functions
+
+- props: `dressingCarSVG` + `carCurtain` (a big car with a curtained back window; outfits hang inside), `dayPlannerSVG` (one day with
+  stacked events), `wornRowsScreen` (app page, one row per worn outfit with a badge).
+- scene idea: quick-change montage = look, shaking car with things flying out, next look; about 0.7 s each with a flash.
+- cast: `MEERA_TF` (.office / .haldi / .sagai / .recep), `DISHA_TF_WORN`.
+
 ## 2027-01-01: Mummy ki pehli kamaai
 
 - props: `bothHandsPhoneSVG` (phone held at the chest, with CLASP arms), `cookStationSVG`, `jhaaduSVG`, `bookingNotifScreen` (lock
