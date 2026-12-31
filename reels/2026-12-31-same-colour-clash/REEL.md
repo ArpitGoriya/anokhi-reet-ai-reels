@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -12,7 +12,7 @@
 - **For:** girls with a wedding coming up, and those with lehengas lying unused. **CTA:** RENT.
 - **Voice:** **female** (Mansi); she also reads Tanya's and Mummy's lines (one voice).
 - **Characters (new):** Mansi (peach kurti, open hair, oxidised jhumkas → royal-blue lehenga), Tanya (maroon lehenga),
-  Mummy (cameo).
+  Mummy (cameo, green outfit so she does not match the maroon).
 - **Length:** about 45-50 s (the voice decides). **Full bodies in every scene.**
 
 ## Changes for brand rules and house rules
@@ -23,7 +23,7 @@
 - **New line:** Mansi lists her own unused maroon lehenga after the wedding, so Tanya's "mera maroon BHI" makes sense.
 - "Mummy boli" added (one voice reads everyone).
 
-## Script and storyboard (approved: not yet)
+## Script and storyboard (approved: Dhruvi, 2026-12-31)
 
 Script: [script.txt](script.txt)
 
@@ -65,6 +65,16 @@ Comment RENT 👇
 
 - Full bodies in every scene; standalone story; "अनोखी रीत" and "रेंट" in the script; app photos show the outfit being worn;
   full re-recording for any line change.
+
+## Voice
+
+- 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-sc-take1-tight.mp3`
+  (48 s). Caption times set by hand from the pauses.
+
+## Video
+
+- Video 1: `output/2026-12-31-same-colour-clash.mp4` (49 s), 14 scenes, as in the storyboard above.
+- Library additions: `wornPhotoSVG`, `socialStoryScreen`, `clothesRailSVG`; cast `MANSI_SC`, `TANYA_SC`, `MUMMY_SC`, `LEH_SC`.
 
 ## Feedback
 

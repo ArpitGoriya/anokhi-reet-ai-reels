@@ -5211,3 +5211,26 @@ function wornGridPose(id, n) {
   const P4 = [{ L: [9, -14], R: [58, -128] }, { L: [12, -96], R: [12, -96] }, { L: [58, -128], R: [9, -14] }, { L: [9, -14], R: [118, 42] }];
   for (let i = 0; i < n; i++) life(id + '-m' + i, 1 + i, Object.assign({ mouth: 'grin', brows: 'up', look: [0, 0], tilt: i % 2 ? 3 : -3, hL: 'open', hR: 'open', sway: 0, seed: 3 + i }, P4[i % 4]));
 }
+
+// ===== Same colour clash (2026-12-31) =====
+// wornPhotoSVG(id, look, w, h, wall, sc): a photo print (white border) centred on (0,0) of a full-body person `${id}-m` WEARING
+// an outfit; pose them with life(id + '-m', …) in upd.
+function wornPhotoSVG(id, look, w = 260, h = 340, wall = '#CFE6F2', sc = (h - 40) / 960) {
+  return `<g id="${id}"><rect x="${-w / 2 + 6}" y="${-h / 2 + 8}" width="${w}" height="${h}" rx="14" fill="${OL}" opacity=".2"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${OL}" stroke-width="5"/>` +
+    `<clipPath id="${id}-pc"><rect x="${-w / 2 + 14}" y="${-h / 2 + 14}" width="${w - 28}" height="${h - 28}" rx="8"/></clipPath><g clip-path="url(#${id}-pc)"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="${wall}"/><rect x="${-w / 2}" y="${h / 2 - 60}" width="${w}" height="60" fill="#00000018"/>` +
+    `<g transform="translate(0,${28 * sc}) scale(${sc})">${person(id + '-m', look)}</g></g></g>`;
+}
+// socialStoryScreen(id, look, name, caption, wall): a generic full-screen story (no logo) for phoneSVG(…, 560, 1000, inner):
+// progress bar `${id}-bar` (scale x 0…1), avatar + name, a full-body person `${id}-m` wearing the outfit, a caption pill.
+function socialStoryScreen(id, look, name = 'tanya ✨', caption = 'Ready for bhai ki shaadi ❤️', wall = '#F6D7C3') {
+  return `<clipPath id="${id}-sc"><rect x="-264" y="-484" width="528" height="968" rx="42"/></clipPath><g clip-path="url(#${id}-sc)"><rect x="-264" y="-484" width="528" height="968" fill="${wall}"/><rect x="-264" y="300" width="528" height="184" fill="#00000018"/>` +
+    [[-190, 60, 14], [200, -40, 10], [-200, -160, 10], [195, 170, 14]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".6"/>`).join('') + `<g transform="translate(0,62) scale(.78)">${person(id + '-m', look)}</g></g>` +
+    `<rect x="-236" y="-438" width="472" height="9" rx="5" fill="#fff" opacity=".55"/><g transform="translate(-236,-438)"><rect id="${id}-bar" width="472" height="9" rx="5" fill="#fff" transform="scale(.001,1)"/></g>` +
+    `<circle cx="-204" cy="-390" r="30" fill="${C.pink}" stroke="#fff" stroke-width="5"/><text x="-204" y="-378" text-anchor="middle" font-size="30">💁‍♀️</text><text x="-160" y="-379" font-family="Inter" font-weight="900" font-size="32" fill="${C.text}">${name}</text>` +
+    `<rect x="-240" y="386" width="480" height="70" rx="35" fill="#fff" stroke="${OL}" stroke-width="4"/><text y="431" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${caption}</text>`;
+}
+// clothesRailSVG(id, items, w, h): a standing metal rail, base on (0,0); each item hangs in `${id}-i<i>` (hook at its (0,0))
+function clothesRailSVG(id, items, w = 640, h = 560) {
+  return `<path d="M${-w / 2},0 V${-h} H${w / 2} V0 M${-w / 2 - 40},0 h80 M${w / 2 - 40},0 h80" fill="none" stroke="${OL}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M${-w / 2},0 V${-h} H${w / 2} V0" fill="none" stroke="#C9CED6" stroke-width="11" stroke-linejoin="round"/>` +
+    items.map((g, i) => `<g transform="translate(${-w / 2 + (i + .5) * w / items.length},${-h})"><g id="${id}-i${i}">${g}</g></g>`).join('');
+}

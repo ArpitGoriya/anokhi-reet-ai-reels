@@ -1982,3 +1982,13 @@ const KOMAL_WORN = [
   [dress(KOMAL_WORN_BASE, { top: '#F2C230', topD: '#D9A41C', pallu: '#F6A6BE', border: '#C0262D', embroidery: true, pants: { c: '#F2C230', d: '#D9A41C', flare: true, knee: true, print: '#C0262D', hem: 200 } }), '#D9CDEE'],
   [SAREE_SW(KOMAL_WORN_BASE, '#2E8B57', '#1F6B42'), '#FAD3DC'],
 ];
+
+// Same colour clash (2026-12-31): Mansi the bride's cousin (MANSI_SC .home peach kurti / .maroon / .blue royal-blue lehenga), the
+// groom's sister Tanya (TANYA_SC, maroon lehenga, fairer, side braid). LEH_SC = colours for hangers. Mummy is MUMMY_SC (green).
+const LEH_SC = { maroon: { c: '#8A1538', d: '#690E29', b: C.gold, dupatta: '#F2C14E' }, blue: { c: '#2546B8', d: '#1A3391', b: C.gold, dupatta: '#C9D6F7' } };
+const MANSI_SC_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' };
+const MANSI_SC = { home: dress(MANSI_SC_BASE, { top: '#F7B491', topD: '#DE9672', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  maroon: dress(MANSI_SC_BASE, Object.assign({ necklace: true, embroidery: true }, LEH_LOOK_DB(LEH_SC.maroon, C.gold))),
+  blue: dress(MANSI_SC_BASE, Object.assign({ necklace: true, embroidery: true }, LEH_LOOK_DB(LEH_SC.blue, C.gold))) };
+const TANYA_SC = dress({ hairStyle: 'braid', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#E3B48E', skin2: '#CD9A73', hair: '#4A2A1A' }, Object.assign({ embroidery: true }, LEH_LOOK_DB(LEH_SC.maroon, C.gold)));
+const MUMMY_SC = dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, necklace: true, skin: '#D9A680', skin2: '#C08A65', hair: '#2A1A12' }, LEH_LOOK_DB({ c: '#1F7A4D', d: '#155C39', dupatta: '#F0D48A' }, C.gold));

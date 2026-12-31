@@ -251,3 +251,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Karan** (`KARAN_HN`, same face as `KARAN`, white kurta-pyjama), his wife **Nisha** (`NISHA_SW.home`), **Saas** (`SAAS_SW`), party relatives (`PARTY_HN`) (Husband ko laga naukri, 2026-12-31).
 - **Krupa** (`KRUPA_TR.home` mint kurti / `.yellow` sharara / `.pink` / `.blue` lehenga), her **Didi** the bride (`DIDI_TR`), **Mummy** (`MUMMY_DN`) (Transition reel, 2026-12-30).
 - **Komal** (`KOMAL_NS`, waist-long open hair, silver jhumkas, coral peplum top and jeans) and **Mummy** (`MUMMY_NS`) (Naye saal almari safai, 2026-12-31).
+- **Mansi** (`MANSI_SC`, peach kurti / maroon / royal-blue lehenga), the groom's sister **Tanya** (`TANYA_SC`, maroon lehenga) and **Mummy** in green (`MUMMY_SC`) (Same colour clash, 2026-12-31).

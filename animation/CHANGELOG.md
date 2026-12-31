@@ -1272,3 +1272,8 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `bandhgalaHangerSVG`, `societyGateBG`, `photoFailSVG`; `returnsScreen` takes `look.bandh: true`.
 - cast: `HETAL_PK`, `PAPA_PK`, `NEIGH_PK`, `UNCLES_PK`, `BANDH_PK`.
+
+## 2026-12-31: Same colour clash
+
+- props: `wornPhotoSVG` (photo print of a person wearing an outfit), `socialStoryScreen` (generic story, no logo), `clothesRailSVG`.
+- cast: `MANSI_SC`, `TANYA_SC`, `MUMMY_SC`, `LEH_SC`.
