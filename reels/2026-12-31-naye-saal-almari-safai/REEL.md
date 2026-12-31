@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given; the topic fits 31 December)
 - **Made by:** Dhruvi
-- **Status:** video 2 made, waiting for feedback
+- **Status:** video 3 made, waiting for feedback
 
 ## Brief
 
@@ -79,3 +79,6 @@ Comment RENT 👇
 
 - **Round 1 (2026-12-31, video 1):** move ₹49 to the end, new look for Komal (see Teammate changes). Voice recorded again in one
   take (`output/female-naye-saal-almari-safai-v2.mp3`, 44 s) -> `output/2026-12-31-naye-saal-almari-safai-v2.mp4`.
+- **Round 2 (2026-12-31, video 2):** "when she tilts her head it is not looking good" (0:14) -> her side hair now turns with her
+  head, smaller tilt, both hands inside the frame. "Make mummy a little fair too" -> `MUMMY_NS`. Same voice ->
+  `output/2026-12-31-naye-saal-almari-safai-v3.mp4`.

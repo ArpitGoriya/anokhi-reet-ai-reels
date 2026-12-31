@@ -1,7 +1,7 @@
 // ===== Naye saal se pehle ALMARI ki safai… 11 outfits, 1-1 baar 😳 (female: Komal, one voice) =====
-// Komal (KOMAL_NS), Mummy (MUMMY_DN). "Plans ₹49 se shuru" only at the end (teammate, round 2; owner OK 2026-12-30); no earnings or booking counts.
+// Komal (KOMAL_NS), Mummy (MUMMY_NS). "Plans ₹49 se shuru" only at the end (teammate, round 2; owner OK 2026-12-30); no earnings or booking counts.
 // App = "? ? ?" until the reveal (c12).
-const KO = KOMAL_NS, MU = MUMMY_DN;
+const KO = KOMAL_NS, MU = MUMMY_NS;
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
 const feet = sc => FLOOR + 40 - 372 * sc;
 const flash = (id, col = '#fff') => `<rect id="${id}" width="${W}" height="${H}" fill="${col}" opacity="0"/>`;
@@ -45,10 +45,10 @@ addScene('c3', 'c4', {
 // ================= S4 one by one: sagai, farewell, "yaad hi nahi kab liya" =================
 const S4 = [['c4', () => LH(LEH_TR.pink, 480), 'Cousin ki <b>SAGAI</b> wala ✓'], ['c4+1.42', () => OUT_DI(4, 480), 'College <b>FAREWELL</b> wala ✓'], ['c4+3.25', () => OUT_DI(0, 480), 'Yaad nahi <b>KAB</b> liya! 🤷‍♀️']];
 addScene('c4', 'c5', {
-  svg: `<rect width="${W}" height="${H}" fill="#FCE9C8"/>` + rosettes('s4r', 700, 860, .15, '#EFCB8B') + `<path d="M440,600 H980 M470,600 V${FLOOR + 34} M950,600 V${FLOOR + 34}" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><path d="M440,600 H980 M470,600 V${FLOOR + 34} M950,600 V${FLOOR + 34}" stroke="${C.goldTan}" stroke-width="13" stroke-linecap="round"/>` + S4.map(([, g], i) => `<g transform="translate(710,606)"><g id="s4g${i}" opacity="0">${g()}</g></g>`).join('') + stand('s4k', KO, 225, feet(.82), .82),
+  svg: `<rect width="${W}" height="${H}" fill="#FCE9C8"/>` + rosettes('s4r', 700, 860, .15, '#EFCB8B') + `<path d="M440,600 H980 M470,600 V${FLOOR + 34} M950,600 V${FLOOR + 34}" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><path d="M440,600 H980 M470,600 V${FLOOR + 34} M950,600 V${FLOOR + 34}" stroke="${C.goldTan}" stroke-width="13" stroke-linecap="round"/>` + S4.map(([, g], i) => `<g transform="translate(710,606)"><g id="s4g${i}" opacity="0">${g()}</g></g>`).join('') + stand('s4k', KO, 240, feet(.82), .82),
   html: S4.map(([a, , l], i) => BUB(540, 378, a, l, 54, i < 2 ? S4[i + 1][0] : '')).join(''),
   noWm: true, cam: [1, 1.03], fy: 870, capY: 1300,
-  upd(t) { tf($('s4r'), 700, 860, 1, t * 6); const at = [0, 1.42, 3.25].map(x => T('c4') + x), n = at.filter(a => t >= a).length - 1; at.forEach((a, i) => { op($('s4g' + i), i === n ? 1 : 0); tf($('s4g' + i), 0, 0, 1, Math.sin((t - a) * 6) * 9 * Math.exp(-(t - a) * 1.6)); }); const q = n === 2; life('s4k', t, { mouth: talkMouth(t, t < T('c5') - .2), brows: q ? 'worry' : 'up', look: [q ? 0 : .8, q ? -.5 : 0], tilt: q ? 9 : Math.sin(t * 4) * 4, R: q ? [70, 70] : [80, -30], hR: q ? 'open' : 'point', L: q ? [70, 70] : DOWN, hL: 'open', seed: 7 }); }
+  upd(t) { tf($('s4r'), 700, 860, 1, t * 6); const at = [0, 1.42, 3.25].map(x => T('c4') + x), n = at.filter(a => t >= a).length - 1; at.forEach((a, i) => { op($('s4g' + i), i === n ? 1 : 0); tf($('s4g' + i), 0, 0, 1, Math.sin((t - a) * 6) * 9 * Math.exp(-(t - a) * 1.6)); }); const q = n === 2; life('s4k', t, { mouth: talkMouth(t, t < T('c5') - .2), brows: q ? 'worry' : 'up', look: [q ? 0 : .8, q ? -.5 : 0], tilt: q ? 4 : Math.sin(t * 4) * 3, R: q ? [25, 118] : [80, -30], hR: q ? 'open' : 'point', L: q ? [25, 118] : DOWN, hL: 'open', seed: 7 }); }
 });
 
 // ================= S5 Mummy: "DAAN kar de… ya BECH de 🤔" =================
@@ -56,7 +56,7 @@ addScene('c5', 'c6', {
   svg: HOME('s5h') + stand('s5m', MU, 320, feet(.84), .84) + `<g transform="translate(925,${FLOOR + 40})">${outfitMountainSVG(290)}</g>` + stand('s5k', KO, 700, feet(.8), .8),
   html: BUB(540, 375, 'c5+0.7', 'Inko <b>DAAN</b> kar de…', 58, 'c5+1.9') + BUB(540, 375, 'c5+1.9', 'ya <b>BECH</b> de 🤔', 62),
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1300,
-  upd(t) { life('s5m', t, { mouth: talkMouth(t, t > T('c5') + .6 && t < T('c6') - .3), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 3) * 4, R: [70, -10], hR: 'open', L: DOWN, hL: 'open', seed: 41 }); life('s5k', t, { mouth: 'o', brows: 'worry', look: [-.7, 0], tilt: 7, L: CLASP, hL: 'open', R: CLASP, hR: 'open', seed: 7 }); }
+  upd(t) { life('s5m', t, { mouth: talkMouth(t, t > T('c5') + .6 && t < T('c6') - .3), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 3) * 4, R: [70, -10], hR: 'open', L: DOWN, hL: 'open', seed: 41 }); life('s5k', t, { mouth: 'o', brows: 'worry', look: [-.7, 0], tilt: 3, L: CLASP, hL: 'open', R: CLASP, hR: 'open', seed: 7 }); }
 });
 
 // ================= S6 comments: "Almari mein kitne 'ek baar wale'? 👇" =================
