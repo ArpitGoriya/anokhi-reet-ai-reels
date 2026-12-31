@@ -5234,3 +5234,23 @@ function clothesRailSVG(id, items, w = 640, h = 560) {
   return `<path d="M${-w / 2},0 V${-h} H${w / 2} V0 M${-w / 2 - 40},0 h80 M${w / 2 - 40},0 h80" fill="none" stroke="${OL}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M${-w / 2},0 V${-h} H${w / 2} V0" fill="none" stroke="#C9CED6" stroke-width="11" stroke-linejoin="round"/>` +
     items.map((g, i) => `<g transform="translate(${-w / 2 + (i + .5) * w / items.length},${-h})"><g id="${id}-i${i}">${g}</g></g>`).join('');
 }
+
+// ===== Didi ke lehenge maayke mein (2026-12-31) =====
+// taggedAlmariSVG(id, items, tags): openAlmariSVG with a warm glow `${id}-glow` and a function tag `${id}-g<i>` (hidden, pop it) on
+// each of the six outfits. Feet at (0,0), 680 x 684.
+function taggedAlmariSVG(id, items, tags) {
+  return `<g id="${id}-glow" opacity=".6"><circle cy="-340" r="470" fill="url(#glow)"/></g>` + openAlmariSVG(id, items) +
+    tags.map((x, i) => `<g transform="translate(${-196 + (i % 3) * 196},${i < 3 ? -372 : -62})"><g id="${id}-g${i}" opacity="0"><rect x="-92" y="-28" width="184" height="56" rx="28" fill="${C.gold}" stroke="${OL}" stroke-width="4"/><text y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="${C.text}">${x}</text></g></g>`).join('');
+}
+// wornGrid6Screen(id, looks, title): like wornGridScreen but six smaller listing photos (2 x 3); tiles `${id}-t<i>`, header `${id}-real`;
+// pose with wornGridPose(id, 6).
+function wornGrid6Screen(id, looks, title = 'Mere outfits 👗') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-334" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title}</text>` +
+    looks.map(([o, bg], i) => `<g transform="translate(${i % 2 ? 122 : -122},${-184 + (i / 2 | 0) * 262})"><g id="${id}-t${i}" opacity="0"><rect x="-114" y="-126" width="228" height="252" rx="20" fill="#fff" stroke="${OL}" stroke-width="4"/><clipPath id="${id}-cp${i}"><rect x="-104" y="-116" width="208" height="190" rx="12"/></clipPath><g clip-path="url(#${id}-cp${i})"><rect x="-104" y="-116" width="208" height="190" fill="${bg}"/><rect x="-104" y="50" width="208" height="24" fill="#00000018"/><g transform="translate(0,-14) scale(.19)">${person(id + '-m' + i, o)}</g></g><rect x="-66" y="80" width="132" height="38" rx="19" fill="${C.emerald}"/><text y="108" text-anchor="middle" font-family="Inter" font-weight="900" font-size="25" fill="#fff">Listed ✓</text></g></g>`).join('');
+}
+// incomingCallScreen(name): generic incoming-call page for phoneSVG(…, 560, 1000, inner): photo circle, name, green and red buttons
+function incomingCallScreen(id, name = 'Didi 💕', look) {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#2B2440"/><clipPath id="${id}-cc"><circle cy="-140" r="150"/></clipPath><circle cy="-140" r="162" fill="${C.gold}" stroke="${OL}" stroke-width="5"/><g clip-path="url(#${id}-cc)"><rect x="-150" y="-290" width="300" height="300" fill="#F9D9E3"/><g transform="translate(0,120) scale(.72)">${person(id + '-m', look)}</g></g>` +
+    `<text y="100" text-anchor="middle" font-family="Inter" font-weight="900" font-size="64" fill="#fff">${name}</text><text y="156" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" fill="#D8D2E8">Incoming call…</text>` +
+    [[-120, '#E23D3D', 135], [120, '#25A55F', 0]].map(([x, c, r]) => `<g transform="translate(${x},330)"><circle r="64" fill="${c}" stroke="${OL}" stroke-width="5"/><g transform="rotate(${r})"><path d="M-24,-24 Q-30,8 0,24 Q18,32 28,22 L14,6 L4,12 Q-10,4 -12,-10 L-4,-18 L-14,-32 Z" fill="#fff"/></g></g>`).join('');
+}

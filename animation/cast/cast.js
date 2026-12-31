@@ -1992,3 +1992,15 @@ const MANSI_SC = { home: dress(MANSI_SC_BASE, { top: '#F7B491', topD: '#DE9672',
   blue: dress(MANSI_SC_BASE, Object.assign({ necklace: true, embroidery: true }, LEH_LOOK_DB(LEH_SC.blue, C.gold))) };
 const TANYA_SC = dress({ hairStyle: 'braid', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#E3B48E', skin2: '#CD9A73', hair: '#4A2A1A' }, Object.assign({ embroidery: true }, LEH_LOOK_DB(LEH_SC.maroon, C.gold)));
 const MUMMY_SC = dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, necklace: true, skin: '#D9A680', skin2: '#C08A65', hair: '#2A1A12' }, LEH_LOOK_DB({ c: '#1F7A4D', d: '#155C39', dupatta: '#F0D48A' }, C.gold));
+
+// Didi ke lehenge maayke mein (2026-12-31): narrator Pihu (PIHU_DL, teal kurti, open hair, jhumkas), her married sister Riya
+// (RIYA_DL.saree pink saree / .bride for the framed photo / .worn = her six old lehengas, worn, for listing photos). LEH_DL = the
+// six lehengas for hangers. Mummy is MUMMY_SC (green).
+const LEH_DL = [LEH_TR.pink, LEH_DH[3], LEH_DH[4], LEH_DH[7], LEH_DH[6], LEH_DH[9]];
+const PIHU_DL = dress({ hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#D9A27A', skin2: '#C38C66', hair: '#1C130E' }, { top: '#1F9C96', topD: '#177A75', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const RIYA_DL_BASE = { hairStyle: 'long', earrings: true, bindi: true, bangles: true, necklace: true, skin: '#D9A27A', skin2: '#C38C66', hair: '#1C130E' };
+const RIYA_DL = {
+  saree: dress(Object.assign({}, RIYA_DL_BASE, { hairStyle: 'bun', gajra: true, sindoor: true, mangalsutra: true, necklace: false }), LEH_LOOK_DB({ c: '#E8709F', d: '#C95584', dupatta: '#FFD9E6' }, C.gold)),
+  bride: dress(Object.assign({}, RIYA_DL_BASE, { hairStyle: 'bun', gajra: true }), RED_BRIDAL_DRESS_SW),
+  worn: LEH_DL.map((L, i) => [dress(RIYA_DL_BASE, Object.assign({ embroidery: true }, LEH_LOOK_DB(L, C.gold))), ['#CFE6F2', '#E3F1DC', '#FBE3C0', '#FBE3EC', '#FFF1CC', '#D9E6F7'][i]]),
+};

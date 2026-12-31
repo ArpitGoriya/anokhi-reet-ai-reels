@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -23,7 +23,7 @@
 - **Mummy's last line** reworded: "uska maayka aaj bhi uska khayal rakh raha hai" (warmer, no earnings promise).
 - "Didi boli" / "Mummy boli" added (one voice reads everyone).
 
-## Script and storyboard
+## Script and storyboard (approved: Dhruvi, 2026-12-31)
 
 Script: [script.txt](script.txt)
 
@@ -62,6 +62,17 @@ Comment RENT 👇 Didi ko bhejo 💕
 
 - Full bodies in every scene; standalone story; "अनोखी रीत" and "रेंट" in the script; app photos show the outfit being worn;
   full re-recording for any line change.
+
+## Voice
+
+- 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-dl-take1-tight.mp3` (47 s).
+  Caption times set by hand from the pauses.
+
+## Video
+
+- Video 1: `output/2026-12-31-didi-ke-lehenge-maayke.mp4` (49 s), 13 scenes: the storyboard above, plus a "SASURAL | MAAYKA" split
+  (2.4-6.4 s) and a ringing phone "Didi" (29.4-31.5 s).
+- Library additions: `taggedAlmariSVG`, `wornGrid6Screen`, `incomingCallScreen`; cast `PIHU_DL`, `RIYA_DL`, `LEH_DL`.
 
 ## Feedback
 

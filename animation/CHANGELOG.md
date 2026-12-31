@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2026-12-31: Didi ke lehenge maayke mein
+
+- props: `taggedAlmariSVG` (open almari with a glow and a function tag on each of six outfits), `wornGrid6Screen` (app page with
+  six worn photos; pose with `wornGridPose(id, 6)`), `incomingCallScreen` (generic ringing phone with the caller's photo).
+- `videoCallSVG` tip: lift the caller's scene (about -235) so the feet stay above the red button, and fill the wall above it.
+- cast: `PIHU_DL`, `RIYA_DL` (.saree / .bride / .worn), `LEH_DL`.
+
 ## 2026-12-31: Naye saal almari safai
 
 - props: `outfitMountainSVG` (a heap of real outfits; use it instead of the grey `clothesPileSVG` for wedding clothes),
