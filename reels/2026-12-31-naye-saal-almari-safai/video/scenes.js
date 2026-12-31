@@ -77,10 +77,10 @@ addScene('c7', 'c8', {
 
 // ================= S8 the app "? ? ?": Listed ✓ =================
 addScene('c8', 'c9', {
-  svg: GREEN('s8r') + `<g transform="translate(715,860) scale(.76)">${phoneSVG('s8p', 0, 0, 560, 1000, outfitGridScreen('s8a', ALL6(136)))}</g>` + stand('s8k', KO, 215, feet(.82), .82),
-  html: LBL('c8', 'Ek app pe sab <span class="hl">LIST!</span> ✅', '', 325, 56),
+  svg: GREEN('s8r') + `<g transform="translate(715,860) scale(.76)">${phoneSVG('s8p', 0, 0, 560, 1000, wornGridScreen('s8a', KOMAL_WORN))}</g>` + stand('s8k', KO, 215, feet(.82), .82),
+  html: LBL('c8', 'Apni <span class="hl">PHOTO</span> ke saath list! 📸', '', 325, 56),
   noWm: true, cam: [1, 1.03], fy: 870, capY: 1300,
-  upd(t) { tf($('s8r'), 690, 860, 1, t * 5); for (let i = 0; i < 6; i++) popIn('s8a-t' + i, t, T('c8') + .1 + i * .13); life('s8k', t, { mouth: talkMouth(t, t < T('c9') - .2), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 4) * 4, R: [80, -30], hR: 'point', L: DOWN, seed: 7 }); }
+  upd(t) { tf($('s8r'), 690, 860, 1, t * 5); wornGridPose('s8a', 4); for (let i = 0; i < 4; i++) popIn('s8a-t' + i, t, T('c8') + .1 + i * .22); life('s8k', t, { mouth: talkMouth(t, t < T('c9') - .2), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 4) * 4, R: [80, -30], hR: 'point', L: DOWN, seed: 7 }); }
 });
 
 // ================= S9 still 31 December: the first booking 🔔 =================
@@ -110,20 +110,20 @@ addScene('c11', 'c12', {
 
 // ================= S12 the reveal: "? ? ?" turns into Anokhi Reet =================
 addScene('c12', 'c13', {
-  svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s12r', 540, 900, .18, C.gold) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".45"/><g transform="translate(540,920) scale(.8)">${phoneSVG('s12p', 0, 0, 560, 1000, outfitGridScreen('s12a', ALL6(136)))}</g>` + sparks([[160, 560], [920, 560], [160, 1260], [920, 1260]], 'c12+1.1') + flash('s12fl'),
+  svg: `<rect width="${W}" height="${H}" fill="url(#mar)"/>` + rosettes('s12r', 540, 900, .18, C.gold) + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".45"/><g transform="translate(540,920) scale(.8)">${phoneSVG('s12p', 0, 0, 560, 1000, wornGridScreen('s12a', KOMAL_WORN))}</g>` + sparks([[160, 560], [920, 560], [160, 1260], [920, 1260]], 'c12+1.1') + flash('s12fl'),
   html: LBL('c12', 'Woh <span class="hl">app</span>? 🤔', 'c12+1.1') + `<div class="title" style="top:340px;font-size:88px" data-t="c12+1.1">Anokhi <span class="g">Reet</span> ✨</div>`,
   noWm: true, cam: [1, 1.05], fy: 900, capY: 1380,
-  init() { for (let i = 0; i < 6; i++) op($('s12a-t' + i), 1); },
-  upd(t) { tf($('s12r'), 540, 900, 1, t * 6); op($('s12a-real'), P(t, T('c12') + 1.1, .3)); flashAt('s12fl', t, T('c12') + 1.1, .6); }
+  init() { for (let i = 0; i < 4; i++) op($('s12a-t' + i), 1); },
+  upd(t) { wornGridPose('s12a', 4); tf($('s12r'), 540, 900, 1, t * 6); op($('s12a-real'), P(t, T('c12') + 1.1, .3)); flashAt('s12fl', t, T('c12') + 1.1, .6); }
 });
 
 // ================= S13 the invitation: "Aap bhi…" → "Plans ₹49 se shuru! ✨" =================
 addScene('c13', 'c15', {
-  svg: GREEN('s13r') + `<g transform="translate(720,860) scale(.76)">${phoneSVG('s13p', 0, 0, 560, 1000, outfitGridScreen('s13a', ALL6(136)))}</g>` + stand('s13k', KO, 220, feet(.82), .82) + `<g transform="translate(720,1080)"><g id="s13f" opacity="0"><rect x="-235" y="-105" width="470" height="210" rx="44" fill="${C.red}" stroke="${C.gold}" stroke-width="11"/><text y="-46" text-anchor="middle" font-family="Inter" font-weight="800" font-size="42" fill="#fff">Plans</text><text y="46" text-anchor="middle" font-family="Inter" font-weight="900" font-size="104" fill="${C.gold}">₹49</text><text y="88" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#fff">se shuru</text></g></g>`,
+  svg: GREEN('s13r') + `<g transform="translate(720,860) scale(.76)">${phoneSVG('s13p', 0, 0, 560, 1000, wornGridScreen('s13a', KOMAL_WORN))}</g>` + stand('s13k', KO, 220, feet(.82), .82) + `<g transform="translate(720,1080)"><g id="s13f" opacity="0"><rect x="-235" y="-145" width="470" height="266" rx="44" fill="${C.red}" stroke="${C.gold}" stroke-width="11"/><text y="-72" text-anchor="middle" font-family="Inter" font-weight="800" font-size="46" fill="#fff">Plans</text><text y="36" text-anchor="middle" font-family="Inter" font-weight="900" font-size="118" fill="${C.gold}">₹49</text><text y="88" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#fff">se shuru</text></g></g>`,
   html: LBL('c13', 'Aap bhi outfits <span class="hl">LIST</span> karo! 👗', 'c14', 325, 54) + LBL('c14', 'Plans <span class="hl">₹49</span> se shuru! ✨', '', 325, 62),
   noWm: true, cam: [1, 1.04], fy: 870, capY: 1300,
-  init() { op($('s13a-real'), 1); for (let i = 0; i < 6; i++) op($('s13a-t' + i), 1); },
-  upd(t) { tf($('s13r'), 690, 860, 1, t * 5); popIn('s13f', t, T('c14') + .1); life('s13k', t, { mouth: talkMouth(t, t < T('c15') - .3), brows: 'up', look: [t < T('c13') + 1 ? 0 : .5, 0], tilt: Math.sin(t * 4) * 4, R: [80, -30], hR: 'open', L: DOWN, hL: 'open', seed: 7 }); }
+  init() { op($('s13a-real'), 1); for (let i = 0; i < 4; i++) op($('s13a-t' + i), 1); },
+  upd(t) { wornGridPose('s13a', 4); tf($('s13r'), 690, 860, 1, t * 5); popIn('s13f', t, T('c14') + .1); life('s13k', t, { mouth: talkMouth(t, t < T('c15') - .3), brows: 'up', look: [t < T('c13') + 1 ? 0 : .5, 0], tilt: Math.sin(t * 4) * 4, R: [80, -30], hR: 'open', L: DOWN, hL: 'open', seed: 7 }); }
 });
 
 // ================= S14 end card: Komal and Mummy; comment box types RENT =================

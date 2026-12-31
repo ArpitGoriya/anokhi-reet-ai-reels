@@ -5200,3 +5200,14 @@ function outfitMountainSVG(w = 800) {
     s += `<g transform="translate(${x.toFixed(1)},${(-w * y - h * .1).toFixed(1)}) rotate(${rot.toFixed(1)})"><path d="M${-W2},${h * .12} Q${-W2 * .92},${-h * .62} ${-W2 * .3},${-h * .6} Q${W2 * .1},${-h * .82} ${W2 * .5},${-h * .55} Q${W2 * 1.02},${-h * .45} ${W2},${h * .14} Q${W2 * .5},${h * .42} 0,${h * .28} Q${-W2 * .5},${h * .44} ${-W2},${h * .12} Z" fill="${c}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M${-W2 * .93},${h * .02} Q${-W2 * .5},${h * .3} 0,${h * .15} Q${W2 * .5},${h * .28} ${W2 * .93},${h * .03}" fill="none" stroke="${b}" stroke-width="${(w * .012).toFixed(1)}" stroke-linecap="round"/><path d="M${-W2 * .5},${-h * .42} Q${-W2 * .42},${-h * .15} ${-W2 * .55},${h * .04} M${-W2 * .02},${-h * .5} Q${W2 * .06},${-h * .2} ${-W2 * .04},${h * .02} M${W2 * .5},${-h * .4} Q${W2 * .42},${-h * .15} ${W2 * .52},${h * .02}" fill="none" stroke="${dk}" stroke-width="5" stroke-linecap="round"/></g>`; } });
   return s;
 }
+// wornGridScreen(id, looks, title): app page with four big listing photos of a person WEARING the outfit (teammate, 2026-12-31:
+// listings show worn photos, not hangers or mannequins); looks = [[person look, wall colour], …]; tiles `${id}-t<i>` hidden,
+// `${id}-real` header. Call wornGridPose(id, n) in upd to pose the people in the photos.
+function wornGridScreen(id, looks, title = 'Mere outfits 👗') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="${C.cream}"/>` + arMysteryHeader() + `<g id="${id}-real" opacity="0">${arHeader()}</g><text x="-230" y="-334" font-family="Inter" font-weight="900" font-size="36" fill="${C.text}">${title}</text>` +
+    looks.map(([o, bg], i) => `<g transform="translate(${i % 2 ? 124 : -124},${-124 + (i / 2 | 0) * 390})"><g id="${id}-t${i}" opacity="0"><rect x="-118" y="-186" width="236" height="374" rx="22" fill="#fff" stroke="${OL}" stroke-width="4"/><clipPath id="${id}-cp${i}"><rect x="-106" y="-174" width="212" height="290" rx="14"/></clipPath><g clip-path="url(#${id}-cp${i})"><rect x="-106" y="-174" width="212" height="290" fill="${bg}"/><rect x="-106" y="76" width="212" height="40" fill="#00000018"/><g transform="translate(0,-12) scale(.29)">${person(id + '-m' + i, o)}</g></g><rect x="-74" y="128" width="148" height="48" rx="24" fill="${C.emerald}"/><text y="161" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">Listed ✓</text></g></g>`).join('');
+}
+function wornGridPose(id, n) {
+  const P4 = [{ L: [9, -14], R: [58, -128] }, { L: [12, -96], R: [12, -96] }, { L: [58, -128], R: [9, -14] }, { L: [9, -14], R: [118, 42] }];
+  for (let i = 0; i < n; i++) life(id + '-m' + i, 1 + i, Object.assign({ mouth: 'grin', brows: 'up', look: [0, 0], tilt: i % 2 ? 3 : -3, hL: 'open', hR: 'open', sway: 0, seed: 3 + i }, P4[i % 4]));
+}

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given; the topic fits 31 December)
 - **Made by:** Dhruvi
-- **Status:** video 3 made, waiting for feedback
+- **Status:** video 4 made, waiting for feedback
 
 ## Brief
 
@@ -74,6 +74,8 @@ Comment RENT 👇
 
 - 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s ->
   `output/female-naye-saal-almari-safai.mp3` (46 s). Caption times set by hand from the pauses.
+- 2026-12-31 (Dhruvi): photos in the app show the person wearing the outfit, not a hanger or mannequin. **Suggested default** for
+  all reels (for the owner).
 
 ## Feedback
 
@@ -82,3 +84,6 @@ Comment RENT 👇
 - **Round 2 (2026-12-31, video 2):** "when she tilts her head it is not looking good" (0:14) -> her side hair now turns with her
   head, smaller tilt, both hands inside the frame. "Make mummy a little fair too" -> `MUMMY_NS`. Same voice ->
   `output/2026-12-31-naye-saal-almari-safai-v3.mp4`.
+- **Round 3 (2026-12-31, video 3):** "outfit is not on hanger or mannequin, basically they are wearing the outfit in the photo" ->
+  all phone screens show Komal wearing four outfits (`wornGridScreen`); label "Apni PHOTO ke saath list! 📸". Same voice ->
+  `output/2026-12-31-naye-saal-almari-safai-v4.mp4`.

@@ -1974,3 +1974,11 @@ const DIDI_TR = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: tr
 // peplum top and jeans). Mummy is MUMMY_NS (MUMMY_DN, a little fairer: teammate round 3); the outfits are OUT_DI and LEH_TR.
 const KOMAL_NS = dress({ hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#E8B692', skin2: '#D29B77', hair: '#1C130E' }, { top: '#F2788C', topD: '#D65B71', peplum: C.gold, embroidery: true, pants: { c: '#6E97C4', d: '#557CA8', hem: 20 } });
 const MUMMY_NS = Object.assign({}, MUMMY_DN, { skin: '#D9A680', skin2: '#C08A65' });
+// KOMAL_WORN: Komal wearing her own outfits, for listing photos (wornGridScreen): [look, wall colour].
+const KOMAL_WORN_BASE = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, necklace: true, skin: '#E8B692', skin2: '#D29B77', hair: '#1C130E' };
+const KOMAL_WORN = [
+  [dress(KOMAL_WORN_BASE, Object.assign({ embroidery: true }, LEH_LOOK_DB(LEH_TR.pink, C.gold))), '#CFE6F2'],
+  [dress(KOMAL_WORN_BASE, Object.assign({ embroidery: true }, LEH_LOOK_DB(NAVY_LEH_U, C.gold))), '#FBE3C0'],
+  [dress(KOMAL_WORN_BASE, { top: '#F2C230', topD: '#D9A41C', pallu: '#F6A6BE', border: '#C0262D', embroidery: true, pants: { c: '#F2C230', d: '#D9A41C', flare: true, knee: true, print: '#C0262D', hem: 200 } }), '#D9CDEE'],
+  [SAREE_SW(KOMAL_WORN_BASE, '#2E8B57', '#1F6B42'), '#FAD3DC'],
+];

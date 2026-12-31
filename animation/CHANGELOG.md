@@ -12,6 +12,7 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 - props: `outfitMountainSVG` (a heap of real outfits; use it instead of the grey `clothesPileSVG` for wedding clothes),
   `fireworksSVG` + `fireworksAnim` (night-sky bursts), `optionCardsSVG` (choice cards with a cross or tick).
+- props: `wornGridScreen` + `wornGridPose`: app page whose listing photos show a person wearing the outfit (cast `KOMAL_WORN`).
 - hair: `hairStyle: 'openlong'` (straight open hair to the waist, locks in front); `jhumka: true` silver jhumkas; `peplum: colour`
   a flared short top over jeans (pants hem 20).
 - hair: `scrunchie: colour` on a bun. Calendar page flip = squash two `calendarSVG`s in turn.
