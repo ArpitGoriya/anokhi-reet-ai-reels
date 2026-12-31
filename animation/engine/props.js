@@ -5254,3 +5254,24 @@ function incomingCallScreen(id, name = 'Didi 💕', look) {
     `<text y="100" text-anchor="middle" font-family="Inter" font-weight="900" font-size="64" fill="#fff">${name}</text><text y="156" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" fill="#D8D2E8">Incoming call…</text>` +
     [[-120, '#E23D3D', 135], [120, '#25A55F', 0]].map(([x, c, r]) => `<g transform="translate(${x},330)"><circle r="64" fill="${c}" stroke="${OL}" stroke-width="5"/><g transform="rotate(${r})"><path d="M-24,-24 Q-30,8 0,24 Q18,32 28,22 L14,6 L4,12 Q-10,4 -12,-10 L-4,-18 L-14,-32 Z" fill="#fff"/></g></g>`).join('');
 }
+
+// ===== Mummy ki pehli kamaai (2027-01-01) =====
+// bothHandsPhoneSVG(id, skin): a phone held at the chest with both thumbs on it, centred on (0,0), 150 x 230; screen shows a bell
+// and `${id}-ok` (green tick, hidden). Pair with CLASP arms. cookStationSVG(id): small gas counter with a steaming pot, base (0,0),
+// steam `${id}-st`. jhaaduSVG(): a broom, grip at (0,0). bookingNotifScreen(id, date): lock screen for phoneSVG(…, 560, 1000,
+// inner) with a date and a big "Booking confirmed ✓" card `${id}-n` (hidden).
+function bothHandsPhoneSVG(id, skin = '#BE8058') {
+  return `<g id="${id}"><rect x="-75" y="-115" width="150" height="230" rx="22" fill="#23232B" stroke="${OL}" stroke-width="5"/><rect x="-63" y="-100" width="126" height="200" rx="12" fill="#FFF6E3"/><text y="-22" text-anchor="middle" font-size="58">🔔</text><g transform="translate(0,42)"><g id="${id}-ok" opacity="0"><circle r="38" fill="${C.emerald}" stroke="${OL}" stroke-width="4"/><path d="M-18,0 l13,15 l23,-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g>` +
+    [-1, 1].map(s => `<g transform="translate(${s * 72},62) rotate(${s * -24})"><ellipse rx="17" ry="32" fill="${skin}" stroke="${OL}" stroke-width="4"/></g>`).join('') + `</g>`;
+}
+function cookStationSVG(id) {
+  return `<rect x="-85" y="-190" width="170" height="190" rx="8" fill="#C9955E" stroke="${OL}" stroke-width="${OW}"/><rect x="-95" y="-212" width="190" height="26" rx="6" fill="#E8E1D3" stroke="${OL}" stroke-width="${OW}"/><rect x="-62" y="-232" width="124" height="20" rx="5" fill="#2E2E33" stroke="${OL}" stroke-width="4"/><path d="M-24,-234 q8,-16 14,0 q8,-18 14,0 q8,-16 14,0" fill="#F2A03D"/>` +
+    `<path d="M-56,-300 H56 V-262 Q56,-240 30,-240 H-30 Q-56,-240 -56,-262 Z" fill="#B8BEC8" stroke="${OL}" stroke-width="5"/><path d="M-76,-292 h20 M56,-292 h20" stroke="${OL}" stroke-width="10" stroke-linecap="round"/><g id="${id}-st" opacity=".8"><path d="M-24,-316 q-14,-22 0,-42 q14,-20 0,-40 M20,-316 q-14,-22 0,-42 q14,-20 0,-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+}
+function jhaaduSVG() {
+  return `<path d="M0,-40 V70" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M0,-40 V70" stroke="#C0262D" stroke-width="12" stroke-linecap="round"/><path d="M-12,66 L-46,230 Q0,250 46,230 L12,66 Z" fill="#E3C06A" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-6,80 L-24,226 M0,80 V232 M6,80 L24,226" stroke="#B8923E" stroke-width="5"/><path d="M-14,86 H14" stroke="#C0262D" stroke-width="10"/>`;
+}
+function bookingNotifScreen(id, date = '1 January 2027') {
+  return `<rect x="-264" y="-484" width="528" height="968" rx="42" fill="#5B2A4A"/><clipPath id="${id}-bg"><rect x="-264" y="-484" width="528" height="968" rx="42"/></clipPath><g clip-path="url(#${id}-bg)"><circle cx="150" cy="-330" r="190" fill="#F2C14E" opacity=".18"/><circle cx="-190" cy="330" r="230" fill="#F0619A" opacity=".18"/></g><text y="-250" text-anchor="middle" font-family="Inter" font-weight="900" font-size="120" fill="#fff">11:00</text><text y="-180" text-anchor="middle" font-family="Inter" font-weight="800" font-size="46" fill="#FBE3C0">${date} 🎆</text>` +
+    `<g transform="translate(0,20)"><g id="${id}-n" opacity="0"><rect x="-236" y="-120" width="472" height="240" rx="36" fill="#fff" stroke="${OL}" stroke-width="5"/><circle cx="-172" cy="-58" r="36" fill="${C.red}" stroke="${OL}" stroke-width="4"/><text x="-172" y="-43" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="#fff">?</text><text x="-118" y="-46" font-family="Inter" font-weight="800" font-size="36" fill="#655C57">? ? ? · abhi</text><text y="36" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="${C.text}">Booking confirmed</text><text y="92" text-anchor="middle" font-family="Inter" font-weight="800" font-size="36" fill="${C.emerald}">Shaadi ki saree ✓</text></g></g>`;
+}

@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 · **Posting:** Fri 1 Jan 2027, 12:30 PM
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for approval
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -26,7 +26,7 @@
 - **The silent moment stays:** about 1.5 s with no voice and no text while Mummy looks at the phone.
 - "Phir dheere se boli" added (one voice reads everyone).
 
-## Script and storyboard
+## Script and storyboard (approved: Dhruvi, 2026-12-31)
 
 Script: [script.txt](script.txt)
 
@@ -69,6 +69,17 @@ Comment RENT 👇 Mummy ko bhejo
 - Full bodies in every scene; standalone story; "अनोखी रीत" and "रेंट" in the script; app photos show the outfit being worn;
   full re-recording for any line change.
 - The silent moment is the emotional peak: no text there (brief).
+
+## Voice
+
+- 2026-12-31: female voice, first-choice model, take 1; pauses tightened to 0.35 s, then 1.5 s of silence added after "kuch boli
+  nahi" -> `output/female-mk-take1-final.mp3` (47 s). Caption times set by hand from the pauses.
+
+## Video
+
+- Video 1: `output/2027-01-01-mummy-ki-pehli-kamaai.mp4` (49 s), 13 scenes, as in the storyboard above. 30.5-32.2 s: no voice, no
+  label, no caption.
+- Library additions: `bothHandsPhoneSVG`, `cookStationSVG`, `jhaaduSVG`, `bookingNotifScreen`; cast `HETAL_NY`, `MUMMY_NY`.
 
 ## Feedback
 

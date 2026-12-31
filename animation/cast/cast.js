@@ -2004,3 +2004,11 @@ const RIYA_DL = {
   bride: dress(Object.assign({}, RIYA_DL_BASE, { hairStyle: 'bun', gajra: true }), RED_BRIDAL_DRESS_SW),
   worn: LEH_DL.map((L, i) => [dress(RIYA_DL_BASE, Object.assign({ embroidery: true }, LEH_LOOK_DB(L, C.gold))), ['#CFE6F2', '#E3F1DC', '#FBE3C0', '#FBE3EC', '#FFF1CC', '#D9E6F7'][i]]),
 };
+
+// Mummy ki pehli kamaai (2027-01-01): narrator Hetal (HETAL_NY, cream kurti, open hair, jhumkas; .kid = as a schoolgirl), her gentle
+// Mummy (MUMMY_NY.home soft-blue cotton saree, flared / .wedding the 28-year-old maroon saree, worn) and Papa (PAPA_DN).
+const HETAL_NY = dress({ hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1C130E' }, { top: '#F3E3C0', topD: '#DCC898', embroidery: true, pants: { c: '#B5533C', d: '#94412E', hem: 150 } });
+HETAL_NY.kid = dress({ hairStyle: 'braid', skin: '#C98B62', skin2: '#B07856', hair: '#1C130E' }, { top: '#FFFFFF', topD: '#DDE3EA', skirt: { c: '#2F4F86', d: '#243E6B', b: '#2F4F86', w: 170 } });
+const MUMMY_NY_BASE = { hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#BE8058', skin2: '#A56C47', hair: '#3A2A22' };
+const MUMMY_NY = { home: dress(MUMMY_NY_BASE, LEH_LOOK_DB({ c: '#86AFC9', d: '#6A94AE', dupatta: '#EAF2F6' }, '#F7F3E8')),
+  wedding: dress(Object.assign({}, MUMMY_NY_BASE, { gajra: true, necklace: true, mangalsutra: false }), Object.assign({ embroidery: true }, LEH_LOOK_DB({ c: '#8A1538', d: '#690E29', dupatta: '#C9973A' }, C.gold))) };

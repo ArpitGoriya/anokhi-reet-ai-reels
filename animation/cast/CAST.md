@@ -253,3 +253,4 @@ functions, a vendor on the Anokhi Reet app.
 - **Komal** (`KOMAL_NS`, waist-long open hair, silver jhumkas, coral peplum top and jeans) and **Mummy** (`MUMMY_NS`) (Naye saal almari safai, 2026-12-31).
 - **Mansi** (`MANSI_SC`, peach kurti / maroon / royal-blue lehenga), the groom's sister **Tanya** (`TANYA_SC`, maroon lehenga) and **Mummy** in green (`MUMMY_SC`) (Same colour clash, 2026-12-31).
 - **Pihu** (`PIHU_DL`, teal kurti, open hair, silver jhumkas), her married sister **Riya** (`RIYA_DL`: pink saree with sindoor and mangalsutra / red bridal for the framed photo / her six old lehengas) and **Mummy** (`MUMMY_SC`) (Didi ke lehenge maayke mein, 2026-12-31).
+- **Hetal** (`HETAL_NY`, cream kurti, open hair, silver jhumkas; `.kid` as a schoolgirl), her gentle **Mummy** (`MUMMY_NY`: soft-blue cotton saree / maroon wedding saree) and **Papa** (`PAPA_DN`) (Mummy ki pehli kamaai, 2027-01-01).

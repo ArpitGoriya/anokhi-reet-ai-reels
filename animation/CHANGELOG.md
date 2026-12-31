@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-01: Mummy ki pehli kamaai
+
+- props: `bothHandsPhoneSVG` (phone held at the chest, with CLASP arms), `cookStationSVG`, `jhaaduSVG`, `bookingNotifScreen` (lock
+  screen with a big "Booking confirmed" card).
+- scene idea: a silent beat = add 1.5 s of silence to the voice, repeat the scene with `noCap: true` and continue the camera zoom.
+- cast: `HETAL_NY` (+ `.kid`), `MUMMY_NY` (.home / .wedding).
+
 ## 2026-12-31: Didi ke lehenge maayke mein
 
 - props: `taggedAlmariSVG` (open almari with a glow and a function tag on each of six outfits), `wornGrid6Screen` (app page with
