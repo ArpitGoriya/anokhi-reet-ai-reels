@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given; the topic fits 31 December)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -50,10 +50,11 @@ Naye saal se pehle Mummy ka hukum: "Almari saaf kar!" 🧹
 Nikle 11 outfits, sab 1-1 baar pehne 😳
 
 Daan bhi nahi, bechna bhi nahi… rent pe de diye 😎
-₹49 mein ek outfit list, aur naye saal se pehle hi pehli booking 🔔
+Aur naye saal se pehle hi pehli booking 🔔
 
 Naya saal, nayi almari, nayi kamaai 🎆
 Woh app? Anokhi Reet ✨
+Aap bhi apne outfits list karo, plans ₹49 se shuru
 Comment RENT 👇
 #NewYear2027 #AlmariKiSafai #Declutter #RentAndEarn #AnokhiReet
 ```
@@ -61,6 +62,11 @@ Comment RENT 👇
 **Pinned comment:** Aapki almari mein kitne "ek baar wale" outfits hain? 👇
 
 ## Teammate changes
+
+- 2026-12-31 (Dhruvi): the ₹49 line leaves the middle; near the end: "Aap bhi apne outfits Anokhi Reet pe rent ke liye list
+  karo… plans unchaas rupay se shuru!"
+- 2026-12-31 (Dhruvi): Komal a little fairer, long open hair as in the "9 outfits" reel, a nice top (coral peplum top, jeans)
+  instead of the lilac kurti and bun.
 
 - Full bodies in every scene (hook excepted, see above); standalone story; full re-recording for any line change.
 
@@ -71,4 +77,5 @@ Comment RENT 👇
 
 ## Feedback
 
-(waiting)
+- **Round 1 (2026-12-31, video 1):** move ₹49 to the end, new look for Komal (see Teammate changes). Voice recorded again in one
+  take (`output/female-naye-saal-almari-safai-v2.mp3`, 44 s) -> `output/2026-12-31-naye-saal-almari-safai-v2.mp4`.

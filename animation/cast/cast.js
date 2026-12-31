@@ -1970,6 +1970,6 @@ const KRUPA_TR = {
 };
 const DIDI_TR = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, skin: '#D19A72', skin2: '#BD8460', hair: '#1A120D' }, RED_BRIDAL_DRESS_SW);
 
-// Naye saal almari safai (2026-12-31): Komal (KOMAL_NS, lilac kurti, bun with a pink scrunchie: base option `scrunchie`).
-// Mummy is MUMMY_DN; the outfits are OUT_DI and LEH_TR.
-const KOMAL_NS = dress({ hairStyle: 'bun', scrunchie: '#F06A9A', earrings: true, bindi: true, bangles: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#C9B3EA', topD: '#A98FD0', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+// Naye saal almari safai (2026-12-31): Komal (KOMAL_NS, teammate round 2: fair, waist-long open hair, silver jhumkas, a coral
+// peplum top and jeans). Mummy is MUMMY_DN; the outfits are OUT_DI and LEH_TR.
+const KOMAL_NS = dress({ hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#E8B692', skin2: '#D29B77', hair: '#1C130E' }, { top: '#F2788C', topD: '#D65B71', peplum: C.gold, embroidery: true, pants: { c: '#6E97C4', d: '#557CA8', hem: 20 } });

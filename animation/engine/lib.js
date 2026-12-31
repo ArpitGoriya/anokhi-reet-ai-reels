@@ -97,6 +97,8 @@ function person(id, o = {}) {
   // back hair
   // 'wavy': long open wavy hair past the shoulders, with front locks over each shoulder (6 Wedding Guest Looks, 2026-12-19)
   if (style === 'wavy') s += `<path d="M-94,-430 Q-132,-330 -112,-250 Q-136,-200 -112,-150 Q-128,-110 -100,-80 L100,-80 Q128,-110 112,-150 Q136,-200 112,-250 Q132,-330 94,-430 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
+  // 'openlong': straight open hair down to the waist, with a lock in front of each shoulder (Naye saal almari safai, 2026-12-31)
+  if (style === 'openlong') s += `<path d="M-95,-430 Q-146,-290 -130,-120 Q-122,-44 -92,-26 L92,-26 Q122,-44 130,-120 Q146,-290 95,-430 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   if (style === 'long' || style === 'braid') s += `<path d="M-92,-420 Q-120,-300 -96,-215 L96,-215 Q120,-300 92,-420 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}"/>`;
   if (style === 'braid') s += `<path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${hair}" stroke-width="24" stroke-linecap="round"/>`;
   // torso
@@ -172,6 +174,9 @@ function person(id, o = {}) {
     s += `<path d="M${-tw + 8},-48 H${tw - 8} L${tw - 10},-18 H${-tw + 10} Z" fill="#5A3A22" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="-18" y="-50" width="36" height="34" rx="5" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
   }
   // head
+  // peplum: 'colour': a short flared ruffle below the waist of a top (use with pants hem 20)
+  if (o.peplum) s += `<path d="M-96,-26 L-136,58 Q-104,82 -70,60 Q-36,84 0,62 Q36,84 70,60 Q104,82 136,58 L96,-26 Z" fill="${top}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-62,-8 L-76,54 M-22,-6 L-26,58 M22,-6 L26,58 M62,-8 L76,54" stroke="${topD}" stroke-width="5" stroke-linecap="round"/><path d="M-97,-24 H97" stroke="${OL}" stroke-width="22"/><path d="M-94,-24 H94" stroke="${o.peplum}" stroke-width="13"/>`;
+  if (style === 'openlong') s += [-1, 1].map(k => `<path d="M${k * 102},-376 Q${k * 118},-252 ${k * 94},-146 Q${k * 82},-130 ${k * 66},-148 Q${k * 86},-250 ${k * 68},-326 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`).join('');
   s += `<g id="${id}-head">`;
   if (style === 'bun' || style === 'greybun') s += `<circle cx="0" cy="-498" r="44" fill="${style === 'greybun' ? '#8F8A84' : hair}" stroke="${OL}" stroke-width="${OW}"/>`;
   if (style === 'bun' && o.scrunchie) s += `<path d="M-38,-506 Q0,-544 38,-506" fill="none" stroke="${OL}" stroke-width="25" stroke-linecap="round"/><path d="M-38,-506 Q0,-544 38,-506" fill="none" stroke="${o.scrunchie}" stroke-width="17" stroke-linecap="round"/>`;
@@ -181,7 +186,8 @@ function person(id, o = {}) {
   // ears
   for (const sx of [-1, 1]) {
     s += `<ellipse cx="${sx * 97}" cy="-378" rx="17" ry="22" fill="${skin}" stroke="${OL}" stroke-width="${OW}"/>`;
-    if (!male && o.earrings !== false) s += o.hoops ? `<circle cx="${sx * 99}" cy="-336" r="18" fill="none" stroke="${C.gold}" stroke-width="6"/>` : `<circle cx="${sx * 99}" cy="-350" r="8" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
+    if (!male && o.jhumka) s += `<g transform="translate(${sx * 100},-352)"><circle r="6" fill="#B9BEC6" stroke="${OL}" stroke-width="3"/><path d="M-18,28 Q-16,4 0,4 Q16,4 18,28 Z" fill="#C9CED6" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>${[-12, 0, 12].map(x => `<circle cx="${x}" cy="33" r="4" fill="#AEB4BC" stroke="${OL}" stroke-width="2"/>`).join('')}</g>`;
+    else if (!male && o.earrings !== false) s += o.hoops ? `<circle cx="${sx * 99}" cy="-336" r="18" fill="none" stroke="${C.gold}" stroke-width="6"/>` : `<circle cx="${sx * 99}" cy="-350" r="8" fill="${C.gold}" stroke="${OL}" stroke-width="3"/>`;
   }
   s += `<ellipse cx="0" cy="-385" rx="98" ry="106" fill="${skin}" stroke="${OL}" stroke-width="${OW}"/>`;
   // hair front
