@@ -2,7 +2,7 @@
 
 - **Date started:** 2026-12-31 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -76,4 +76,5 @@ Comment RENT 👇 Didi ko bhejo 💕
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2026-12-31):** from 35 s, remove the photo frame from the background. Done: no frame in Mummy's scene
+  (35-41 s), Mummy and Pihu stand closer. Video 2: `output/2026-12-31-didi-ke-lehenge-maayke-v2.mp4`.

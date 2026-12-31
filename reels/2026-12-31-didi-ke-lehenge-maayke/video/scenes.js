@@ -117,13 +117,13 @@ addScene('c12', 'c13', {
   }
 });
 
-// ================= S11 Mummy, happy tears, beside Didi's photo 🥹 =================
+// ================= S11 Mummy, happy tears, with Pihu 🥹 =================
 addScene('c13', 'c15', {
-  svg: HOME('s11h') + FRAME('s11f', 545, 720, 220, 300) + stand('s11m', MU, 235, feet(.8), .8) + stand('s11p', PH, 860, feet(.8), .8) + EMO('s11e', 700, 540, '💕', 76),
+  svg: HOME('s11h') + stand('s11m', MU, 335, feet(.8), .8) + stand('s11p', PH, 730, feet(.8), .8) + EMO('s11e', 540, 570, '💕', 76),
   html: BUB(540, 330, 'c13+1.55', 'Beti <b>SASURAL</b> mein hai… 🥹', 50, 'c14') + BUB(540, 330, 'c14', '<b>MAAYKA</b> aaj bhi uska<br><b>KHAYAL</b> rakh raha hai 🥹', 50),
   noWm: true, cam: [1, 1.06], fy: 860, capY: 1300,
   upd(t) {
-    framePose('s11f'); popIn('s11e', t, T('c14') + .8); tears('s11m', t, true);
+    popIn('s11e', t, T('c14') + .8); tears('s11m', t, true);
     life('s11m', t, { mouth: talkMouth(t, t > T('c13') + 1.5 && t < T('c15') - .3), brows: 'worry', look: [.7, 0], tilt: 3 + Math.sin(t * 2) * 3, R: CLASP, hR: 'open', L: CLASP, hL: 'open', seed: 41 });
     life('s11p', t, { mouth: 'smile', brows: 'worry', look: [-.7, 0], tilt: -5 + Math.sin(t * 2) * 2, L: CLASP, hL: 'open', R: CLASP, hR: 'open', seed: 5 });
   }
