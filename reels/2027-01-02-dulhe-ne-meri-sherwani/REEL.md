@@ -2,7 +2,7 @@
 
 - **Date started:** 2027-01-02 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made, waiting for feedback
 
 ## Brief
 
@@ -73,6 +73,9 @@ Comment RENT 👇 Dost ko bhejo
   first scene.
 - New: `flowerStageBG` / `flowerStageLights`; cast `YASH_DU`, `ROHAN_DU`, `DOST_DU`, `BHAI_DU`.
 
+- Video 2: `output/2027-01-02-dulhe-ne-meri-sherwani-v2.mp4` (44.5 s), without the mic scene (storyboard row 10); voice
+  `output/male-dulha-take1-nomic.mp3` (the same take with that line cut out at its pauses). End card: Yash and Rohan only.
+
 ## Feedback
 
-(waiting)
+- 2027-01-02, Dhruvi, video 1: remove the scene from 34 s where the friends announce on the mic that the sherwani is Yash's -> video 2.

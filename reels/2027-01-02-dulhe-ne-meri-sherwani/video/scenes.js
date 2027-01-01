@@ -1,5 +1,5 @@
 // ===== Dulhe ne meri sherwani pehni thi 😳 (male: Yash, one voice) =====
-// Yash (YASH_DU), Rohan the groom (ROHAN_DU, red safa), friend with the mic (DOST_DU), Yash's brother (BHAI_DU), Mummy (MUMMY_LT).
+// Yash (YASH_DU), Rohan the groom (ROHAN_DU, red safa), Yash's brother (BHAI_DU), Mummy (MUMMY_LT).
 // No amounts except "plans ₹49 se shuru". App = "? ? ?" until the reveal (c15).
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
 const feet = sc => FLOOR + 40 - 372 * sc;
@@ -15,7 +15,7 @@ const LH = (L, h) => { const s = h / 365; return `<g transform="translate(0,${98
 const BG = (id, col, ros, x = 540) => `<rect width="${W}" height="${H}" fill="${col}"/>` + rosettes(id, x, 880, .15, ros);
 const G = (id, s) => `<g id="${id}">${s}</g>`;
 const EARH = [122, 127], UP = [118, 42], DOWN = [9, -14], PT = [80, -30], GIVE = [72, -14];
-const YA = YASH_DU, RO = ROHAN_DU, FR = DOST_DU, MU = MUMMY_LT, MCL = { L: CLASP, hL: 'open', R: CLASP, hR: 'open' };
+const YA = YASH_DU, RO = ROHAN_DU, MU = MUMMY_LT, MCL = { L: CLASP, hL: 'open', R: CLASP, hR: 'open' };
 const ROWS = [[YA.sher, '#CFE6F2', 'Sherwani 🤵'], [YA.navy, '#FBE3C0', 'Kurta set 💙']];
 const SH = 100, up = sc => feet(sc) - SH - 22; // feet on the stage
 const HI_W = t => [128, 52 + Math.sin(t * 9) * 16];
@@ -91,19 +91,11 @@ addScene('c10', 'c11', {
 });
 
 // ================= S11 Rohan freezes… then laughs out loud 😂 =================
-addScene('c11', 'c13', {
+addScene('c11', 'c15', {
   svg: flowerStageBG('s11b', 560, 940, SH) + stand('s11r', RO, 690, up(.77), .77) + stand('s11y', YA.kurta, 310, up(.78), .78) + EMO('s11e', 940, 620, '😂', 110) + EMO('s11f', 145, 470, '😂', 80) + flash('s11x'),
   html: LBL('c11', 'Rohan <span class="hl">RUK</span> gaya… 😶', 'c11+1.17', 325, 62) + LBL('c11+1.17', 'Phir zor se <span class="hl">HASA!</span> 😂', 'c12', 325, 62) + BUB(540, 325, 'c12', 'Meri <b>SHAADI</b> mein bhi tu hi chhaa gaya?! 😂', 46),
   noWm: true, cam: [1, 1.05], fy: 860, capY: 1320,
-  upd(t) { flowerStageLights('s11b', t); const q = t - T('c11'), L = q > 1.2, s = t > T('c12'); popIn('s11e', t, T('c11') + 1.4); popIn('s11f', t, T('c11') + 1.9); life('s11r', t, L ? { mouth: s ? talkMouth(t, t < T('c13') - .3) : 'big', brows: 'up', look: [-.6, 0], tilt: Math.sin(t * 11) * 8, lean: Math.sin(t * 11) * 2, L: s ? PT : [24, -60], hL: s ? 'point' : 'open', R: s ? DOWN : [24, -60], hR: 'open', seed: 11 } : { mouth: 'o', brows: 'up', look: [-.9, 0], tilt: 0, sway: 0, L: DOWN, R: DOWN, seed: 11 }); life('s11y', t, { mouth: L ? 'grin' : 'smirk', brows: 'up', look: [.8, 0], tilt: L ? Math.sin(t * 8) * 5 : 4, L: DOWN, hL: 'open', R: L ? UP : DOWN, hR: 'open', seed: 31 }); }
-});
-
-// ================= S13 the mic: "sherwani ka ASLI malik… YASH!" 🎤🎉 =================
-addScene('c13', 'c15', {
-  svg: flowerStageBG('s13b', 540, 1020, SH) + stand('s13r', RO, 880, up(.72), .72) + stand('s13y', YA.kurta, 580, up(.72), .72) + stand('s13f', FR, 265, up(.72), .72) + G('s13m', micSVG(.95)) + confettiSVG('s13c', 46) + flash('s13x'),
-  html: LBL('c13', 'Doston ne <span class="hl">MIC</span> uthaya! 🎤', 'c14', 325, 60) + BUB(540, 325, 'c14', 'Sherwani ka <b>ASLI malik…</b> 🥁', 56, 'c14+2.37') + LBL('c14+2.37', '<span class="hl">YASH!</span> 🎉', '', 318, 78),
-  noWm: true, cam: [1, 1.05], fy: 860, capY: 1320,
-  upd(t) { flowerStageLights('s13b', t); const w = T('c14') + 2.37, y = t > w; confettiFall('s13c', t, w, 46); flashAt('s13x', t, w, .6); const h = life('s13f', t, { mouth: y ? 'big' : talkMouth(t, true), brows: 'up', look: [.7, 0], tilt: Math.sin(t * 5) * 5, L: [30, 122], hL: 'fist', R: PT, hR: 'open', seed: 51 }); atHand('s13m', 's13f', h.hl, 4, 20, 16); life('s13y', t, { mouth: y ? 'big' : 'worry', brows: 'up', look: [y ? 0 : -.7, 0], tilt: Math.sin(t * (y ? 8 : 3)) * 4, L: y ? [128, 40] : DOWN, hL: 'open', R: y ? [128, 40] : DOWN, hR: 'open', seed: 31 }); life('s13r', t, { mouth: 'grin', brows: 'up', look: [-.7, 0], tilt: Math.sin(t * 6) * 5, L: PT, hL: 'open', R: DOWN, hR: 'open', seed: 11 }); }
+  upd(t) { flowerStageLights('s11b', t); const q = t - T('c11'), L = q > 1.2, s = t > T('c12'); popIn('s11e', t, T('c11') + 1.4); popIn('s11f', t, T('c11') + 1.9); life('s11r', t, L ? { mouth: s ? talkMouth(t, t < T('c15') - .3) : 'big', brows: 'up', look: [-.6, 0], tilt: Math.sin(t * 11) * 8, lean: Math.sin(t * 11) * 2, L: s ? PT : [24, -60], hL: s ? 'point' : 'open', R: s ? DOWN : [24, -60], hR: 'open', seed: 11 } : { mouth: 'o', brows: 'up', look: [-.9, 0], tilt: 0, sway: 0, L: DOWN, R: DOWN, seed: 11 }); life('s11y', t, { mouth: L ? 'grin' : 'smirk', brows: 'up', look: [.8, 0], tilt: L ? Math.sin(t * 8) * 5 : 4, L: DOWN, hL: 'open', R: L ? UP : DOWN, hR: 'open', seed: 31 }); }
 });
 
 // ================= S15 the reveal: "? ? ?" turns into Anokhi Reet =================
@@ -124,15 +116,15 @@ addScene('c16', 'c18', {
   upd(t) { tf($('s16r'), 690, 860, 1, t * 5); wornGridPose('s16a', 2); popIn('s16f', t, T('c17') + .1); life('s16k', t, { mouth: talkMouth(t, t < T('c18') - .2), brows: 'up', look: [.5, 0], tilt: Math.sin(t * 4) * 4, R: PT, hR: 'open', L: DOWN, hL: 'open', seed: 31 }); }
 });
 
-// ================= S18 end card: friend with the mic, Yash, Rohan; comment box types RENT =================
+// ================= S18 end card: Yash, Rohan; comment box types RENT =================
 addScene('c18', 9999, {
-  svg: BG('s18r', '#FBF1DC', '#F1E0BC') + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".5"/>` + stand('s18u', FR, 225, feet(.7), .7) + stand('s18k', YA.kurta, 540, feet(.7), .7) + stand('s18a', RO, 875, feet(.7), .7) + G('s18s', micSVG(.85)) + `<g transform="translate(540,470)"><g data-t="c18+0.1" data-k="pop">${commentBoxSVG('s18cb', 700)}</g></g>`,
+  svg: BG('s18r', '#FBF1DC', '#F1E0BC') + `<circle cx="540" cy="900" r="460" fill="url(#glow)" opacity=".5"/>` + stand('s18k', YA.kurta, 345, feet(.69), .69) + stand('s18a', RO, 740, feet(.69), .69) + `<g transform="translate(540,470)"><g data-t="c18+0.1" data-k="pop">${commentBoxSVG('s18cb', 700)}</g></g>`,
   html: LBL('c18', 'Comment karo <span class="hl">RENT</span> 👇', 'c19', 320, 56) + LBL('c19', 'Ye reel apne <span class="hl">DOST</span> ko bhejo! 😂', '', 320, 54) + `<img id="s18wm" style="position:absolute;left:440px;top:1700px;width:200px" src="">`,
   noWm: true, cam: [1, 1.03], fy: 860, capY: 1290,
   init() { $('s18wm').src = SEAL().replace('seal-on-maroon.svg', 'AnokhiReet_logo_maroon.svg'); },
   upd(t) {
     tf($('s18r'), 540, 880, 1, t * 6); const c = Object.assign({ brows: 'up' }, MCL);
-    const h = life('s18u', t, { brows: 'up', mouth: 'grin', look: [.4, 0], tilt: Math.sin(t * 2.4) * 3, L: [30, 122], hL: 'fist', R: DOWN, hR: 'open', seed: 51 }); atHand('s18s', 's18u', h.hl, 4, 20, 16); life('s18k', t, Object.assign({ mouth: talkMouth(t, t < VOICE_END), look: [0, 0], tilt: Math.sin(t * 2) * 3, seed: 31 }, c)); life('s18a', t, { brows: 'up', mouth: 'grin', look: [-.4, 0], tilt: Math.sin(t * 2.2) * 3, L: DOWN, hL: 'open', R: HI_W(t), hR: 'open', seed: 11 });
+    life('s18k', t, Object.assign({ mouth: talkMouth(t, t < VOICE_END), look: [0, 0], tilt: Math.sin(t * 2) * 3, seed: 31 }, c)); life('s18a', t, { brows: 'up', mouth: 'grin', look: [-.4, 0], tilt: Math.sin(t * 2.2) * 3, L: DOWN, hL: 'open', R: HI_W(t), hR: 'open', seed: 11 });
     commentType('s18cb', t, T('c18') + .5, 'RENT', 700, 7);
   }
 });
