@@ -2084,3 +2084,11 @@ const KAVYA_EX = { home: KAVYA_BW, cool: Object.assign({}, KAVYA_BW, { shades: t
   coral: dress(KAVYA_BW_BASE, LEH_LOOK_DB({ c: '#F0705E', d: '#CE5444', dupatta: '#FFE0B8' }, C.gold)) };
 const RIDDHI_EX = dress({ hairStyle: 'bob', glasses: true, skin: '#E6B690', skin2: '#CE9C76', hair: '#7A4A2B' }, { top: '#8E7CC3', topD: '#7162A4', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
 const SIS_EX = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#CE966C', skin2: '#B47E56', hair: '#1A120D' }, Object.assign({ embroidery: true }, LEH_LOOK_DB(MINT_EX, '#C9CED6')));
+// Blouse fit nahi hua (2027-01-02): Isha (ISHA_FT.home white tee and jeans, .peach the lehenga that fits, .mag the old magenta one), Mummy (MUMMY_LT),
+// relatives (GUESTS_BB).
+const PEACH_FT = { c: '#F6B08E', d: '#DC8F6B', b: C.gold, dupatta: '#FDE6CF' }, MAG_FT = { c: '#B0307A', d: '#8A235E', b: C.gold, dupatta: '#F2C14E' };
+const ISHA_FT_B = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#E0AC84', skin2: '#C8916A', hair: '#1C130E' };
+const ISHA_FT = { home: dress(ISHA_FT_B, { top: '#F5F1EA', topD: '#D9D2C6', jhumka: false, bangles: false, pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  peach: dress(ISHA_FT_B, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(PEACH_FT, C.gold))),
+  mag: dress(ISHA_FT_B, LEH_LOOK_DB(MAG_FT, C.gold)), blue: dress(ISHA_FT_B, LEH_LOOK_DB({ c: '#2F4BA8', d: '#22387F', dupatta: '#CFE0FF' }, '#DDE2EA')),
+  green: dress(ISHA_FT_B, LEH_LOOK_DB({ c: '#1F8A5B', d: '#166A45', dupatta: '#F2C14E' }, C.gold)) };

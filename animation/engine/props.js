@@ -5412,3 +5412,15 @@ function eyesCoverSVG(id, o, x, y, sc) {
   return `<g transform="translate(${x},${y}) scale(${sc})"><g id="${id}-c">${A(40, -362, 8)}</g><g id="${id}-k" opacity="0">${A(72, -296, 14)}</g></g>`;
 }
 function eyesCover(id, peek) { op($(id + '-c'), peek ? 0 : 1); op($(id + '-k'), peek ? 1 : 0); }
+// ===== Blouse fit nahi hua (2027-01-02) =====
+// stuckBlouseSVG(o, col, dark): arms straight up, trapped in a tight blouse stuck on the forehead, hands poking out of the sleeves. In person
+// coordinates: draw it inside the same translate/scale as a standing person (stuckBlouseAt does that) and hide their own arms.
+function stuckBlouseSVG(o, col, dark) {
+  const arm = k => { const d = `M${k * 98},-222 L${k * 146},-330 L${k * 128},-470`; return `<path d="${d}" fill="none" stroke="${OL}" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${o.skin}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path d="M${k * 98},-222 L${k * 128},-290" stroke="${OL}" stroke-width="58" stroke-linecap="round"/><path d="M${k * 98},-222 L${k * 128},-290" stroke="${o.top}" stroke-width="46" stroke-linecap="round"/>`; };
+  const hand = k => `<g transform="translate(${k * 104},-668) rotate(${k * 10})">` + [-20, -7, 7, 20].map((f, i) => `<rect x="${f - 8}" y="${[-44, -52, -52, -42][i]}" width="16" height="48" rx="8" fill="${o.skin}" stroke="${OL}" stroke-width="4"/>`).join('') + `<rect x="-29" y="-18" width="58" height="50" rx="22" fill="${o.skin}" stroke="${OL}" stroke-width="4"/><path d="M-25,-11 H25" stroke="${o.skin}" stroke-width="8"/></g>`;
+  return arm(-1) + arm(1) + hand(-1) + hand(1) +
+    `<path d="M-148,-432 Q0,-408 148,-432 L158,-560 L150,-648 L62,-648 Q50,-596 0,-592 Q-50,-596 -62,-648 L-150,-648 L-158,-560 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>` +
+    `<path d="M-147,-446 Q0,-422 147,-446" fill="none" stroke="${C.gold}" stroke-width="13"/><path d="M-148,-634 H-66 M66,-634 H148" stroke="${C.gold}" stroke-width="11"/><path d="M-120,-470 q20,-40 6,-86 M120,-470 q-20,-40 -6,-86 M-56,-456 q10,-30 0,-64 M56,-456 q-10,-30 0,-64" fill="none" stroke="${dark}" stroke-width="6" stroke-linecap="round"/>` +
+    [[-40, -540], [0, -520], [40, -540], [-84, -580], [84, -580]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${C.gold}"/>`).join('');
+}
+function stuckBlouseAt(id, o, col, dark, x, y, sc) { return `<g transform="translate(${x},${y}) scale(${sc})"><g id="${id}">${stuckBlouseSVG(o, col, dark)}</g></g>`; }

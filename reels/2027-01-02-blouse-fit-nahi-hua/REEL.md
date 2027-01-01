@@ -2,7 +2,7 @@
 
 - **Date started:** 2027-01-02 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for a yes
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -22,7 +22,7 @@
 - **To check:** that a next-morning trial and same-day rent are realistic.
 - `2026-11-24-kal-pakka` also has a late darzi (his phone is off, a sister's wedding in 6 hours); here the joke is the tight blouse and the old lehenga gets listed.
 
-## Script and storyboard (waiting for a yes)
+## Script and storyboard (approved: Dhruvi, 2027-01-02)
 
 Script: [script.txt](script.txt)
 
@@ -62,6 +62,16 @@ Comment RENT 👇 Us dost ko bhejo jiska darzi bhi aisa hai
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; app photos show the outfit being worn.
+
+## Voice
+
+- 2027-01-02: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-blouse-take1-tight.mp3` (43 s).
+
+## Video
+
+- Video 1: `output/2027-01-02-blouse-fit-nahi-hua.mp4` (45 s), scenes as in the storyboard; the wink has its own close scene, and the old lehenga is two scenes
+  (blouse fixed, then listed).
+- New: `stuckBlouseSVG` / `stuckBlouseAt`; cast `ISHA_FT`.
 
 ## Feedback
 

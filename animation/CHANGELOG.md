@@ -8,6 +8,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-02: Blouse fit nahi hua
+
+- **Stuck blouse:** `stuckBlouseAt(id, look, colour, dark, x, y, scale)`: arms straight up, trapped in a tight blouse on the forehead, hands
+  poking out of the sleeves. Draw it over a standing person in the same place, hide their own arms, and wiggle both together.
+- Learned: a person taller than scale .87 in a scene with a label touches the label when the camera zooms in.
+
 ## 2027-01-02: Gaon ki aunties ka scanner, Bhabhi ke video mein mera lehenga, Ex ki shaadi mera lehenga
 
 - **Village:** `villageCourtyardBG(id, {night})`: mud house with a thatched roof, neem tree, marigold toran. `sitSaree(look)` seats anyone in a
