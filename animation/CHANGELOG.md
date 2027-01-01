@@ -8,6 +8,11 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-01: Sunday teen function, round 1
+
+- props: `venueShopsScreen` (app map: a rental shop card next to each venue); `trialBackSVG` + `trialFrontSVG` + `trialOpen` (trial-room
+  cubicle, curtains open on a new look).
+
 ## 2026-12-31: Sunday ko 3 functions
 
 - props: `dressingCarSVG` + `carCurtain` (a big car with a curtained back window; outfits hang inside), `dayPlannerSVG` (one day with
