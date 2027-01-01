@@ -2024,3 +2024,10 @@ const MEERA_TF = {
 };
 const DISHA_TF_B = { hairStyle: 'pony', earrings: true, necklace: true, bangles: true, skin: '#D3A07A', skin2: '#BE8862', hair: '#2A1A12' };
 const DISHA_TF_WORN = [ORANGE_LEH, EMERALD_LEH_HB, NAVY_LEH_U].map(L => dress(DISHA_TF_B, Object.assign({ embroidery: true }, LEH_LOOK_DB(L, C.gold))));
+// Bartan-wali lehenga (2027-01-01): Kavya (mustard kurti; KAVYA_BW_WORN = in her peach / emerald lehenga, for the listing), Mummy
+// (MUMMY_SC, green), the bartan-wali aunty (AUNTY_BW: orange saree, warm; bartanBasketSVG on her head).
+const KAVYA_BW_BASE = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#DDA67E', skin2: '#C48B64', hair: '#1C130E' };
+const KAVYA_BW = dress(KAVYA_BW_BASE, { top: '#E3A92B', topD: '#C48C18', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const PEACH_BW = { c: '#F6A98C', d: '#DB8768', b: C.gold, dupatta: '#FBE0C8' }, EMERALD_BW = { c: '#1F8A5B', d: '#166A45', b: C.gold, dupatta: '#F2C14E' };
+const KAVYA_BW_WORN = [PEACH_BW, EMERALD_BW].map(L => dress(KAVYA_BW_BASE, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(L, C.gold))));
+const AUNTY_BW = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, skin: '#C58E66', skin2: '#AB7650', hair: '#3A302C' }, LEH_LOOK_DB({ c: '#E8622A', d: '#BE4818', dupatta: '#F0619A' }, C.gold));

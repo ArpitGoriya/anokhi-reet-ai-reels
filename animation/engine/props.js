@@ -5319,3 +5319,25 @@ function trialFrontSVG(id, x, top, w = 420, col = C.red, dark = '#6E0A0C') {
   return pan(-1) + pan(1) + `<rect x="${x - w / 2 - 24}" y="${top - 16}" width="${w + 48}" height="28" rx="14" fill="${C.goldTan}" stroke="${OL}" stroke-width="5"/>`;
 }
 function trialOpen(id, x, w, k) { const q = lerp(1, .2, k); tf($(id + '-L'), 0, 0, q, 0, x - w / 2, 0, 1); tf($(id + '-R'), 0, 0, q, 0, x + w / 2, 0, 1); }
+// ===== Bartan-wali lehenga (2027-01-01) =====
+// steelDabbaSVG(): a shiny steel dabba with a lid, 130 x 130, centred on (0,0). bartanBasketSVG(): a cane basket full of steel
+// utensils, 340 wide, bottom centre on (0,0) (on a head or on the floor). featherDusterSVG(): a duster, grip at (0,0), feathers up.
+// frontDoorBG(id): a home entrance, open door on the right (x 640-1060) with the lane outside, a marigold toran and a mat.
+function steelDabbaSVG() {
+  return `<path d="M-60,-34 V52 Q-60,68 0,68 Q60,68 60,52 V-34 Z" fill="#C9D0D9" stroke="${OL}" stroke-width="5"/><path d="M-66,-36 Q-66,-52 0,-52 Q66,-52 66,-36 V-22 Q0,-8 -66,-22 Z" fill="#E4E9EF" stroke="${OL}" stroke-width="5"/><path d="M-14,-52 Q0,-74 14,-52" fill="none" stroke="${OL}" stroke-width="8"/><path d="M-40,-6 V48" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M34,0 V46" stroke="#9AA3B0" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
+}
+function bartanBasketSVG() {
+  const st = '#C9D0D9', hi = '#EEF2F6';
+  return `<circle cx="-78" cy="-128" r="62" fill="${hi}" stroke="${OL}" stroke-width="5"/><circle cx="-78" cy="-128" r="42" fill="none" stroke="#A9B2BE" stroke-width="5"/><circle cx="88" cy="-122" r="54" fill="${hi}" stroke="${OL}" stroke-width="5"/><circle cx="88" cy="-122" r="36" fill="none" stroke="#A9B2BE" stroke-width="5"/>` +
+    `<path d="M-46,-196 H46 V-80 H-46 Z" fill="${st}" stroke="${OL}" stroke-width="5"/><path d="M-54,-206 H54 V-186 H-54 Z" fill="${hi}" stroke="${OL}" stroke-width="5"/><path d="M-26,-176 V-100" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M118,-176 l34,0 l-6,84 h-22 Z" fill="${st}" stroke="${OL}" stroke-width="5"/><path d="M-148,-168 l30,0 l-4,76 h-22 Z" fill="${st}" stroke="${OL}" stroke-width="5"/>` +
+    `<path d="M-168,-92 H168 L128,-4 Q0,10 -128,-4 Z" fill="#D9A860" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-158,-66 H158 M-148,-38 H148" stroke="#A87A3A" stroke-width="6"/>` + [-110, -66, -22, 22, 66, 110].map(x => `<path d="M${x},-90 L${x * .8},-4" stroke="#A87A3A" stroke-width="5"/>`).join('') + `<rect x="-178" y="-106" width="356" height="24" rx="12" fill="#E8BE7A" stroke="${OL}" stroke-width="5"/>`;
+}
+function featherDusterSVG() {
+  return `<path d="M0,40 V-90" stroke="${OL}" stroke-width="18" stroke-linecap="round"/><path d="M0,40 V-90" stroke="#8C5F3C" stroke-width="10" stroke-linecap="round"/>` + [[-62, '#F0619A'], [62, '#9B7BD0'], [-40, '#F2C14E'], [40, '#2F9E9A'], [-20, '#F28C28'], [20, '#F0619A'], [0, '#F2C14E']].map(([r, c]) => `<path d="M0,-84 Q-34,-150 0,-232 Q34,-150 0,-84 Z" transform="rotate(${r},0,-84)" fill="${c}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`).join('') + `<rect x="-13" y="-98" width="26" height="26" rx="8" fill="#8C5F3C" stroke="${OL}" stroke-width="4"/>`;
+}
+function frontDoorBG(id) {
+  const x = 640, w = 420, y = 430;
+  return wallSVG(C.wall, C.wallLow) + floorSVG('#A47648') + `<rect x="${x - 26}" y="${y - 26}" width="${w + 52}" height="${FLOOR - y + 26}" fill="#8C5F3C" stroke="${OL}" stroke-width="${OW}"/><clipPath id="${id}-dc"><rect x="${x}" y="${y}" width="${w}" height="${FLOOR - y}"/></clipPath><g clip-path="url(#${id}-dc)"><rect x="${x}" y="${y}" width="${w}" height="${FLOOR - y}" fill="#CFE6EE"/>` +
+    `<rect x="${x + 20}" y="600" width="180" height="600" fill="#F2D27A" stroke="${OL}" stroke-width="4"/><rect x="${x + 60}" y="660" width="90" height="100" rx="8" fill="#9FC3D6" stroke="${OL}" stroke-width="4"/><rect x="${x + 200}" y="540" width="240" height="660" fill="#F3B6C8" stroke="${OL}" stroke-width="4"/><rect x="${x + 260}" y="610" width="100" height="110" rx="8" fill="#9FC3D6" stroke="${OL}" stroke-width="4"/><rect x="${x}" y="${FLOOR - 90}" width="${w}" height="90" fill="#C9BBA6" stroke="${OL}" stroke-width="4"/></g><rect x="${x}" y="${y}" width="${w}" height="${FLOOR - y}" fill="none" stroke="${OL}" stroke-width="5"/>` +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<circle cx="${x + 12 + i * 44}" cy="${y + 8 + (i % 2) * 14}" r="20" fill="${i % 2 ? C.marigold2 : C.marigold}" stroke="${OL}" stroke-width="3"/>`).join('');
+}

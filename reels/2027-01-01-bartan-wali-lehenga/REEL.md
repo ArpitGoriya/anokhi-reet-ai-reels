@@ -2,7 +2,7 @@
 
 - **Date started:** 2027-01-01 (to post on 1 January, or in the first week)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for a yes
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -22,7 +22,7 @@
 - **Hook line first:** the voice opens with the doorstep moment, then goes back to the morning.
 - "Mummy boli" / "aunty boli" (one voice reads everyone).
 
-## Script and storyboard (waiting for a yes)
+## Script and storyboard (approved: Dhruvi, 2027-01-01)
 
 Script: [script.txt](script.txt)
 
@@ -63,6 +63,15 @@ Comment RENT 👇 Mummy ko bhejo 😂
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; app photos show the outfit being worn.
+
+## Voice
+
+- 2027-01-01: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-bartan-take1-tight.mp3` (54 s).
+
+## Video
+
+- Video 1: `output/2027-01-01-bartan-wali-lehenga.mp4` (55.8 s), scenes as in the storyboard.
+- New: `steelDabbaSVG`, `bartanBasketSVG`, `featherDusterSVG`, `frontDoorBG`; cast `KAVYA_BW`, `KAVYA_BW_WORN`, `AUNTY_BW`.
 
 ## Feedback
 

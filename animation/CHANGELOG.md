@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-01: Mummy mera lehenga bartan-wali ko de rahi thi
+
+- props: `bartanBasketSVG` (cane basket of steel utensils, on a head or the floor), `steelDabbaSVG`, `featherDusterSVG`, `frontDoorBG`
+  (home entrance, open door with the lane outside).
+- acting: two-prop double take (look left, look right, head tilt follows) for "dabba… lehenga…".
+- cast: `KAVYA_BW` (+ `_WORN`), `AUNTY_BW`.
+
 ## 2027-01-01: Sunday teen function, round 1
 
 - props: `venueShopsScreen` (app map: a rental shop card next to each venue); `trialBackSVG` + `trialFrontSVG` + `trialOpen` (trial-room
