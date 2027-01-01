@@ -1,4 +1,4 @@
-// ===== Sasural mein almari SIRF EK… outfits 40 😱 (female: Nisha, one voice) =====
+// ===== Sasural mein almari SIRF EK… outfits 20 😱 (female: Nisha, one voice) =====
 // Nisha (NISHA_EA), Karan (KARAN_HN), Saas (SAAS_EA, warm and funny). No rupee amounts except "plans ₹49 se shuru".
 // App = "? ? ?" until the reveal (c13).
 function atHand(pid, who, h, dx = 0, dy = 0, r = 0, sc = 1) { const p = toScene(who, h); tf($(pid), p[0] + dx, p[1] + dy, sc, r); }
@@ -28,7 +28,7 @@ const GRN = id => BG(id, '#E3F0E4', '#BFDCC2', 690);
 // ================= S1 hook: ONE small almari, six suitcases up to the ceiling 😱 =================
 addScene(0, 'c2', {
   svg: HOME('s1h', { noPlant: true }) + `<g transform="translate(545,${FLOOR + 20}) scale(.86)">${smallAlmariSVG('s1a', STUFF)}</g>` + BAGC.map((c, i) => `<g transform="translate(${872 + (i % 2 ? 9 : -8)},${FLOOR + 40 - i * 122})"><g id="s1b${i}">${lyingSuitcaseSVG(c, 300 - i * 6)}</g></g>`).join('') + stand('s1n', NI, 200, feet(.8), .8) + EMO('s1e', 372, 560, '😱', 84),
-  html: `<div class="title" style="top:326px;font-size:54px" data-t="-1">Sasural mein almari <span class="g">SIRF EK…</span><br>outfits <span class="g">40</span> 😱</div>`,
+  html: `<div class="title" style="top:326px;font-size:54px" data-t="-1">Sasural mein almari <span class="g">SIRF EK…</span><br>outfits <span class="g">20</span> 😱</div>`,
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1310,
   upd(t) { almariDoors('s1a', 0); popIn('s1e', t, 1.8); for (let i = 0; i < 6; i++) { const k = P(t, -.3 + i * .28, .4, E.back); tf($('s1b' + i), 0, lerp(-700, 0, k) + Math.sin(t * 5 + i) * i * .6, 1); op($('s1b' + i), k > 0 ? 1 : 0); } life('s1n', t, { mouth: t > 1.8 ? 'big' : talkMouth(t, true), brows: 'worry', look: [.8, 0], tilt: Math.sin(t * 4) * 4, L: [60, 118], hL: 'open', R: [60, 118], hR: 'open', seed: 9 }); }
 });
@@ -36,7 +36,7 @@ addScene(0, 'c2', {
 // ================= S2 suitcases pop open, lehengas spring out 🎉 =================
 addScene('c2', 'c3', {
   svg: BG('s2r', '#FCE9C8', '#EFCB8B') + `<rect y="${FLOOR}" width="${W}" height="${H}" fill="#E7CFA0"/>` + [0, 1, 2].map(i => `<g transform="translate(${470 + i * 232},${FLOOR + 10 + (i % 2) * 30}) scale(.84)">${lyingSuitcaseSVG(BAGC[i * 2 + 1], 262)}</g><g transform="translate(${470 + i * 232},${FLOOR - 92 + (i % 2) * 30}) scale(.84)">${openSuitcaseSVG('s2s' + i, BAGC[i * 2], `<g transform="translate(-52,12) rotate(-7)">${HL(i * 2 + 1, 300)}</g><g transform="translate(40,-10) rotate(7)">${HL(i * 2, 320)}</g>`)}</g>`).join('') + stand('s2n', NI, 185, feet(.78), .78) + sparks([[420, 560], [700, 500], [960, 560]], 'c2+1.3'),
-  html: LBL('c2', '<span class="hl">6</span> SUITCASE 🧳', 'c2+2.45', 335, 64) + LBL('c2+2.45', '<span class="hl">40 OUTFITS!</span> 😅', '', 335, 68),
+  html: LBL('c2', '<span class="hl">6</span> SUITCASE 🧳', 'c2+2.69', 335, 64) + LBL('c2+2.69', '<span class="hl">20 OUTFITS!</span> 😅', '', 335, 68),
   noWm: true, cam: [1, 1.05], fy: 880, capY: 1320,
   upd(t) { const q = t - T('c2'); [0, 1, 2].forEach(i => suitcasePop('s2s' + i, E.back(clamp((q - .7 - i * .4) / .45)), 400 + i % 2 * 30, Math.sin(t * 6 + i) * 3)); life('s2n', t, { mouth: talkMouth(t, t < T('c3') - .3), brows: 'up', look: [.8, 0], tilt: Math.sin(t * 4) * 5, R: PT, hR: 'open', L: DOWN, seed: 9 }); }
 });
@@ -44,18 +44,18 @@ addScene('c2', 'c3', {
 // ================= S3 Karan and his three tiny shirts 🥲 =================
 addScene('c3', 'c4', {
   svg: HOME('s3h', { noPlant: true }) + stand('s3k', KA, 285, feet(.88), .88) + G('s3s', shirts('s3sh')) + stand('s3n', NI, 900, feet(.8), .8),
-  html: LBL('c3', 'Karan ki <span class="hl">3 SHIRTS</span> 👔', 'c3+2.5', 335, 62) + BUB(540, 335, 'c3+2.5', 'Thodi <b>JAGAH</b> chhod dena 🥲', 58),
+  html: LBL('c3', 'Karan ki <span class="hl">3 SHIRTS</span> 👔', 'c3+2.75', 335, 62) + BUB(540, 335, 'c3+2.75', 'Thodi <b>JAGAH</b> chhod dena 🥲', 58),
   noWm: true, cam: [1, 1.05], fy: 880, capY: 1310,
-  upd(t) { const k = life('s3k', t, { mouth: talkMouth(t, t > T('c3') + .7 && t < T('c4') - .3), brows: 'worry', look: [.7, 0], tilt: Math.sin(t * 3) * 4, R: [66, 8], hR: 'fist', L: DOWN, hL: 'open', seed: 17 }); atHand('s3s', 's3k', k.hr, 8, 6, Math.sin(t * 3) * 3, .95); life('s3n', t, Object.assign({ mouth: t > T('c3') + 2.5 ? 'worry' : 'smile', brows: 'up', look: [-.8, 0], tilt: -4, seed: 9 }, MCL)); }
+  upd(t) { const k = life('s3k', t, { mouth: talkMouth(t, t > T('c3') + .7 && t < T('c4') - .3), brows: 'worry', look: [.7, 0], tilt: Math.sin(t * 3) * 4, R: [66, 8], hR: 'fist', L: DOWN, hL: 'open', seed: 17 }); atHand('s3s', 's3k', k.hr, 8, 6, Math.sin(t * 3) * 3, .95); life('s3n', t, Object.assign({ mouth: t > T('c3') + 2.75 ? 'worry' : 'smile', brows: 'up', look: [-.8, 0], tilt: -4, seed: 9 }, MCL)); }
 });
 
 // ================= S4 Nisha pushes the door shut… it bursts open 💥 =================
 addScene('c4', 'c5', {
   svg: HOME('s4h', { noPlant: true }) + `<g transform="translate(715,${FLOOR + 20}) scale(1.16)"><g id="s4w">${smallAlmariSVG('s4a', STUFF)}</g></g>` + [0, 1, 2, 3].map(i => `<g id="s4f${i}" opacity="0">${HL(i, 210)}</g>`).join('') + stand('s4n', NI, 290, feet(.82), .82) + EMO('s4e', 715, 800, '💥', 250) + flash('s4x'),
-  html: LBL('c4', 'Lehenge <span class="hl">THOONSO!</span> 😤', 'c4+2.5', 335, 62) + LBL('c4+2.5', 'Band hi <span class="hl">NAHI</span> hua! 😵', '', 335, 62),
+  html: LBL('c4', 'Lehenge <span class="hl">THOONSO!</span> 😤', 'c4+2.8', 335, 62) + LBL('c4+2.8', 'Band hi <span class="hl">NAHI</span> hua! 😵', '', 335, 62),
   noWm: true, cam: [1, 1.05], fy: 880, capY: 1310,
   upd(t) {
-    const q = t - T('c4'), B = 2.5, b = q > B, sh = !b && q > .6 ? Math.sin(t * 40) * 4 : 0; almariDoors('s4a', b ? E.back(clamp((q - B) / .3)) : lerp(1, .32, E.out(clamp(q / .9))) + (q > .9 ? Math.abs(Math.sin(q * 7)) * .14 : 0)); tf($('s4w'), sh, 0);
+    const q = t - T('c4'), B = 2.8, b = q > B, sh = !b && q > .6 ? Math.sin(t * 40) * 4 : 0; almariDoors('s4a', b ? E.back(clamp((q - B) / .3)) : lerp(1, .32, E.out(clamp(q / .9))) + (q > .9 ? Math.abs(Math.sin(q * 7)) * .14 : 0)); tf($('s4w'), sh, 0);
     op($('s4e'), b && q < B + .5 ? 1 : 0); tf($('s4e'), 0, 0, .6 + clamp((q - B) / .3) * .6); flashAt('s4x', t, T('c4') + B, .7);
     [0, 1, 2, 3].forEach(i => { const u = clamp((q - B - i * .05) / .9); op($('s4f' + i), u > 0 ? 1 : 0); tf($('s4f' + i), lerp(715, [330, 560, 850, 980][i], u), lerp(700, 985 - (i % 2) * 20, u) - Math.sin(u * Math.PI) * 260, 1, [-40, -14, 16, 34][i] * u); });
     life('s4n', t, { mouth: b ? 'o' : 'worry', brows: b ? 'worry' : 'angry', look: [.8, 0], tilt: b ? -8 : 6, lean: b ? -8 : 9, R: b ? UP : [88, -4], hR: 'open', L: b ? UP : [20, 40], hL: 'open', seed: 9 }); tf($('s4nw'), b ? lerp(40, -60, E.out(clamp((q - B) / .3))) : 40 + sh, 0);
@@ -65,7 +65,7 @@ addScene('c4', 'c5', {
 // ================= S5 Saas, laughing: "Bahu, ye ALMARI hai ya GODOWN? 😂" =================
 addScene('c5', 'c6', {
   svg: HOME('s5h', { noPlant: true }) + `<g transform="translate(540,${FLOOR + 10}) scale(.98)">${smallAlmariSVG('s5a', STUFF)}</g>` + stand('s5n', NI, 215, feet(.8), .8) + stand('s5s', SA, 840, feet(.84), .84) + EMO('s5e', 1000, 560, '😂', 84),
-  html: LBL('c5', 'Tabhi <span class="hl">SAAS</span> aayi… 👀', 'c5+1.1', 335, 60) + BUB(540, 335, 'c5+1.1', 'Bahu, ye <b>ALMARI</b> hai ya <b>GODOWN?</b> 😂', 50),
+  html: LBL('c5', 'Tabhi <span class="hl">SAAS</span> aayi… 👀', 'c5+1.36', 335, 60) + BUB(540, 335, 'c5+1.36', 'Bahu, ye <b>ALMARI</b> hai ya <b>GODOWN?</b> 😂', 50),
   noWm: true, cam: [1, 1.05], fy: 880, capY: 1310,
   upd(t) { const q = t - T('c5'), s = q > 1; almariDoors('s5a', 1); popIn('s5e', t, T('c5') + 1.3); tf($('s5sw'), lerp(300, 0, E.out(clamp(q / .6))), 0); life('s5s', t, { mouth: s ? talkMouth(t, t < T('c6') - .3) : 'grin', brows: 'up', look: [-.7, 0], tilt: Math.sin(t * 7) * 5, L: PT, hL: 'open', R: CLASP, hR: 'open', seed: 43 }); life('s5n', t, Object.assign({ mouth: 'grin', brows: 'worry', look: [.7, 0], tilt: 5, seed: 9 }, MCL)); }
 });
@@ -77,12 +77,12 @@ addScene('c6', 'c7', {
   upd(t) { tf($('s6r'), 540, 880, 1, t * 6); commentChips('s6c', 3, t, T('c6') + .2, .5, -60, 1080); life('s6n', t, { mouth: talkMouth(t, t < T('c7') - .3), brows: 'up', look: [.3, 0], L: DOWN, R: [110, -100], hR: 'point', seed: 9 }); }
 });
 
-// ================= S7 she counts: 40 mein se 25, sirf 1 BAAR 😳 =================
+// ================= S7 she counts: 20 mein se 15, sirf 1 BAAR 😳 =================
 addScene('c7', 'c8', {
   svg: HOME('s7h', { noPlant: true }) + `<g transform="translate(725,${FLOOR + 10}) scale(.94)">${taggedAlmariSVG('s7a', [0, 1, 2, 3, 4, 5].map(i => HL(i, 200)), Array(6).fill('1 BAAR'))}</g>` + stand('s7n', NI, 205, feet(.8), .8) + EMO('s7e', 368, 555, '😳', 76),
-  html: LBL('c7', 'Maine <span class="hl">GINA…</span> ☝️', 'c7+1', 335, 64) + LBL('c7+1', '40 mein se <span class="hl">25…</span> 😳', 'c7+3.2', 335, 64) + LBL('c7+3.2', 'Sirf <span class="hl">EK BAAR</span> pehne!', '', 335, 62),
+  html: LBL('c7', 'Maine <span class="hl">GINA…</span> ☝️', 'c7+1.33', 335, 64) + LBL('c7+1.33', '20 mein se <span class="hl">15…</span> 😳', 'c7+3.45', 335, 64) + LBL('c7+3.45', 'Sirf <span class="hl">EK BAAR</span> pehne!', '', 335, 62),
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1310,
-  upd(t) { popIn('s7e', t, T('c7') + 3.2); for (let i = 0; i < 6; i++) popIn('s7a-g' + i, t, T('c7') + 1 + i * .36); life('s7n', t, { mouth: t > T('c7') + 3.2 ? 'o' : talkMouth(t, true), brows: t > T('c7') + 2.2 ? 'worry' : 'up', look: [.8, 0], tilt: Math.sin(t * 4) * 4, R: [80, -30 + Math.sin(t * 6) * 14], hR: 'point', L: DOWN, seed: 9 }); }
+  upd(t) { popIn('s7e', t, T('c7') + 3.45); for (let i = 0; i < 6; i++) popIn('s7a-g' + i, t, T('c7') + 1.33 + i * .36); life('s7n', t, { mouth: t > T('c7') + 3.45 ? 'o' : talkMouth(t, true), brows: t > T('c7') + 2.2 ? 'worry' : 'up', look: [.8, 0], tilt: Math.sin(t * 4) * 4, R: [80, -30 + Math.sin(t * 6) * 14], hR: 'point', L: DOWN, seed: 9 }); }
 });
 
 // ================= S8 the app "? ? ?": all listed, in her own photos =================
@@ -95,16 +95,16 @@ addScene('c8', 'c9', {
 // ================= S9 + S10 the almari has space ✨, Karan hangs his three shirts 😎 =================
 const NEAT = k => `<g transform="translate(-112,-488)">${HL(3, 215)}</g>` + SHIRTC.map((c, i) => `<g transform="translate(${-36 + i * 62},-488)"><g id="${k}h${i}" opacity="0"><g transform="scale(.8)">${tinyShirtSVG(c)}</g></g></g>`).join('') + [0, 1, 2].map(i => `<g transform="translate(-62,${-62 - i * 48}) scale(.82)">${foldedSareeSVG(['#F0619A', '#1F8A5B', '#F0A93B'][i])}</g>`).join('');
 addScene('c9', 'c10', {
-  svg: HOME('s9h', { noPlant: true }) + `<g transform="translate(700,${FLOOR + 20}) scale(1.16)">${smallAlmariSVG('s9a', NEAT('s9'))}</g>` + stand('s9n', NI, 240, feet(.84), .84) + sparks([[500, 560], [900, 560], [780, 900], [600, 760]], 'c9+1.5'),
-  html: LBL('c9', 'Outfits gaye <span class="hl">RENT</span> pe… 🛍️', 'c9+1.5', 335, 60) + LBL('c9+1.5', '<span class="hl">JAGAH</span> ho gayi! ✨', '', 335, 66),
+  svg: HOME('s9h', { noPlant: true }) + `<g transform="translate(700,${FLOOR + 20}) scale(1.16)">${smallAlmariSVG('s9a', NEAT('s9'))}</g>` + stand('s9n', NI, 240, feet(.84), .84) + sparks([[500, 560], [900, 560], [780, 900], [600, 760]], 'c9+1.96'),
+  html: LBL('c9', 'Outfits gaye <span class="hl">RENT</span> pe… 🛍️', 'c9+1.96', 335, 60) + LBL('c9+1.96', '<span class="hl">JAGAH</span> ho gayi! ✨', '', 335, 66),
   noWm: true, cam: [1, 1.04], fy: 880, capY: 1310,
-  upd(t) { almariDoors('s9a', E.out(clamp((t - T('c9') - .2) / .5))); life('s9n', t, { mouth: t > T('c9') + 1.5 ? 'big' : talkMouth(t, true), brows: 'up', look: [.7, 0], tilt: Math.sin(t * 4) * 5, R: t > T('c9') + 1.5 ? UP : PT, hR: 'open', L: t > T('c9') + 1.5 ? UP : DOWN, hL: 'open', seed: 9 }); }
+  upd(t) { almariDoors('s9a', E.out(clamp((t - T('c9') - .2) / .5))); life('s9n', t, { mouth: t > T('c9') + 1.96 ? 'big' : talkMouth(t, true), brows: 'up', look: [.7, 0], tilt: Math.sin(t * 4) * 5, R: t > T('c9') + 1.96 ? UP : PT, hR: 'open', L: t > T('c9') + 1.96 ? UP : DOWN, hL: 'open', seed: 9 }); }
 });
 addScene('c10', 'c11', {
   svg: HOME('s10h', { noPlant: true }) + `<g transform="translate(560,${FLOOR + 20}) scale(1.1)">${smallAlmariSVG('s10a', NEAT('s10'))}</g>` + stand('s10k', KA, 205, feet(.84), .84) + stand('s10n', NI, 905, feet(.76), .76) + EMO('s10e', 372, 545, '😎', 80),
-  html: BUB(540, 335, 'c10+0.5', '<b>DEKHA?</b> 😎', 68, 'c10+1.4') + BUB(540, 335, 'c10+1.4', 'Meri <b>3 SHIRTS</b> ko bhi jagah! 👔', 54),
+  html: BUB(540, 335, 'c10+0.83', '<b>DEKHA?</b> 😎', 68, 'c10+1.4') + BUB(540, 335, 'c10+1.4', 'Meri <b>3 SHIRTS</b> ko bhi jagah! 👔', 54),
   noWm: true, cam: [1, 1.05], fy: 880, capY: 1310,
-  upd(t) { almariDoors('s10a', 1); [0, 1, 2].forEach(i => popIn('s10h' + i, t, T('c10') + .5 + i * .4)); popIn('s10e', t, T('c10') + 1.5); life('s10k', t, { mouth: talkMouth(t, t > T('c10') + .5 && t < T('c11') - .3), brows: 'up', look: [.5, 0], tilt: Math.sin(t * 4) * 5, R: [72, 20], hR: 'open', L: [70, -120], hL: 'fist', seed: 17 }); life('s10n', t, Object.assign({ mouth: 'grin', brows: 'up', look: [-.6, 0], tilt: Math.sin(t * 5) * 4, seed: 9 }, MCL)); }
+  upd(t) { almariDoors('s10a', 1); [0, 1, 2].forEach(i => popIn('s10h' + i, t, T('c10') + .83 + i * .4)); popIn('s10e', t, T('c10') + 1.5); life('s10k', t, { mouth: talkMouth(t, t > T('c10') + .83 && t < T('c11') - .3), brows: 'up', look: [.5, 0], tilt: Math.sin(t * 4) * 5, R: [72, 20], hR: 'open', L: [70, -120], hL: 'fist', seed: 17 }); life('s10n', t, Object.assign({ mouth: 'grin', brows: 'up', look: [-.6, 0], tilt: Math.sin(t * 5) * 4, seed: 9 }, MCL)); }
 });
 
 // ================= S11 Saas opens her own almari: a saree avalanche 😂 "Meri bhi LIST kar de!" =================

@@ -1,12 +1,12 @@
-# Reel: Sasural mein almari mili SIRF EK… aur mere paas 40 outfits 😱
+# Reel: Sasural mein almari mili SIRF EK… aur mere paas 20 outfits 😱
 
 - **Date started:** 2027-01-01 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** video 1 made, waiting for feedback
+- **Status:** video 2 made (20 outfits), waiting for feedback
 
 ## Brief
 
-- **About (lister, married women):** newly married Nisha gets one small almari for six suitcases and 40 outfits. 25 of them were worn
+- **About (lister, married women):** newly married Nisha gets one small almari for six suitcases and 20 outfits. 15 of them were worn
   once, so she lists them for rent; the almari breathes, Karan's three shirts get a place, and her Saas wants the same.
 - **For:** new brides. **CTA:** RENT, send to a newly married friend.
 - **Voice:** **female** (Nisha); she also reads Karan's and the Saas's lines (one voice).
@@ -27,13 +27,13 @@ Script: [script.txt](script.txt)
 
 | # | About when | On screen |
 |---|------|-----------|
-| 1 | 0–4 s | One small almari, six suitcases stacked to the ceiling, Nisha 😱 · "Sasural mein almari SIRF EK… outfits 40 😱" |
-| 2 | 4–8 s | Suitcases pop open, lehengas spring out 🎉 · counter "6 suitcase = 40 OUTFITS 😅" |
+| 1 | 0–4 s | One small almari, six suitcases stacked to the ceiling, Nisha 😱 · "Sasural mein almari SIRF EK… outfits 20 😱" |
+| 2 | 4–8 s | Suitcases pop open, lehengas spring out 🎉 · counter "6 suitcase = 20 OUTFITS 😅" |
 | 3 | 8–12 s | Karan with three tiny shirts on hangers · "Thodi JAGAH chhod dena 🥲" |
 | 4 | 12–16 s | Nisha pushes the almari door with her whole body, it bursts open 💥 |
 | 5 | 16–19 s | Saas laughing · "ALMARI hai ya GODOWN? 😂" |
 | 6 | 19–23 s | "Kitne SUITCASE gaye the? 👇" · "4 😅", "8 😭", "Ginti nahi 🙈" |
-| 7 | 23–27 s | Nisha counts, tags "1 BAAR" · "40 mein se 25… sirf EK baar 😳" |
+| 7 | 23–27 s | Nisha counts, tags "1 BAAR" · "20 mein se 15… sirf EK baar 😳" |
 | 8 | 27–30 s | App "? ? ?": her worn photos, "Listed ✓" |
 | 9 | 30–34 s | Almari neat and half empty · "JAGAH ho gayi! ✨" |
 | 10 | 34–37 s | Karan hangs his three shirts proudly 😎 |
@@ -46,10 +46,10 @@ Script: [script.txt](script.txt)
 
 ```
 Shaadi ke baad sasural aayi… mili sirf 1 almari 😱
-Aur mere saath aaye 6 suitcase, 40 outfits 😅
+Aur mere saath aaye 6 suitcase, 20 outfits 😅
 
 Saas: "Bahu, ye almari hai ya godown?" 😂
-40 mein se 25 outfits sirf 1 baar pehne the… sab rent pe de diye ✨
+20 mein se 15 outfits sirf 1 baar pehne the… sab rent pe de diye ✨
 Ab Karan ki 3 shirts ko bhi jagah mil gayi 😎
 Aur Saas ki sarees bhi ab line mein hain 😂
 
@@ -77,4 +77,6 @@ Comment RENT 👇 Nayi dulhan dost ko bhejo
 
 ## Feedback
 
-(waiting)
+- **Round 1 (Dhruvi, 2027-01-01):** 20 outfits instead of 40, so "20 mein se 15 sirf ek baar pehne" (was 40 / 25); still six
+  suitcases. Whole voice recorded again (`output/female-sasural-take2-tight.mp3`, 52 s). Video 2:
+  `output/2027-01-01-sasural-ek-almari-v2.mp4` (54 s).
