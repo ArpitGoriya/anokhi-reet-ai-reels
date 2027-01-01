@@ -2031,3 +2031,10 @@ const KAVYA_BW = dress(KAVYA_BW_BASE, { top: '#E3A92B', topD: '#C48C18', embroid
 const PEACH_BW = { c: '#F6A98C', d: '#DB8768', b: C.gold, dupatta: '#FBE0C8' }, EMERALD_BW = { c: '#1F8A5B', d: '#166A45', b: C.gold, dupatta: '#F2C14E' };
 const KAVYA_BW_WORN = [PEACH_BW, EMERALD_BW].map(L => dress(KAVYA_BW_BASE, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(L, C.gold))));
 const AUNTY_BW = dress({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, skin: '#C58E66', skin2: '#AB7650', hair: '#3A302C' }, LEH_LOOK_DB({ c: '#E8622A', d: '#BE4818', dupatta: '#F0619A' }, C.gold));
+// Sasural ek almari (2027-01-01): Nisha (NISHA_EA.home mustard kurti, mangalsutra; .worn = four outfits for the listing photos), Karan
+// (KARAN_HN), her funny Saas (SAAS_EA, green saree, grey bun). LEH_EA = the suitcase lehengas.
+const LEH_EA = [{ c: '#F0619A', d: '#CF4680', b: C.gold, dupatta: '#FFD3E2' }, { c: '#1F8A5B', d: '#166A45', b: C.gold, dupatta: '#F2C14E' }, { c: '#F6A98C', d: '#DB8768', b: C.gold, dupatta: '#FBE0C8' }, { c: '#2546B8', d: '#1A3391', b: C.gold, dupatta: '#F2C14E' }, { c: '#8E2A5C', d: '#6C1C44', b: C.gold, dupatta: '#F7C6DA' }, { c: '#2F9E9A', d: '#1F7572', b: C.gold, dupatta: '#FBE3C0' }];
+const NISHA_EA_BASE = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, sindoor: true, mangalsutra: true, skin: '#D6A27B', skin2: '#BD8761', hair: '#1A120D' };
+const NISHA_EA = { home: dress(NISHA_EA_BASE, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  worn: LEH_EA.slice(0, 4).map((L, i) => [dress(NISHA_EA_BASE, Object.assign({ embroidery: true }, LEH_LOOK_DB(L, C.gold))), ['#CFE6F2', '#FBE3C0', '#D9CDEE', '#FAD3DC'][i]]) };
+const SAAS_EA = dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, necklace: true, skin: '#D0996F', skin2: '#B57F57', hair: '#6E6A66' }, LEH_LOOK_DB({ c: '#2E8B57', d: '#1F6B42', dupatta: '#F2D27A' }, C.gold));

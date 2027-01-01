@@ -2,7 +2,7 @@
 
 - **Date started:** 2027-01-01 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for a yes
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -21,7 +21,7 @@
 - **App only at the end:** "ek app"; phone "? ? ?"; reveal before the CTA. App photos show Nisha wearing the outfits.
 - "Saas", not "Saas ji"; "Karan bola" / "Saas boli" (one voice reads everyone).
 
-## Script and storyboard (waiting for a yes)
+## Script and storyboard (approved: Dhruvi, 2027-01-01)
 
 Script: [script.txt](script.txt)
 
@@ -64,6 +64,16 @@ Comment RENT 👇 Nayi dulhan dost ko bhejo
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; app photos show the outfit being worn.
+
+## Voice
+
+- 2027-01-01: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-sasural-take1-tight.mp3` (49 s).
+
+## Video
+
+- Video 1: `output/2027-01-01-sasural-ek-almari.mp4` (50.6 s), scenes as in the storyboard.
+- New: `smallAlmariSVG` / `almariDoors`, `lyingSuitcaseSVG`, `openSuitcaseSVG` / `suitcasePop`, `tinyShirtSVG`, `foldedSareeSVG`; cast
+  `NISHA_EA`, `SAAS_EA`.
 
 ## Feedback
 

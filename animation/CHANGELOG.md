@@ -8,6 +8,13 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-01: Sasural mein almari sirf ek
+
+- props: `smallAlmariSVG` (small almari whose two doors really open and shut: `almariDoors`), `lyingSuitcaseSVG` (for stacks),
+  `openSuitcaseSVG` / `suitcasePop` (outfits spring out), `tinyShirtSVG`, `foldedSareeSVG`.
+- acting: pushing a door shut with the whole body, then thrown back; a saree avalanche with one landing on the head.
+- cast: `NISHA_EA` (+ `.worn`), `SAAS_EA`, `LEH_EA`.
+
 ## 2027-01-01: Mummy mera lehenga bartan-wali ko de rahi thi
 
 - props: `bartanBasketSVG` (cane basket of steel utensils, on a head or the floor), `steelDabbaSVG`, `featherDusterSVG`, `frontDoorBG`

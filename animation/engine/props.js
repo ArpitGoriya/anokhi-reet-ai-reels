@@ -5341,3 +5341,25 @@ function frontDoorBG(id) {
     `<rect x="${x + 20}" y="600" width="180" height="600" fill="#F2D27A" stroke="${OL}" stroke-width="4"/><rect x="${x + 60}" y="660" width="90" height="100" rx="8" fill="#9FC3D6" stroke="${OL}" stroke-width="4"/><rect x="${x + 200}" y="540" width="240" height="660" fill="#F3B6C8" stroke="${OL}" stroke-width="4"/><rect x="${x + 260}" y="610" width="100" height="110" rx="8" fill="#9FC3D6" stroke="${OL}" stroke-width="4"/><rect x="${x}" y="${FLOOR - 90}" width="${w}" height="90" fill="#C9BBA6" stroke="${OL}" stroke-width="4"/></g><rect x="${x}" y="${y}" width="${w}" height="${FLOOR - y}" fill="none" stroke="${OL}" stroke-width="5"/>` +
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<circle cx="${x + 12 + i * 44}" cy="${y + 8 + (i % 2) * 14}" r="20" fill="${i % 2 ? C.marigold2 : C.marigold}" stroke="${OL}" stroke-width="3"/>`).join('');
 }
+// ===== Sasural ek almari (2027-01-01) =====
+// smallAlmariSVG(id, inner): one small almari, feet on (0,0), 340 x 560, `inner` drawn inside (rod at y -490); two doors
+// `${id}-dL` / `${id}-dR`: almariDoors(id, k), k = 0 closed .. 1 open.
+// lyingSuitcaseSVG(col, w): a suitcase lying flat, 120 high, base on (0,0), for stacks. openSuitcaseSVG(id, col, item): an open suitcase,
+// 250 wide, base on (0,0); `item` (a hanger drawing, hook at (0,0)) springs out of it: suitcasePop(id, k).
+// tinyShirtSVG(col): a man's shirt on a hanger, hook at (0,0), 130 x 170. foldedSareeSVG(c, b): a folded saree, 150 x 56, centred.
+function smallAlmariSVG(id, inner = '') {
+  const door = sd => `<g id="${id}-${sd < 0 ? 'dL' : 'dR'}"><rect x="${sd < 0 ? -150 : 0}" y="-530" width="150" height="500" rx="6" fill="#B07A48" stroke="${OL}" stroke-width="5"/><rect x="${sd < 0 ? -132 : 18}" y="-508" width="114" height="210" rx="6" fill="none" stroke="#7E5530" stroke-width="5"/><rect x="${sd < 0 ? -132 : 18}" y="-276" width="114" height="222" rx="6" fill="none" stroke="#7E5530" stroke-width="5"/><circle cx="${sd * 20}" cy="-288" r="10" fill="${C.gold}" stroke="${OL}" stroke-width="3"/></g>`;
+  return `<path d="M-140,-10 V16 M140,-10 V16" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><rect x="-170" y="-550" width="340" height="550" rx="12" fill="${C.woodDark}" stroke="${OL}" stroke-width="${OW}"/><rect x="-150" y="-530" width="300" height="500" rx="6" fill="#5A4526"/><path d="M-146,-490 H146" stroke="${C.goldTan}" stroke-width="9"/>${inner}<rect x="-186" y="-574" width="372" height="32" rx="10" fill="${C.woodLight}" stroke="${OL}" stroke-width="${OW}"/>` + door(-1) + door(1);
+}
+function almariDoors(id, k) { const q = lerp(1, -.42, k); tf($(id + '-dL'), 0, 0, q, 0, -150, 0, 1); tf($(id + '-dR'), 0, 0, q, 0, 150, 0, 1); }
+function lyingSuitcaseSVG(col = '#D94F4F', w = 300) {
+  return `<path d="M-34,-114 V-130 H34 V-114" fill="none" stroke="${OL}" stroke-width="12" stroke-linejoin="round"/><rect x="${-w / 2}" y="-116" width="${w}" height="112" rx="22" fill="${col}" stroke="${OL}" stroke-width="${OW}"/><path d="M${-w / 2 + 6},-60 H${w / 2 - 6}" stroke="${OL}" stroke-width="5"/>` + [-.3, .3].map(k => `<rect x="${w * k - 14}" y="-76" width="28" height="32" rx="6" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`).join('');
+}
+function openSuitcaseSVG(id, col, item) {
+  return `<path d="M-118,-120 L-100,-250 H100 L118,-120 Z" fill="${col}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-98,-132 L-84,-234 H84 L98,-132 Z" fill="#F2E6C9" stroke="${OL}" stroke-width="4"/><clipPath id="${id}-c"><rect x="-260" y="-900" width="520" height="800"/></clipPath><g clip-path="url(#${id}-c)"><g id="${id}-it">${item}</g></g><rect x="-125" y="-122" width="250" height="118" rx="20" fill="${col}" stroke="${OL}" stroke-width="${OW}"/><rect x="-24" y="-118" width="48" height="26" rx="6" fill="${C.gold}" stroke="${OL}" stroke-width="4"/>`;
+}
+function suitcasePop(id, k, rise = 400, wob = 0) { tf($(id + '-it'), 0, lerp(-90, -rise, k), 1, wob); }
+function tinyShirtSVG(col = '#9CC3E6') {
+  return `<path d="M0,0 q-2,-16 10,-16 q12,2 6,14 q-4,6 -16,10 V18" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M-46,40 L0,16 L46,40" fill="none" stroke="#8C5F3C" stroke-width="9" stroke-linecap="round"/><path d="M-22,28 L-66,50 L-78,104 L-50,110 L-46,84 V172 H46 V84 L50,110 L78,104 L66,50 L22,28 L0,48 Z" fill="${col}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-22,28 L0,48 L-12,64 Z M22,28 L0,48 L12,64 Z" fill="#fff" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>` + [84, 112, 140].map(y => `<circle cy="${y}" r="5" fill="${OL}"/>`).join('');
+}
+function foldedSareeSVG(c, b = C.gold) { return `<rect x="-75" y="-28" width="150" height="56" rx="16" fill="${c}" stroke="${OL}" stroke-width="5"/><path d="M-70,8 H70" stroke="${b}" stroke-width="11"/><path d="M-66,-8 H66" stroke="#00000030" stroke-width="5"/>`; }
