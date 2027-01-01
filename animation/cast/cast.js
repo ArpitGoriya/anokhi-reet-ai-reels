@@ -2038,3 +2038,16 @@ const NISHA_EA_BASE = { hairStyle: 'openlong', jhumka: true, bindi: true, bangle
 const NISHA_EA = { home: dress(NISHA_EA_BASE, { top: '#E0A82E', topD: '#C08C1C', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
   worn: LEH_EA.slice(0, 4).map((L, i) => [dress(NISHA_EA_BASE, Object.assign({ embroidery: true }, LEH_LOOK_DB(L, C.gold))), ['#CFE6F2', '#FBE3C0', '#D9CDEE', '#FAD3DC'][i]]) };
 const SAAS_EA = dress({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, necklace: true, skin: '#D0996F', skin2: '#B57F57', hair: '#6E6A66' }, LEH_LOOK_DB({ c: '#2E8B57', d: '#1F6B42', dupatta: '#F2D27A' }, C.gold));
+// Dulhe ne meri sherwani (2027-01-02): Yash (YASH_DU.home grey tee and jeans, .kurta simple teal kurta, .sher the ivory sherwani with gold
+// buttons), best friend Rohan the groom (ROHAN_DU, the same sherwani, red safa), friend with the mic (DOST_DU), Yash's brother (BHAI_DU).
+const IVORY_DU = { top: '#F6EBD0', topD: '#D9C496', buttons: true, embroidery: true, sleeveTo: .95, pants: { c: '#8E1B22', d: '#6E1418', hem: 250 } };
+const YASH_DU_B = { male: true, hairStyle: 'quiff', beard: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' };
+const YASH_DU = {
+  home: dress(YASH_DU_B, { top: '#8A9099', topD: '#6F757D', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } }),
+  kurta: dress(YASH_DU_B, { top: '#2F8F8A', topD: '#216C68', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  sher: dress(YASH_DU_B, IVORY_DU),
+  navy: dress(YASH_DU_B, { top: '#2B3F78', topD: '#1E2D58', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+};
+const ROHAN_DU = dress({ male: true, hairStyle: 'short', skin: '#E0AE86', skin2: '#C8926C', hair: '#3A2416' }, Object.assign({}, IVORY_DU, { safa: '#C0262D', necklace: true }));
+const DOST_DU = dress({ male: true, hairStyle: 'short', glasses: true, skin: '#A86E4E', skin2: '#8E5A3E', hair: '#1A120D' }, { top: '#E0A82E', topD: '#C08C1C', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
+const BHAI_DU = dress({ male: true, hairStyle: 'short', mustache: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#2F6B4F', topD: '#214E39', buttons: true, embroidery: true, sleeveTo: .95, safa: '#E0A82E', necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } });

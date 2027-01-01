@@ -8,6 +8,12 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-02: Dulhe ne meri sherwani pehni thi
+
+- props: `flowerStageBG` (rose wedding hall, drapes, twinkling lights, round flower arch, a stage people can stand on) and
+  `flowerStageLights`. On a 100-high stage keep a groom with a safa at scale .77 or smaller, or the label covers it.
+- cast: `YASH_DU`, `ROHAN_DU`, `DOST_DU`, `BHAI_DU`.
+
 ## 2027-01-01: Sasural mein almari sirf ek
 
 - props: `smallAlmariSVG` (small almari whose two doors really open and shut: `almariDoors`), `lyingSuitcaseSVG` (for stacks),

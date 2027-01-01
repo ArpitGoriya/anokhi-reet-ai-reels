@@ -2,7 +2,7 @@
 
 - **Date started:** 2027-01-02 (posting time not given)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for a yes
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -20,7 +20,7 @@
 - **"Kamana chahte ho" / "Ladke bhi kama sakte hain"** -> "Bhai log, aap bhi list karo… plans ₹49 se shuru" (Dhruvi, 2026-12-31).
 - **App only at the end:** "ek app"; phone "? ? ?"; reveal before the CTA. Listing photo shows Yash wearing the sherwani.
 
-## Script and storyboard (waiting for a yes)
+## Script and storyboard (approved: Dhruvi, 2027-01-02)
 
 Script: [script.txt](script.txt)
 
@@ -61,6 +61,17 @@ Comment RENT 👇 Dost ko bhejo
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; app photos show the outfit being worn; turban only on the groom.
+
+## Voice
+
+- 2027-01-02: male voice, first-choice model, take 1; pauses tightened to 0.35 s, plus 0.9 s of quiet after "Yash!" for the cheer ->
+  `output/male-dulha-take1-pause.mp3` (48 s).
+
+## Video
+
+- Video 1: `output/2027-01-02-dulhe-ne-meri-sherwani.mp4` (50.2 s), scenes as in the storyboard; the bride stands next to Rohan in the
+  first scene.
+- New: `flowerStageBG` / `flowerStageLights`; cast `YASH_DU`, `ROHAN_DU`, `DOST_DU`, `BHAI_DU`.
 
 ## Feedback
 
