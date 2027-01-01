@@ -2,7 +2,7 @@
 
 - **Date started:** 2027-01-02 (post Sat 2 Jan, 3:30 PM)
 - **Made by:** Dhruvi
-- **Status:** script written, waiting for a yes
+- **Status:** video 1 made, waiting for feedback
 
 ## Brief
 
@@ -19,7 +19,7 @@
 - **App only at the end:** "ek app"; phone "? ? ?"; reveal before the CTA. App photos show the outfit being worn.
 - **₹49:** "plans ₹49 se shuru" (Dhruvi, 2026-12-31); no struck-through price.
 
-## Script and storyboard (waiting for a yes)
+## Script and storyboard (approved: Dhruvi, 2027-01-02)
 
 Script: [script.txt](script.txt)
 
@@ -59,6 +59,15 @@ Comment RENT 👇 Bhabhi ko bhejo
 ## Teammate changes
 
 - Full bodies in every scene; standalone story; app photos show the outfit being worn.
+
+## Voice
+
+- 2027-01-02: female voice, first-choice model, take 1; pauses tightened to 0.35 s -> `output/female-bhabhi-take1-tight.mp3` (49 s).
+
+## Video
+
+- Video 1: `output/2027-01-02-bhabhi-ke-video-mein-mera-lehenga.mp4` (50.7 s), scenes as in the storyboard; the group message and the replies are in one chat scene.
+- New: `weddingVideoScreen`; cast `NIDHI_BV`, `BHABHI_BV`, `PINKY_BV`.
 
 ## Feedback
 

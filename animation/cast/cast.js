@@ -2051,3 +2051,36 @@ const YASH_DU = {
 const ROHAN_DU = dress({ male: true, hairStyle: 'short', skin: '#E0AE86', skin2: '#C8926C', hair: '#3A2416' }, Object.assign({}, IVORY_DU, { safa: '#C0262D', necklace: true }));
 const DOST_DU = dress({ male: true, hairStyle: 'short', glasses: true, skin: '#A86E4E', skin2: '#8E5A3E', hair: '#1A120D' }, { top: '#E0A82E', topD: '#C08C1C', buttons: true, sleeveTo: .95, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } });
 const BHAI_DU = dress({ male: true, hairStyle: 'short', mustache: true, skin: '#C98B62', skin2: '#B07856', hair: '#1A120D' }, { top: '#2F6B4F', topD: '#214E39', buttons: true, embroidery: true, sleeveTo: .95, safa: '#E0A82E', necklace: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 250 } });
+// Gaon ki aunties ka scanner (2027-01-02): Riya (RIYA_GA.home denim jacket and jeans, .red the red-and-gold lehenga, .party), three village
+// aunties (AUNTIES_GA; sitSaree() to seat them), Dadi (DADI_GA white saree).
+const RIYA_GA_B = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#E0AC84', skin2: '#C8916A', hair: '#1C130E' };
+const RIYA_GA = {
+  home: dress(RIYA_GA_B, { top: '#5480B0', topD: '#3E648E', collar: '#F7D9E0', sleeveTo: .95, pants: { c: '#33486B', d: '#26374F', hem: 20 } }),
+  red: dress(RIYA_GA_B, Object.assign({ embroidery: true, necklace: true, gajra: true }, LEH_LOOK_DB({ c: '#C0202A', d: '#93151E', dupatta: '#F2C14E' }, C.gold))),
+  party: dress(RIYA_GA_B, LEH_LOOK_DB({ c: '#4A4690', d: '#35326E', dupatta: '#C9CED6' }, '#C9CED6')),
+};
+const AUNTIES_GA = [
+  SAREE_SW({ hairStyle: 'bun', wide: true, glasses: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#C48A60', skin2: '#AA734C', hair: '#4A4540' }, '#D9477A', '#B3325F'),
+  SAREE_SW({ hairStyle: 'bun', wide: true, bindi: true, bangles: true, sindoor: true, necklace: true, earrings: true, skin: '#B57C55', skin2: '#9C6743', hair: '#2A1A12' }, '#2F8F6B', '#226B50'),
+  SAREE_SW({ hairStyle: 'greybun', wide: true, bindi: true, bangles: true, sindoor: true, earrings: true, skin: '#CE966C', skin2: '#B47E56', hair: '#8F8A84' }, '#E8892E', '#C26D1C')];
+const DADI_GA = SAREE_SW({ hairStyle: 'greybun', wide: true, glasses: true, bangles: true, skin: '#C48A60', skin2: '#AA734C', hair: '#B9B4AE' }, '#FAF6EE', '#DDD6C8');
+// Bhabhi ke video mein mera lehenga (2027-01-02): Nidhi (NIDHI_BV.home olive kurti, .lilac her lilac mirror-work lehenga), Bhabhi
+// (BHABHI_BV pink suit), her cousin Pinky in the same lilac lehenga (PINKY_BV), Mummy (MUMMY_LT).
+const LILAC_BV = { c: '#B79AE0', d: '#9578C4', dupatta: '#E6DAF7' };
+const NIDHI_BV_B = { hairStyle: 'openlong', jhumka: true, bindi: true, bangles: true, skin: '#D39B72', skin2: '#BA8159', hair: '#1A120D' };
+const NIDHI_BV = {
+  home: dress(NIDHI_BV_B, { top: '#7D8B3F', topD: '#616D2E', embroidery: true, pants: { c: '#FFF8EC', d: '#E8DCC8', hem: 150 } }),
+  lilac: dress(NIDHI_BV_B, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(LILAC_BV, '#DDE2EA'))),
+  navy: dress(NIDHI_BV_B, LEH_LOOK_DB({ c: '#2B3F78', d: '#1E2D58', dupatta: '#F2C14E' }, C.gold)),
+  peach: dress(NIDHI_BV_B, LEH_LOOK_DB({ c: '#F3A98A', d: '#D98868', dupatta: '#FBE0C8' }, C.gold)),
+  green: dress(NIDHI_BV_B, LEH_LOOK_DB({ c: '#1F8A5B', d: '#166A45', dupatta: '#F2C14E' }, C.gold)),
+};
+const BHABHI_BV = dress({ hairStyle: 'braid', sindoor: true, mangalsutra: true, earrings: true, bindi: true, bangles: true, skin: '#E2B08A', skin2: '#CA956F', hair: '#2A1A14' }, { top: '#EE7FA8', topD: '#D1608B', embroidery: true, pants: { c: '#FFE3EC', d: '#F2C4D3', hem: 170 } });
+const PINKY_BV = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#E6B690', skin2: '#CE9C76', hair: '#2A1A14' }, Object.assign({ embroidery: true }, LEH_LOOK_DB(LILAC_BV, '#DDE2EA')));
+// Ex ki shaadi mera lehenga (2027-01-02): Kavya (KAVYA_BW; .mint via KAVYA_EX), best friend Riddhi (RIDDHI_EX brown bob, round glasses), the
+// bride's sister in the same mint lehenga (SIS_EX). The ex is never shown.
+const MINT_EX = { c: '#8FD9BE', d: '#6DBB9F', dupatta: '#DFF6EC' };
+const KAVYA_EX = { home: KAVYA_BW, cool: Object.assign({}, KAVYA_BW, { shades: true }), mint: dress(KAVYA_BW_BASE, Object.assign({ embroidery: true, necklace: true }, LEH_LOOK_DB(MINT_EX, '#C9CED6'))),
+  coral: dress(KAVYA_BW_BASE, LEH_LOOK_DB({ c: '#F0705E', d: '#CE5444', dupatta: '#FFE0B8' }, C.gold)) };
+const RIDDHI_EX = dress({ hairStyle: 'bob', glasses: true, skin: '#E6B690', skin2: '#CE9C76', hair: '#7A4A2B' }, { top: '#8E7CC3', topD: '#7162A4', pants: { c: '#3F5A82', d: '#30476A', hem: 20 } });
+const SIS_EX = dress({ hairStyle: 'bun', gajra: true, earrings: true, bindi: true, bangles: true, necklace: true, skin: '#CE966C', skin2: '#B47E56', hair: '#1A120D' }, Object.assign({ embroidery: true }, LEH_LOOK_DB(MINT_EX, '#C9CED6')));

@@ -8,6 +8,16 @@ See [GUIDE.md](GUIDE.md) section 8.
 
 
 
+## 2027-01-02: Gaon ki aunties ka scanner, Bhabhi ke video mein mera lehenga, Ex ki shaadi mera lehenga
+
+- **Village:** `villageCourtyardBG(id, {night})`: mud house with a thatched roof, neem tree, marigold toran. `sitSaree(look)` seats anyone in a
+  saree or lehenga (skirt option `sit: true`); before this only people in trousers could sit.
+- **Scanner beams:** `scanBeamSVG` / `scanBeam(id, from, to, width, colour, opacity)`. Draw them before the people they start from, so they
+  pass behind faces.
+- **Phone screens:** `rentListingScreen` (one big worn photo), `weddingVideoScreen` (a dancer in a video), `bookingCardScreen` (city, function, date).
+- **Hands over the eyes:** `eyesCoverSVG` / `eyesCover(id, peeking)`; the normal arms can't reach the face. New hair style `bob`.
+- Learned: a caption of more than about 16 words runs to 5 lines; split it into two captions.
+
 ## 2027-01-02: Dulhe ne meri sherwani pehni thi
 
 - props: `flowerStageBG` (rose wedding hall, drapes, twinkling lights, round flower arch, a stage people can stand on) and

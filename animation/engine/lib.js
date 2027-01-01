@@ -89,7 +89,9 @@ function person(id, o = {}) {
   let s = `<g id="${id}">`;
   s += `<g id="${id}-body">`;
   // full lehenga skirt (standing figure)
-  if (o.skirt) s += skirtSVG(o.skirt, 0, 0, 1);
+  // skirt option sit: true = sitting in a saree or lehenga, feet at y 340 like seated pants (Gaon ki aunties, 2027-01-02)
+  if (o.skirt && o.skirt.sit) s += `<ellipse cx="-50" cy="340" rx="42" ry="16" fill="#5A3A28" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="340" rx="42" ry="16" fill="#5A3A28" stroke="${OL}" stroke-width="4"/><path d="M-106,-6 Q-168,60 -156,128 L-140,318 Q0,342 140,318 L156,128 Q168,60 106,-6 Z" fill="${o.skirt.c}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/><path d="M-156,128 Q0,160 156,128 M-60,150 L-52,316 M0,154 V322 M60,150 L52,316" fill="none" stroke="${o.skirt.d}" stroke-width="6"/><path d="M-141,302 Q0,326 141,302" fill="none" stroke="${o.skirt.b || C.gold}" stroke-width="13"/>`;
+  else if (o.skirt) s += skirtSVG(o.skirt, 0, 0, 1);
   // kurta-pajama for a standing man: o.pants = { c, d } (pajama colours); the kurta hem uses o.top
   if (o.pants) s += pantsSVG(o.pants, o.top || C.teal, o.topD || C.tealDark);
   // a saree's long pallu hanging behind from the shoulder to the floor (look option drape: { c, b }) (Viral cousin)
@@ -99,6 +101,8 @@ function person(id, o = {}) {
   if (style === 'wavy') s += `<path d="M-94,-430 Q-132,-330 -112,-250 Q-136,-200 -112,-150 Q-128,-110 -100,-80 L100,-80 Q128,-110 112,-150 Q136,-200 112,-250 Q132,-330 94,-430 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   // 'openlong': straight open hair down to the waist, with a lock in front of each shoulder (Naye saal almari safai, 2026-12-31)
   if (style === 'openlong') s += `<path d="M-70,-350 Q-134,-290 -128,-120 Q-122,-44 -92,-26 L92,-26 Q122,-44 128,-120 Q134,-290 70,-350 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
+  // 'bob': short hair to the chin (Ex ki shaadi mera lehenga, 2027-01-02)
+  if (style === 'bob') s += `<path d="M-88,-450 Q-140,-360 -124,-268 Q-62,-246 0,-250 Q62,-246 124,-268 Q140,-360 88,-450 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`;
   if (style === 'long' || style === 'braid') s += `<path d="M-92,-420 Q-120,-300 -96,-215 L96,-215 Q120,-300 92,-420 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}"/>`;
   if (style === 'braid') s += `<path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="M70,-300 Q96,-200 80,-120" fill="none" stroke="${hair}" stroke-width="24" stroke-linecap="round"/>`;
   // torso
@@ -179,6 +183,7 @@ function person(id, o = {}) {
   s += `<g id="${id}-head">`;
   // the side hair and front locks sit inside the head group, so they turn with the head (teammate, 2026-12-31: a still lock looked broken)
   if (style === 'openlong') s += [-1, 1].map(k => `<path d="M${k * 60},-470 Q${k * 118},-440 ${k * 122},-350 Q${k * 136},-250 ${k * 112},-160 Q${k * 92},-124 ${k * 68},-148 Q${k * 84},-240 ${k * 62},-310 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`).join('');
+  if (style === 'bob') s += [-1, 1].map(k => `<path d="M${k * 60},-468 Q${k * 124},-440 ${k * 126},-350 Q${k * 130},-300 ${k * 112},-268 Q${k * 86},-262 ${k * 80},-292 Q${k * 96},-360 ${k * 58},-420 Z" fill="${hair}" stroke="${OL}" stroke-width="${OW}" stroke-linejoin="round"/>`).join('');
   if (style === 'bun' || style === 'greybun') s += `<circle cx="0" cy="-498" r="44" fill="${style === 'greybun' ? '#8F8A84' : hair}" stroke="${OL}" stroke-width="${OW}"/>`;
   if (style === 'bun' && o.scrunchie) s += `<path d="M-38,-506 Q0,-544 38,-506" fill="none" stroke="${OL}" stroke-width="25" stroke-linecap="round"/><path d="M-38,-506 Q0,-544 38,-506" fill="none" stroke="${o.scrunchie}" stroke-width="17" stroke-linecap="round"/>`;
   if (style === 'bun' && o.gajra) s += `<path d="M-40,-520 Q0,-560 40,-520" fill="none" stroke="#FFF8EC" stroke-width="12" stroke-dasharray="2 11" stroke-linecap="round"/>`;
